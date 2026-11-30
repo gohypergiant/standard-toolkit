@@ -12,10 +12,10 @@
 
 import {
   type DraggingEvent,
-  type FeatureCollection,
   type GeoJsonEditMode,
   type GuideFeatureCollection,
   type ModeProps,
+  type SimpleFeatureCollection,
   type StopDraggingEvent,
   TranslateMode,
 } from '@deck.gl-community/editable-layers';
@@ -124,7 +124,7 @@ export class LockedBoundingTransformMode extends BaseTransformMode {
    * doesn't need.
    */
   override getGuides(
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): GuideFeatureCollection {
     const allGuides = super.getGuides(props);
     const feature = props.data.features[0] as Feature | undefined;
@@ -160,8 +160,8 @@ export class LockedBoundingTransformMode extends BaseTransformMode {
 
   /** Inject lockScaling into props.modeConfig. */
   private withLockScaling(
-    props: ModeProps<FeatureCollection>,
-  ): ModeProps<FeatureCollection> {
+    props: ModeProps<SimpleFeatureCollection>,
+  ): ModeProps<SimpleFeatureCollection> {
     return {
       ...props,
       modeConfig: { ...props.modeConfig, lockScaling: true },
@@ -175,7 +175,7 @@ export class LockedBoundingTransformMode extends BaseTransformMode {
    */
   override handleDragging(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     if (this.activeDragMode === this.scaleMode) {
       const sourceEvent = event.sourceEvent as KeyboardEvent | undefined;
@@ -195,7 +195,7 @@ export class LockedBoundingTransformMode extends BaseTransformMode {
    */
   override handleStopDragging(
     event: StopDraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     if (this.activeDragMode === this.scaleMode) {
       this.activeDragMode.handleStopDragging(

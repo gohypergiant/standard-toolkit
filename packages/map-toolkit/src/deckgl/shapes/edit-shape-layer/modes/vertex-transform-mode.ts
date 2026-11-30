@@ -12,11 +12,11 @@
 
 import {
   type DraggingEvent,
-  type FeatureCollection,
   type GeoJsonEditMode,
   type GuideFeatureCollection,
   type ModeProps,
   ModifyMode,
+  type SimpleFeatureCollection,
   type StartDraggingEvent,
   type StopDraggingEvent,
   TranslateMode,
@@ -178,21 +178,21 @@ export class VertexTransformMode extends BaseTransformMode {
    */
   override handleDragging(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     super.handleDragging(event, this.orientationLock.decorateProps(props));
   }
 
   override handleStartDragging(
     event: StartDraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     super.handleStartDragging(event, this.orientationLock.decorateProps(props));
   }
 
   override handleStopDragging(
     event: StopDraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     super.handleStopDragging(event, this.orientationLock.decorateProps(props));
   }
@@ -227,7 +227,7 @@ export class VertexTransformMode extends BaseTransformMode {
    * orientation when the gesture ends.
    */
   override getGuides(
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): GuideFeatureCollection {
     const allGuides = super.getGuides(props);
     const feature = props.data.features[0];

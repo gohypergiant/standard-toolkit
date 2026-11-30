@@ -10,17 +10,8 @@
  * governing permissions and limitations under the License.
  */
 
-// Storybook-only JSX augmentation — not exported from the package build.
-import type { IconLayerProps } from '@deck.gl/layers';
-import type { CoffinCornerExtensionProps } from './types';
+/** Local, opaque MapLibre styles used exclusively by browser-test routes. */
+export const MAP_TEST_DARK_STYLE_URL = '/map-test-style-dark.json';
 
-declare global {
-  namespace React {
-    // biome-ignore lint/style/useNamingConvention: Built-in React namespace.
-    namespace JSX {
-      interface IntrinsicElements {
-        iconLayer: CoffinCornerExtensionProps<IconLayerProps>;
-      }
-    }
-  }
-}
+/** A distinct local style URL used to exercise MapLibre style swaps in tests. */
+export const MAP_TEST_LIGHT_STYLE_URL = '/map-test-style-light.json';

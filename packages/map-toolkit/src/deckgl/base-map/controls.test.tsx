@@ -18,9 +18,8 @@ import { MapControls } from './controls';
 import { MapEvents } from './events';
 import type { UniqueId } from '@accelint/core';
 import type { RefObject } from 'react';
-import type { MapRef } from 'react-map-gl/maplibre';
 import type { RbzHandler } from '@/maplibre/rbz-handler';
-import type { MapEventType } from './types';
+import type { MapEventType, MapHandle } from './types';
 
 function makeToggle() {
   return { enable: vi.fn(), disable: vi.fn() };
@@ -34,7 +33,7 @@ function makeFakes() {
   const map = { scrollZoom, boxZoom, doubleClickZoom, dragPan };
   const mapRef = {
     current: { getMap: () => map },
-  } as unknown as RefObject<MapRef | null>;
+  } as unknown as RefObject<MapHandle | null>;
   const rbz = { startListening: vi.fn(), stopListening: vi.fn() };
   const rbzRef = { current: rbz } as unknown as RefObject<RbzHandler | null>;
 

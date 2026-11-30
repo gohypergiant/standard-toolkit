@@ -13,11 +13,11 @@
 import {
   type ClickEvent,
   type DraggingEvent,
-  type FeatureCollection,
   GeoJsonEditMode,
   type GuideFeatureCollection,
   type ModeProps,
   type PointerMoveEvent,
+  type SimpleFeatureCollection,
   type StartDraggingEvent,
   type StopDraggingEvent,
   TranslateMode,
@@ -67,7 +67,7 @@ export class PointTranslateMode extends GeoJsonEditMode {
    */
   override handleClick(
     event: ClickEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     // If clicked on the point itself or a guide, let drag handle it
     const clickedOnFeature = event.picks?.some(
@@ -121,7 +121,7 @@ export class PointTranslateMode extends GeoJsonEditMode {
    */
   override handlePointerMove(
     event: PointerMoveEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     this.translateMode.handlePointerMove(event, props);
   }
@@ -134,7 +134,7 @@ export class PointTranslateMode extends GeoJsonEditMode {
    */
   override handleStartDragging(
     event: StartDraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     this.translateMode.handleStartDragging(event, props);
   }
@@ -147,7 +147,7 @@ export class PointTranslateMode extends GeoJsonEditMode {
    */
   override handleDragging(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     this.translateMode.handleDragging(event, props);
   }
@@ -160,7 +160,7 @@ export class PointTranslateMode extends GeoJsonEditMode {
    */
   override handleStopDragging(
     event: StopDraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     this.translateMode.handleStopDragging(event, props);
   }
@@ -172,7 +172,7 @@ export class PointTranslateMode extends GeoJsonEditMode {
    * @returns Guide feature collection for rendering edit handles
    */
   override getGuides(
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): GuideFeatureCollection {
     return this.translateMode.getGuides(props);
   }

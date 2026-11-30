@@ -16,9 +16,9 @@ import {
 } from '@accelint/constants/units';
 import {
   DrawRectangleMode,
-  type FeatureCollection,
   type ModeProps,
   type PointerMoveEvent,
+  type SimpleFeatureCollection,
   type Tooltip,
 } from '@deck.gl-community/editable-layers';
 import { featureCollection, point } from '@turf/helpers';
@@ -80,7 +80,7 @@ export class DrawRectangleModeWithTooltip extends DrawRectangleMode {
   override getTwoClickPolygon(
     coord1: Position,
     coord2: Position,
-    modeConfig: ModeProps<FeatureCollection>['modeConfig'],
+    modeConfig: ModeProps<SimpleFeatureCollection>['modeConfig'],
   ) {
     let finalCoord2 = coord2;
 
@@ -151,7 +151,7 @@ export class DrawRectangleModeWithTooltip extends DrawRectangleMode {
    */
   override handlePointerMove(
     event: PointerMoveEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     // Track shift key state from the source event
     const sourceEvent = event.sourceEvent as KeyboardEvent | undefined;

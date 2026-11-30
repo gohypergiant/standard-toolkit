@@ -13,11 +13,11 @@
 import {
   CompositeMode,
   type DraggingEvent,
-  type FeatureCollection,
   type GeoJsonEditMode,
   type GuideFeatureCollection,
   type ModeProps,
   type PointerMoveEvent,
+  type SimpleFeatureCollection,
   type StartDraggingEvent,
   type StopDraggingEvent,
   type Tooltip,
@@ -161,7 +161,7 @@ export abstract class BaseTransformMode extends CompositeMode {
    */
   protected onDragging?(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void;
 
   /**
@@ -170,7 +170,7 @@ export abstract class BaseTransformMode extends CompositeMode {
    */
   override handlePointerMove(
     event: PointerMoveEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     let updatedCursor: string | null | undefined = null;
 
@@ -190,7 +190,7 @@ export abstract class BaseTransformMode extends CompositeMode {
    */
   override handleStartDragging(
     event: StartDraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     if (event.picks.length) {
       event.cancelPan();
@@ -221,7 +221,7 @@ export abstract class BaseTransformMode extends CompositeMode {
    */
   override handleDragging(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     if (!this.activeDragMode) {
       return;
@@ -237,7 +237,7 @@ export abstract class BaseTransformMode extends CompositeMode {
 
     // Apply shift key modifier if configured
     if (shiftConfig && this.isShiftHeld) {
-      const propsWithConfig: ModeProps<FeatureCollection> = {
+      const propsWithConfig: ModeProps<SimpleFeatureCollection> = {
         ...props,
         modeConfig: {
           ...props.modeConfig,
@@ -259,7 +259,7 @@ export abstract class BaseTransformMode extends CompositeMode {
    */
   override handleStopDragging(
     event: StopDraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     if (!this.activeDragMode) {
       return;
@@ -272,7 +272,7 @@ export abstract class BaseTransformMode extends CompositeMode {
 
     // Apply shift key modifier if configured (use last known state)
     if (shiftConfig && this.isShiftHeld) {
-      const propsWithConfig: ModeProps<FeatureCollection> = {
+      const propsWithConfig: ModeProps<SimpleFeatureCollection> = {
         ...props,
         modeConfig: {
           ...props.modeConfig,
@@ -304,7 +304,7 @@ export abstract class BaseTransformMode extends CompositeMode {
    * like tooltip text that aren't GeoJSON features.
    */
   override getGuides(
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): GuideFeatureCollection {
     const picks = props.lastPointerMoveEvent?.picks;
 
@@ -312,7 +312,7 @@ export abstract class BaseTransformMode extends CompositeMode {
       const { filteredPicks, didFilter } = filterGeometryAwarePicks(picks);
 
       if (didFilter) {
-        const filteredProps: ModeProps<FeatureCollection> = {
+        const filteredProps: ModeProps<SimpleFeatureCollection> = {
           ...props,
           lastPointerMoveEvent: {
             ...props.lastPointerMoveEvent,

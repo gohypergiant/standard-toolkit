@@ -1,0 +1,61 @@
+name: Map Integration Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'packages/map-toolkit/**'
+      - 'apps/next/**'
+      - '.github/workflows/map-integration.yml'
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  map-integration:
+    name: Map Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup PNPM
+        uses: pnpm/setup@v3
+        with:
+          cache: true
+          save-cache: ${{ github.ref == 'refs/heads/main' }}
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build packages
+        run: pnpm run build
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+        working-directory: apps/next
+
+      - name: Build Next application
+        run: pnpm --filter @apps/next build
+
+      - name: Run map integration tests
+        run: CI=1 pnpm --filter @apps/next test:integration
+
+      - name: Upload integration test artifacts
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: map-integration-test-results
+          path: |
+            apps/next/playwright-report/integration
+            apps/next/test-results/integration
+          retention-days: 30

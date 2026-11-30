@@ -10,16 +10,16 @@
  * governing permissions and limitations under the License.
  */
 
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 const MAP_CANVAS = 'canvas.maplibregl-canvas';
 
-async function waitForMapReady(page: import('@playwright/test').Page) {
+async function waitForMapReady(page: Page) {
   await page.waitForFunction(() => window.__mapTest?.ready === true);
 }
 
-function readViewport(page: import('@playwright/test').Page) {
-  return page.evaluate(() => window.__mapTest?.viewport ?? null);
+function readCamera(page: Page) {
+  return page.evaluate(() => window.__mapTest?.camera ?? null);
 }
 
 test.describe('BaseMap integration', () => {
@@ -27,35 +27,44 @@ test.describe('BaseMap integration', () => {
     await page.goto('/map');
   });
 
-  test('deck.gl initializes over MapLibre with a live WebGL context', async ({
-    page,
-  }) => {
+  test('MapLibre initializes with a live WebGL context', async ({ page }) => {
     const canvas = page.locator(MAP_CANVAS);
+    await expect(canvas).toHaveCount(1);
     await expect(canvas).toBeVisible();
 
-    // A real, sized GL context proves deck.gl + MapLibre wired up the canvas.
-    const gl = await canvas.evaluate((el: HTMLCanvasElement) => {
-      const ctx = el.getContext('webgl2') ?? el.getContext('webgl');
-      return { hasContext: ctx !== null, width: el.width, height: el.height };
+    const gl = await canvas.evaluate((element: HTMLCanvasElement) => {
+      const context =
+        element.getContext('webgl2') ?? element.getContext('webgl');
+      return {
+        hasContext: context !== null,
+        width: element.width,
+        height: element.height,
+      };
     });
     expect(gl.hasContext).toBe(true);
     expect(gl.width).toBeGreaterThan(0);
     expect(gl.height).toBeGreaterThan(0);
 
-    // BaseMap emits its first `map:viewport` once deck finishes loading.
     await waitForMapReady(page);
+    expect(await readCamera(page)).not.toBeNull();
+  });
 
-    const viewport = await readViewport(page);
-    expect(viewport).not.toBeNull();
-    expect(viewport?.zoom).toBeGreaterThan(0);
-    expect(viewport?.width).toBeGreaterThan(0);
-    expect(viewport?.height).toBeGreaterThan(0);
+  test('applies className position utilities over MapLibre styles', async ({
+    page,
+  }) => {
+    // MapLibre's stylesheet sets an unlayered `.maplibregl-map { position:
+    // relative }`, which beats layered utilities such as `fixed`. The consumer
+    // className therefore has to sit on an element MapLibre does not style.
+    const outer = page.locator('div.fixed:has(canvas.maplibregl-canvas)');
+
+    await expect(outer).toHaveCount(1);
+    await expect(outer).toHaveCSS('position', 'fixed');
   });
 
   test('camera responds to pan and zoom interaction', async ({ page }) => {
     await waitForMapReady(page);
 
-    const start = await readViewport(page);
+    const start = await readCamera(page);
     expect(start).not.toBeNull();
 
     const box = await page.locator(MAP_CANVAS).boundingBox();
@@ -66,7 +75,6 @@ test.describe('BaseMap integration', () => {
     const centerX = box.x + box.width / 2;
     const centerY = box.y + box.height / 2;
 
-    // Drag to pan — the center coordinate should change.
     await page.mouse.move(centerX, centerY);
     await page.mouse.down();
     await page.mouse.move(centerX - 200, centerY - 120, { steps: 12 });
@@ -75,22 +83,19 @@ test.describe('BaseMap integration', () => {
     const startKey = `${start?.latitude.toFixed(4)},${start?.longitude.toFixed(4)}`;
     await expect
       .poll(async () => {
-        const view = await readViewport(page);
-        return view
-          ? `${view.latitude.toFixed(4)},${view.longitude.toFixed(4)}`
+        const camera = await readCamera(page);
+        return camera
+          ? `${camera.latitude.toFixed(4)},${camera.longitude.toFixed(4)}`
           : '';
       })
       .not.toBe(startKey);
 
-    // Wheel up to zoom in — zoom should increase.
-    const beforeZoom =
-      (await page.evaluate(() => window.__mapTest?.viewport?.zoom)) ?? 0;
-
+    const beforeZoom = (await readCamera(page))?.zoom ?? 0;
     await page.mouse.move(centerX, centerY);
     await page.mouse.wheel(0, -600);
 
     await expect
-      .poll(() => page.evaluate(() => window.__mapTest?.viewport?.zoom ?? 0))
+      .poll(async () => (await readCamera(page))?.zoom ?? 0)
       .toBeGreaterThan(beforeZoom);
   });
 });

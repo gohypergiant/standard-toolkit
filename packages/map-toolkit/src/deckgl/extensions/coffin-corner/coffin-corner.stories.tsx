@@ -17,11 +17,10 @@ import { BaseMap } from '@/deckgl/base-map';
 import iconMapping from '../../shapes/__fixtures__/atlas.json';
 import iconAtlas from '../../shapes/__fixtures__/atlas.png';
 import { CoffinCornerExtension } from './coffin-corner-extension';
-import './fiber';
 import type { Rgba255Tuple } from '@accelint/predicates';
 import type { PickingInfo } from '@deck.gl/core';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { EntityId } from './types';
+import type { CoffinCornerExtensionProps, EntityId } from './types';
 
 const CA_VIEW_STATE = {
   longitude: -119.5,
@@ -110,6 +109,12 @@ function CoffinCornerDemo({
     );
   }, []);
 
+  const coffinCornerProps = {
+    selectedEntityIds: selected,
+    hoveredEntityIds: hovered,
+    selectedCoffinCornerColor,
+  } satisfies CoffinCornerExtensionProps;
+
   return (
     <div className='relative h-dvh w-dvw'>
       <BaseMap
@@ -129,9 +134,7 @@ function CoffinCornerDemo({
           getSize={(d: unknown) => (d as IconData).size}
           pickable
           extensions={[coffinCornerExtension]}
-          selectedEntityIds={selected}
-          hoveredEntityIds={hovered}
-          selectedCoffinCornerColor={selectedCoffinCornerColor}
+          {...coffinCornerProps}
         />
       </BaseMap>
 
@@ -237,6 +240,12 @@ function MultiSelectDemo({
     );
   }, []);
 
+  const coffinCornerProps = {
+    selectedEntityIds: selected,
+    hoveredEntityIds: hovered,
+    selectedCoffinCornerColor,
+  } satisfies CoffinCornerExtensionProps;
+
   return (
     <div className='relative h-dvh w-dvw'>
       <BaseMap
@@ -256,9 +265,7 @@ function MultiSelectDemo({
           getSize={(d: unknown) => (d as IconData).size}
           pickable
           extensions={[coffinCornerExtension]}
-          selectedEntityIds={selected}
-          hoveredEntityIds={hovered}
-          selectedCoffinCornerColor={selectedCoffinCornerColor}
+          {...coffinCornerProps}
         />
         <symbolLayer
           id='multi-symbols'

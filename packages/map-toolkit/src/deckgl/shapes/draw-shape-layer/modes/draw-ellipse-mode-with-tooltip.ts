@@ -16,9 +16,9 @@ import {
 } from '@accelint/constants/units';
 import {
   DrawEllipseUsingThreePointsMode,
-  type FeatureCollection,
   type ModeProps,
   type PointerMoveEvent,
+  type SimpleFeatureCollection,
   type Tooltip,
 } from '@deck.gl-community/editable-layers';
 import { type Coord, distance } from '@turf/turf';
@@ -71,7 +71,7 @@ export class DrawEllipseModeWithTooltip extends DrawEllipseUsingThreePointsMode 
    */
   override handlePointerMove(
     event: PointerMoveEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     super.handlePointerMove(event, props);
 

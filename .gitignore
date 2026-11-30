@@ -38,4 +38,5 @@ apps/next/test-results/
 
 # Agent audits
 .agents/audit/*
+.auditkit/
 apps/docs/next-env.d.ts

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-10-07T00:00:00.000Z",
+  "generated": "2026-11-28T20:23:50.000Z",
   "entries": [
     {
       "source": "packages/bus/src/broadcast/index.ts",
@@ -1075,12 +1075,20 @@
       "updated": "2026-07-13T00:00:00.000Z"
     },
     {
+      "source": "packages/map-toolkit/package.json",
+      "doc": "apps/docs/content/docs/toolkits/map-toolkit/index.mdx",
+      "entities": ["@accelint/map-toolkit"],
+      "source_sha": "9cdaf2d9cfd5f46892ca8dbb864a1eb12e02fef6",
+      "doc_sha": "8589585a8d7a3943e39f4adeb1d19c5e84052675",
+      "updated": "2026-11-23T18:41:35.000Z"
+    },
+    {
       "source": "packages/map-toolkit/src/deckgl/base-map/index.tsx",
       "doc": "apps/docs/content/docs/toolkits/map-toolkit/deckgl/base-map.mdx",
       "entities": ["BaseMap"],
-      "source_sha": "3f28b26aed5ecdcac16bb7bbd2e05baa4d0b6a07",
-      "doc_sha": "abd4c07ad706756d80127511b55b7e3c540c4f63",
-      "updated": "2026-10-07T00:00:00.000Z"
+      "source_sha": "77a144b3e67aaabfbabd87fd6c5a1f59bc0a626d",
+      "doc_sha": "fdc1fcc32603a399b0ef2d5692d849d79c2b7d15",
+      "updated": "2026-11-28T00:00:00.000Z"
     },
     {
       "source": "packages/map-toolkit/src/deckgl/index.ts",
@@ -1107,6 +1115,23 @@
       "source_sha": "5a3230886d91d3b4d292716e626f2e19a79e9965",
       "doc_sha": "009d400cd4cb62a2d28079da290b25a02767d4fb",
       "updated": "2026-10-07T00:00:00.000Z"
+    },
+    {
+      "source": "packages/map-toolkit/src/maplibre/index.ts",
+      "doc": "apps/docs/content/docs/toolkits/map-toolkit/maplibre.mdx",
+      "entities": [
+        "DEFAULT_VIEW_STATE",
+        "useMapLibre",
+        "DEFAULT_RBZ_STYLE",
+        "RbzHandler",
+        "RbzBuffer",
+        "RbzOptions",
+        "RbzOrigin",
+        "RbzStyleOptions"
+      ],
+      "source_sha": "1a43be169a12a47750b6efc4efe0ab85023b5d82",
+      "doc_sha": "071787faeb4f5ca0ac83ffcb3f4fab9300db3232",
+      "updated": "2026-11-24T20:24:07.000Z"
     },
     {
       "source": "packages/map-toolkit/src/map-cursor/index.ts",

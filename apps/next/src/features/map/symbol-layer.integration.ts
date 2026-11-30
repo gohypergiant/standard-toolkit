@@ -51,4 +51,46 @@ test.describe('SymbolLayer integration', () => {
     expect(pick?.layerId).toContain('symbols');
     expect(pick?.index).toBeGreaterThanOrEqual(0);
   });
+
+  test('picks the symbol at the canvas center after moving on load', async ({
+    page,
+  }) => {
+    await page.goto('/map/symbol-layer');
+    await page.waitForFunction(() => window.__mapTest?.loaded === true);
+    await page.waitForFunction(() => window.__mapTest?.ready === true);
+
+    const mapId = await page.evaluate(() => window.__mapTest?.viewport?.id);
+    if (!mapId) {
+      throw new Error('map viewport did not expose an id after loading');
+    }
+
+    await page.evaluate((id) => {
+      window.__mapTest?.emit('camera:setCenter', {
+        id,
+        latitude: 20,
+        longitude: 10,
+        zoom: 5,
+      });
+    }, mapId);
+    await expect
+      .poll(() => page.evaluate(() => window.__mapTest?.camera ?? null))
+      .toMatchObject({ latitude: 20, longitude: 10, zoom: 5 });
+
+    const box = await page.locator(MAP_CANVAS).boundingBox();
+    if (!box) {
+      throw new Error('map canvas has no bounding box');
+    }
+
+    await expect
+      .poll(
+        async () => {
+          await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+          return page.evaluate(
+            () => window.__mapTest?.lastPick?.objectId ?? null,
+          );
+        },
+        { timeout: 15_000 },
+      )
+      .toBe('moved-center');
+  });
 });

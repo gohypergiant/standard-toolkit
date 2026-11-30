@@ -131,20 +131,26 @@ export const DEFAULT_RBZ_STYLE: RbzStyleOptions = {
  *
  * @example
  * ```ts
+ * import { addMapHandler } from '../deckgl/base-map/map-internals';
+ *
+ * // addMapHandler confines MapLibre's private, version-pinned
+ * // _handlerManager._add API. It supports maplibre-gl ~6.19 only.
  * const rbz = new RbzHandler(map, {
  *   origin: 'topLeft',
  *   buffer: { amount: 10, unit: 'nauticalmiles' },
  *   style: { borderColor: '#FF8C00' },
  * });
  *
- * // Register with MapLibre's handler system (private API; see docs).
- * map.handlers._add('customRbz', rbz);
+ * // Register through map-internals.ts, which confines MapLibre's private API.
+ * addMapHandler(map, 'customRbz', rbz);
  *
  * // Let the handler manage Shift key + dragPan internally.
  * rbz.startListening();
  *
- * // Clean up when the map is removed.
- * map.once('remove', () => rbz.destroy());
+ * // BaseMap teardown order: destroy RBZ, remove the map, then clear stores.
+ * rbz.destroy();
+ * map.remove();
+ * // BaseMap next calls clearAllMapStores(id).
  * ```
  */
 export class RbzHandler implements Handler {
@@ -279,31 +285,21 @@ export class RbzHandler implements Handler {
   }
 
   /**
-   * Clears in-progress gesture state and hides the selection rectangle.
-   * Called automatically by MapLibre during camera transitions.
+   * Cancels the in-progress gesture and restores its input state.
+   *
+   * MapLibre calls this when it cancels input, including when an earlier active
+   * handler blocks RBZ or the window blurs. MapLibre v6 does not call `reset`
+   * for programmatic camera moves, so gesture completion also clears this state
+   * from its own mouseup and Escape paths.
    *
    * DOM writes are synchronous: `reset` can fire multiple times in rapid
-   * succession (e.g. `disable()` → `mouseup()`), and a deferred hide via
-   * `requestAnimationFrame` can end up cancelled mid-flight, leaving the
-   * box visible after the gesture.
+   * succession, and a deferred hide via `requestAnimationFrame` can end up
+   * cancelled mid-flight, leaving the box visible after the gesture.
    */
   reset(): void {
-    this._startPos = undefined;
-    this._rbzBounds = undefined;
-    this._isDrawing = false;
-
-    // Cancel any pending animation frame
-    if (this._animationFrameId !== null) {
-      cancelAnimationFrame(this._animationFrameId);
-      this._animationFrameId = null;
-    }
-
-    // Always hide the box
-    // (reset can be called multiple times during gesture lifecycle)
-    this._rbzBox.style.display = 'none';
-    this._rbzBox.style.transform = 'translate(0px, 0px)';
-    this._rbzBox.style.width = '0px';
-    this._rbzBox.style.height = '0px';
+    this._enabled = false;
+    this._restoreScrollZoom();
+    this._clearGestureState();
   }
 
   /**
@@ -392,33 +388,34 @@ export class RbzHandler implements Handler {
    * @internal
    */
   mouseup(e: MouseEvent, _point: Point): HandlerResult | undefined {
-    if (!this._enabled || e.button !== 0) {
+    if (e.button !== 0) {
       return;
     }
 
     const bounds = this._rbzBounds;
-    const isDrawing = this._isDrawing;
+    const isDrawing = this._enabled && this._isDrawing;
 
-    // Disable after one complete gesture; caller must re-enable for the next.
-    this._enabled = false;
-    this._restoreScrollZoom();
+    // Complete or cancel any interrupted gesture. MapLibre v6 does not reset
+    // handlers when programmatic camera moves occur mid-drag.
     this.reset();
 
     if (!(isDrawing && bounds)) {
       return;
     }
 
-    return {
-      cameraAnimation: (map) => {
-        const sw = map.unproject(bounds[0]);
-        const ne = map.unproject(bounds[1]);
-        const [fitSw, fitNe] = this._applyBuffer(sw, ne);
+    const sw = this._map.unproject(bounds[0]);
+    const ne = this._map.unproject(bounds[1]);
+    const [fitSw, fitNe] = this._applyBuffer(sw, ne);
+    const camera = this._map.cameraForBounds([fitSw, fitNe]);
 
-        map.fitBounds([fitSw, fitNe], {
-          animate: true,
-          essential: true,
-          linear: true,
-        });
+    if (!camera) {
+      return;
+    }
+
+    return {
+      easeTo: {
+        ...camera,
+        essential: true,
       },
     };
   }
@@ -432,21 +429,32 @@ export class RbzHandler implements Handler {
    * @internal
    */
   keydown(e: KeyboardEvent): void {
-    if (!this._enabled) {
-      return;
-    }
-
     if (e.code === 'Escape') {
-      this._enabled = false;
-      this._restoreScrollZoom();
       this.reset();
     }
+  }
+
+  private _clearGestureState(): void {
+    this._startPos = undefined;
+    this._rbzBounds = undefined;
+    this._isDrawing = false;
+
+    if (this._animationFrameId !== null) {
+      cancelAnimationFrame(this._animationFrameId);
+      this._animationFrameId = null;
+    }
+
+    this._rbzBox.style.display = 'none';
+    this._rbzBox.style.transform = 'translate(0px, 0px)';
+    this._rbzBox.style.width = '0px';
+    this._rbzBox.style.height = '0px';
   }
 
   private _createSelectionBox(): HTMLElement {
     const { borderColor, borderWidth, fillColor } = this._style;
     const box = document.createElement('div');
 
+    box.dataset.rbzSelection = 'true';
     box.style.position = 'absolute';
     box.style.top = '0px';
     box.style.left = '0px';
@@ -597,11 +605,7 @@ export class RbzHandler implements Handler {
    */
   destroy(): void {
     this.stopListening();
-    this.disable();
-    if (this._animationFrameId !== null) {
-      cancelAnimationFrame(this._animationFrameId);
-      this._animationFrameId = null;
-    }
+    this.reset();
     this._rbzBox.remove();
   }
 }

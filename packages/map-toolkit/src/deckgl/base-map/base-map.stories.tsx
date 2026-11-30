@@ -10,10 +10,15 @@
  * governing permissions and limitations under the License.
  */
 
+import '@/deckgl/text-layer/fiber';
 import { useEmit, useOn } from '@accelint/bus/react';
 import { type UniqueId, uuid } from '@accelint/core';
 import { Button } from '@accelint/design-toolkit/components/button';
+import { IconLayer, ScatterplotLayer } from '@deck.gl/layers';
+import { extend } from '@deckgl-fiber-renderer/dom';
 import { useState } from 'react';
+import iconMapping from '../shapes/__fixtures__/atlas.json';
+import iconAtlas from '../shapes/__fixtures__/atlas.png';
 import { DARK_BASE_MAP_STYLE, LIGHT_BASE_MAP_STYLE } from './constants';
 import { MapEvents } from './events';
 import { BaseMap as BaseMapComponent } from './index';
@@ -30,6 +35,55 @@ import type {
 type StoryArgs = {
   styleUrl: string;
 };
+
+type GlobeLayerDatum = {
+  icon: string;
+  position: [number, number];
+  text: string;
+};
+
+extend({ IconLayer, ScatterplotLayer });
+
+declare global {
+  namespace React {
+    // biome-ignore lint/style/useNamingConvention: Built-in React namespace.
+    namespace JSX {
+      interface IntrinsicElements {
+        iconLayer: ConstructorParameters<typeof IconLayer>[0];
+        scatterplotLayer: ConstructorParameters<typeof ScatterplotLayer>[0];
+      }
+    }
+  }
+}
+
+const GLOBE_3D_STORY_ID = uuid();
+
+// Workaround: MapLibre v6 globe depth handling otherwise hides these layers.
+// Keep it after the deck.gl 9.4.2 upgrade: successful globe rendering also
+// requires OverlayBridge's deterministic layer replay. Reevaluate on a future upgrade.
+const GLOBE_DEPTH_PARAMETERS = {
+  depthCompare: 'always',
+  depthTest: false,
+  depthWriteEnabled: false,
+} as const;
+
+const GLOBE_LAYER_DATA: GlobeLayerDatum[] = [
+  {
+    icon: 'marker',
+    position: [-74.0445, 40.6892],
+    text: 'Statue of Liberty',
+  },
+  {
+    icon: 'marker-serious',
+    position: [-122.4786, 37.8199],
+    text: 'Golden Gate Bridge',
+  },
+  {
+    icon: 'marker',
+    position: [-112.1401, 36.1069],
+    text: 'Grand Canyon',
+  },
+];
 
 const meta: Meta<StoryArgs> = {
   title: 'DeckGL/Base Map',
@@ -141,4 +195,46 @@ export const WithControls: Story = {
       </div>
     );
   },
+};
+
+export const Globe3D: Story = {
+  render: (args) => (
+    <BaseMapComponent
+      className='h-dvh w-dvw'
+      defaultView='3D'
+      id={GLOBE_3D_STORY_ID}
+      styleUrl={args.styleUrl}
+    >
+      <scatterplotLayer
+        id='globe-scatterplot'
+        data={GLOBE_LAYER_DATA}
+        getFillColor={[255, 80, 80, 255]}
+        getPosition={(datum: unknown) => (datum as GlobeLayerDatum).position}
+        getRadius={80_000}
+        parameters={GLOBE_DEPTH_PARAMETERS}
+        radiusMinPixels={8}
+      />
+      <textLayer
+        id='globe-text'
+        data={GLOBE_LAYER_DATA}
+        getColor={[255, 255, 255, 255]}
+        getPosition={(datum: unknown) => (datum as GlobeLayerDatum).position}
+        getSize={16}
+        getText={(datum: unknown) => (datum as GlobeLayerDatum).text}
+        getTextAnchor='middle'
+        outlineColor={[0, 0, 0, 255]}
+        parameters={GLOBE_DEPTH_PARAMETERS}
+      />
+      <iconLayer
+        id='globe-icons'
+        data={GLOBE_LAYER_DATA}
+        getIcon={(datum: unknown) => (datum as GlobeLayerDatum).icon}
+        getPosition={(datum: unknown) => (datum as GlobeLayerDatum).position}
+        getSize={32}
+        parameters={GLOBE_DEPTH_PARAMETERS}
+        iconAtlas={iconAtlas}
+        iconMapping={iconMapping}
+      />
+    </BaseMapComponent>
+  ),
 };

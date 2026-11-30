@@ -16,7 +16,6 @@ import {
 } from '@accelint/constants/units';
 import {
   DrawPolygonMode,
-  type FeatureCollection,
   type ModeProps,
   type PointerMoveEvent,
   type SimpleFeatureCollection,
@@ -95,7 +94,7 @@ export class DrawPolygonModeWithTooltip extends DrawPolygonMode {
    */
   override handlePointerMove(
     event: PointerMoveEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     super.handlePointerMove(event, props);
 

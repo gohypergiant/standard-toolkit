@@ -14,6 +14,7 @@ A React component that provides a Deck.gl-powered base map with MapLibre GL inte
 - **Event Bus**: Centralized event system for click and hover interactions using `@accelint/bus`
 - **Map Mode Integration**: Automatically creates internal `MapProvider` for map mode state management
 - **Deck.gl Controller**: Interactive map controls with configurable parameters
+- **Interleaved Overlay**: Deck.gl layers render through `@deck.gl/maplibre`'s `MapLibreOverlay` on the MapLibre canvas
 - **Rubber Band Zoom**: Opt-in Shift+drag zoom-to-rectangle gesture via `enableRbz` (see [Rubber Band Zoom docs](?path=/docs/deckgl-rubber-band-zoom--docs))
 - **Tilt & Rotate**: Right-drag (or ctrl + left-drag) rotates the bearing and pitches the camera, driven through the camera store (left-drag still pans). A tilt gesture in flat `'2D'` auto-promotes the view to `'2.5D'` and tilts smoothly from the current pitch (0° in 2D) — it does not jump to the 60° default that an explicit view switch applies. Each new drag continues from the current angle, and pitch is bounded to 0-85°
 - **Client-Side Only**: Designed for client-side rendering in React applications
@@ -29,16 +30,32 @@ BaseMap requires the following dependencies:
 - [`@deck.gl/core`](https://deck.gl/) - Deck.gl core library for WebGL visualization
 - [`@deckgl-fiber-renderer/dom`](https://github.com/deckgl-fiber-renderer/fiber.gl) - React renderer for Deck.gl
 - [`@deckgl-fiber-renderer/types`](https://github.com/deckgl-fiber-renderer/fiber.gl) - TypeScript types for the fiber renderer
-- `maplibre-gl` - MapLibre GL JS for base map rendering
+- [`@deck.gl/maplibre`](https://deck.gl/docs/api-reference/mapbox/maplibre-overlay) - MapLibre overlay integration
+- `maplibre-gl` `~6.19.0` - MapLibre GL JS for base map rendering
 - `mjolnir.js` - Event handling library used by Deck.gl
 - `react` - React 19.0.0 or higher
 
 **Installation:**
 
 ```bash
-npm install @accelint/map-toolkit @accelint/bus @deck.gl/core @deckgl-fiber-renderer/dom @deckgl-fiber-renderer/types maplibre-gl mjolnir.js react
+npm install @accelint/map-toolkit @accelint/bus @deck.gl/core @deck.gl/maplibre@~9.4 @deckgl-fiber-renderer/dom @deckgl-fiber-renderer/types maplibre-gl@~6.19.0 mjolnir.js react
 # or
-pnpm add @accelint/map-toolkit @accelint/bus @deck.gl/core @deckgl-fiber-renderer/dom @deckgl-fiber-renderer/types maplibre-gl mjolnir.js react
+pnpm add @accelint/map-toolkit @accelint/bus @deck.gl/core @deck.gl/maplibre@~9.4 @deckgl-fiber-renderer/dom @deckgl-fiber-renderer/types maplibre-gl@~6.19.0 mjolnir.js react
+```
+
+### Worker setup (Vite and Next.js)
+
+Configure MapLibre's worker before rendering `BaseMap` when using Vite-based bundlers or Next.js with Turbopack. Neither emits MapLibre's adjacent default worker (Vite pre-bundles the ESM entry without it); resolving the worker URL from the application makes the bundler emit and serve it. In Next.js, put the call in a `'use client'` module and import it from the component that renders `BaseMap`.
+
+```ts
+import { setWorkerUrl } from 'maplibre-gl';
+
+setWorkerUrl(
+  new URL(
+    'maplibre-gl/dist/maplibre-gl-worker.mjs',
+    import.meta.url,
+  ).toString(),
+);
 ```
 
 ## Usage
@@ -155,7 +172,7 @@ The `BaseMap` component extends all `DeckglProps` from `@deckgl-fiber-renderer/t
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `id` | `UniqueId` | *required* | Unique identifier for this map instance. Used to isolate map mode state between multiple maps. See [Using `id`](#using-id) for recommended patterns. |
-| `className` | `string` | `undefined` | CSS class applied to the map container element. |
+| `className` | `string` | `undefined` | CSS class applied to the element that wraps the map. The map fills this element, so use it to size and position the map. |
 | `defaultView` | `'2D' \| '2.5D' \| '3D'` | `'2D'` | Initial camera perspective. `'2D'` locks pitch at 0 (rotation allowed); `'2.5D'` enables mouse rotate + pitch (right-drag) up to 85°; `'3D'` is a fixed-orientation globe (pitch and rotation locked). |
 | `styleUrl` | `string` | `DARK_BASE_MAP_STYLE` | MapLibre style URL for the base map tiles. See [Base map styles](#base-map-styles). |
 | `enableControlEvents` | `boolean` | `true` | Listen for pan/zoom enable/disable events on the event bus. Set to `false` to skip the event-listener setup when you don't need programmatic camera control. |
@@ -163,9 +180,10 @@ The `BaseMap` component extends all `DeckglProps` from `@deckgl-fiber-renderer/t
 | `enableRbz` | `boolean` | `false` | Enable rubber band zoom. See [Rubber Band Zoom](#rubber-band-zoom). |
 | `rbzOptions` | [`RbzOptions`](?path=/docs/deckgl-rubber-band-zoom--docs) | `undefined` | Configuration for rubber band zoom. Only applies when `enableRbz` is `true`. |
 | `mapLibreOptions` | [`MapLibreOptions`](#forwarding-maplibre-options) | `undefined` | Additional MapLibre `MapOptions` forwarded to the underlying map (e.g. `transformRequest`, `maxBounds`, `minZoom`, `maxZoom`, `locale`, `interactive`, `cooperativeGestures`). Locked keys are stripped. |
-| `onLoad` | `() => void` | `undefined` | Called once when the MapLibre map has loaded, after BaseMap has applied the projection and finished its own load work. Not forwarded to the deck overlay: BaseMap runs it from MapLibre's `load` event instead, because an `onLoad` passed through the overlay could overwrite the overlay's own load wrapper and freeze deck's picking viewport at the initial frame. |
+| `onLoad` | `() => void` | `undefined` | Called once from MapLibre's `load` event after BaseMap applies the projection and finishes its own load work. It is not forwarded to the deck overlay, because that could overwrite the overlay's load wrapper and freeze deck's picking viewport at the initial frame. |
+| `useDevicePixels` | `boolean \| number` | `false` | Forwarded for API compatibility but ignored by `MapLibreOverlay` when `interleaved` is `true`; use MapLibre's `pixelRatio` option to control the shared canvas. |
 
-All other `DeckglProps` (including `onClick`, `onHover`, `parameters`, `initialViewState`, `controller`, `widgets`, etc.) are also accepted and forwarded to Deck.gl; `onLoad` is the one exception, handled by BaseMap as described above. See the [Deck.gl documentation](https://deck.gl/docs/api-reference/core/deck) for the full set.
+All other `DeckglProps` (including `onClick`, `onHover`, `parameters`, `initialViewState`, `controller`, `widgets`, etc.) are also accepted and forwarded to Deck.gl. `onLoad` is handled by BaseMap as described above. `useDevicePixels` is forwarded but ignored by the interleaved MapLibre overlay; configure MapLibre's `pixelRatio` instead. See the [Deck.gl documentation](https://deck.gl/docs/api-reference/core/deck) for the full set.
 
 #### Using `id`
 
@@ -274,7 +292,7 @@ import { BaseMap } from '@accelint/map-toolkit/deckgl';
 
 ##### Stripped keys
 
-The following keys are silently removed before being applied to MapLibre. They're either derived from BaseMap's camera/view state, required by Deck.gl picking/interaction, already exposed as dedicated BaseMap props, or unsupported by the underlying `react-map-gl` wrapper:
+The following keys are silently removed before being applied to MapLibre. BaseMap manages them through its camera/view state, Deck.gl picking and interaction, or dedicated props:
 
 - Camera/view state: `container`, `center`, `bounds`, `fitBoundsOptions`, `zoom`, `pitch`, `bearing`, `maxPitch`
 - Locked gestures (reserved for Deck.gl picking and the camera state machine): `doubleClickZoom`, `dragRotate`, `pitchWithRotate`, `rollEnabled`
@@ -370,8 +388,14 @@ The BaseMap component comes with the following defaults:
 - **Map Style**: [Carto Dark Matter](https://tiles.basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json)
 - **Initial View State**: Configured from `@accelint/map-toolkit` constants
 - **Controller**: Interactive with double-click zoom and roll disabled. MapLibre's own drag-rotate/pitch handlers stay off; rotation and pitch are driven through the camera store from a right-drag (or ctrl + left-drag) gesture, which auto-promotes flat `'2D'` to `'2.5D'`. `'3D'` keeps a fixed globe orientation
-- **Device Pixels**: Disabled for performance
-- **Interleaved Rendering**: Enabled
+- **Device Pixels**: Disabled for performance. `useDevicePixels` has no effect while interleaved rendering is enabled; use MapLibre's `pixelRatio` option for the shared canvas.
+- **Interleaved Rendering**: Enabled through `@deck.gl/maplibre`'s `MapLibreOverlay`.
+
+## Stories
+
+- **BaseMap** — Basic MapLibre-backed map.
+- **WithControls** — Map with event-bus pan and zoom controls.
+- **Globe3D** — 3D globe with scatterplot, text, and icon layers. It keeps the story-local depth parameters required by the v6 globe; it is a manual Storybook regression surface, not an automated assertion.
 
 ## Event Payload Types
 

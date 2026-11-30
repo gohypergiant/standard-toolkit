@@ -1,0 +1,15 @@
+{
+  "version": 8,
+  "name": "Map integration test light",
+  "sources": {},
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#dce6f0",
+        "background-opacity": 1
+      }
+    }
+  ]
+}

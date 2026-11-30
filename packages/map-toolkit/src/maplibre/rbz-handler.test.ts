@@ -31,7 +31,7 @@ type FakePoint = ReturnType<typeof makePoint>;
 
 /**
  * Minimal MapLibre map fake. Captures container div, scroll-zoom handler, and
- * any fitBounds/unproject calls so assertions can inspect them.
+ * cameraForBounds/unproject calls so assertions can inspect them.
  */
 function makeMap(containerWidth = 1920, containerHeight = 1080) {
   const container = document.createElement('div');
@@ -52,21 +52,41 @@ function makeMap(containerWidth = 1920, containerHeight = 1080) {
     enable: vi.fn(),
   };
 
-  const fitBounds = vi.fn();
   const unproject = vi.fn(([x, y]: [number, number]) => ({
     lng: x / 10,
     lat: y / 10,
   }));
+  const cameraForBounds = vi.fn<
+    (
+      bounds: [{ lng: number; lat: number }, { lng: number; lat: number }],
+    ) => { center: [number, number]; zoom: number } | undefined
+  >(() => ({
+    center: [20, 20],
+    zoom: 5,
+  }));
 
+  const jumpTo = vi.fn();
+  const remove = vi.fn();
   const map = {
     getContainer: () => container,
     scrollZoom,
     dragPan,
-    fitBounds,
     unproject,
+    cameraForBounds,
+    jumpTo,
+    remove,
   };
 
-  return { map, container, scrollZoom, dragPan, fitBounds, unproject };
+  return {
+    map,
+    container,
+    scrollZoom,
+    dragPan,
+    unproject,
+    cameraForBounds,
+    jumpTo,
+    remove,
+  };
 }
 
 function makeMouseEvent(button = 0): MouseEvent {
@@ -326,17 +346,17 @@ describe('RbzHandler', () => {
       const handler = new RbzHandler(map as never);
 
       handler.enable();
-      // Click without meaningful drag
+      // A 3px drag is at the threshold, so it is not a real selection.
       const result = simulateDrag(
         handler,
         makePoint(100, 100),
-        makePoint(101, 100),
+        makePoint(103, 100),
       );
 
       expect(result).toBeUndefined();
     });
 
-    it('should return a cameraAnimation when a valid drag is completed', () => {
+    it('should return an easeTo result when a valid drag is completed', () => {
       const { map } = makeMap();
       const handler = new RbzHandler(map as never);
 
@@ -347,11 +367,31 @@ describe('RbzHandler', () => {
         makePoint(200, 200),
       );
 
-      expect(result).toMatchObject({ cameraAnimation: expect.any(Function) });
+      expect(result).toMatchObject({
+        easeTo: {
+          center: [20, 20],
+          zoom: 5,
+          essential: true,
+        },
+      });
     });
 
-    it('should call map.fitBounds inside the cameraAnimation callback', () => {
-      const { map, fitBounds } = makeMap();
+    it('should compute the camera with cameraForBounds', () => {
+      const { map, cameraForBounds } = makeMap();
+      const handler = new RbzHandler(map as never);
+
+      handler.enable();
+      simulateDrag(handler, makePoint(100, 100), makePoint(200, 200));
+
+      expect(cameraForBounds).toHaveBeenCalledWith([
+        { lng: 10, lat: 20 },
+        { lng: 20, lat: 10 },
+      ]);
+    });
+
+    it('should return undefined when cameraForBounds cannot calculate a camera', () => {
+      const { map, cameraForBounds } = makeMap();
+      cameraForBounds.mockReturnValueOnce(undefined);
       const handler = new RbzHandler(map as never);
 
       handler.enable();
@@ -361,9 +401,7 @@ describe('RbzHandler', () => {
         makePoint(200, 200),
       );
 
-      result?.cameraAnimation?.(map as never);
-
-      expect(fitBounds).toHaveBeenCalledOnce();
+      expect(result).toBeUndefined();
     });
 
     it('should disable itself after a completed gesture', () => {
@@ -433,6 +471,103 @@ describe('RbzHandler', () => {
     });
   });
 
+  describe('v6 gesture cleanup', () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('completes a mid-drag programmatic camera move without reset', async () => {
+      const { map, container, jumpTo, cameraForBounds } = makeMap();
+      const handler = new RbzHandler(map as never);
+
+      handler.enable();
+      handler.mousedown(makeMouseEvent(), makePoint(100, 100) as never);
+      handler.mousemove(makeMouseEvent(), makePoint(200, 200) as never);
+      await vi.runAllTimersAsync();
+      expect((container.children[0] as HTMLElement).style.display).toBe(
+        'block',
+      );
+
+      map.jumpTo({ center: [10, 20], zoom: 5 });
+      expect(jumpTo).toHaveBeenCalledOnce();
+      expect(handler.isActive()).toBe(true);
+
+      const result = handler.mouseup(
+        makeMouseEvent(),
+        makePoint(200, 200) as never,
+      );
+
+      expect(result).toMatchObject({ easeTo: expect.any(Object) });
+      expect(cameraForBounds).toHaveBeenCalledOnce();
+      expect(handler.isActive()).toBe(false);
+      expect((container.children[0] as HTMLElement).style.display).toBe('none');
+    });
+
+    it('cancels on Escape so a later mouseup does not zoom', async () => {
+      const { map, container, cameraForBounds } = makeMap();
+      const handler = new RbzHandler(map as never);
+
+      handler.enable();
+      handler.mousedown(makeMouseEvent(), makePoint(100, 100) as never);
+      handler.mousemove(makeMouseEvent(), makePoint(200, 200) as never);
+      await vi.runAllTimersAsync();
+      expect((container.children[0] as HTMLElement).style.display).toBe(
+        'block',
+      );
+
+      handler.keydown(makeKeyEvent('Escape'));
+      const result = handler.mouseup(
+        makeMouseEvent(),
+        makePoint(200, 200) as never,
+      );
+
+      expect(result).toBeUndefined();
+      expect(cameraForBounds).not.toHaveBeenCalled();
+      expect(handler.isActive()).toBe(false);
+      expect((container.children[0] as HTMLElement).style.display).toBe('none');
+    });
+
+    it('clears state when the window blurs', async () => {
+      const { map, container, scrollZoom } = makeMap();
+      const handler = new RbzHandler(map as never);
+
+      handler.enable();
+      handler.mousedown(makeMouseEvent(), makePoint(100, 100) as never);
+      handler.mousemove(makeMouseEvent(), makePoint(200, 200) as never);
+      await vi.runAllTimersAsync();
+
+      // HandlerManager calls reset() when its window blur listener fires.
+      handler.reset();
+
+      expect(handler.isEnabled()).toBe(false);
+      expect(handler.isActive()).toBe(false);
+      expect(scrollZoom.enable).toHaveBeenCalledOnce();
+      expect((container.children[0] as HTMLElement).style.display).toBe('none');
+    });
+
+    it('clears state when an earlier active handler blocks RBZ', async () => {
+      const { map, container, scrollZoom } = makeMap();
+      const handler = new RbzHandler(map as never);
+
+      handler.enable();
+      handler.mousedown(makeMouseEvent(), makePoint(100, 100) as never);
+      handler.mousemove(makeMouseEvent(), makePoint(200, 200) as never);
+      await vi.runAllTimersAsync();
+
+      // HandlerManager calls reset() when an earlier active handler blocks RBZ.
+      handler.reset();
+
+      expect(handler.isEnabled()).toBe(false);
+      expect(handler.isActive()).toBe(false);
+      expect(scrollZoom.enable).toHaveBeenCalledOnce();
+      expect((container.children[0] as HTMLElement).style.display).toBe('none');
+    });
+  });
+
   describe('reset', () => {
     it('should clear drawing state', () => {
       const { map } = makeMap();
@@ -447,22 +582,20 @@ describe('RbzHandler', () => {
       expect(handler.isActive()).toBe(false);
     });
 
-    it("should not restore scroll zoom (scroll zoom is the caller's responsibility)", () => {
-      // reset() is invoked by MapLibre during any camera transition, including
-      // non-RBZ ones. It must not blindly re-enable scroll zoom.
+    it('should restore scroll zoom when MapLibre cancels an in-progress gesture', () => {
+      // MapLibre v6 resets handlers when input is cancelled (for example, on
+      // window blur), not for programmatic camera transitions.
       const { map, scrollZoom } = makeMap();
       const handler = new RbzHandler(map as never);
 
       handler.enable();
       handler.mousedown(makeMouseEvent(), makePoint(100, 100) as never);
-      // scroll zoom is now suppressed
       expect(scrollZoom.disable).toHaveBeenCalledOnce();
 
-      // reset() is called by the map during a camera transition
       handler.reset();
 
-      // enable was NOT called — scroll zoom should still be suppressed
-      expect(scrollZoom.enable).not.toHaveBeenCalled();
+      expect(scrollZoom.enable).toHaveBeenCalledOnce();
+      expect(handler.isEnabled()).toBe(false);
     });
   });
 
@@ -631,8 +764,8 @@ describe('RbzHandler', () => {
   });
 
   describe('buffer option', () => {
-    it('should expand SW/NE bounds before fitBounds when buffer is configured', () => {
-      const { map, fitBounds, unproject } = makeMap();
+    it('should expand SW/NE bounds before cameraForBounds when buffer is configured', () => {
+      const { map, cameraForBounds, unproject } = makeMap();
       const handler = new RbzHandler(map as never, {
         buffer: { amount: 10, unit: 'kilometers' },
       });
@@ -643,14 +776,14 @@ describe('RbzHandler', () => {
         makePoint(100, 100),
         makePoint(300, 300),
       );
-      result?.cameraAnimation?.(map as never);
+      expect(result).toMatchObject({ easeTo: expect.any(Object) });
 
       expect(unproject).toHaveBeenCalledTimes(2);
-      expect(fitBounds).toHaveBeenCalledOnce();
+      expect(cameraForBounds).toHaveBeenCalledOnce();
 
-      // fitBounds([sw, ne], opts) → calls[0][0] is the [sw, ne] array
-      // biome-ignore lint/correctness/noUnsafeOptionalChaining: fitBounds.mock.calls[0] might be undefined
-      const [sw, ne] = fitBounds.mock.calls[0]?.[0] as [
+      // cameraForBounds([sw, ne]) → calls[0][0] is the [sw, ne] array
+      // biome-ignore lint/correctness/noUnsafeOptionalChaining: cameraForBounds.mock.calls[0] might be undefined
+      const [sw, ne] = cameraForBounds.mock.calls[0]?.[0] as [
         { lng: number; lat: number },
         { lng: number; lat: number },
       ];
@@ -668,7 +801,7 @@ describe('RbzHandler', () => {
     });
 
     it('should not modify bounds when no buffer is configured', () => {
-      const { map, fitBounds, unproject } = makeMap();
+      const { map, cameraForBounds, unproject } = makeMap();
       const handler = new RbzHandler(map as never);
 
       handler.enable();
@@ -677,11 +810,11 @@ describe('RbzHandler', () => {
         makePoint(100, 100),
         makePoint(300, 300),
       );
-      result?.cameraAnimation?.(map as never);
+      expect(result).toMatchObject({ easeTo: expect.any(Object) });
 
       expect(unproject).toHaveBeenCalledTimes(2);
-      // biome-ignore lint/correctness/noUnsafeOptionalChaining: fitBounds.mock.calls[0] might be undefined
-      const [sw, ne] = fitBounds.mock.calls[0]?.[0] as [
+      // biome-ignore lint/correctness/noUnsafeOptionalChaining: cameraForBounds.mock.calls[0] might be undefined
+      const [sw, ne] = cameraForBounds.mock.calls[0]?.[0] as [
         { lng: number; lat: number },
         { lng: number; lat: number },
       ];
@@ -914,11 +1047,21 @@ describe('RbzHandler', () => {
       dispatchKey('keydown', 'Shift');
       expect(dragPan.disable).not.toHaveBeenCalled();
     });
+
+    it('should not throw when destroyed after the map is removed', () => {
+      const { map, remove } = makeMap();
+      const handler = new RbzHandler(map as never);
+
+      map.remove();
+
+      expect(remove).toHaveBeenCalledOnce();
+      expect(() => handler.destroy()).not.toThrow();
+    });
   });
 
-  describe('fitBounds arguments', () => {
-    it('should call fitBounds with animate, essential, and linear options', () => {
-      const { map, fitBounds } = makeMap();
+  describe('easeTo arguments', () => {
+    it("should return an essential easeTo result that keeps MapLibre's default easing", () => {
+      const { map } = makeMap();
       const handler = new RbzHandler(map as never);
 
       handler.enable();
@@ -927,16 +1070,11 @@ describe('RbzHandler', () => {
         makePoint(100, 100),
         makePoint(200, 200),
       );
-      result?.cameraAnimation?.(map as never);
 
-      expect(fitBounds).toHaveBeenCalledWith(
-        expect.any(Array),
-        expect.objectContaining({
-          animate: true,
-          essential: true,
-          linear: true,
-        }),
-      );
+      // The old `fitBounds({ linear: true })` meant "ease, don't fly", not a
+      // linear curve. Leaving `easing` unset keeps MapLibre's default ease.
+      expect(result?.easeTo).toMatchObject({ essential: true });
+      expect(result?.easeTo).not.toHaveProperty('easing');
     });
   });
 });

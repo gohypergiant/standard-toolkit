@@ -29,6 +29,8 @@ export const MapContext = createContext<UniqueId | null>(null);
 export type MapProviderProps = {
   /** Child components that will have access to map mode context */
   children: ReactNode;
+  /** Whether this provider clears stores during its own cleanup. */
+  cleanupOnUnmount?: boolean;
   /**
    * Unique identifier for this map instance.
    *
@@ -140,14 +142,20 @@ export type MapProviderProps = {
  * });
  * ```
  */
-export function MapProvider({ children, id }: MapProviderProps) {
+export function MapProvider({
+  children,
+  cleanupOnUnmount = true,
+  id,
+}: MapProviderProps) {
   // Cleanup when component unmounts
   // State is created automatically on first subscription in useMapMode/useMapCursor/useMapCamera
   useEffect(() => {
     return () => {
-      clearAllMapStores(id);
+      if (cleanupOnUnmount) {
+        clearAllMapStores(id);
+      }
     };
-  }, [id]);
+  }, [cleanupOnUnmount, id]);
 
   return <MapContext.Provider value={id}>{children}</MapContext.Provider>;
 }

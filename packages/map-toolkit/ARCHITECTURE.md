@@ -63,7 +63,7 @@ This package has no server, database, or hosted runtime of its own. It is a publ
 
 **Description:** `@accelint/map-toolkit` provides the shared map-facing React and rendering surface for Accelint applications, including map views, grid layers, symbols, shape editing, camera control, viewport state, and coordinate readouts.
 
-**Technologies:** React 19, TypeScript, deck.gl, MapLibre, browser geospatial libraries
+**Technologies:** React 19, TypeScript, deck.gl `~9.4`, `@deck.gl/maplibre` (resolved to 9.4.2 under the `~9.4` policy), MapLibre GL `~6.19.0`, browser geospatial libraries
 
 **Deployment:** Bundled into consumer applications; published to npm as a library
 
@@ -88,6 +88,12 @@ This package has no server, database, or hosted runtime of its own. It is a publ
 **Technologies:** TypeScript stores, `@accelint/bus`, shared utility modules
 
 **Deployment:** Runs inside the consumer application runtime and is consumed through focused subpath exports
+
+### 3.3. BaseMap rendering bridge
+
+`BaseMap` owns its MapLibre map instance and renders deck.gl layers through an interleaved `MapLibreOverlay` from `@deck.gl/maplibre`. The internal `overlay-bridge.tsx` installs that overlay as a MapLibre control, points the pinned fiber renderer store at it, and triggers a reconciliation replay so layers derived before the bridge attaches reach the live overlay. The bridge intentionally does not forward `onLoad`; BaseMap invokes the consumer callback from MapLibre's `load` event after applying the projection.
+
+Two internal modules isolate necessary private API reads. `deck-access.ts` wraps the overlay's private deck instance for initialization, viewport, and view-state reads, returning safe zero values while no deck is attached. `map-internals.ts` contains the sole MapLibre private handler-manager access used to register the custom RBZ handler, with a runtime guard for the supported `maplibre-gl ~6.19` range. These modules are intentionally private and excluded from the published entry points.
 
 ## 4. Data Stores
 

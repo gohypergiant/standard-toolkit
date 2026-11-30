@@ -4,6 +4,11 @@ packages:
   - tooling/*
 
 enablePrePostScripts: true
+minimumReleaseAgeExclude:
+  - '@deck.gl/core@9.4.2'
+  - '@deck.gl/extensions@9.4.2'
+  - '@deck.gl/layers@9.4.2'
+  - '@deck.gl/maplibre@9.4.2'
 
 # https://pnpm.io/settings#publichoistpattern
 publicHoistPattern:

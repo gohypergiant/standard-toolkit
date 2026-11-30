@@ -17,7 +17,6 @@ import {
 import {
   type ClickEvent,
   DrawLineStringMode,
-  type FeatureCollection,
   type ModeProps,
   type PointerMoveEvent,
   type SimpleFeatureCollection,
@@ -108,7 +107,7 @@ export class DrawLineStringModeWithTooltip extends DrawLineStringMode {
    */
   override handlePointerMove(
     event: PointerMoveEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     super.handlePointerMove(event, props);
 

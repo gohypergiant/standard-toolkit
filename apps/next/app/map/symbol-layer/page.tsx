@@ -28,6 +28,11 @@ const SYMBOL_DATA = [
     position: [DEFAULT_VIEW_STATE.longitude, DEFAULT_VIEW_STATE.latitude],
   },
   {
+    id: 'moved-center',
+    sidc: '130301000011010100000000000000',
+    position: [10, 20],
+  },
+  {
     id: 1,
     sidc: '130340000015011300000000000000',
     position: [-117.957499, 34.236734],

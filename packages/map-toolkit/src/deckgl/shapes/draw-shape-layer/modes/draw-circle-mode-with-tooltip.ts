@@ -16,9 +16,9 @@ import {
 } from '@accelint/constants/units';
 import {
   DrawCircleFromCenterMode,
-  type FeatureCollection,
   type ModeProps,
   type PointerMoveEvent,
+  type SimpleFeatureCollection,
   type Tooltip,
 } from '@deck.gl-community/editable-layers';
 import { DEFAULT_DISTANCE_UNITS } from '@/shared/units';
@@ -62,7 +62,7 @@ export class DrawCircleModeWithTooltip extends DrawCircleFromCenterMode {
    */
   override handlePointerMove(
     event: PointerMoveEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     super.handlePointerMove(event, props);
 

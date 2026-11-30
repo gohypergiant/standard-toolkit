@@ -14,8 +14,8 @@ import { wrap } from '@accelint/math';
 import { BBOX_ORIENTATION_CONFIG_KEY } from '../oriented-scale-mode';
 import { SessionCache } from './session-cache';
 import type {
-  FeatureCollection,
   ModeProps,
+  SimpleFeatureCollection,
 } from '@deck.gl-community/editable-layers';
 import type { Feature } from 'geojson';
 
@@ -175,8 +175,8 @@ export class OrientationLock<TBoundingBox> {
    * (no rotation has occurred yet).
    */
   decorateProps(
-    props: ModeProps<FeatureCollection>,
-  ): ModeProps<FeatureCollection> {
+    props: ModeProps<SimpleFeatureCollection>,
+  ): ModeProps<SimpleFeatureCollection> {
     const angleDeg = this.orientation.peek()?.angleDeg ?? 0;
 
     if (angleDeg === 0) {

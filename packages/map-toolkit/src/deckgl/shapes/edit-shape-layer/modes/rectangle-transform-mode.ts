@@ -16,10 +16,10 @@ import {
 } from '@accelint/constants/units';
 import {
   type DraggingEvent,
-  type FeatureCollection,
   type GeoJsonEditMode,
   type GuideFeatureCollection,
   type ModeProps,
+  type SimpleFeatureCollection,
   TranslateMode,
 } from '@deck.gl-community/editable-layers';
 import { DEFAULT_DISTANCE_UNITS } from '@/shared/units';
@@ -304,7 +304,7 @@ export class RectangleTransformMode extends BaseTransformMode {
    */
   protected override onDragging(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     if (this.activeDragMode !== this.scaleMode) {
       return;
@@ -332,7 +332,7 @@ export class RectangleTransformMode extends BaseTransformMode {
    * connected to the shape by a line is the rotate handle".
    */
   override getGuides(
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): GuideFeatureCollection {
     const allGuides = super.getGuides(props);
 
@@ -364,7 +364,7 @@ export class RectangleTransformMode extends BaseTransformMode {
    * selected.
    */
   private computeRotateStem(
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): { base: [number, number]; tip: [number, number] } | null {
     const selectedIndex = props.selectedIndexes?.[0];
 
@@ -458,7 +458,7 @@ export class RectangleTransformMode extends BaseTransformMode {
    */
   private updateRectangleTooltip(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     const { mapCoords } = event;
     const distanceUnits =

@@ -23,7 +23,7 @@ A MapLibre GL handler that lets users drag a selection rectangle on the map and 
 
 RbzHandler requires the following peer dependencies:
 
-- `maplibre-gl` — MapLibre GL JS map instance
+- `maplibre-gl` `~6.19.0` — MapLibre GL JS map instance. RBZ's custom-handler registration depends on a private MapLibre API and is pinned to this supported range.
 - `@turf/helpers` — Unit conversions (radians to degrees)
 - `@turf/turf` — Geographic buffer calculations via `destination()`
 - `@accelint/constants` — `DistanceUnit` type for buffer configuration
@@ -63,48 +63,34 @@ When `enableRbz` is `true`, `boxZoom` is automatically set to `false` to avoid c
 
 **How it works with BaseMap:**
 
-1. On map load, BaseMap creates an `RbzHandler` instance and registers it with MapLibre via `map.handlers._add('customRbz', rbzHandler)`.
+1. On map load, BaseMap creates an `RbzHandler` instance and registers it with the internal `addMapHandler(map, 'customRbz', rbzHandler)` helper. The helper is the sole access point for MapLibre's private, version-pinned `_handlerManager._add` API. If that API is unavailable (an unsupported `maplibre-gl` version), BaseMap logs the error, destroys the handler it created, and carries on without RBZ; `onLoad` still runs.
 2. The handler's `startListening()` method installs global `keydown` / `keyup` listeners for the **Shift** key. Pressing Shift arms the handler and disables `dragPan`; releasing Shift disarms it.
 3. For multi-map layouts, BaseMap passes a `shouldActivate` callback that returns `true` only for the most-recently-hovered map, so Shift affects one map at a time.
 4. While Shift is held, drag anywhere on the map to draw the selection rectangle. On mouse release the viewport fits to the selected bounds, and the handler disables itself.
 5. A `map:disableZoom` bus event calls `stopListening()` so Shift no longer arms the handler (a tool that measures with Shift+drag relies on this); the matching `map:enableZoom` calls `startListening()` again only if `map:disableZoom` was the one that stopped it. See [Controlling Pan and Zoom](?path=/docs/deckgl-base-map--docs#controlling-pan-and-zoom).
-6. When the map is removed, the handler's `destroy()` method is called automatically via MapLibre's `remove` event.
+6. During teardown, BaseMap destroys the handler before calling `map.remove()`, then clears its per-map stores. MapLibre v6 destroys handlers during `remove()`, so teardown cannot wait for the map's `remove` event.
 
 > **Read once on map load.** The `enableRbz` and `rbzOptions` props are captured during map initialization. Changing them after mount has no effect — to update dynamically, change the map's `key` prop to force a remount.
 
 ### Standalone usage
 
-For more control, instantiate `RbzHandler` directly against a MapLibre map instance. This is useful when you need custom activation triggers or configuration options beyond what `BaseMap` provides.
+`<BaseMap enableRbz />` is the only supported way to use RBZ. MapLibre v6 has no public API for registering a custom interaction handler, so `BaseMap` registers `RbzHandler` through a private, version-pinned MapLibre field. This package keeps that access internal and does not publish it, which means a handler you construct against a map you created yourself cannot be attached to it.
 
-```ts
-import { RbzHandler } from '@accelint/map-toolkit/maplibre';
+The `map.handlers._add` registration documented for earlier releases is replaced by `BaseMap`. Move manual setup onto the component and pass the handler options through `rbzOptions`:
 
-const map = new maplibregl.Map({ container: 'map', style: '...' });
-
-const rbz = new RbzHandler(map, {
-  origin: 'topLeft',
-  buffer: { amount: 10, unit: 'nauticalmiles' },
-  style: { borderColor: '#FF8C00' },
-});
-
-// Register with MapLibre's handler system
-map.handlers._add('customRbz', rbz);
-
-// Let the handler manage Shift key + dragPan internally
-rbz.startListening();
-
-// When the map is removed, stop listeners and release resources
-map.once('remove', () => rbz.destroy());
+```tsx
+<BaseMap
+  id={MAP_ID}
+  enableRbz
+  rbzOptions={{
+    origin: 'topLeft',
+    buffer: { amount: 10, unit: 'nauticalmiles' },
+    style: { borderColor: '#FF8C00' },
+  }}
+/>
 ```
 
-If you need a custom activation trigger (e.g. a toolbar button instead of Shift), skip `startListening()` and call `enable()` / `disable()` yourself:
-
-```ts
-const rbz = new RbzHandler(map);
-map.handlers._add('customRbz', rbz);
-
-toolbarButton.addEventListener('click', () => rbz.enable());
-```
+The sections below use `new RbzHandler(map, options)` to show what each option does. The options are the same ones `rbzOptions` accepts. Code inside this repository that needs a custom activation trigger, such as a toolbar button instead of Shift, can skip `startListening()` and call `enable()` and `disable()` itself.
 
 ### Gating activation in multi-map layouts
 
@@ -198,13 +184,13 @@ Returns `true` when a drag gesture is in progress (the user has moved the mouse 
 
 ##### `reset(): void`
 
-Clears in-progress gesture state and hides the selection rectangle. Called automatically by MapLibre during camera transitions.
+Clears in-progress gesture state and hides the selection rectangle. MapLibre invokes this when it cancels input, such as when an earlier active handler blocks RBZ or the window blurs. MapLibre v6 does not invoke it for programmatic camera moves; RBZ clears its state on mouseup and Escape as well.
 
 ##### `destroy(): void`
 
 Full cleanup: stops keyboard listeners, cancels any pending animation frame, disables the handler, and removes the selection overlay element from the map container. Call this when the handler will no longer be used to avoid leaking DOM nodes and window event listeners.
 
-When used with `BaseMap`, this is called automatically via MapLibre's `remove` event.
+When used with `BaseMap`, this is called before `map.remove()` as part of BaseMap's explicit teardown order.
 
 ### `RbzOptions`
 

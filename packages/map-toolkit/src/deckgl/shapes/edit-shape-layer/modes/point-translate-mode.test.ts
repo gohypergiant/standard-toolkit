@@ -14,16 +14,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PointTranslateMode } from './point-translate-mode';
 import type {
   ClickEvent,
-  FeatureCollection,
   ModeProps,
+  SimpleFeatureCollection,
 } from '@deck.gl-community/editable-layers';
 
 /**
  * Create mock props for testing
  */
 function createMockProps(
-  overrides?: Partial<ModeProps<FeatureCollection>>,
-): ModeProps<FeatureCollection> {
+  overrides?: Partial<ModeProps<SimpleFeatureCollection>>,
+): ModeProps<SimpleFeatureCollection> {
   return {
     data: {
       type: 'FeatureCollection',
@@ -44,7 +44,7 @@ function createMockProps(
     onEdit: vi.fn(),
     onUpdateCursor: vi.fn(),
     ...overrides,
-  } as ModeProps<FeatureCollection>;
+  } as ModeProps<SimpleFeatureCollection>;
 }
 
 /**

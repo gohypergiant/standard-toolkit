@@ -17,7 +17,10 @@ import { uuid } from '@accelint/core';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { BaseMap } from '@accelint/map-toolkit/deckgl';
 import { DEFAULT_VIEW_STATE } from '@accelint/map-toolkit/shared/constants';
+import { useCallback, useState } from 'react';
+import './maplibre-worker';
 import { MapTestBridge } from './test-bridge';
+import { MAP_TEST_DARK_STYLE_URL } from './test-style';
 import type { ReactNode } from 'react';
 
 export type MapClientProps = {
@@ -28,16 +31,23 @@ export type MapClientProps = {
 const mapId = uuid();
 
 export function MapClient({ children, className }: MapClientProps) {
+  const [loaded, setLoaded] = useState(false);
+  const handleLoad = useCallback(() => {
+    setLoaded(true);
+  }, []);
+
   return (
     <>
       <BaseMap
         className={clsx(className, 'fixed top-xxl left-0 right-0 bottom-0')}
         id={mapId}
         initialViewState={DEFAULT_VIEW_STATE}
+        onLoad={handleLoad}
+        styleUrl={MAP_TEST_DARK_STYLE_URL}
       >
         {children}
       </BaseMap>
-      <MapTestBridge />
+      <MapTestBridge id={mapId} loaded={loaded} />
     </>
   );
 }

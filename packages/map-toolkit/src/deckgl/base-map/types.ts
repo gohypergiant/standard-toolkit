@@ -14,7 +14,7 @@ import type { Payload } from '@accelint/bus';
 import type { UniqueId } from '@accelint/core';
 import type { PickingInfo } from '@deck.gl/core';
 import type { DeckglProps } from '@deckgl-fiber-renderer/types';
-import type { MapOptions } from 'maplibre-gl';
+import type { Map as MapLibre, MapOptions } from 'maplibre-gl';
 import type { MjolnirGestureEvent, MjolnirPointerEvent } from 'mjolnir.js';
 import type { RbzOptions } from '@/maplibre/rbz-handler';
 import type { MapEvents } from './events';
@@ -23,8 +23,7 @@ import type { MapEvents } from './events';
  * Keys on `MapOptions` that BaseMap manages internally and will silently strip
  * from `mapLibreOptions`. These are either derived from BaseMap's camera/view
  * state machine, locked to enforce Deck.gl picking and interaction guarantees,
- * already exposed as a first-class BaseMap prop, or omitted by react-map-gl's
- * underlying `MapInitOptions` type and therefore never reach MapLibre.
+ * or already exposed as a first-class BaseMap prop.
  *
  * Authoritative source: the array below is the single source of truth used
  * both at runtime by `stripLockedMapLibreOptions` and at the type level via
@@ -72,12 +71,24 @@ export type MapLibreOptions = Omit<
 >;
 
 /**
+ * Imperative handle for the MapLibre instance owned by BaseMap.
+ *
+ * The handle exposes only the map accessor consumed by MapControls.
+ */
+export type MapHandle = {
+  getMap(): MapLibre;
+};
+
+/**
  * Props for the BaseMap component.
  * Extends all Deck.gl props (with BaseMap's own `onLoad`) and adds additional
  * map-specific properties.
  */
-export type BaseMapProps = Omit<DeckglProps, 'onLoad'> & {
-  /** Optional CSS class name to apply to the map container element */
+export type BaseMapProps = Omit<DeckglProps, 'onLoad' | 'useDevicePixels'> & {
+  /**
+   * Optional CSS class name to apply to the element that wraps the map. The map
+   * fills this element, so use it to size and position the map.
+   */
   className?: string;
   /**
    * Fires once when the MapLibre map has loaded, after BaseMap applies the
@@ -86,6 +97,13 @@ export type BaseMapProps = Omit<DeckglProps, 'onLoad'> & {
    * deck viewport methods from it.
    */
   onLoad?: () => void;
+  /**
+   * Whether Deck.gl renders at the device pixel ratio.
+   *
+   * @remarks Ignored by `MapLibreOverlay` when `interleaved` is `true`; use
+   * MapLibre's `pixelRatio` option to control the shared canvas instead.
+   */
+  useDevicePixels?: DeckglProps['useDevicePixels'];
   /**
    * Whether to enable listening for map control events (pan/zoom enable/disable).
    * When true, the map will respond to control events emitted via the event bus.

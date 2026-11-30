@@ -16,10 +16,10 @@ import {
 } from '@accelint/constants/units';
 import {
   type DraggingEvent,
-  type FeatureCollection,
   type GeoJsonEditMode,
   type GuideFeatureCollection,
   type ModeProps,
+  type SimpleFeatureCollection,
   TranslateMode,
 } from '@deck.gl-community/editable-layers';
 import { featureCollection } from '@turf/helpers';
@@ -135,7 +135,7 @@ export class BoundingTransformMode extends BaseTransformMode {
    */
   protected override onDragging(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     // Only show tooltip when scaling
     if (this.activeDragMode !== this.scaleMode) {
@@ -153,7 +153,7 @@ export class BoundingTransformMode extends BaseTransformMode {
    * We also hide scale handles while rotating to avoid visual clutter.
    */
   override getGuides(
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): GuideFeatureCollection {
     const allGuides = super.getGuides(props);
 
@@ -185,7 +185,7 @@ export class BoundingTransformMode extends BaseTransformMode {
    */
   private updateShapeTooltip(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     const { mapCoords } = event;
     const distanceUnits =

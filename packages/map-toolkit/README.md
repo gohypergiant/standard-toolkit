@@ -41,8 +41,8 @@ pnpm i --save-optional @deck.gl/core @deck.gl/layers @deck.gl/extensions
 # For React/deck.gl features
 pnpm i --save-optional react @deckgl-fiber-renderer/dom
 
-# For MapLibre features
-pnpm i --save-optional maplibre-gl
+# For BaseMap and MapLibre features
+pnpm add --save-optional @deck.gl/maplibre@~9.4 maplibre-gl@~6.19.0
 
 # For military symbology
 pnpm i --save-optional milsymbol

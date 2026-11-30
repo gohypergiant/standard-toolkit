@@ -2,16 +2,24 @@
 title: "Overview"
 description: A collection of components and utilities to simplify visualizing and working with geospatial data.
 source: packages/map-toolkit/package.json
-source_sha: c9f67585d0f68822ae83122549b7de8a3c1a05f5
-doc_sha: dc45c28e52b5e9854475074d46983ebc5cf25030
+source_sha: 9cdaf2d9cfd5f46892ca8dbb864a1eb12e02fef6
+doc_sha: 8589585a8d7a3943e39f4adeb1d19c5e84052675
 deprecated: false
-updated: 2026-07-14
+updated: 2026-11-23
 ---
 
 ## Installation
 
 ```bash
 pnpm add @accelint/map-toolkit
+```
+
+### Optional map runtime
+
+BaseMap uses `maplibre-gl` `~6.19.0` and `@deck.gl/maplibre` `~9.4` as optional dependencies. Package-manager installs include them by default. If your install disables optional dependencies, add them explicitly:
+
+```sh
+pnpm add --save-optional @deck.gl/maplibre@~9.4 maplibre-gl@~6.19.0
 ```
 
 ## Overview

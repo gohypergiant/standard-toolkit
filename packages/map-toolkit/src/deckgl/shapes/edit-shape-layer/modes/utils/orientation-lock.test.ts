@@ -14,8 +14,8 @@ import { describe, expect, it } from 'vitest';
 import { BBOX_ORIENTATION_CONFIG_KEY } from '../oriented-scale-mode';
 import { OrientationLock } from './orientation-lock';
 import type {
-  FeatureCollection,
   ModeProps,
+  SimpleFeatureCollection,
 } from '@deck.gl-community/editable-layers';
 import type { Feature, Point } from 'geojson';
 
@@ -421,7 +421,7 @@ describe('OrientationLock', () => {
       const lock = new OrientationLock<TestBox>();
       const props = {
         modeConfig: { foo: 'bar' },
-      } as unknown as ModeProps<FeatureCollection>;
+      } as unknown as ModeProps<SimpleFeatureCollection>;
 
       const decorated = lock.decorateProps(props);
 
@@ -444,7 +444,7 @@ describe('OrientationLock', () => {
 
       const props = {
         modeConfig: {},
-      } as unknown as ModeProps<FeatureCollection>;
+      } as unknown as ModeProps<SimpleFeatureCollection>;
 
       const decorated = lock.decorateProps(props);
 
@@ -468,7 +468,7 @@ describe('OrientationLock', () => {
 
       const props = {
         modeConfig: { lockScaling: true, foo: 42 },
-      } as unknown as ModeProps<FeatureCollection>;
+      } as unknown as ModeProps<SimpleFeatureCollection>;
 
       const decorated = lock.decorateProps(props);
 
@@ -491,7 +491,7 @@ describe('OrientationLock', () => {
         computeBoundingBox,
       });
 
-      const props = {} as unknown as ModeProps<FeatureCollection>;
+      const props = {} as unknown as ModeProps<SimpleFeatureCollection>;
 
       const decorated = lock.decorateProps(props);
 

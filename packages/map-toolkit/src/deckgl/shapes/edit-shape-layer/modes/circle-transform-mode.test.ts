@@ -15,9 +15,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CircleTransformMode } from './circle-transform-mode';
 import type {
   DraggingEvent,
-  FeatureCollection,
   GeoJsonEditMode,
   ModeProps,
+  SimpleFeatureCollection,
   StopDraggingEvent,
 } from '@deck.gl-community/editable-layers';
 
@@ -44,8 +44,8 @@ function createCircleFeature(
 }
 
 function createMockProps(
-  overrides?: Partial<ModeProps<FeatureCollection>>,
-): ModeProps<FeatureCollection> {
+  overrides?: Partial<ModeProps<SimpleFeatureCollection>>,
+): ModeProps<SimpleFeatureCollection> {
   return {
     data: {
       type: 'FeatureCollection',
@@ -57,7 +57,7 @@ function createMockProps(
     onEdit: vi.fn(),
     onUpdateCursor: vi.fn(),
     ...overrides,
-  } as ModeProps<FeatureCollection>;
+  } as ModeProps<SimpleFeatureCollection>;
 }
 
 function createStopDraggingEvent(

@@ -30,12 +30,15 @@ export default defineConfig({
     '!src/deckgl/shapes/**/hooks/**',
     // Exclude internal implementation details from extensions (not part of public API)
     '!src/deckgl/extensions/**/store.ts',
-    '!src/deckgl/extensions/coffin-corner/fiber.ts',
     // Additional internal files
     '!src/deckgl/shapes/display-shape-layer/shape-label-layer.ts',
     '!src/shared/logger.ts',
     '!src/maplibre/active-map-store.ts',
     '!src/deckgl/base-map/tilt-gesture.ts',
+    '!src/deckgl/base-map/deck-access.ts',
+    '!src/deckgl/base-map/overlay-bridge.tsx',
+    '!src/deckgl/base-map/map-internals.ts',
+    '!src/deckgl/base-map/use-map-instance.ts',
   ],
   // NOTE: optionalDependencies must be included here
   // SEE: https://tsdown.dev/options/dependencies#default-behavior
@@ -45,6 +48,7 @@ export default defineConfig({
     '@deck.gl/core',
     '@deck.gl/extensions',
     '@deck.gl/layers',
+    '@deck.gl/maplibre',
     '@deckgl-fiber-renderer/dom',
     '@deckgl-fiber-renderer/shared',
     '@deckgl-fiber-renderer/types',
@@ -59,7 +63,6 @@ export default defineConfig({
     'radashi',
     '@turf/helpers',
     '@turf/turf',
-    '@vis.gl/react-maplibre',
     'maplibre-gl',
     'milsymbol',
     'mjolnir.js',
@@ -67,9 +70,6 @@ export default defineConfig({
     'react-dom',
     // NOTE: subpath imports are treated uniquely in tsdown so they must be explicitly included
     'react-dom/client',
-    'react-map-gl',
-    // NOTE: subpath imports are treated uniquely in tsdown so they must be explicitly included
-    'react-map-gl/maplibre',
   ],
   clean: true,
   dts: true,

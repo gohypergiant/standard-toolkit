@@ -16,10 +16,10 @@ import {
 } from '@accelint/constants/units';
 import {
   type DraggingEvent,
-  type FeatureCollection,
   type GeoJsonEditMode,
   type ModeProps,
   ResizeCircleMode,
+  type SimpleFeatureCollection,
   type StopDraggingEvent,
   TranslateMode,
 } from '@deck.gl-community/editable-layers';
@@ -102,7 +102,7 @@ export class CircleTransformMode extends BaseTransformMode {
    * @returns Validated circle data, or null if no valid circle is selected.
    */
   private getSelectedCircleData(
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): SelectedCircleData | null {
     const selectedIndex = props.selectedIndexes?.[0];
     if (selectedIndex === undefined) {
@@ -170,7 +170,7 @@ export class CircleTransformMode extends BaseTransformMode {
    */
   override handleStopDragging(
     event: StopDraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     // Capture before super resets activeDragMode to null
     const wasResizing = this.activeDragMode === this.resizeMode;
@@ -218,7 +218,7 @@ export class CircleTransformMode extends BaseTransformMode {
    */
   protected override onDragging(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     // Only show tooltip when resizing
     if (this.activeDragMode !== this.resizeMode) {

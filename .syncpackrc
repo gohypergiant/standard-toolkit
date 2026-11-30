@@ -7,6 +7,8 @@
       "dependencies": [
         "**",
         "!@deck.gl/**",
+        "!@deckgl-fiber-renderer/**",
+        "!maplibre-gl",
         "!@react-types/**",
         "!react-aria",
         "!react-aria-components",
@@ -24,6 +26,7 @@
       "dependencies": [
         "@deck.gl/**",
         "@deck.gl-community/**",
+        "maplibre-gl",
         "@internationalized/date",
         "@react-types/**",
         "react-aria",
@@ -38,7 +41,7 @@
       "range": "~"
     },
     {
-      "dependencies": [],
+      "dependencies": ["@deckgl-fiber-renderer/**"],
       "label": "Packages that require exact version pinning due to severe issues",
       "packages": [
         "**"
@@ -71,7 +74,7 @@
     {
       "dependencies": ["@deck.gl/**", "@deck.gl-community/**"],
       "label": "Ensure Deck.gl packages are within the same range across project",
-      "pinVersion": "~9.2"
+      "pinVersion": "~9.4"
     },
     {
       "dependencies": [

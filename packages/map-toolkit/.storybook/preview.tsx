@@ -15,9 +15,19 @@ import type { Preview, ReactRenderer } from '@storybook/react-vite';
 import './index.css';
 import './assets/docs.css';
 import { DocsContainer } from '@storybook/addon-docs/blocks';
+import { setWorkerUrl } from 'maplibre-gl';
 import { createElement, StrictMode } from 'react';
 import { type ThemeVars, themes } from 'storybook/theming';
 import { Docs } from './docs';
+
+// Vite pre-bundles MapLibre's ESM entry but does not emit its adjacent worker.
+// Resolving the worker from this module makes Storybook emit and serve that asset.
+setWorkerUrl(
+  new URL(
+    'maplibre-gl/dist/maplibre-gl-worker.mjs',
+    import.meta.url,
+  ).toString(),
+);
 
 const preview: Preview = {
   parameters: {

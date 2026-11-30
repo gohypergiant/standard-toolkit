@@ -17,13 +17,13 @@ import { useOn } from '@accelint/bus/react';
 import { MapEvents } from './events';
 import type { UniqueId } from '@accelint/core';
 import type { RefObject } from 'react';
-import type { MapRef } from 'react-map-gl/maplibre';
 import type { RbzHandler } from '@/maplibre/rbz-handler';
 import type {
   MapDisablePanEvent,
   MapDisableZoomEvent,
   MapEnablePanEvent,
   MapEnableZoomEvent,
+  MapHandle,
 } from './types';
 
 /**
@@ -33,7 +33,7 @@ type MapControlsProps = {
   /** Unique identifier for the map instance */
   id: UniqueId;
   /** Reference to the MapLibre map instance */
-  mapRef: RefObject<MapRef | null>;
+  mapRef: RefObject<MapHandle | null>;
   /** Reference to the RBZ handler instance */
   rbzRef?: RefObject<RbzHandler | null>;
   /**

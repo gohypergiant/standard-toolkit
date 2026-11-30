@@ -14,7 +14,7 @@ standard-toolkit/
 ├── packages/                    # 22 published @accelint/* libraries (each carries its own AGENTS.md + ARCHITECTURE.md)
 │   ├── design-foundation/       # Design tokens + Tailwind CSS v4 theme (base of the UX ecosystem)
 │   ├── design-toolkit/          # React component library (59 component families) built on react-aria-components, styled with CSS Modules
-│   ├── map-toolkit/             # Geospatial map components: deck.gl layers, MapLibre via react-map-gl, camera/viewport/map-mode/map-cursor features
+│   ├── map-toolkit/             # Geospatial map components: deck.gl layers via MapLibreOverlay, MapLibre, camera/viewport/map-mode/map-cursor features
 │   ├── icons/                   # General-purpose SVG icon library
 │   ├── ntds/                    # NTDS-compliant tactical symbol SVG components + COP spritesheet
 │   ├── geo/                     # Coordinate parsing/formatting (DD, DDM, DMS, MGRS, UTM) + geodesy (bearing/range)
@@ -95,7 +95,7 @@ standard-toolkit/
 
 There is no server, database, or hosted runtime: the product of this repository is the set of published npm packages. Cross-package decoupling at runtime (inside consumer apps) happens via the `@accelint/bus` event bus with namespaced events (`"map-mode:change:request"`).
 
-Package layering (runtime/peer dependencies only): foundation packages have no `@accelint` dependencies; `design-foundation` → `design-toolkit` form the UI stack; `map-toolkit` depends on foundation, infra, and `geo`/`formatters` packages but **not** on `design-toolkit` (that is a Storybook-only devDependency); `stream` → `stream-devtools` is an independent island. map-toolkit declares deck.gl, maplibre-gl, react-map-gl, milsymbol, turf, and the NGA grid libraries as `optionalDependencies`.
+Package layering (runtime/peer dependencies only): foundation packages have no `@accelint` dependencies; `design-foundation` → `design-toolkit` form the UI stack; `map-toolkit` depends on foundation, infra, and `geo`/`formatters` packages but **not** on `design-toolkit` (that is a Storybook-only devDependency); `stream` → `stream-devtools` is an independent island. map-toolkit declares deck.gl `~9.4` (including `@deck.gl/maplibre`), maplibre-gl `~6.19.0`, milsymbol, turf, and the NGA grid libraries as `optionalDependencies`.
 
 ## 3. Core Components
 
@@ -103,7 +103,7 @@ Package layering (runtime/peer dependencies only): foundation packages have no `
 
 **UI ecosystem** — `design-foundation` (tokens + Tailwind v4 theme) → `design-toolkit` (59 react-aria-components-based component families including table, tree, gantt, kanban, carousel, query-builder, audio/video; CSS Modules styling) and `icons`/`ntds` (SVG icon sets, including NTDS tactical symbols keyed by platform × affiliation).
 
-**Geospatial ecosystem** — `map-toolkit` (deck.gl ~9.2 + maplibre-gl ^5.24 via react-map-gl 8; feature-organized: `deckgl/` [base-map, shapes display/draw/edit, symbol-layer, text-layer, grid-layers gars/mgrs, measurement-layer, saved-viewports, widgets, extensions], `camera/`, `map-mode/`, `map-cursor/`, `maplibre/`, `viewport/`, `cursor-coordinates/`), `geo` (DD/DDM/DMS/MGRS/UTM coordinate parsing via composable RegExp, plus geodesy bearing/range), `dataset` (type-safe geospatial config), plus `converters`/`formatters` for per-frame hot-path utilities.
+**Geospatial ecosystem** — `map-toolkit` (deck.gl `~9.4` with `@deck.gl/maplibre`'s interleaved `MapLibreOverlay`, resolved to deck.gl 9.4.2 under the `~9.4` policy, and maplibre-gl `~6.19.0`; feature-organized: `deckgl/` [base-map, shapes display/draw/edit, symbol-layer, text-layer, grid-layers gars/mgrs, measurement-layer, saved-viewports, widgets, extensions], `camera/`, `map-mode/`, `map-cursor/`, `maplibre/`, `viewport/`, `cursor-coordinates/`), `geo` (DD/DDM/DMS/MGRS/UTM coordinate parsing via composable RegExp, plus geodesy bearing/range), `dataset` (type-safe geospatial config), plus `converters`/`formatters` for per-frame hot-path utilities.
 
 **Streaming** — `stream` (TanStack-Query-style cache that shares held-open `EventSource`/`WebSocket` connections by `streamKey`, with reconnect backoff; framework-agnostic core plus `@accelint/stream/react` hooks and provider) and `stream-devtools` (a "Streams" panel for TanStack Devtools showing status, observers, message log, and lifecycle timeline; SolidJS core bundled into the package, React adapter at `/react`).
 

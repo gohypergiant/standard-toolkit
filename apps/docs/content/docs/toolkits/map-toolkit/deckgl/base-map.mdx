@@ -2,10 +2,10 @@
 title: BaseMap
 description: Deck.gl-powered base map with MapLibre GL integration, event bus coordination, and mode management.
 source: packages/map-toolkit/src/deckgl/base-map/index.tsx
-source_sha: 3f28b26aed5ecdcac16bb7bbd2e05baa4d0b6a07
-doc_sha: abd4c07ad706756d80127511b55b7e3c540c4f63
+source_sha: 77a144b3e67aaabfbabd87fd6c5a1f59bc0a626d
+doc_sha: fdc1fcc32603a399b0ef2d5692d849d79c2b7d15
 deprecated: false
-updated: 2026-10-07
+updated: 2026-11-28
 ---
 
 ## Usage
@@ -21,6 +21,31 @@ export function MapView() {
   return <BaseMap className="w-full h-full" id={MAIN_MAP_ID} />;
 }
 ```
+
+## Dependencies
+
+BaseMap uses `maplibre-gl` `~6.19.0` and `@deck.gl/maplibre` `~9.4` as optional map runtime dependencies. The current lockfile resolves the deck.gl `~9.4` policy to 9.4.2. Package-manager installs include optional dependencies by default. If your install disables them, add the required map packages explicitly:
+
+```sh
+pnpm add --save-optional @deck.gl/maplibre@~9.4 maplibre-gl@~6.19.0
+```
+
+## Worker setup
+
+MapLibre v6 loads its default worker from a file next to the library entry. Vite and Next.js with Turbopack do not emit that file, so resolve the worker from your own code and register it once, on the client, before any `BaseMap` renders:
+
+```ts
+import { setWorkerUrl } from 'maplibre-gl';
+
+setWorkerUrl(
+  new URL(
+    'maplibre-gl/dist/maplibre-gl-worker.mjs',
+    import.meta.url,
+  ).toString(),
+);
+```
+
+Resolving the URL from your application is what makes the bundler emit and serve the worker. In Next.js, put the call in a module marked `'use client'` and import it from the component that renders `BaseMap`. This replaces the `workerUrl` option, which `mapLibreOptions` no longer accepts.
 
 ## Reference
 
@@ -131,7 +156,7 @@ Keys BaseMap manages internally are stripped:
 
 Fires once when the MapLibre map has loaded, after BaseMap applies the projection and finishes its own load work. Typed `() => void`; it receives no arguments.
 
-BaseMap runs it from MapLibre's `load` event, not deck's `onLoad` prop. It is not forwarded to the deck overlay: deck may not be initialized yet when it fires, so do not call deck viewport methods from it. (An `onLoad` passed through the overlay could overwrite the overlay's own load wrapper and freeze deck's picking viewport at the initial frame.)
+BaseMap runs it from MapLibre's `load` event, after it applies the current projection, not deck's `onLoad` prop. It is not forwarded to the interleaved `MapLibreOverlay`: deck may not be initialized yet when it fires, so do not call deck viewport methods from it. (An `onLoad` passed through the overlay could overwrite the overlay's own load wrapper and freeze deck's picking viewport at the initial frame.)
 
 #### `onDragStart`, `onDrag` & `onDragEnd`
 
@@ -222,12 +247,18 @@ BaseMap passes its resolved `boxZoom` to the internal `MapControls` component, w
 BaseMap inherits all props from Deck.gl's `DeckglProps`, including:
 - `controller` - Enable/disable map controls
 - `interleaved` - Interleaved rendering with MapLibre
-- `parameters` - WebGL parameters
+- `parameters` - WebGL parameters. They merge over BaseMap's defaults (`PARAMETERS`). In the globe (3D) view BaseMap also sets `depthWriteEnabled: false`, which keeps layers visible under MapLibre v6's globe depth handling. Anything you pass in `parameters` takes precedence.
 - `widgets` - Deck.gl widgets
-- `useDevicePixels` - High-DPI rendering
+- `useDevicePixels` - High-DPI rendering. It is forwarded for API compatibility but ignored by `MapLibreOverlay` when `interleaved` is `true`; use MapLibre's `pixelRatio` option to control the shared canvas.
 - `pickingRadius` - Picking tolerance in pixels
 
 See [Deck.gl Documentation](https://deck.gl/docs/api-reference/core/deck) for full API.
+
+## Stories
+
+- **BaseMap** — Basic MapLibre-backed map.
+- **WithControls** — Map with event-bus pan and zoom controls.
+- **Globe3D** — 3D globe with scatterplot, text, and icon layers. The story retains its local depth parameters for the v6 globe. It is a manual Storybook regression surface, not an automated assertion.
 
 ## Examples
 

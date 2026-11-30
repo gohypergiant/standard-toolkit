@@ -16,10 +16,10 @@ import {
 } from '@accelint/constants/units';
 import {
   type DraggingEvent,
-  type FeatureCollection,
   type GeoJsonEditMode,
   type GuideFeatureCollection,
   type ModeProps,
+  type SimpleFeatureCollection,
   TranslateMode,
 } from '@deck.gl-community/editable-layers';
 import { rhumbDestination } from '@turf/turf';
@@ -270,7 +270,7 @@ export class EllipseTransformMode extends BaseTransformMode {
    */
   protected override onDragging(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): void {
     if (this.activeDragMode !== this.scaleMode) {
       return;
@@ -299,7 +299,7 @@ export class EllipseTransformMode extends BaseTransformMode {
    * stem always sits at the visual top of the shape.
    */
   override getGuides(
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): GuideFeatureCollection {
     const allGuides = super.getGuides(props);
 
@@ -334,7 +334,7 @@ export class EllipseTransformMode extends BaseTransformMode {
    *   the rectangle's stem.
    */
   private computeRotateStem(
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ): { base: [number, number]; tip: [number, number] } | null {
     const selectedIndex = props.selectedIndexes?.[0];
 
@@ -403,7 +403,7 @@ export class EllipseTransformMode extends BaseTransformMode {
    */
   private updateEllipseTooltip(
     event: DraggingEvent,
-    props: ModeProps<FeatureCollection>,
+    props: ModeProps<SimpleFeatureCollection>,
   ) {
     const { mapCoords } = event;
     const distanceUnits =

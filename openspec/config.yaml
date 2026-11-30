@@ -32,11 +32,11 @@ context: |
   - Frameworks:         React 19; Next.js 16 (apps/next, apps/docs);
                         Fumadocs 16 (apps/docs)
   - Key Libraries:      react-aria-components ~1.17 + react-aria ~3.48 +
-                        react-stately ~3.46 (design-toolkit); deck.gl ~9.2
-                        + maplibre-gl ^5.24 + react-map-gl ^8.1
-                        (map-toolkit — declared as optionalDependencies
-                        together with turf, milsymbol, and the NGA
-                        mgrs/gars/grid libs); Tailwind CSS v4;
+                        react-stately ~3.46 (design-toolkit); deck.gl ~9.4
+                        (currently resolved to 9.4.2) + @deck.gl/maplibre ~9.4
+                        + maplibre-gl ~6.19.0 (map-toolkit — declared as
+                        optionalDependencies together with turf, milsymbol,
+                        and the NGA mgrs/gars/grid libs); Tailwind CSS v4;
                         @tanstack/query-core (stream); @tanstack/devtools +
                         solid-js (stream-devtools); @tanstack/react-table v9,
                         react-querybuilder, zod v4, media-chrome, dnd-kit
@@ -145,8 +145,9 @@ context: |
     abstractions, and React hooks (useStream/useStreamClient);
     @accelint/stream-devtools provides TanStack Devtools UI integration
   - Map layers & modes: deck.gl overlay layers (shape display/draw/edit,
-    symbol, text, grid) coordinated with interaction modes, cursor, and
-    viewport state through bus events
+    symbol, text, grid) render on BaseMap through an interleaved
+    @deck.gl/maplibre MapLibreOverlay, coordinated with interaction modes,
+    cursor, and viewport state through bus events
   - Design foundation/toolkit: design-foundation provides tokens and Tailwind
     theme; design-toolkit provides RAC-based components styled via CSS
     Modules against those tokens
@@ -155,8 +156,8 @@ context: |
   - Map rendering: 60fps — deck.gl layer updates and interactions must fit
     the 16.67ms frame budget
   - Bundle size: published libraries must stay tree-shakeable — ESM-only
-    tsdown builds, unbundled output, heavy deps (deck.gl, maplibre, react)
-    kept external
+    tsdown builds, unbundled output, heavy deps (deck.gl, @deck.gl/maplibre,
+    maplibre-gl, react) kept external
   - Memory: no leaks in design components — enforced by MemLab CI workflow
   - No other formal targets; judge case-by-case
 
