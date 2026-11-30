@@ -15,7 +15,7 @@ import { type UniqueId, uuid } from '@accelint/core/utility/uuid';
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CameraEventTypes } from './events';
-import { clearCameraState, useMapCamera } from './store';
+import { clearCameraState, MAX_PITCH, useMapCamera } from './store';
 import type { CameraEvent } from './types';
 
 describe('useMapCamera', () => {
@@ -365,5 +365,106 @@ describe('useMapCamera', () => {
       // Cleanup for this test
       clearCameraState(newTestId);
     });
+  });
+});
+
+describe('setCameraState write deduplication', () => {
+  let testid: UniqueId;
+
+  /** Renders `useMapCamera` and counts renders, which track store notifications. */
+  function renderCounted(view: '2D' | '2.5D' = '2.5D') {
+    const counter = { renders: 0 };
+    const hook = renderHook(() => {
+      counter.renders += 1;
+
+      return useMapCamera(testid, { view });
+    });
+
+    return { counter, ...hook };
+  }
+
+  beforeEach(() => {
+    testid = uuid();
+    clearCameraState(testid);
+  });
+
+  it('does not notify subscribers when the write changes nothing', () => {
+    const { counter, result } = renderCounted();
+    act(() => {
+      result.current.setCameraState({ zoom: 5, pitch: 40 });
+    });
+    const rendersAfterChange = counter.renders;
+
+    act(() => {
+      result.current.setCameraState({ zoom: 5, pitch: 40 });
+    });
+
+    expect(counter.renders).toBe(rendersAfterChange);
+  });
+
+  it('does not notify when a pitch beyond the limit clamps to the stored value', () => {
+    const { counter, result } = renderCounted();
+    act(() => {
+      result.current.setCameraState({ pitch: 1000 });
+    });
+    expect(result.current.cameraState.pitch).toBe(MAX_PITCH);
+    const rendersAtLimit = counter.renders;
+
+    act(() => {
+      result.current.setCameraState({ pitch: 1000 });
+    });
+
+    expect(counter.renders).toBe(rendersAtLimit);
+    expect(result.current.cameraState.pitch).toBe(MAX_PITCH);
+  });
+
+  it('keeps the existing state object when a write is a no-op', () => {
+    const { result } = renderCounted();
+    act(() => {
+      result.current.setCameraState({ rotation: 15 });
+    });
+    const before = result.current.cameraState;
+
+    act(() => {
+      result.current.setCameraState({ rotation: 15 });
+    });
+
+    expect(result.current.cameraState).toBe(before);
+  });
+
+  it('still notifies when a field changes', () => {
+    const { counter, result } = renderCounted();
+    act(() => {
+      result.current.setCameraState({ zoom: 5 });
+    });
+    const rendersBefore = counter.renders;
+
+    act(() => {
+      result.current.setCameraState({ zoom: 6 });
+    });
+
+    expect(counter.renders).toBeGreaterThan(rendersBefore);
+    expect(result.current.cameraState.zoom).toBe(6);
+  });
+
+  it('still notifies when transition properties are cleared', () => {
+    const { result } = renderCounted();
+    act(() => {
+      result.current.setCameraState({
+        transitionDuration: 500,
+        transitionEasing: 'linear',
+      });
+    });
+    expect(result.current.cameraState.transitionDuration).toBe(500);
+
+    act(() => {
+      result.current.setCameraState({
+        transitionDuration: undefined,
+        transitionEasing: undefined,
+      });
+    });
+
+    expect(result.current.cameraState.transitionDuration).toBeUndefined();
+    expect(result.current.cameraState.transitionEasing).toBeUndefined();
   });
 });

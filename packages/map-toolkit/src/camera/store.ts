@@ -254,6 +254,38 @@ function buildCameraState(partial?: CameraStateInput): CameraState {
 }
 
 /**
+ * Determines whether two camera states hold the same values.
+ *
+ * Compares every own key, so an optional transition property that is present on
+ * one state and absent on the other counts as a difference.
+ *
+ * @param a - The first camera state.
+ * @param b - The second camera state.
+ * @returns Whether both states have the same keys with identical values.
+ *
+ * @remarks pure function
+ */
+function isSameCameraState(a: CameraState, b: CameraState): boolean {
+  const aRecord: Record<string, unknown> = a;
+  const bRecord: Record<string, unknown> = b;
+  const keys = Object.keys(aRecord);
+
+  if (keys.length !== Object.keys(bRecord).length) {
+    return false;
+  }
+
+  for (const key of keys) {
+    if (
+      !(Object.hasOwn(bRecord, key) && Object.is(aRecord[key], bRecord[key]))
+    ) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/**
  * Default camera state
  */
 const DEFAULT_CAMERA_STATE: CameraState = {
@@ -276,7 +308,16 @@ export const cameraStore = createMapStore<CameraState, CameraActions>({
     setCameraState: (updates: Partial<CameraState>) => {
       const currentState = get();
       // Use buildCameraState to ensure proper discriminated union type
-      replace(buildCameraState({ ...currentState, ...updates }));
+      const nextState = buildCameraState({ ...currentState, ...updates });
+
+      // A write that normalizes to the current state (e.g. a tilt drag held at
+      // the pitch limit, clamped back to the stored value) must not replace the
+      // state object: that would re-render every subscriber for no change.
+      if (isSameCameraState(currentState, nextState)) {
+        return;
+      }
+
+      replace(nextState);
     },
   }),
 
