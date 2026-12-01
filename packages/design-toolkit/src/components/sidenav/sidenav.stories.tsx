@@ -150,6 +150,37 @@ export const Default: Story = {
                 </Icon>
                 <Text>Nav Link</Text>
               </SidenavLink>
+              <SidenavLink
+                href='#'
+                aria-current='page'
+                textValue='Current Page Link'
+              >
+                <Icon>
+                  <Placeholder />
+                </Icon>
+                <Text>Current Page Link</Text>
+              </SidenavLink>
+              <SidenavLink
+                href='https://example.com'
+                target='_blank'
+                textValue='External Link'
+              >
+                <Icon>
+                  <Placeholder />
+                </Icon>
+                <Text>External Link</Text>
+              </SidenavLink>
+              <SidenavLink
+                hideArrow
+                href='https://example.com'
+                target='_blank'
+                textValue='External Link, No Arrow'
+              >
+                <Icon>
+                  <Placeholder />
+                </Icon>
+                <Text>External Link, No Arrow</Text>
+              </SidenavLink>
 
               <Divider />
               <Heading>Menu</Heading>
@@ -169,6 +200,9 @@ export const Default: Story = {
                 </SidenavMenuItem>
                 <SidenavMenuItem isDisabled>
                   <Text>Sub item</Text>
+                </SidenavMenuItem>
+                <SidenavMenuItem href='#' textValue='Sub link'>
+                  <Text>Sub link</Text>
                 </SidenavMenuItem>
               </SidenavMenu>
             </SidenavContent>

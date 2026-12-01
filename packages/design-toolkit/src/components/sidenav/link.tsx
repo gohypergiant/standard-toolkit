@@ -13,7 +13,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ArrowNortheast from '@accelint/icons/arrow-northeast';
-import { useContext, useRef } from 'react';
+import { useRef } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Link } from 'react-aria-components/Link';
 import { Provider } from 'react-aria-components/slots';
@@ -21,9 +21,33 @@ import { TextContext } from 'react-aria-components/Text';
 import { Icon } from '../icon';
 import { Tooltip } from '../tooltip';
 import { TooltipTrigger } from '../tooltip/trigger';
-import { SidenavContext } from './context';
 import styles from './styles.module.css';
 import type { SidenavLinkProps } from './types';
+
+const ABSOLUTE_URL = /^(?:https?:)?\/\//i;
+
+function isExternal(href?: string, target?: string) {
+  if (target === '_blank') {
+    return true;
+  }
+
+  if (!href) {
+    return false;
+  }
+
+  // No readable origin (SSR): fall back to a syntactic check.
+  if (typeof window === 'undefined') {
+    return ABSOLUTE_URL.test(href);
+  }
+
+  try {
+    return (
+      new URL(href, window.location.href).origin !== window.location.origin
+    );
+  } catch {
+    return ABSOLUTE_URL.test(href);
+  }
+}
 
 /**
  * SidenavLink - Link component for sidenav
@@ -41,16 +65,18 @@ import type { SidenavLinkProps } from './types';
  * @param props - {@link SidenavLinkProps}
  * @param props.children - Link content (icon and text).
  * @param props.classNames - Custom CSS class names for link elements.
- * @param props.textValue - Text displayed in tooltip when collapsed.
+ * @param props.textValue - Text displayed in the tooltip.
+ * @param props.hideArrow - Hides the external-link arrow (default false: shown for external links only).
  * @returns The rendered SidenavLink component.
  */
 export function SidenavLink({
   children,
   classNames,
   textValue,
+  hideArrow = false,
   ...rest
 }: SidenavLinkProps) {
-  const { isOpen } = useContext(SidenavContext);
+  const showArrow = !hideArrow && isExternal(rest.href, rest.target);
 
   // Implement ref to place tooltip inside Link DOM to enable contextual styling
   const ref = useRef(null);
@@ -61,7 +87,7 @@ export function SidenavLink({
         [TextContext, { className: clsx(styles.text, styles.transient) }],
       ]}
     >
-      <TooltipTrigger isDisabled={isOpen}>
+      <TooltipTrigger>
         <Link
           {...rest}
           ref={ref}
@@ -72,17 +98,21 @@ export function SidenavLink({
           {composeRenderProps(children, (children) => (
             <>
               {children}
-              <Icon className={styles.transient}>
-                <ArrowNortheast />
-              </Icon>
+              {showArrow && (
+                <Icon className={styles.transient}>
+                  <ArrowNortheast />
+                </Icon>
+              )}
             </>
           ))}
         </Link>
         <Tooltip parentRef={ref} placement='right' className={styles.tooltip}>
           {textValue}
-          <Icon>
-            <ArrowNortheast />
-          </Icon>
+          {showArrow && (
+            <Icon>
+              <ArrowNortheast />
+            </Icon>
+          )}
         </Tooltip>
       </TooltipTrigger>
     </Provider>

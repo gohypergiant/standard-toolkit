@@ -71,7 +71,13 @@ export type SidenavItemProps = ToggleButtonProps & {
  * Props for SidenavLink component.
  * - `classNames.button` - CSS class for the link.
  * - `classNames.icon` - CSS class for the icon.
- * - `textValue` - Text displayed in tooltip when sidenav is collapsed.
+ * - `textValue` - Text displayed in the link tooltip.
+ * - `hideArrow` - Hides the external-link arrow (in the link and its tooltip).
+ *   Defaults to `false`, meaning the arrow shows for external links only.
+ *   A link is external when `target="_blank"` or its `href` is off-origin
+ *   (absolute `http(s)://` or protocol-relative `//` URLs are treated as
+ *   external when the origin cannot be read, e.g. during SSR). Internal links
+ *   never show the arrow.
  */
 export type SidenavLinkProps = LinkProps & {
   classNames?: {
@@ -79,6 +85,7 @@ export type SidenavLinkProps = LinkProps & {
     icon?: string;
   };
   textValue: string;
+  hideArrow?: boolean;
 };
 
 /** Props for SidenavAvatar component. */
@@ -167,5 +174,11 @@ export type SidenavMenuProps = PropsWithChildren & {
   };
 };
 
-/** Props for SidenavMenuItem component. */
-export type SidenavMenuItemProps = ToggleButtonProps;
+/**
+ * Props for SidenavMenuItem component.
+ * Without `href` it renders a toggle button; with `href` it renders a link.
+ * - `textValue` - Text displayed in the tooltip (link only).
+ */
+export type SidenavMenuItemProps =
+  | (ToggleButtonProps & { href?: undefined; textValue?: undefined })
+  | (LinkProps & { href: string; textValue?: string });
