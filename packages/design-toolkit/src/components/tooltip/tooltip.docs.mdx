@@ -55,7 +55,7 @@ Extends React Aria [TooltipTrigger](https://react-spectrum.adobe.com/react-aria/
 | `children` | `ReactNode` | — | Tooltip content |
 | `placement` | `Placement` | `'bottom'` | Position relative to trigger |
 | `offset` | `number` | `5` | Distance from trigger (px) |
-| `parentRef` | `RefObject<HTMLElement>` | — | Portal container reference |
+| `parentRef` | `RefObject<HTMLElement \| null>` | `document.body` | Element to render the tooltip into. Must be mounted when the tooltip mounts |
 | `className` | `string` | — | Custom class for tooltip |
 
 Extends React Aria [Tooltip](https://react-spectrum.adobe.com/react-aria/Tooltip.html#tooltip-1) props.

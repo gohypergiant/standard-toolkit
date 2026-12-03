@@ -9,8 +9,8 @@
  * OF ANY KIND, either express or implied. See the License for the specific language
  * governing permissions and limitations under the License.
  */
-import { render, screen } from '@testing-library/react';
-import { useRef } from 'react';
+import { render, screen, within } from '@testing-library/react';
+import { useRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Tooltip } from './';
 import { TooltipTrigger } from './trigger';
@@ -55,8 +55,6 @@ describe('Tooltip', () => {
       setup();
 
       expect(getOverlayContainers(spy)).toHaveLength(0);
-
-      spy.mockRestore();
     });
 
     it('should attach an overlay container to the parentRef element', () => {
@@ -75,9 +73,57 @@ describe('Tooltip', () => {
 
       render(<Wrapper />);
 
+      const overlayContainer = screen
+        .getByTestId('parent')
+        .querySelector<HTMLElement>('div.absolute');
+
+      expect(overlayContainer).not.toBeNull();
       expect(
-        screen.getByTestId('parent').querySelector('div.absolute'),
-      ).not.toBeNull();
+        within(overlayContainer as HTMLElement).getByText('My tooltip'),
+      ).toBeInTheDocument();
+    });
+
+    it('should not create an overlay container when the parentRef is never attached', () => {
+      const spy = vi.spyOn(document, 'createElement');
+
+      function Wrapper() {
+        const parentRef = useRef<HTMLDivElement>(null);
+
+        return (
+          <TooltipTrigger isOpen>
+            <span>Foo</span>
+            <Tooltip parentRef={parentRef}>My tooltip</Tooltip>
+          </TooltipTrigger>
+        );
+      }
+
+      render(<Wrapper />);
+
+      expect(getOverlayContainers(spy)).toHaveLength(0);
+    });
+
+    it('should keep the same overlay container when the parentRef object changes', () => {
+      function Wrapper() {
+        const [parent, setParent] = useState<HTMLDivElement | null>(null);
+
+        return (
+          <div ref={setParent} data-testid='parent'>
+            <TooltipTrigger isOpen>
+              <span>Foo</span>
+              <Tooltip parentRef={{ current: parent }}>My tooltip</Tooltip>
+            </TooltipTrigger>
+          </div>
+        );
+      }
+
+      const { rerender } = render(<Wrapper />);
+      const parent = screen.getByTestId('parent');
+      const initialContainer = parent.querySelector('div.absolute');
+
+      rerender(<Wrapper />);
+
+      expect(initialContainer).not.toBeNull();
+      expect(parent.querySelector('div.absolute')).toBe(initialContainer);
     });
   });
 });
