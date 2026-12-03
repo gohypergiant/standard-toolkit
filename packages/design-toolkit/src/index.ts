@@ -329,6 +329,7 @@ export { SidenavItem } from './components/sidenav/item';
 export { SidenavLink } from './components/sidenav/link';
 export { SidenavMenu } from './components/sidenav/menu';
 export { SidenavMenuItem } from './components/sidenav/menu-item';
+export { SidenavMenuLink } from './components/sidenav/menu-link';
 export { SidenavTrigger } from './components/sidenav/trigger';
 export { Skeleton } from './components/skeleton';
 export { Slider } from './components/slider';
@@ -637,6 +638,7 @@ export type {
   SidenavItemProps,
   SidenavLinkProps,
   SidenavMenuItemProps,
+  SidenavMenuLinkProps,
   SidenavMenuProps,
   SidenavOpenEvent,
   SidenavProps,

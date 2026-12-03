@@ -150,6 +150,27 @@
       @apply fg-a11y-on-accent bg-accent-primary-pressed;
     }
 
+    /* RAC Link sets data-current when aria-current is passed. */
+    @variant current {
+      @apply fg-a11y-on-accent bg-accent-primary-bold;
+
+      @variant hover {
+        @apply bg-accent-primary-hover;
+      }
+
+      @variant focus-visible {
+        @apply bg-accent-primary-hover;
+      }
+
+      @variant pressed {
+        @apply bg-accent-primary-pressed;
+      }
+
+      @variant disabled {
+        @apply fg-a11y-on-accent;
+      }
+    }
+
     @variant disabled {
       @apply fg-disabled cursor-not-allowed;
     }
@@ -185,7 +206,12 @@
         @apply fg-a11y-on-accent bg-accent-primary-pressed;
       }
 
-      @variant selected {
+      /*
+       * Combines the selected and current variants: SidenavMenuItem sets
+       * data-selected, and SidenavMenuLink sets data-current when
+       * aria-current is passed. Both use the same active style.
+       */
+      &:where([data-selected], :checked, [data-current]) {
         @apply fg-a11y-on-accent bg-accent-primary-bold;
 
         @variant hover {
@@ -273,7 +299,12 @@
         @apply fg-a11y-on-accent bg-accent-primary-pressed;
       }
 
-      @variant selected {
+      /*
+       * Combines the selected and current variants: SidenavMenuItem sets
+       * data-selected, and SidenavMenuLink sets data-current when
+       * aria-current is passed. Both use the same active style.
+       */
+      &:where([data-selected], :checked, [data-current]) {
         @apply fg-a11y-on-accent bg-accent-primary-bold;
 
         @variant hover {

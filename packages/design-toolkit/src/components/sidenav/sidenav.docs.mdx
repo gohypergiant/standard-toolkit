@@ -32,8 +32,19 @@ A collapsible side navigation panel for hierarchical navigation. Must be used wi
         <Icon><HomeIcon /></Icon>
         <Text>Home</Text>
       </SidenavItem>
+      <SidenavLink href="/reports" aria-current="page" textValue="Reports">
+        <Icon><ReportIcon /></Icon>
+        <Text>Reports</Text>
+      </SidenavLink>
+      <SidenavLink href="https://example.com" target="_blank" textValue="Help">
+        <Icon><HelpIcon /></Icon>
+        <Text>Help</Text>
+      </SidenavLink>
       <SidenavMenu title="More" icon={<Icon><MenuIcon /></Icon>}>
         <SidenavMenuItem><Text>Sub Item</Text></SidenavMenuItem>
+        <SidenavMenuLink href="/more/sub-link">
+          <Text>Sub Link</Text>
+        </SidenavMenuLink>
       </SidenavMenu>
     </SidenavContent>
 
@@ -58,9 +69,10 @@ A collapsible side navigation panel for hierarchical navigation. Must be used wi
 - **SidenavAvatar**: Avatar display with icon, heading, and text
 - **SidenavContent**: Main content container
 - **SidenavItem**: Selectable navigation item with tooltip
-- **SidenavLink**: External link with tooltip
+- **SidenavLink**: Link with tooltip. Shows an arrow when the link is external
 - **SidenavMenu**: Collapsible menu with nested items
-- **SidenavMenuItem**: Item within a SidenavMenu
+- **SidenavMenuItem**: Selectable item within a SidenavMenu
+- **SidenavMenuLink**: Link within a SidenavMenu
 - **SidenavFooter**: Footer section
 
 ## Props
@@ -103,7 +115,12 @@ Extends [Link](?path=/docs/components-link--playground) props.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `textValue` | `string` | Required | Tooltip text when collapsed |
+| `hideArrow` | `boolean` | `false` | Hides the arrow on an external link |
 | `classNames` | `object` | — | Custom classes: `button`, `icon` |
+
+A link is external when it has `target="_blank"` or its `href` points to another origin. External links show an arrow icon, in the link and in its tooltip. Internal links never show the arrow.
+
+To highlight the link for the current page, pass `aria-current="page"`. The link then uses the same style as a selected `SidenavItem`.
 
 ### SidenavMenu
 
@@ -121,6 +138,16 @@ Extends [ToggleButton](?path=/docs/components-button--playground) props.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | — | Custom CSS class |
+
+### SidenavMenuLink
+
+Extends [Link](?path=/docs/components-link--playground) props. Use it instead of `SidenavMenuItem` when a menu item navigates to a URL. `SidenavMenuLink` renders an `<a>` element, so users can open it in a new tab or copy its address.
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `className` | `string` | — | Custom CSS class |
+
+To highlight the link for the current page, pass `aria-current="page"`. The link then uses the same style as a selected `SidenavMenuItem`. Like `SidenavMenuItem`, it has no tooltip or arrow icon, because its label is always visible.
 
 ### SidenavAvatar
 
@@ -149,6 +176,7 @@ Extends [ToggleButton](?path=/docs/components-button--playground) props.
 - Focus management for navigation items
 - Screen reader announcements for state changes
 - Tooltips appear when sidenav is collapsed
+- `aria-current="page"` on `SidenavLink` or `SidenavMenuLink` tells screen readers which link is the current page
 
 ## Related
 
