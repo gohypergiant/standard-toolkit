@@ -121,13 +121,13 @@ Callback invoked when the active view changes. Receives the new view ID or `null
 
 #### `tracks`
 
-Configures the effective CSS grid track for each supplied placement. The approved signature is:
+Configures the effective CSS grid track for each supplied placement:
 
 ```ts
 tracks?: Partial<Record<'top' | 'right' | 'bottom' | 'left', string>>
 ```
 
-Each supplied string is passed verbatim to a CSS custom property and resolved by the browser as a CSS grid track value. A configured value overrides that placement's semantic Drawer `size` only while one or more Drawers at the placement are open. Omitted placements retain the existing semantic-size behavior; closed or absent placements settle to `0px`.
+Each supplied string is passed verbatim to a CSS custom property and resolved by the browser as a CSS grid track value. A configured value overrides that placement's semantic Drawer `size` only while one or more Drawers at the placement are open. Omitted placements retain the existing semantic-size behavior. Closed or absent placements settle to `0px`, except the left track, which keeps its Sidenav width when a Sidenav is present.
 
 ## Examples
 

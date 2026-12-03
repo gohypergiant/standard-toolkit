@@ -32,6 +32,15 @@
     --drawer-top-size: 0px;
     --drawer-bottom-size: 0px;
 
+    /*
+     * Reset configured tracks so a nested layout never inherits an ancestor's
+     * `tracks`. The inline style from this layout's own `tracks` still wins.
+     */
+    --drawer-top-configured-size: initial;
+    --drawer-right-configured-size: initial;
+    --drawer-bottom-configured-size: initial;
+    --drawer-left-configured-size: initial;
+
     --drawer-main-row-start: 1;
     --drawer-main-col-end: 4;
     --drawer-main-row-end: 4;
