@@ -291,7 +291,6 @@ export const Default: Story = {
 export const ConfiguredTracks: Story = {
   ...Default,
   args: {
-    extend: 'left right',
     tracks: {
       top: '72px',
       right: '22rem',
@@ -312,7 +311,6 @@ export const ConfiguredTracks: Story = {
 export const PartialConfigurationWithSemanticFallback: Story = {
   ...Default,
   args: {
-    extend: 'left right',
     tracks: { left: '256px' },
   },
   parameters: {
@@ -320,39 +318,6 @@ export const PartialConfigurationWithSemanticFallback: Story = {
       description: {
         story:
           'Only the left placement is configured. The top, right, and bottom Drawers retain their semantic size tracks.',
-      },
-    },
-  },
-};
-
-export const ConfiguredPush: Story = {
-  ...Default,
-  args: {
-    extend: 'left right',
-    push: ['right'] as unknown as DrawerLayoutProps['push'],
-    tracks: { right: '280px' },
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The configured right track reserves 280px because the right Drawer pushes the main content.',
-      },
-    },
-  },
-};
-
-export const ConfiguredOverlay: Story = {
-  ...Default,
-  args: {
-    extend: 'left right',
-    tracks: { right: '280px' },
-  },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The configured right track still resolves to 280px, but the main content retains its overlay grid placement because `push` is omitted.',
       },
     },
   },

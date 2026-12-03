@@ -29,7 +29,7 @@ import {
   Sidenav,
   ThemeProvider,
 } from '@accelint/design-toolkit';
-import { useMemo } from 'react';
+import { type ReactElement, useMemo } from 'react';
 import { describe, expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
@@ -119,34 +119,31 @@ function DrawerVariantComponent({ variant }: { variant: DrawerVariant }) {
 
 type DrawerPlacement = keyof DrawerLayoutTracks;
 
-type DrawerTrackCase = {
+const DRAWER_TRACK_CASES = [
+  { placement: 'top', configured: '72px' },
+  { placement: 'right', configured: '180px' },
+  { placement: 'bottom', configured: '96px' },
+  { placement: 'left', configured: '240px' },
+] as const satisfies readonly {
   placement: DrawerPlacement;
   configured: string;
-  trackIndex: number;
-};
-
-const DRAWER_TRACK_CASES = [
-  { placement: 'top', configured: '72px', trackIndex: 0 },
-  { placement: 'right', configured: '180px', trackIndex: 2 },
-  { placement: 'bottom', configured: '96px', trackIndex: 2 },
-  { placement: 'left', configured: '240px', trackIndex: 0 },
-] as const satisfies readonly DrawerTrackCase[];
+}[];
 
 function DrawerTrackFixture({
   placement,
   tracks,
   isOpen = true,
-  duplicate = false,
+  hasDuplicate = false,
   push,
-  sidenav = false,
+  hasSidenav = false,
 }: {
   placement: DrawerPlacement;
   tracks?: DrawerLayoutTracks;
   isOpen?: boolean;
-  duplicate?: boolean;
+  hasDuplicate?: boolean;
   push?: DrawerPlacement;
-  sidenav?: boolean;
-}) {
+  hasSidenav?: boolean;
+}): ReactElement {
   const ids = useMemo(
     () => ({
       drawer: uuid(),
@@ -157,19 +154,6 @@ function DrawerTrackFixture({
     }),
     [],
   );
-  const drawer = (
-    <Drawer
-      id={ids.drawer}
-      placement={placement}
-      size='medium'
-      defaultView={isOpen ? ids.view : undefined}
-    >
-      <DrawerPanel>
-        <DrawerClose aria-label={`Close ${placement}`} for={ids.drawer} />
-        <DrawerView id={ids.view}>Drawer content</DrawerView>
-      </DrawerPanel>
-    </Drawer>
-  );
 
   return (
     <div style={{ height: '600px', width: '800px' }}>
@@ -178,15 +162,27 @@ function DrawerTrackFixture({
         push={push}
         tracks={tracks}
       >
-        <DrawerLayoutMain>Main content</DrawerLayoutMain>
-        <DrawerTrigger for={`open:${ids.view}`}>
-          <Button>Open {placement}</Button>
-        </DrawerTrigger>
-        {sidenav ? (
+        <DrawerLayoutMain className='flex flex-col items-center justify-center gap-m bg-surface-overlay outline outline-interactive'>
+          <p>Main content</p>
+          <DrawerTrigger for={`open:${ids.view}`}>
+            <Button>Open {placement}</Button>
+          </DrawerTrigger>
+        </DrawerLayoutMain>
+        {hasSidenav ? (
           <Sidenav aria-label='Primary navigation' id={ids.sidenav} />
         ) : null}
-        {drawer}
-        {duplicate ? (
+        <Drawer
+          id={ids.drawer}
+          placement={placement}
+          size='medium'
+          defaultView={isOpen ? ids.view : undefined}
+        >
+          <DrawerPanel>
+            <DrawerClose aria-label={`Close ${placement}`} for={ids.drawer} />
+            <DrawerView id={ids.view}>Drawer content</DrawerView>
+          </DrawerPanel>
+        </Drawer>
+        {hasDuplicate ? (
           <Drawer
             id={ids.duplicate}
             placement={placement}
@@ -205,134 +201,116 @@ function DrawerTrackFixture({
   );
 }
 
-function getDrawerLayout(container: Element): HTMLElement {
-  const layout = container.querySelector('[data-testid="drawer-track-layout"]');
-
-  if (!(layout instanceof HTMLElement)) {
-    throw new Error('Drawer track layout fixture did not render.');
-  }
-
-  return layout;
+function getDrawerLayout(): Element {
+  return page.getByTestId('drawer-track-layout').element();
 }
 
-function getDrawerLayoutMain(layout: HTMLElement): HTMLElement {
-  const main = layout.querySelector('main');
+function getMainGridColumns(): string {
+  const styles = window.getComputedStyle(page.getByRole('main').element());
 
-  if (!(main instanceof HTMLElement)) {
-    throw new Error('Drawer track layout main did not render.');
-  }
-
-  return main;
-}
-
-function getMainGridColumns(main: HTMLElement): string {
-  const styles = window.getComputedStyle(main);
   return `${styles.gridColumnStart} / ${styles.gridColumnEnd}`;
 }
 
-function getDrawerTrack(
-  layout: HTMLElement,
-  placement: DrawerPlacement,
-  trackIndex: number,
-): string {
+/**
+ * Reads the computed grid track for a placement. Top and left are the first
+ * row/column track; right and bottom are the third.
+ */
+function getDrawerTrack(layout: Element, placement: DrawerPlacement): string {
   const styles = window.getComputedStyle(layout);
-  const tracks =
-    placement === 'top' || placement === 'bottom'
-      ? styles.gridTemplateRows
-      : styles.gridTemplateColumns;
+  const isRow = placement === 'top' || placement === 'bottom';
+  const tracks = isRow ? styles.gridTemplateRows : styles.gridTemplateColumns;
+  const trackIndex = placement === 'top' || placement === 'left' ? 0 : 2;
 
   return tracks.split(' ')[trackIndex] ?? '';
 }
 
 async function expectDrawerTrack(
-  layout: HTMLElement,
+  layout: Element,
   placement: DrawerPlacement,
-  trackIndex: number,
   track: string,
 ): Promise<void> {
-  await expect
-    .poll(() => getDrawerTrack(layout, placement, trackIndex))
-    .toBe(track);
+  await expect.poll(() => getDrawerTrack(layout, placement)).toBe(track);
+}
+
+async function closeAndReopen(
+  layout: Element,
+  placement: DrawerPlacement,
+  configured: string,
+): Promise<void> {
+  await userEvent.click(page.getByLabelText(`Close ${placement}`));
+  await expectDrawerTrack(layout, placement, '0px');
+
+  await userEvent.click(
+    page.getByRole('button', { name: `Open ${placement}` }),
+  );
+  await expectDrawerTrack(layout, placement, configured);
 }
 
 describe('DrawerLayout effective tracks', () => {
   test.each(DRAWER_TRACK_CASES)(
     'should resolve the configured $placement track in a fixed container',
-    async ({ placement, configured, trackIndex }) => {
-      const { container } = render(
+    async ({ placement, configured }) => {
+      render(
         <DrawerTrackFixture
           tracks={{ [placement]: configured }}
           placement={placement}
         />,
       );
-      const layout = getDrawerLayout(container);
 
-      await expectDrawerTrack(layout, placement, trackIndex, configured);
+      await expectDrawerTrack(getDrawerLayout(), placement, configured);
     },
   );
 
   test.each(DRAWER_TRACK_CASES)(
     'should fall back to the semantic $placement track when it is not configured',
-    async ({ placement, trackIndex }) => {
-      const { container } = render(
-        <DrawerTrackFixture placement={placement} />,
-      );
-      const layout = getDrawerLayout(container);
+    async ({ placement }) => {
+      render(<DrawerTrackFixture placement={placement} />);
 
-      await expectDrawerTrack(layout, placement, trackIndex, '200px');
+      await expectDrawerTrack(getDrawerLayout(), placement, '200px');
     },
   );
 
   test.each(DRAWER_TRACK_CASES)(
     'should keep the configured $placement track at zero with no open Drawer',
-    async ({ placement, configured, trackIndex }) => {
-      const { container } = render(
+    async ({ placement, configured }) => {
+      render(
         <DrawerTrackFixture
           isOpen={false}
           placement={placement}
           tracks={{ [placement]: configured }}
         />,
       );
-      const layout = getDrawerLayout(container);
 
-      await expectDrawerTrack(layout, placement, trackIndex, '0px');
+      await expectDrawerTrack(getDrawerLayout(), placement, '0px');
     },
   );
 
   test.each(DRAWER_TRACK_CASES)(
     'should resolve the configured $placement track after a settled close and reopen',
-    async ({ placement, configured, trackIndex }) => {
-      const { container } = render(
+    async ({ placement, configured }) => {
+      render(
         <DrawerTrackFixture
           tracks={{ [placement]: configured }}
           placement={placement}
         />,
       );
-      const layout = getDrawerLayout(container);
 
-      await userEvent.click(page.getByLabelText(`Close ${placement}`));
-      await expectDrawerTrack(layout, placement, trackIndex, '0px');
-
-      await userEvent.click(
-        page.getByRole('button', { name: `Open ${placement}` }),
-      );
-      await expectDrawerTrack(layout, placement, trackIndex, configured);
+      await closeAndReopen(getDrawerLayout(), placement, configured);
     },
   );
 
   test.each(DRAWER_TRACK_CASES)(
     'should use one configured $placement track for concurrent same-placement Drawers',
-    async ({ placement, configured, trackIndex }) => {
-      const { container } = render(
+    async ({ placement, configured }) => {
+      render(
         <DrawerTrackFixture
-          duplicate
+          hasDuplicate
           placement={placement}
           tracks={{ [placement]: configured }}
         />,
       );
-      const layout = getDrawerLayout(container);
 
-      await expectDrawerTrack(layout, placement, trackIndex, configured);
+      await expectDrawerTrack(getDrawerLayout(), placement, configured);
     },
   );
 });
@@ -344,21 +322,30 @@ describe('DrawerLayout push and overlay compatibility', () => {
       push: 'right',
       track: '280px',
       tracks: { right: '280px' },
+      expectedMainColumns: '1 / 3',
     },
-    { name: 'configured overlay', track: '280px', tracks: { right: '280px' } },
-    { name: 'semantic push', push: 'right', track: '200px' },
-    { name: 'semantic overlay', track: '200px' },
+    {
+      name: 'configured overlay',
+      track: '280px',
+      tracks: { right: '280px' },
+      expectedMainColumns: '1 / 4',
+    },
+    {
+      name: 'semantic push',
+      push: 'right',
+      track: '200px',
+      expectedMainColumns: '1 / 3',
+    },
+    { name: 'semantic overlay', track: '200px', expectedMainColumns: '1 / 4' },
   ] as const)(
     'should preserve $name effective track and main placement',
-    async ({ push, track, tracks }) => {
-      const { container } = render(
+    async ({ push, track, tracks, expectedMainColumns }) => {
+      render(
         <DrawerTrackFixture placement='right' push={push} tracks={tracks} />,
       );
-      const layout = getDrawerLayout(container);
-      const main = getDrawerLayoutMain(layout);
 
-      await expectDrawerTrack(layout, 'right', 2, track);
-      expect(getMainGridColumns(main)).toBe(push ? '1 / 3' : '1 / 4');
+      await expectDrawerTrack(getDrawerLayout(), 'right', track);
+      expect(getMainGridColumns()).toBe(expectedMainColumns);
     },
   );
 
@@ -382,6 +369,7 @@ describe('DrawerLayout push and overlay compatibility', () => {
     await userEvent.keyboard('{Enter}');
 
     const closeButton = page.getByRole('button', { name: 'Close right' });
+
     await expect.element(closeButton).toBeVisible();
     await expect.element(drawerContent).toBeVisible();
 
@@ -393,19 +381,18 @@ describe('DrawerLayout push and overlay compatibility', () => {
   });
 
   test('should retain Sidenav reservation when a different configured Drawer is open', async () => {
-    const { container } = render(
+    render(
       <DrawerTrackFixture
         placement='right'
-        sidenav
+        hasSidenav
         tracks={{ right: '280px' }}
       />,
     );
-    const layout = getDrawerLayout(container);
-    const main = getDrawerLayoutMain(layout);
+    const layout = getDrawerLayout();
 
-    await expectDrawerTrack(layout, 'left', 0, '64px');
-    await expectDrawerTrack(layout, 'right', 2, '280px');
-    expect(getMainGridColumns(main)).toBe('2 / 4');
+    await expectDrawerTrack(layout, 'left', '64px');
+    await expectDrawerTrack(layout, 'right', '280px');
+    expect(getMainGridColumns()).toBe('2 / 4');
     await expect
       .element(page.getByRole('navigation', { name: 'Primary navigation' }))
       .toBeVisible();
@@ -413,8 +400,8 @@ describe('DrawerLayout push and overlay compatibility', () => {
 });
 
 const CONFIGURED_TRACK_VISUAL_CASES = [
-  { name: 'push', push: 'right' as const },
-  { name: 'overlay' },
+  { name: 'push', push: 'right' },
+  { name: 'overlay', push: undefined },
 ] as const;
 
 describe('DrawerLayout configured track visual regression', () => {
@@ -426,7 +413,7 @@ describe('DrawerLayout configured track visual regression', () => {
       );
 
       test(`should capture the configured ${scenario.name} track after a settled close and reopen (${mode} mode)`, async () => {
-        const { container } = render(
+        render(
           <ThemeProvider defaultMode={mode}>
             <DrawerTrackFixture
               placement='right'
@@ -435,16 +422,13 @@ describe('DrawerLayout configured track visual regression', () => {
             />
           </ThemeProvider>,
         );
-        const layout = getDrawerLayout(container);
+        const layout = getDrawerLayout();
 
-        await expectDrawerTrack(layout, 'right', 2, '280px');
-
-        await userEvent.click(page.getByLabelText('Close right'));
-        await expectDrawerTrack(layout, 'right', 2, '0px');
-
-        await userEvent.click(page.getByRole('button', { name: 'Open right' }));
-        await expectDrawerTrack(layout, 'right', 2, '280px');
-        await expect.element(layout).toMatchScreenshot(filename);
+        await expectDrawerTrack(layout, 'right', '280px');
+        await closeAndReopen(layout, 'right', '280px');
+        await expect
+          .element(page.getByTestId('drawer-track-layout'))
+          .toMatchScreenshot(filename);
       });
     }
   }
