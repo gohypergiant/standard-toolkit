@@ -14,6 +14,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ArrowNortheast from '@accelint/icons/arrow-northeast';
 import { useContext, useRef } from 'react';
+import { useIsSSR } from 'react-aria/SSRProvider';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Link } from 'react-aria-components/Link';
 import { Provider } from 'react-aria-components/slots';
@@ -25,16 +26,68 @@ import { SidenavContext } from './context';
 import styles from './styles.module.css';
 import type { SidenavLinkProps } from './types';
 
+const ABSOLUTE_URL = /^(?:https?:)?\/\//i;
+
+/**
+ * Decides whether a link leaves the current site, which controls the arrow icon.
+ *
+ * @param href - The link destination.
+ * @param target - The link target attribute.
+ * @param isSSR - Whether this is the server render or the hydration render.
+ * @returns `true` when `target` is `_blank` or `href` points at another origin.
+ *
+ * @remarks
+ * During the server render and the hydration render, `window.location` cannot
+ * be used: reading it would give the client a different answer than the
+ * server and cause a hydration mismatch. In those renders, only absolute
+ * `http(s)://` and protocol-relative `//` URLs count as external. After
+ * hydration, the origin comparison takes over, so a same-origin absolute URL
+ * loses the arrow and a URL with no origin (such as `mailto:`) gains it.
+ */
+function isExternal(
+  href: string | undefined,
+  target: string | undefined,
+  isSSR: boolean,
+): boolean {
+  if (target === '_blank') {
+    return true;
+  }
+
+  if (!href) {
+    return false;
+  }
+
+  if (isSSR) {
+    return ABSOLUTE_URL.test(href);
+  }
+
+  try {
+    return (
+      new URL(href, window.location.href).origin !== window.location.origin
+    );
+  } catch {
+    return ABSOLUTE_URL.test(href);
+  }
+}
+
 /**
  * SidenavLink - Link component for sidenav
  *
- * Provides a link with tooltip for the sidenav
+ * Provides a link with a tooltip for the sidenav. The tooltip shows when the
+ * sidenav is collapsed. An arrow icon marks external links: links with
+ * `target="_blank"` or an `href` on another origin. Pass `aria-current="page"`
+ * to highlight the link for the current page.
  *
  * @example
  * ```tsx
- * <SidenavLink href="https://example.com" textValue="External Link">
- *   <Icon><Link /></Icon>
- *   <Text>External Link</Text>
+ * <SidenavLink href="/alerts" aria-current="page" textValue="Alerts">
+ *   <Icon><Alert /></Icon>
+ *   <Text>Alerts</Text>
+ * </SidenavLink>
+ *
+ * <SidenavLink href="https://example.com" target="_blank" textValue="Help">
+ *   <Icon><Help /></Icon>
+ *   <Text>Help</Text>
  * </SidenavLink>
  * ```
  *
@@ -42,15 +95,19 @@ import type { SidenavLinkProps } from './types';
  * @param props.children - Link content (icon and text).
  * @param props.classNames - Custom CSS class names for link elements.
  * @param props.textValue - Text displayed in tooltip when collapsed.
+ * @param props.hideArrow - Hides the arrow on an external link. Defaults to `false`.
  * @returns The rendered SidenavLink component.
  */
 export function SidenavLink({
   children,
   classNames,
   textValue,
+  hideArrow = false,
   ...rest
 }: SidenavLinkProps) {
   const { isOpen } = useContext(SidenavContext);
+  const isSSR = useIsSSR();
+  const showArrow = !hideArrow && isExternal(rest.href, rest.target, isSSR);
 
   // Implement ref to place tooltip inside Link DOM to enable contextual styling
   const ref = useRef(null);
@@ -72,17 +129,21 @@ export function SidenavLink({
           {composeRenderProps(children, (children) => (
             <>
               {children}
-              <Icon className={styles.transient}>
-                <ArrowNortheast />
-              </Icon>
+              {showArrow && (
+                <Icon className={styles.transient}>
+                  <ArrowNortheast />
+                </Icon>
+              )}
             </>
           ))}
         </Link>
         <Tooltip parentRef={ref} placement='right' className={styles.tooltip}>
           {textValue}
-          <Icon>
-            <ArrowNortheast />
-          </Icon>
+          {showArrow && (
+            <Icon>
+              <ArrowNortheast />
+            </Icon>
+          )}
         </Tooltip>
       </TooltipTrigger>
     </Provider>

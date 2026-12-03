@@ -32,6 +32,7 @@ import { SidenavItem } from './item';
 import { SidenavLink } from './link';
 import { SidenavMenu } from './menu';
 import { SidenavMenuItem } from './menu-item';
+import { SidenavMenuLink } from './menu-link';
 import { SidenavTrigger } from './trigger';
 import type { UniqueId } from '@accelint/core';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -150,6 +151,37 @@ export const Default: Story = {
                 </Icon>
                 <Text>Nav Link</Text>
               </SidenavLink>
+              <SidenavLink
+                href='#'
+                aria-current='page'
+                textValue='Current Page Link'
+              >
+                <Icon>
+                  <Placeholder />
+                </Icon>
+                <Text>Current Page Link</Text>
+              </SidenavLink>
+              <SidenavLink
+                href='https://example.com'
+                target='_blank'
+                textValue='External Link'
+              >
+                <Icon>
+                  <Placeholder />
+                </Icon>
+                <Text>External Link</Text>
+              </SidenavLink>
+              <SidenavLink
+                hideArrow
+                href='https://example.com'
+                target='_blank'
+                textValue='External Link, No Arrow'
+              >
+                <Icon>
+                  <Placeholder />
+                </Icon>
+                <Text>External Link, No Arrow</Text>
+              </SidenavLink>
 
               <Divider />
               <Heading>Menu</Heading>
@@ -170,6 +202,12 @@ export const Default: Story = {
                 <SidenavMenuItem isDisabled>
                   <Text>Sub item</Text>
                 </SidenavMenuItem>
+                <SidenavMenuLink href='https://example.com' target='_blank'>
+                  <Text>External sub link</Text>
+                </SidenavMenuLink>
+                <SidenavMenuLink href='#' aria-current='page'>
+                  <Text>Current sub link</Text>
+                </SidenavMenuLink>
               </SidenavMenu>
             </SidenavContent>
             <SidenavFooter>
@@ -208,7 +246,7 @@ function OpenOnMount({ for: id }: { for: UniqueId }) {
 /**
  * Regression coverage for two Sidenav fixes:
  *
- * 1. **Heading case** — all headings (the `SidenavMenu` title "The Watch", the
+ * 1. **Heading case** — all headings (the `SidenavMenu` title "Menu Title", the
  *    "Navigation" section heading, and avatar headings) render verbatim instead
  *    of forced uppercase.
  * 2. **Collapsed transient icons** — collapse the rail (click the trigger in
@@ -251,12 +289,12 @@ export const TitleCaseAndCollapsedIcons: Story = {
               <SidenavLink
                 href='https://example.com'
                 target='_blank'
-                textValue='Tools & Training'
+                textValue='External Link'
               >
                 <Icon>
                   <Placeholder />
                 </Icon>
-                <Text>Tools & Training</Text>
+                <Text>External Link</Text>
               </SidenavLink>
               <Divider />
               <Heading>Menu</Heading>
@@ -266,7 +304,7 @@ export const TitleCaseAndCollapsedIcons: Story = {
                     <Placeholder />
                   </Icon>
                 }
-                title='The Watch'
+                title='Menu Title'
               >
                 <SidenavMenuItem>
                   <Text>Sub item</Text>

@@ -46,7 +46,7 @@ import type { SidenavMenuProps } from './types';
  * @param props.icon - Icon displayed before the menu title.
  * @param props.title - Menu title text.
  * @param props.classNames - Custom CSS class names for menu elements.
- * @param props.children - Menu items (SidenavMenuItem components).
+ * @param props.children - Menu items (SidenavMenuItem or SidenavMenuLink components).
  * @returns The rendered SidenavMenu component.
  */
 export function SidenavMenu({

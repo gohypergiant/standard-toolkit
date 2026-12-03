@@ -363,6 +363,7 @@
     "./components/sidenav/link": "./dist/components/sidenav/link.js",
     "./components/sidenav/menu": "./dist/components/sidenav/menu.js",
     "./components/sidenav/menu-item": "./dist/components/sidenav/menu-item.js",
+    "./components/sidenav/menu-link": "./dist/components/sidenav/menu-link.js",
     "./components/sidenav/trigger": "./dist/components/sidenav/trigger.js",
     "./components/sidenav/types": "./dist/components/sidenav/types.js",
     "./components/skeleton": "./dist/components/skeleton/index.js",

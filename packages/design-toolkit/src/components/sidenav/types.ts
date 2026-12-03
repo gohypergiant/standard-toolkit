@@ -72,6 +72,8 @@ export type SidenavItemProps = ToggleButtonProps & {
  * - `classNames.button` - CSS class for the link.
  * - `classNames.icon` - CSS class for the icon.
  * - `textValue` - Text displayed in tooltip when sidenav is collapsed.
+ * - `hideArrow` - Hides the external-link arrow in the link and its tooltip.
+ *   Internal links never show the arrow, so this only affects external links.
  */
 export type SidenavLinkProps = LinkProps & {
   classNames?: {
@@ -79,6 +81,7 @@ export type SidenavLinkProps = LinkProps & {
     icon?: string;
   };
   textValue: string;
+  hideArrow?: boolean;
 };
 
 /** Props for SidenavAvatar component. */
@@ -169,3 +172,6 @@ export type SidenavMenuProps = PropsWithChildren & {
 
 /** Props for SidenavMenuItem component. */
 export type SidenavMenuItemProps = ToggleButtonProps;
+
+/** Props for SidenavMenuLink component. */
+export type SidenavMenuLinkProps = LinkProps;
