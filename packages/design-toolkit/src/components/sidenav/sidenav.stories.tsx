@@ -202,14 +202,10 @@ export const Default: Story = {
                 <SidenavMenuItem isDisabled>
                   <Text>Sub item</Text>
                 </SidenavMenuItem>
-                <SidenavMenuLink href='#' textValue='Sub link'>
-                  <Text>Sub link</Text>
+                <SidenavMenuLink href='https://example.com' target='_blank'>
+                  <Text>External sub link</Text>
                 </SidenavMenuLink>
-                <SidenavMenuLink
-                  href='#'
-                  aria-current='page'
-                  textValue='Current sub link'
-                >
+                <SidenavMenuLink href='#' aria-current='page'>
                   <Text>Current sub link</Text>
                 </SidenavMenuLink>
               </SidenavMenu>

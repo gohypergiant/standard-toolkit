@@ -17,9 +17,9 @@ decisions:
     rationale: Matches the existing SidenavItem / SidenavLink split and keeps SidenavMenuItemProps a plain ToggleButtonProps type
     alternatives: [href-polymorphic SidenavMenuItem]
   - id: D4
-    choice: Link tooltips show while the nav is open; SidenavItem and SidenavMenu tooltips are unchanged
-    rationale: Links may navigate away or open a new page, so the tooltip is useful even when the label is visible
-    alternatives: [keep tooltips disabled when open, change tooltips for all sidenav items]
+    choice: Keep tooltip behavior as it was; SidenavLink tooltips show only when the nav is collapsed, and SidenavMenuLink has no tooltip, like SidenavMenuItem
+    rationale: When the nav is open, or inside a menu, the label is already visible, so a tooltip would only repeat it
+    alternatives: [show link tooltips while the nav is open, show the destination URL or a current-page note in the tooltip]
   - id: D5
     choice: Style aria-current="page" with the same tokens as the selected state
     rationale: React Aria Link sets data-current, so the existing current variant applies without new props
@@ -55,12 +55,12 @@ decisions:
 - Consequence: a same-origin absolute URL shows the arrow in server markup and loses it after hydration, with no mismatch.
 
 ### Decision 3: Separate SidenavMenuLink
-- Choice: a new `menu-link.tsx` with `SidenavMenuLink` (Link + tooltip, `.item` styles). `SidenavMenuItem` stays a `ToggleButton`.
+- Choice: a new `menu-link.tsx` with `SidenavMenuLink` (a Link with the `.item` styles). `SidenavMenuItem` stays a `ToggleButton`.
 - Rationale: matches the `SidenavItem` / `SidenavLink` split. A union `SidenavMenuItemProps` would break consumers that extend or `Omit` the type.
 
-### Decision 4: Link tooltips while open
-- Choice: `SidenavLink` and `SidenavMenuLink` tooltips show when the sidenav is open or collapsed. `SidenavItem` and `SidenavMenu` keep showing tooltips only when collapsed.
-- Consequence: existing `SidenavLink` consumers see tooltips while the sidenav is open. The changeset calls this out.
+### Decision 4: Tooltip behavior unchanged
+- Choice: `SidenavLink` keeps showing its tooltip only when the sidenav is collapsed. `SidenavMenuLink` has no tooltip and no `textValue` prop, like `SidenavMenuItem`.
+- Rationale: in the open nav and inside menus the label is visible, so a tooltip only repeats it. A URL or "current page" tooltip was also rejected: it would replace the label in the collapsed nav, and `aria-current` already announces the current page.
 
 ### Decision 5: Current-page styling
 - Choice: add a `current` variant to `.link` and to the menu `.item` rules, using the same tokens as `selected`.

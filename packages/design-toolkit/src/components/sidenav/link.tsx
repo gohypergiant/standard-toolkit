@@ -13,7 +13,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ArrowNortheast from '@accelint/icons/arrow-northeast';
-import { useRef } from 'react';
+import { useContext, useRef } from 'react';
 import { useIsSSR } from 'react-aria/SSRProvider';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Link } from 'react-aria-components/Link';
@@ -22,6 +22,7 @@ import { TextContext } from 'react-aria-components/Text';
 import { Icon } from '../icon';
 import { Tooltip } from '../tooltip';
 import { TooltipTrigger } from '../tooltip/trigger';
+import { SidenavContext } from './context';
 import styles from './styles.module.css';
 import type { SidenavLinkProps } from './types';
 
@@ -72,8 +73,8 @@ function isExternal(
 /**
  * SidenavLink - Link component for sidenav
  *
- * Provides a link with a tooltip for the sidenav. The tooltip shows whether the
- * sidenav is open or collapsed. An arrow icon marks external links: links with
+ * Provides a link with a tooltip for the sidenav. The tooltip shows when the
+ * sidenav is collapsed. An arrow icon marks external links: links with
  * `target="_blank"` or an `href` on another origin. Pass `aria-current="page"`
  * to highlight the link for the current page.
  *
@@ -93,7 +94,7 @@ function isExternal(
  * @param props - {@link SidenavLinkProps}
  * @param props.children - Link content (icon and text).
  * @param props.classNames - Custom CSS class names for link elements.
- * @param props.textValue - Text displayed in the tooltip.
+ * @param props.textValue - Text displayed in tooltip when collapsed.
  * @param props.hideArrow - Hides the arrow on an external link. Defaults to `false`.
  * @returns The rendered SidenavLink component.
  */
@@ -104,6 +105,7 @@ export function SidenavLink({
   hideArrow = false,
   ...rest
 }: SidenavLinkProps) {
+  const { isOpen } = useContext(SidenavContext);
   const isSSR = useIsSSR();
   const showArrow = !hideArrow && isExternal(rest.href, rest.target, isSSR);
 
@@ -116,7 +118,7 @@ export function SidenavLink({
         [TextContext, { className: clsx(styles.text, styles.transient) }],
       ]}
     >
-      <TooltipTrigger>
+      <TooltipTrigger isDisabled={isOpen}>
         <Link
           {...rest}
           ref={ref}

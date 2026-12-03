@@ -258,9 +258,24 @@ describe('SidenavLink arrow and tooltip', () => {
     expect(screen.getByRole('link').querySelector('svg')).toBeNull();
   });
 
-  it('shows the tooltip on hover while the nav is open', async () => {
-    // The context defaults to closed; render open to guard against the
-    // tooltip being disabled while the nav is open.
+  it('shows the tooltip on hover while the nav is collapsed', async () => {
+    render(
+      <SidenavContext value={{ id, isOpen: false }}>
+        <SidenavLink href='/internal' textValue='Test link'>
+          <Text>Test link</Text>
+        </SidenavLink>
+      </SidenavContext>,
+    );
+
+    // Reset react-aria's global modality; an earlier keyboard test leaves it
+    // on 'keyboard', which suppresses hover tooltips.
+    await userEvent.click(document.body);
+    await userEvent.hover(screen.getByRole('link'));
+
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Test link');
+  });
+
+  it('does not show the tooltip while the nav is open', async () => {
     render(
       <SidenavContext value={{ id, isOpen: true }}>
         <SidenavLink href='/internal' textValue='Test link'>
@@ -272,7 +287,10 @@ describe('SidenavLink arrow and tooltip', () => {
     await userEvent.click(document.body);
     await userEvent.hover(screen.getByRole('link'));
 
-    expect(await screen.findByRole('tooltip')).toHaveTextContent('Test link');
+    // Wait past the 250ms tooltip delay before asserting it never opened.
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
 });
 
@@ -340,7 +358,7 @@ describe('SidenavLink server rendering', () => {
 describe('SidenavMenuLink', () => {
   function renderMenuLink(props: Partial<SidenavMenuLinkProps> = {}) {
     return render(
-      <SidenavMenuLink href='/target' textValue='Item tip' {...props}>
+      <SidenavMenuLink href='/target' {...props}>
         <Text>Item</Text>
       </SidenavMenuLink>,
     );
@@ -356,23 +374,6 @@ describe('SidenavMenuLink', () => {
     expect(link.querySelector('svg')).toBeNull();
   });
 
-  it('shows the tooltip on hover while the nav is open', async () => {
-    render(
-      <SidenavContext value={{ id, isOpen: true }}>
-        <SidenavMenuLink href='/target' textValue='Item tip'>
-          <Text>Item</Text>
-        </SidenavMenuLink>
-      </SidenavContext>,
-    );
-
-    // Reset react-aria's global modality; an earlier keyboard test leaves it
-    // on 'keyboard', which suppresses hover tooltips.
-    await userEvent.click(document.body);
-    await userEvent.hover(screen.getByRole('link'));
-
-    expect(await screen.findByRole('tooltip')).toHaveTextContent('Item tip');
-  });
-
   it('activates on Enter', async () => {
     const onPress = vi.fn();
 
@@ -386,7 +387,7 @@ describe('SidenavMenuLink', () => {
 
   it('exposes the current state when aria-current is page', () => {
     render(
-      <SidenavMenuLink href='/target' aria-current='page' textValue='Item tip'>
+      <SidenavMenuLink href='/target' aria-current='page'>
         <Text>Item</Text>
       </SidenavMenuLink>,
     );
@@ -408,7 +409,7 @@ describe('SidenavMenuLink', () => {
           }
           title='Settings'
         >
-          <SidenavMenuLink href='/target' textValue='Item tip'>
+          <SidenavMenuLink href='/target'>
             <Text>Item</Text>
           </SidenavMenuLink>
         </SidenavMenu>

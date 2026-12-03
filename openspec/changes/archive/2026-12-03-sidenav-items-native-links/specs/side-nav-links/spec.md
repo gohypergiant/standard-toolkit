@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines how `@accelint/design-toolkit` sidenav links render: when the external-link arrow shows, how the current page is marked, when link tooltips show, and how a `SidenavMenu` holds links.
+Defines how `@accelint/design-toolkit` sidenav links render: when the external-link arrow shows, how the current page is marked, and how a `SidenavMenu` holds links.
 
 ## ADDED Requirements
 
@@ -32,12 +32,16 @@ The server render and the client hydration render SHALL make the same arrow deci
 - **WHEN** a `SidenavLink` with a same-origin absolute `href` is rendered on the server and hydrated
 - **THEN** hydration reports no mismatch, and the arrow is removed after hydration
 
-### Requirement: Link tooltips show while the nav is open
-`SidenavLink` and `SidenavMenuLink` SHALL show their `textValue` tooltip on hover and focus when the sidenav is open or collapsed. `SidenavItem` and `SidenavMenu` tooltips SHALL keep showing only when the sidenav is collapsed.
+### Requirement: Link tooltips show only when the nav is collapsed
+`SidenavLink` SHALL show its `textValue` tooltip on hover and focus only when the sidenav is collapsed, as `SidenavItem` and `SidenavMenu` do. `SidenavMenuLink` SHALL render no tooltip, as `SidenavMenuItem` does, because its label is always visible.
 
-#### Scenario: Tooltip in the open nav
-- **WHEN** the sidenav is open and the user hovers a `SidenavLink`
+#### Scenario: Tooltip in the collapsed nav
+- **WHEN** the sidenav is collapsed and the user hovers a `SidenavLink`
 - **THEN** a tooltip with its `textValue` is shown
+
+#### Scenario: No tooltip in the open nav
+- **WHEN** the sidenav is open and the user hovers a `SidenavLink`
+- **THEN** no tooltip is shown
 
 ### Requirement: Current page is styled
 `SidenavLink` and `SidenavMenuLink` with `aria-current="page"` SHALL expose `data-current` and use the same highlight as a selected `SidenavItem` or `SidenavMenuItem`.
@@ -47,7 +51,7 @@ The server render and the client hydration render SHALL make the same arrow deci
 - **THEN** it has `aria-current="page"` and `data-current="true"`, and links without it do not
 
 ### Requirement: Menus can hold links
-`SidenavMenuLink` SHALL render an anchor inside a `SidenavMenu`, in the open disclosure and in the collapsed popover. It SHALL use the `SidenavMenuItem` styles, require `textValue`, render no arrow, and activate with Enter. `SidenavMenuItem` SHALL stay a toggle button with unchanged props.
+`SidenavMenuLink` SHALL render an anchor inside a `SidenavMenu`, in the open disclosure and in the collapsed popover. It SHALL use the `SidenavMenuItem` styles, render no arrow, and activate with Enter. `SidenavMenuItem` SHALL stay a toggle button with unchanged props.
 
 #### Scenario: Link in the collapsed popover
 - **WHEN** the sidenav is collapsed and the user opens a menu that contains a `SidenavMenuLink`

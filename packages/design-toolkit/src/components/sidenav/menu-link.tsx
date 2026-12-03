@@ -13,25 +13,22 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useRef } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Link } from 'react-aria-components/Link';
-import { Tooltip } from '../tooltip';
-import { TooltipTrigger } from '../tooltip/trigger';
 import styles from './styles.module.css';
 import type { SidenavMenuLinkProps } from './types';
 
 /**
  * SidenavMenuLink - Link component for a sidenav menu
  *
- * Provides a link with a tooltip inside a sidenav menu. Use it in place of
- * `SidenavMenuItem` when the item navigates to a URL. Pass
+ * Provides a link inside a sidenav menu, styled like `SidenavMenuItem`. Use it
+ * in place of `SidenavMenuItem` when the item navigates to a URL. Pass
  * `aria-current="page"` to highlight the link for the current page.
  *
  * @example
  * ```tsx
  * <SidenavMenu icon={<Icon><Settings /></Icon>} title="Settings">
- *   <SidenavMenuLink href="/settings/profile" aria-current="page" textValue="Profile">
+ *   <SidenavMenuLink href="/settings/profile" aria-current="page">
  *     <Text>Profile</Text>
  *   </SidenavMenuLink>
  *   <SidenavMenuItem>Preferences</SidenavMenuItem>
@@ -41,32 +38,21 @@ import type { SidenavMenuLinkProps } from './types';
  * @param props - {@link SidenavMenuLinkProps}
  * @param props.className - CSS class for the link.
  * @param props.children - Link content.
- * @param props.textValue - Text displayed in the tooltip.
  * @returns The rendered SidenavMenuLink component.
  */
 export function SidenavMenuLink({
   className,
   children,
-  textValue,
   ...rest
 }: SidenavMenuLinkProps) {
-  // Implement ref to place tooltip inside Link DOM to enable contextual styling
-  const ref = useRef(null);
-
   return (
-    <TooltipTrigger>
-      <Link
-        {...rest}
-        ref={ref}
-        className={composeRenderProps(className, (className) =>
-          clsx(styles.item, className),
-        )}
-      >
-        {children}
-      </Link>
-      <Tooltip parentRef={ref} placement='right' className={styles.tooltip}>
-        {textValue}
-      </Tooltip>
-    </TooltipTrigger>
+    <Link
+      {...rest}
+      className={composeRenderProps(className, (className) =>
+        clsx(styles.item, className),
+      )}
+    >
+      {children}
+    </Link>
   );
 }
