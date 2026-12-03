@@ -34,7 +34,8 @@
       "outputs": ["coverage/**"]
     },
     "constellation-tracker": {
-      "cache": false
+      "cache": false,
+      "dependsOn": ["^constellation-tracker"]
     },
     "lint": {},
     "lint:package": {},
