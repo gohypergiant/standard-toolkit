@@ -12,10 +12,12 @@
 
 import { uuid } from '@accelint/core';
 import { Placeholder } from '@accelint/icons';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Heading } from 'react-aria-components/Heading';
 import { Text } from 'react-aria-components/Text';
+import { hydrateRoot, type Root } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { Button } from '../button';
 import { Divider } from '../divider';
@@ -30,11 +32,12 @@ import { SidenavItem } from './item';
 import { SidenavLink } from './link';
 import { SidenavMenu } from './menu';
 import { SidenavMenuItem } from './menu-item';
+import { SidenavMenuLink } from './menu-link';
 import { SidenavTrigger } from './trigger';
 import type { ReactNode } from 'react';
 import type {
   SidenavLinkProps,
-  SidenavMenuItemProps,
+  SidenavMenuLinkProps,
   SidenavProps,
 } from './types';
 
@@ -222,47 +225,53 @@ describe('Sidenav', () => {
 });
 
 describe('SidenavLink arrow and tooltip', () => {
+  // No leading icon, so the only svg a link can contain is the arrow.
   function renderLink(props: Partial<SidenavLinkProps> = {}) {
     return render(
-      <SidenavContext value={{ id, isOpen: true }}>
-        <SidenavLink href='/internal' textValue='Test link' {...props}>
-          <Icon>
-            <Placeholder />
-          </Icon>
-          <Text>Test link</Text>
-        </SidenavLink>
-      </SidenavContext>,
+      <SidenavLink href='/internal' textValue='Test link' {...props}>
+        <Text>Test link</Text>
+      </SidenavLink>,
     );
   }
 
-  // One svg is the leading Placeholder icon; any more is the arrow.
-  const arrowCount = () =>
-    screen.getByRole('link').querySelectorAll('svg').length - 1;
-
   it('does not show the arrow for an internal link', () => {
     renderLink();
-    expect(arrowCount()).toBe(0);
+
+    expect(screen.getByRole('link').querySelector('svg')).toBeNull();
   });
 
   it('shows the arrow for target=_blank', () => {
     renderLink({ target: '_blank' });
-    expect(arrowCount()).toBe(1);
+
+    expect(screen.getByRole('link').querySelector('svg')).not.toBeNull();
   });
 
   it('shows the arrow for an off-origin href', () => {
     renderLink({ href: 'https://example.com/page' });
-    expect(arrowCount()).toBe(1);
+
+    expect(screen.getByRole('link').querySelector('svg')).not.toBeNull();
   });
 
   it('hides the arrow on an external link when hideArrow is set', () => {
     renderLink({ href: 'https://example.com/page', hideArrow: true });
-    expect(arrowCount()).toBe(0);
+
+    expect(screen.getByRole('link').querySelector('svg')).toBeNull();
   });
 
   it('shows the tooltip on hover while the nav is open', async () => {
-    renderLink();
+    // The context defaults to closed; render open to guard against the
+    // tooltip being disabled while the nav is open.
+    render(
+      <SidenavContext value={{ id, isOpen: true }}>
+        <SidenavLink href='/internal' textValue='Test link'>
+          <Text>Test link</Text>
+        </SidenavLink>
+      </SidenavContext>,
+    );
+
     await userEvent.click(document.body);
     await userEvent.hover(screen.getByRole('link'));
+
     expect(await screen.findByRole('tooltip')).toHaveTextContent('Test link');
   });
 });
@@ -270,17 +279,18 @@ describe('SidenavLink arrow and tooltip', () => {
 describe('SidenavLink current state', () => {
   it('exposes the current state when aria-current is page', () => {
     render(
-      <SidenavContext value={{ id, isOpen: true }}>
+      <>
         <SidenavLink href='/here' aria-current='page' textValue='Here'>
           <Text>Here</Text>
         </SidenavLink>
         <SidenavLink href='/there' textValue='There'>
           <Text>There</Text>
         </SidenavLink>
-      </SidenavContext>,
+      </>,
     );
 
     const current = screen.getByRole('link', { name: /Here/ });
+
     expect(current).toHaveAttribute('aria-current', 'page');
     expect(current).toHaveAttribute('data-current', 'true');
     expect(screen.getByRole('link', { name: /There/ })).not.toHaveAttribute(
@@ -289,28 +299,71 @@ describe('SidenavLink current state', () => {
   });
 });
 
-describe('SidenavMenuItem href', () => {
-  function renderMenuItem(props: Partial<SidenavMenuItemProps> = {}) {
+describe('SidenavLink server rendering', () => {
+  it('hydrates a same-origin absolute URL without a mismatch', async () => {
+    const element = (
+      <SidenavLink
+        href={`${window.location.origin}/same-origin`}
+        textValue='Same origin'
+      >
+        <Text>Same origin</Text>
+      </SidenavLink>
+    );
+    const container = document.createElement('div');
+
+    // A real server has no window; hide it for the server render only.
+    vi.stubGlobal('window', undefined);
+
+    const serverHtml = renderToString(element);
+
+    vi.unstubAllGlobals();
+
+    container.innerHTML = serverHtml;
+    document.body.appendChild(container);
+
+    const onRecoverableError = vi.fn();
+    let root: Root | undefined;
+
+    await act(() => {
+      root = hydrateRoot(container, element, { onRecoverableError });
+    });
+
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(container.querySelector('svg')).toBeNull();
+
+    // hydrateRoot mounts outside Testing Library, so its cleanup misses it.
+    act(() => root?.unmount());
+    container.remove();
+  });
+});
+
+describe('SidenavMenuLink', () => {
+  function renderMenuLink(props: Partial<SidenavMenuLinkProps> = {}) {
     return render(
-      <SidenavContext value={{ id, isOpen: true }}>
-        <SidenavMenuItem {...(props as SidenavMenuItemProps)}>
-          <Text>Item</Text>
-        </SidenavMenuItem>
-      </SidenavContext>,
+      <SidenavMenuLink href='/target' textValue='Item tip' {...props}>
+        <Text>Item</Text>
+      </SidenavMenuLink>,
     );
   }
 
   it('renders an anchor with the href and no arrow', () => {
-    renderMenuItem({ href: '/target', textValue: 'Item tip' });
+    renderMenuLink();
 
     const link = screen.getByRole('link', { name: 'Item' });
+
     expect(link).toHaveAttribute('href', '/target');
     expect(link.tagName).toBe('A');
-    expect(link.querySelectorAll('svg')).toHaveLength(0);
+    expect(link.querySelector('svg')).toBeNull();
   });
 
   it('shows the tooltip on hover while the nav is open', async () => {
-    renderMenuItem({ href: '/target', textValue: 'Item tip' });
+    render(
+      <SidenavContext value={{ id, isOpen: true }}>
+        <SidenavMenuLink href='/target' textValue='Item tip'>
+          <Text>Item</Text>
+        </SidenavMenuLink>
+      </SidenavContext>,
+    );
 
     // Reset react-aria's global modality; an earlier keyboard test leaves it
     // on 'keyboard', which suppresses hover tooltips.
@@ -322,7 +375,8 @@ describe('SidenavMenuItem href', () => {
 
   it('activates on Enter', async () => {
     const onPress = vi.fn();
-    renderMenuItem({ href: '#target', textValue: 'Item tip', onPress });
+
+    renderMenuLink({ href: '#target', onPress });
 
     await userEvent.tab();
     await userEvent.keyboard('{Enter}');
@@ -330,11 +384,17 @@ describe('SidenavMenuItem href', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps rendering a toggle button without href', () => {
-    renderMenuItem();
+  it('exposes the current state when aria-current is page', () => {
+    render(
+      <SidenavMenuLink href='/target' aria-current='page' textValue='Item tip'>
+        <Text>Item</Text>
+      </SidenavMenuLink>,
+    );
 
-    expect(screen.getByRole('button', { name: 'Item' })).toBeInTheDocument();
-    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    const link = screen.getByRole('link', { name: 'Item' });
+
+    expect(link).toHaveAttribute('aria-current', 'page');
+    expect(link).toHaveAttribute('data-current', 'true');
   });
 
   it('renders a link inside the collapsed popover', async () => {
@@ -348,9 +408,9 @@ describe('SidenavMenuItem href', () => {
           }
           title='Settings'
         >
-          <SidenavMenuItem href='/target' textValue='Item tip'>
+          <SidenavMenuLink href='/target' textValue='Item tip'>
             <Text>Item</Text>
-          </SidenavMenuItem>
+          </SidenavMenuLink>
         </SidenavMenu>
       </SidenavContext>,
     );

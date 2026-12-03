@@ -32,6 +32,7 @@ import { SidenavItem } from './item';
 import { SidenavLink } from './link';
 import { SidenavMenu } from './menu';
 import { SidenavMenuItem } from './menu-item';
+import { SidenavMenuLink } from './menu-link';
 import { SidenavTrigger } from './trigger';
 import type { UniqueId } from '@accelint/core';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -201,9 +202,16 @@ export const Default: Story = {
                 <SidenavMenuItem isDisabled>
                   <Text>Sub item</Text>
                 </SidenavMenuItem>
-                <SidenavMenuItem href='#' textValue='Sub link'>
+                <SidenavMenuLink href='#' textValue='Sub link'>
                   <Text>Sub link</Text>
-                </SidenavMenuItem>
+                </SidenavMenuLink>
+                <SidenavMenuLink
+                  href='#'
+                  aria-current='page'
+                  textValue='Current sub link'
+                >
+                  <Text>Current sub link</Text>
+                </SidenavMenuLink>
               </SidenavMenu>
             </SidenavContent>
             <SidenavFooter>
@@ -242,7 +250,7 @@ function OpenOnMount({ for: id }: { for: UniqueId }) {
 /**
  * Regression coverage for two Sidenav fixes:
  *
- * 1. **Heading case** — all headings (the `SidenavMenu` title "The Watch", the
+ * 1. **Heading case** — all headings (the `SidenavMenu` title "Menu Title", the
  *    "Navigation" section heading, and avatar headings) render verbatim instead
  *    of forced uppercase.
  * 2. **Collapsed transient icons** — collapse the rail (click the trigger in
@@ -285,12 +293,12 @@ export const TitleCaseAndCollapsedIcons: Story = {
               <SidenavLink
                 href='https://example.com'
                 target='_blank'
-                textValue='Tools & Training'
+                textValue='External Link'
               >
                 <Icon>
                   <Placeholder />
                 </Icon>
-                <Text>Tools & Training</Text>
+                <Text>External Link</Text>
               </SidenavLink>
               <Divider />
               <Heading>Menu</Heading>
@@ -300,7 +308,7 @@ export const TitleCaseAndCollapsedIcons: Story = {
                     <Placeholder />
                   </Icon>
                 }
-                title='The Watch'
+                title='Menu Title'
               >
                 <SidenavMenuItem>
                   <Text>Sub item</Text>

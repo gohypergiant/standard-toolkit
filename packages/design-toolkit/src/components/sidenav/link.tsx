@@ -14,6 +14,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ArrowNortheast from '@accelint/icons/arrow-northeast';
 import { useRef } from 'react';
+import { useIsSSR } from 'react-aria/SSRProvider';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Link } from 'react-aria-components/Link';
 import { Provider } from 'react-aria-components/slots';
@@ -26,7 +27,27 @@ import type { SidenavLinkProps } from './types';
 
 const ABSOLUTE_URL = /^(?:https?:)?\/\//i;
 
-function isExternal(href?: string, target?: string) {
+/**
+ * Decides whether a link leaves the current site, which controls the arrow icon.
+ *
+ * @param href - The link destination.
+ * @param target - The link target attribute.
+ * @param isSSR - Whether this is the server render or the hydration render.
+ * @returns `true` when `target` is `_blank` or `href` points at another origin.
+ *
+ * @remarks
+ * During the server render and the hydration render, `window.location` cannot
+ * be used: reading it would give the client a different answer than the
+ * server and cause a hydration mismatch. In those renders, only absolute
+ * `http(s)://` and protocol-relative `//` URLs count as external. After
+ * hydration, the origin comparison takes over, so a same-origin absolute URL
+ * loses the arrow and a URL with no origin (such as `mailto:`) gains it.
+ */
+function isExternal(
+  href: string | undefined,
+  target: string | undefined,
+  isSSR: boolean,
+): boolean {
   if (target === '_blank') {
     return true;
   }
@@ -35,8 +56,7 @@ function isExternal(href?: string, target?: string) {
     return false;
   }
 
-  // No readable origin (SSR): fall back to a syntactic check.
-  if (typeof window === 'undefined') {
+  if (isSSR) {
     return ABSOLUTE_URL.test(href);
   }
 
@@ -52,13 +72,21 @@ function isExternal(href?: string, target?: string) {
 /**
  * SidenavLink - Link component for sidenav
  *
- * Provides a link with tooltip for the sidenav
+ * Provides a link with a tooltip for the sidenav. The tooltip shows whether the
+ * sidenav is open or collapsed. An arrow icon marks external links: links with
+ * `target="_blank"` or an `href` on another origin. Pass `aria-current="page"`
+ * to highlight the link for the current page.
  *
  * @example
  * ```tsx
- * <SidenavLink href="https://example.com" textValue="External Link">
- *   <Icon><Link /></Icon>
- *   <Text>External Link</Text>
+ * <SidenavLink href="/alerts" aria-current="page" textValue="Alerts">
+ *   <Icon><Alert /></Icon>
+ *   <Text>Alerts</Text>
+ * </SidenavLink>
+ *
+ * <SidenavLink href="https://example.com" target="_blank" textValue="Help">
+ *   <Icon><Help /></Icon>
+ *   <Text>Help</Text>
  * </SidenavLink>
  * ```
  *
@@ -66,7 +94,7 @@ function isExternal(href?: string, target?: string) {
  * @param props.children - Link content (icon and text).
  * @param props.classNames - Custom CSS class names for link elements.
  * @param props.textValue - Text displayed in the tooltip.
- * @param props.hideArrow - Hides the external-link arrow (default false: shown for external links only).
+ * @param props.hideArrow - Hides the arrow on an external link. Defaults to `false`.
  * @returns The rendered SidenavLink component.
  */
 export function SidenavLink({
@@ -76,7 +104,8 @@ export function SidenavLink({
   hideArrow = false,
   ...rest
 }: SidenavLinkProps) {
-  const showArrow = !hideArrow && isExternal(rest.href, rest.target);
+  const isSSR = useIsSSR();
+  const showArrow = !hideArrow && isExternal(rest.href, rest.target, isSSR);
 
   // Implement ref to place tooltip inside Link DOM to enable contextual styling
   const ref = useRef(null);

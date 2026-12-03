@@ -1,96 +1,66 @@
 ---
 related: []
 last_touched_by: sidenav-items-native-links
-last_touched_on: 2026-12-01
+last_touched_on: 2026-12-03
 ---
 
 # side-nav-links Specification
 
 ## Purpose
 
-Defines how side-nav destinations behave as native links so operators can open any destination in a separate tab without disturbing the current one, while a plain click keeps in-app navigation.
+Defines how `@accelint/design-toolkit` sidenav links render: when the external-link arrow shows, how the current page is marked, when link tooltips show, and how a `SidenavMenu` holds links.
 
 ## Requirements
 
-### Requirement: Destinations are real links
-Each side-nav destination in scope (Custom Dashboards, Alerts, Threat Assessments, Sensor Health, Data Explorer, Settings and every child of The Watch, Cortex, Mission Management and Hawkeye) SHALL render as an anchor with an `href` equal to its configured path, in both the open and the collapsed side nav, including children inside a collapsed group popover.
+### Requirement: Arrow marks external links only
+`SidenavLink` SHALL show the `ArrowNortheast` icon, in the link and in its tooltip, only when the link is external. A link is external when `target="_blank"` or its `href` resolves to another origin. Internal links SHALL NOT show the arrow. A `hideArrow` prop SHALL hide the arrow on an external link.
 
-#### Scenario: Leaf item exposes its URL
-- **WHEN** the side nav renders Custom Dashboards
-- **THEN** it is exposed with role `link` and `href="/dashboard/custom-dashboards"`
+#### Scenario: Internal link
+- **WHEN** `SidenavLink` renders with `href="/internal"`
+- **THEN** no arrow icon is rendered
 
-#### Scenario: Grouped child in a collapsed side nav
-- **WHEN** the user opens a group popover in the collapsed nav
-- **THEN** each child is a link with its own `href`
+#### Scenario: New-tab link
+- **WHEN** `SidenavLink` renders with `target="_blank"`
+- **THEN** the arrow icon is rendered
 
-#### Scenario: Group header is not a link
-- **WHEN** the side nav renders The Watch or Cortex
-- **THEN** the disclosure trigger remains a button with no `href`
+#### Scenario: Off-origin link
+- **WHEN** `SidenavLink` renders with `href="https://example.com/page"`
+- **THEN** the arrow icon is rendered
 
-### Requirement: Plain left-click keeps current navigation
-A primary-button click without modifier keys SHALL prevent the anchor default and run the existing `navigate(path, target)` behaviour, including closing the nav through the trigger when found.
+#### Scenario: Arrow hidden on request
+- **WHEN** `SidenavLink` renders with an off-origin `href` and `hideArrow`
+- **THEN** no arrow icon is rendered
 
-#### Scenario: Left-click from a dashboard view
-- **WHEN** the user left-clicks an item with target `_dashboard` while on a dashboard, settings or missions page
-- **THEN** the current tab navigates in place with no new tab
+### Requirement: Server and hydration renders agree
+The server render and the client hydration render SHALL make the same arrow decision. Both SHALL treat only absolute `http(s)://` and protocol-relative `//` URLs as external. The origin comparison SHALL apply only after hydration.
 
-#### Scenario: Left-click from COP
-- **WHEN** the user left-clicks Settings from COP
-- **THEN** the named `_dashboard` window opens or is reused, as today
-
-### Requirement: Modified and middle clicks use the browser
-Ctrl, cmd, shift or alt clicks and middle-clicks SHALL NOT call `navigate`, `router.push` or `window.open`; the browser handles them. The context menu SHALL offer the native link entries.
-
-#### Scenario: Middle-click opens a new tab
-- **WHEN** the user middle-clicks Alerts
-- **THEN** a new tab loads `/dashboard/alerts` and the origin tab URL and state are unchanged
-
-#### Scenario: Right-click offers link actions
-- **WHEN** the user right-clicks Data Explorer
-- **THEN** the browser context menu offers "Open link in new tab" and "Copy link address"
+#### Scenario: Same-origin absolute URL
+- **WHEN** a `SidenavLink` with a same-origin absolute `href` is rendered on the server and hydrated
+- **THEN** hydration reports no mismatch, and the arrow is removed after hydration
 
 ### Requirement: Link tooltips show while the nav is open
-Side-nav links, including grouped children, SHALL show a tooltip with the destination label on hover and keyboard focus in both the open and the collapsed nav.
+`SidenavLink` and `SidenavMenuLink` SHALL show their `textValue` tooltip on hover and focus when the sidenav is open or collapsed. `SidenavItem` and `SidenavMenu` tooltips SHALL keep showing only when the sidenav is collapsed.
 
 #### Scenario: Tooltip in the open nav
-- **WHEN** the side nav is open and the user hovers or focuses Alerts
-- **THEN** a tooltip with the label "Alerts" is shown
+- **WHEN** the sidenav is open and the user hovers a `SidenavLink`
+- **THEN** a tooltip with its `textValue` is shown
 
-#### Scenario: Tooltip on a grouped child
-- **WHEN** the user hovers or focuses a child link inside an open group
-- **THEN** a tooltip with the child's label is shown
+### Requirement: Current page is styled
+`SidenavLink` and `SidenavMenuLink` with `aria-current="page"` SHALL expose `data-current` and use the same highlight as a selected `SidenavItem` or `SidenavMenuItem`.
 
-### Requirement: Selected state is exposed
-The link matching the current route SHALL expose `aria-current="page"` and show the same visual highlight as today's `isSelected` styling, using the existing `isActive` rule.
+#### Scenario: Current link
+- **WHEN** a `SidenavLink` renders with `aria-current="page"`
+- **THEN** it has `aria-current="page"` and `data-current="true"`, and links without it do not
 
-#### Scenario: Active route highlighted
-- **WHEN** the pathname is `/dashboard/alerts`
-- **THEN** the Alerts link has `aria-current="page"` and the highlight style
+### Requirement: Menus can hold links
+`SidenavMenuLink` SHALL render an anchor inside a `SidenavMenu`, in the open disclosure and in the collapsed popover. It SHALL use the `SidenavMenuItem` styles, require `textValue`, render no arrow, and activate with Enter. `SidenavMenuItem` SHALL stay a toggle button with unchanged props.
 
-### Requirement: Keyboard and accessible-name parity
-Links SHALL be reachable by keyboard and activate with Enter, keep the same accessible name as today, and SHALL NOT show the external-link arrow icon, which is reserved for external links. Space activation is not required, matching native links.
+#### Scenario: Link in the collapsed popover
+- **WHEN** the sidenav is collapsed and the user opens a menu that contains a `SidenavMenuLink`
+- **THEN** the popover shows a link with its `href`
 
 #### Scenario: Enter activates
-- **WHEN** a nav link has focus and the user presses Enter
-- **THEN** it navigates as a plain left-click does
+- **WHEN** a `SidenavMenuLink` has focus and the user presses Enter
+- **THEN** its `onPress` handler runs once
 
-### Requirement: Destinations and gating unchanged
-Paths, targets, item order and visibility SHALL be unchanged, and existing test ids (for example `nav.link.settings`) SHALL be preserved.
-
-#### Scenario: Settings test id preserved
-- **WHEN** a test queries `nav.link.settings`
-- **THEN** it finds the Settings nav link
-
-### Requirement: Custom Dashboards opens its default dashboard in a new tab
-Opening Custom Dashboards from the nav in a new tab SHALL load `/dashboard/custom-dashboards` without a `?tab=` value, and the page SHALL select the first visible dashboard as it does for a direct URL load. This is existing behavior and is not changed.
-
-#### Scenario: New tab lands on the default dashboard
-- **WHEN** the user middle-clicks Custom Dashboards while viewing a non-default dashboard
-- **THEN** the new tab shows the first visible dashboard and the origin tab keeps its dashboard
-
-### Requirement: Links add no cross-tab coupling
-Adding `href`s SHALL NOT add storage, channel or state sharing between tabs.
-
-#### Scenario: Independent tabs
-- **WHEN** two nav destinations are opened in separate tabs and the user interacts in one
-- **THEN** the other tab's view state changes only through the app's existing shared-state mechanisms
+## Related Specs
