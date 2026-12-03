@@ -28,6 +28,7 @@ A CSS Grid-based layout system for positioning panels on any side of the main co
 |------|------|---------|-------------|
 | `extend` | `'top bottom' \| 'left right' \| 'top' \| 'bottom' \| 'left' \| 'right'` | `'left right'` | Which panels span full container dimensions |
 | `push` | `'top' \| 'bottom' \| 'left' \| 'right'` (combinable) | - | Which panels push content aside vs overlay |
+| `tracks` | `Partial<Record<'top' \| 'right' \| 'bottom' \| 'left', string>>` | - | CSS grid-track value per placement, used while a Drawer there is open |
 | `children` | `ReactNode` | - | DrawerLayoutMain and panel components |
 
 ### DrawerLayoutMain
@@ -58,6 +59,25 @@ extend: 'left right' (default)        extend: 'top bottom'
 | `'left'` | Left panel pushes content to the right |
 | `'left right'` | Both side panels push content |
 | `'top bottom left right'` | All panels push content from all sides |
+
+## How `tracks` Works
+
+By default, an open Drawer's grid track follows its semantic `size` (`small`, `medium`, or `large`). Pass `tracks` to set the track for a placement directly. Each value is any CSS grid-track value, such as `'280px'`, `'minmax(8rem, 25vh)'`, or `'var(--panel-width)'`, and is passed to the browser unchanged.
+
+```tsx
+<DrawerLayout tracks={{ left: '256px', right: 'minmax(18rem, 30vw)' }}>
+  <DrawerLayoutMain>{/* Main content area */}</DrawerLayoutMain>
+  <Drawer placement='left'>...</Drawer>
+  <Drawer placement='right'>...</Drawer>
+</DrawerLayout>
+```
+
+- A configured value applies only while a Drawer at that placement is open. Closed placements collapse to `0px`, except the left track keeps its Sidenav width when a Sidenav is present.
+- Placements you leave out keep their semantic Drawer size.
+- Drawers that share a placement share one track; sizes are not added together.
+- `tracks` sets track size only. Whether main content is pushed or overlaid is still controlled by `push`.
+
+<Canvas of={DrawerLayoutStories.ConfiguredTracks} />
 
 ## Implementation Notes
 - Built with CSS Grid for layout management

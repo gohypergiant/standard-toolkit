@@ -10,63 +10,91 @@
  * governing permissions and limitations under the License.
  */
 
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { DrawerLayout } from './layout';
+import type { CSSProperties } from 'react';
+import type { DrawerLayoutTracks } from './types';
+
+const PLACEMENTS = ['top', 'right', 'bottom', 'left'] as const;
+
+const TRACKS = {
+  top: '72px',
+  right: 'minmax(18rem, 30vw)',
+  bottom: 'var(--bottom-track)',
+  left: 'calc(12rem + 8px)',
+} satisfies Required<DrawerLayoutTracks>;
+
+function getConfiguredSize(placement: (typeof PLACEMENTS)[number]): string {
+  return screen
+    .getByTestId('layout')
+    .style.getPropertyValue(`--drawer-${placement}-configured-size`);
+}
 
 describe('DrawerLayout', () => {
-  it('should serialize supplied placement tracks without forwarding the tracks prop', () => {
-    const tracks = {
-      top: '72px',
-      right: 'minmax(18rem, 30vw)',
-      bottom: 'var(--bottom-track)',
-      left: 'calc(12rem + 8px)',
-    };
-    const { container } = render(<DrawerLayout tracks={tracks} />);
-    const layout = container.firstElementChild as HTMLElement;
+  it.each(PLACEMENTS)(
+    'should serialize the configured %s track',
+    (placement) => {
+      render(<DrawerLayout data-testid='layout' tracks={TRACKS} />);
 
-    expect(layout.style.getPropertyValue('--drawer-top-configured-size')).toBe(
-      tracks.top,
-    );
-    expect(
-      layout.style.getPropertyValue('--drawer-right-configured-size'),
-    ).toBe(tracks.right);
-    expect(
-      layout.style.getPropertyValue('--drawer-bottom-configured-size'),
-    ).toBe(tracks.bottom);
-    expect(layout.style.getPropertyValue('--drawer-left-configured-size')).toBe(
-      tracks.left,
-    );
-    expect(layout).not.toHaveAttribute('tracks');
+      expect(getConfiguredSize(placement)).toBe(TRACKS[placement]);
+    },
+  );
+
+  it('should not forward the tracks prop as an attribute', () => {
+    render(<DrawerLayout data-testid='layout' tracks={TRACKS} />);
+
+    expect(screen.getByTestId('layout')).not.toHaveAttribute('tracks');
   });
 
-  it('should serialize only the configured placement tracks', () => {
-    const { container } = render(
-      <DrawerLayout tracks={{ left: 'var(--navigation-width)' }} />,
-    );
-    const layout = container.firstElementChild as HTMLElement;
+  it.each(['top', 'right', 'bottom'] as const)(
+    'should leave the omitted %s track unset',
+    (placement) => {
+      render(
+        <DrawerLayout
+          data-testid='layout'
+          tracks={{ left: 'var(--navigation-width)' }}
+        />,
+      );
 
-    expect(layout.style.getPropertyValue('--drawer-left-configured-size')).toBe(
-      'var(--navigation-width)',
+      expect(getConfiguredSize(placement)).toBe('');
+    },
+  );
+
+  it('should preserve caller styles alongside tracks', () => {
+    render(
+      <DrawerLayout
+        data-testid='layout'
+        style={{ color: 'red' }}
+        tracks={{ left: '256px' }}
+      />,
     );
-    expect(layout.style.getPropertyValue('--drawer-top-configured-size')).toBe(
-      '',
-    );
-    expect(
-      layout.style.getPropertyValue('--drawer-right-configured-size'),
-    ).toBe('');
-    expect(
-      layout.style.getPropertyValue('--drawer-bottom-configured-size'),
-    ).toBe('');
+
+    expect(screen.getByTestId('layout').style.color).toBe('red');
+    expect(getConfiguredSize('left')).toBe('256px');
   });
 
-  it('should preserve caller styles when tracks are omitted', () => {
-    const { container } = render(<DrawerLayout style={{ color: 'red' }} />);
-    const layout = container.firstElementChild as HTMLElement;
-
-    expect(layout.style.color).toBe('red');
-    expect(layout.style.getPropertyValue('--drawer-left-configured-size')).toBe(
-      '',
+  it('should let a caller style override a configured track', () => {
+    render(
+      <DrawerLayout
+        data-testid='layout'
+        style={{ '--drawer-left-configured-size': '300px' } as CSSProperties}
+        tracks={{ left: '256px' }}
+      />,
     );
+
+    expect(getConfiguredSize('left')).toBe('300px');
+  });
+
+  it('should keep a caller style track when that placement is omitted from tracks', () => {
+    render(
+      <DrawerLayout
+        data-testid='layout'
+        style={{ '--drawer-left-configured-size': '300px' } as CSSProperties}
+        tracks={{ right: '280px' }}
+      />,
+    );
+
+    expect(getConfiguredSize('left')).toBe('300px');
   });
 });
