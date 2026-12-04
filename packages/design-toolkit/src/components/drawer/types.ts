@@ -35,6 +35,16 @@ type XAxisUnion = Right | Left;
 type XAxisIntersection = `${Right} ${Left}` | `${Left} ${Right}`;
 
 /**
+ * Optional per-placement CSS grid-track values for `DrawerLayout`.
+ *
+ * Values are serialized verbatim to CSS custom properties and resolved by the
+ * browser. This type does not parse, normalize, or validate supplied values.
+ */
+export type DrawerLayoutTracks = Partial<
+  Record<XAxisUnion | YAxisUnion, string>
+>;
+
+/**
  * Props for the DrawerLayout component.
  */
 export type DrawerLayoutProps = ComponentPropsWithRef<'div'> & {
@@ -104,6 +114,15 @@ export type DrawerLayoutProps = ComponentPropsWithRef<'div'> & {
    * └─────────────────┴───────┘
    */
   extend?: XAxisUnion | XAxisIntersection | YAxisUnion | YAxisIntersection;
+  /**
+   * Configures the CSS grid track for each supplied Drawer placement.
+   *
+   * Values are passed verbatim to CSS custom properties for browser resolution.
+   * A configured value applies only while a Drawer at that placement is open;
+   * the track collapses to `0px` otherwise. Omitted placements retain the
+   * semantic Drawer-size behavior.
+   */
+  tracks?: DrawerLayoutTracks;
   /**
    * Determines how drawer interact with the main content area and overall layout:
    *
