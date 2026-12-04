@@ -185,6 +185,7 @@ export default {
   'map dynamic': {
     description: 'Icons that could represent entities on a map.',
     icons: [
+      { name: 'air-defense-artillery', icon: <Icon.AirDefenseArtillery /> },
       { name: 'artillery', icon: <Icon.Artillery /> },
       { name: 'commercial-ship', icon: <Icon.CommercialShip /> },
       { name: 'common-air-track', icon: <Icon.CommonAirTrack /> },
@@ -213,6 +214,8 @@ export default {
       { name: 'sm6', icon: <Icon.Sm6 /> },
       { name: 'tbm-launcher', icon: <Icon.TbmLauncher /> },
       { name: 'thaad', icon: <Icon.Thaad /> },
+      { name: 'troops', icon: <Icon.Troops /> },
+      { name: 'truck', icon: <Icon.Truck /> },
       { name: 'uas', icon: <Icon.Uas /> },
     ],
   },
@@ -231,6 +234,7 @@ export default {
       { name: 'car', icon: <Icon.Car /> },
       { name: 'chevron-down', icon: <Icon.ChevronDown /> },
       { name: 'chevron-up', icon: <Icon.ChevronUp /> },
+      { name: 'communication-site', icon: <Icon.CommunicationSite /> },
       { name: 'connecting-airports', icon: <Icon.ConnectingAirports /> },
       { name: 'defended-point-caal-dal', icon: <Icon.DefendedPointCaalDal /> },
       { name: 'label', icon: <Icon.Label /> },
@@ -239,6 +243,7 @@ export default {
       { name: 'map-pin', icon: <Icon.MapPin /> },
       { name: 'marker', icon: <Icon.Marker /> },
       { name: 'military-airfield', icon: <Icon.MilitaryAirfield /> },
+      { name: 'military-installation', icon: <Icon.MilitaryInstallation /> },
       { name: 'minus', icon: <Icon.Minus /> },
       { name: 'mission', icon: <Icon.Mission /> },
       { name: 'person', icon: <Icon.Person /> },
