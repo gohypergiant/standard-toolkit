@@ -1,5 +1,20 @@
 # @accelint/design-toolkit
 
+## 12.1.0
+
+### Minor Changes
+
+- cc0adeb: Add optional `DrawerLayout` tracks for placement-specific CSS grid reservations.
+- 3356b12: Sidenav link updates:
+  
+  - `SidenavLink` shows its arrow icon only for external links: links with `target="_blank"` or an `href` on another origin. Internal links no longer show the arrow. Use the new `hideArrow` prop to hide it on an external link.
+  - `SidenavLink` styles `aria-current="page"` the same as a selected `SidenavItem`.
+  - New `SidenavMenuLink` component: a link for use inside `SidenavMenu`, styled like `SidenavMenuItem`. It also styles `aria-current="page"`.
+
+### Patch Changes
+
+- 121a6ac: Tooltip no longer creates a detached overlay container element when no `parentRef` is provided or its element is not mounted, and keeps the same container when the `parentRef` object changes
+
 ## 12.0.0
 
 ### Major Changes
