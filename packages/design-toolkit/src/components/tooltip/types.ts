@@ -31,7 +31,7 @@ export type TooltipTriggerProps = Omit<
  * Props for the Tooltip component.
  */
 export type TooltipProps = AriaTooltipProps & {
-  /** Ref to the parent element for portal positioning. */
+  /** Element to render the tooltip into. Defaults to `document.body`; the element must be mounted when the tooltip mounts. */
   parentRef?: React.RefObject<HTMLElement | null>;
 };
 

@@ -13,8 +13,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useMemo } from 'react';
-import { useIsSSR } from 'react-aria/SSRProvider';
+import { useEffect, useState } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Tooltip as AriaTooltip } from 'react-aria-components/Tooltip';
 import { PortalProvider } from '@/providers/portal';
@@ -28,7 +27,7 @@ import type { TooltipProps } from './types';
  *
  * @param props - {@link TooltipProps}
  * @param props.children - Tooltip content.
- * @param props.parentRef - Ref to the parent element for portal positioning.
+ * @param props.parentRef - Element to render the tooltip into. Defaults to `document.body`; the element must be mounted when the tooltip mounts.
  * @param props.className - CSS class for the tooltip.
  * @param props.offset - Distance from the trigger element.
  * @param props.placement - Position relative to the trigger.
@@ -50,18 +49,27 @@ export function Tooltip({
   placement = 'bottom',
   ...props
 }: TooltipProps) {
-  const isSSR = useIsSSR();
-  const overlayContainer = useMemo(() => {
-    if (isSSR) {
-      return null;
+  const [overlayContainer, setOverlayContainer] = useState<HTMLElement | null>(
+    null,
+  );
+
+  useEffect(() => {
+    // Only create a container once there is a parent element to attach it to;
+    // an unattached container would be retained as a detached DOM node.
+    if (!parentRef?.current) {
+      setOverlayContainer(null);
+
+      return;
     }
 
-    const div = document.createElement('div');
+    if (!overlayContainer) {
+      const div = document.createElement('div');
 
-    div.setAttribute('class', 'absolute');
+      div.setAttribute('class', 'absolute');
 
-    return div;
-  }, [isSSR]);
+      setOverlayContainer(div);
+    }
+  }, [parentRef, overlayContainer]);
 
   return (
     <PortalProvider parentRef={parentRef} inject={overlayContainer}>
