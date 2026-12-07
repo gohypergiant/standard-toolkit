@@ -1,7 +1,7 @@
 ---
 related: []
 last_touched_by: add-land-defense-icons-batch-2
-last_touched_on: 2026-12-04
+last_touched_on: 2026-12-07
 ---
 
 # land-defense-icons Specification
