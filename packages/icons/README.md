@@ -1,6 +1,6 @@
 # `@accelint/icons`
 
-An open-source icon library serving as part of the Accelint UX ecosystem. This package contains 230+ optimized SVG icons converted to React components for seamless integration into React applications.
+An open-source icon library serving as part of the Accelint UX ecosystem. This package contains 266 optimized SVG icons converted to React components for seamless integration into React applications.
 
 ## Features
 
@@ -134,7 +134,7 @@ export function IconButton({ icon: IconSvg, label }: IconButtonProps) {
 
 ## Available Icons
 
-This package includes 230+ icons across various categories:
+This package includes 266 icons across various categories:
 
 - **UI Controls**: Add, Remove, Edit, Delete, Settings, Search, Filter
 - **Navigation**: Arrow (all directions), Chevron (all directions), Expand, Collapse
