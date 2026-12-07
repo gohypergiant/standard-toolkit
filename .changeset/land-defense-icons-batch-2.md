@@ -2,4 +2,4 @@
 '@accelint/icons': minor
 ---
 
-Add five land defense icons: `AirDefenseArtillery`, `CommunicationSite`, `MilitaryInstallation`, `Troops` and `Truck`.
+Add seven land defense icons: `AirDefenseArtillery`, `Anchor`, `CommunicationSite`, `GeneralStation`, `MilitaryInstallation`, `Troops` and `Truck`.
