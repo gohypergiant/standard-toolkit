@@ -25,6 +25,7 @@ ignore:
   - .agents
   - .pi
   - .devin
+  - EPISTEMIC-MAP.md
   - node_modules
   - 'apps/docs'
   - '**/.next'

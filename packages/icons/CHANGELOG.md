@@ -1,5 +1,11 @@
 # @accelint/icons
 
+## 3.2.0
+
+### Minor Changes
+
+- e232d94: Add seven land defense icons: `AirDefenseArtillery`, `Anchor`, `CommunicationSite`, `GeneralStation`, `MilitaryInstallation`, `Troops` and `Truck`.
+
 ## 3.1.0
 
 ### Minor Changes
