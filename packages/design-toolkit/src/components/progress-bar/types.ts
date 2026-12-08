@@ -23,15 +23,13 @@ export type ProgressBarProps = Omit<BaseProps, 'children' | 'className'> & {
     percentage?: string;
   };
   /** The label for the progress bar. */
-  label: string;
+  label?: string;
   /** Whether to include the label in the progress bar. Defaults to true. */
   includeLabel?: boolean;
   /** Whether to include the percentage in the progress bar. Defaults to true. */
   includePercentage?: boolean;
   /** The color of the progress bar. Defaults to accent. */
-  color?: 'accent' | 'primary' | 'secondary' | 'success' | 'warning' | 'error';
-  /** The thickness of the progress bar, can be a number (pixels) or a string (percentage, em, rem, etc.) */
-  thickness?: number | string;
+  color?: 'accent' | 'critical' | 'serious' | 'advisory' | 'info';
   /** The variant of the progress bar. Defaults to linear. */
   variant?: 'linear' | 'circular';
 };

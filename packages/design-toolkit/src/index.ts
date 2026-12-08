@@ -295,6 +295,7 @@ export { PopoverContent } from './components/popover/content';
 export { PopoverFooter } from './components/popover/footer';
 export { PopoverTitle } from './components/popover/title';
 export { PopoverTrigger } from './components/popover/trigger';
+export { ProgressBar } from './components/progress-bar';
 export { QueryBuilder } from './components/query-builder';
 export {
   CloneAction,
@@ -615,6 +616,7 @@ export type {
   PopoverProps,
   PopoverTriggerProps,
 } from './components/popover/types';
+export type { ProgressBarProps } from './components/progress-bar/types';
 export type {
   ClassNames,
   DefaultRQBProps,

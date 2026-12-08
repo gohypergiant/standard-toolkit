@@ -24,7 +24,6 @@ const meta = {
   title: 'Components/ProgressBar',
   component: ProgressBar,
   args: {
-    label: 'Loading...',
     value: 50,
   },
   argTypes: {
@@ -38,14 +37,18 @@ const meta = {
     },
     color: {
       control: 'select',
-      options: ['accent', 'warning', 'success', 'advisory', 'info'],
+      options: ['accent', 'critical', 'serious', 'advisory', 'info'],
       table: { defaultValue: { summary: 'accent' } },
+    },
+    isIndeterminate: {
+      control: 'boolean',
+      table: { defaultValue: { summary: 'false' } },
     },
   },
 } satisfies Meta<typeof ProgressBar>;
 
 export default meta;
 
-export const Simple: StoryObj<typeof meta> = {
+export const Default: StoryObj<typeof meta> = {
   render: ({ ...args }) => <ProgressBar {...args} />,
 };

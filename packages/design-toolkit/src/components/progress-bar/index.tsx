@@ -39,21 +39,23 @@ import type { ProgressBarProps } from './types';
  * @param props.includeLabel - Whether to include the label in the progress bar. Defaults to true.
  * @param props.includePercentage - Whether to include the percentage in the progress bar. Defaults to true.
  * @param props.color - The color of the progress bar. Defaults to accent.
- * @param props.thickness - the thickness of the progress bar, can be a number (pixels) or a string (percentage, em, rem, etc.)
  * @param props.variant - The variant of the progress bar. Defaults to linear.
  * @returns The rendered ProgressBar component.
  */
 
 export function ProgressBar({
   classNames,
-  label,
+  label = 'Loading...',
   includeLabel = true,
   includePercentage = true,
   color = 'accent',
-  thickness = '100%',
   variant = 'linear',
   ...rest
 }: ProgressBarProps) {
+  // SVG strokes are centered, so subtract half the stroke width from the radius to create an inner stroke.
+  const strokeWidth = 4;
+  const radius = `calc(50% - ${strokeWidth / 2}px)`;
+
   return (
     <AriaProgressBar
       {...rest}
@@ -61,28 +63,77 @@ export function ProgressBar({
     >
       {({ percentage, valueText, isIndeterminate }) => (
         <>
-          <div className='fg-disabled flex justify-between gap-s'>
-            {includeLabel && (
-              <Label
-                isRequired
-                className={clsx(styles.label, classNames?.label)}
+          {variant === 'linear' ? (
+            <>
+              <div className='fg-disabled flex justify-between gap-s'>
+                {includeLabel && (
+                  <Label
+                    isRequired
+                    className={clsx(styles.label, classNames?.label)}
+                  >
+                    {label}
+                  </Label>
+                )}
+                {includePercentage && (
+                  <span className='text-sm'>{valueText}</span>
+                )}
+              </div>
+              <div className='relative h-xs max-w-full overflow-hidden rounded-full bg-surface-muted'>
+                <div
+                  data-color={color}
+                  className={clsx(
+                    styles.progressBarFill,
+                    isIndeterminate && 'animate-[pulse_1.5s_infinite]',
+                  )}
+                  style={{
+                    width: `${isIndeterminate ? 100 : percentage}%`,
+                  }}
+                />
+              </div>
+            </>
+          ) : (
+            <svg fill='none' width='100%' height='100%' viewBox='0 0 32 32'>
+              <title>{`Loading at ${valueText}`}</title>
+              <circle
+                cx='50%'
+                cy='50%'
+                r={radius}
+                className={clsx(styles.circularProgressBar)}
+                strokeWidth={strokeWidth}
+              />
+              <circle
+                cx='50%'
+                cy='50%'
+                r={radius}
+                data-color={color}
+                className={clsx(styles.circularProgressBarFill)}
+                strokeWidth={strokeWidth}
+                // Normalize the path length to 100 so we can easily set stroke-dashoffset to a percentage.
+                pathLength='100'
+                // Add extra gap between dashes so 0% works in Chrome.
+                strokeDasharray='100 200'
+                strokeDashoffset={
+                  100 -
+                  (isIndeterminate || percentage == null ? 25 : percentage)
+                }
+                strokeLinecap='round'
+                style={{
+                  rotate: '-90deg',
+                  transformOrigin: 'center center',
+                }}
               >
-                {label}
-              </Label>
-            )}
-            {includePercentage && <span className='text-sm'>{valueText}</span>}
-          </div>
-          <div className='relative h-xs max-w-full overflow-hidden rounded-full bg-surface-muted'>
-            <div
-              data-color={color}
-              className={clsx(
-                styles.progressBarFill,
-                // TODO: needs tailwindcss-animate: left-full animate-in duration-1000 slide-in-from-left-[20rem] repeat-infinite ease-out
-                isIndeterminate && 'animate-pulse opacity-10',
-              )}
-              style={{ width: `${isIndeterminate ? 100 : percentage}%` }}
-            />
-          </div>
+                {isIndeterminate && (
+                  <animateTransform
+                    attributeName='transform'
+                    type='rotate'
+                    dur='0.75s'
+                    values='0;360'
+                    repeatCount='indefinite'
+                  />
+                )}
+              </circle>
+            </svg>
+          )}
         </>
       )}
     </AriaProgressBar>
