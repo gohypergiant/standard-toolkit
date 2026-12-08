@@ -22,18 +22,9 @@
     }
   }
 
-  @keyframes spin {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
   @keyframes pulse {
     50% {
-      opacity: 0.5;
+      opacity: 0.75;
     }
   }
 
@@ -79,8 +70,7 @@
   }
 
   .circularProgressBarFill {
-    @apply absolute top-0 left-0 h-full w-full rounded-full transition-all;
-    @apply animate-[spin_15s_infinite_linear];
+    @apply absolute top-0 left-0 h-full w-full rounded-full;
 
     @variant color-accent {
       @apply stroke-(--fg-accent-primary-bold);
@@ -101,5 +91,9 @@
     @variant color-info {
       @apply stroke-(--fg-info-bold);
     }
+  }
+
+  .indeterminate {
+    @apply animate-[pulse_1.5s_infinite];
   }
 }

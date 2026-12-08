@@ -1,0 +1,48 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ProgressBarStories from './progress-bar.stories';
+
+<Meta of={ProgressBarStories} />
+
+# Popover
+
+A floating content container positioned relative to a trigger element. Built on React Aria's Popover and Dialog, it provides accessible contextual overlays for information, actions, or forms.
+
+## Basic
+
+```tsx
+ <ProgressBar
+   label='Loading...'
+   value={50}
+  />
+```
+
+<Canvas of={ProgressBarStories.Default} />
+
+## Props
+
+### Progress Bar
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `classNames` | `{ label?: string; percentage?: string; progressBar?: string }` | - | Custom class names |
+| `label` | `string` | - | an object defined below |
+| `includeLabel` | `ClassNames` | - | an object defined below |
+| `includePercentage` | `(isOpen: boolean) => void` | - | Open state change handler |
+| `color` | `'accent' \| 'critical' \| 'serious' \| 'info' \| 'advisory'` | `accent` | Open state change handler |
+| `variant` | `'linear \| 'circular'` | `linear` | The direction the Progress Bar flows |
+| `children` | `ReactNode` | - | Trigger element and Popover |
+
+### ClassNames
+
+| Prop | Type | | Description |
+|------|------|-------------|
+| `label` | `string` | Custom CSS applied to the label component |
+| `percentage` | `string` | Custom CSS applied to the percentage component |
+| `progressBar` | `string` | Custom CSS applied to the base component |
+
+
+## Related
+
+- [React Aria Progress Bar](https://react-aria.adobe.com/ProgressBar)
+- [GitHub Source](https://github.com/gohypergiant/standard-toolkit/tree/main/packages/design-toolkit/src/components/progress-bar)

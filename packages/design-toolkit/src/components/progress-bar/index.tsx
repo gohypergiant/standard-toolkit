@@ -14,7 +14,10 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { ProgressBar as AriaProgressBar } from 'react-aria-components/ProgressBar';
+import {
+  ProgressBar as AriaProgressBar,
+  type ProgressBarProps as BaseProgressBarProps,
+} from 'react-aria-components/ProgressBar';
 import { Label } from '../label';
 import styles from './styles.module.css';
 import type { ProgressBarProps } from './types';
@@ -61,7 +64,7 @@ export function ProgressBar({
       {...rest}
       className={clsx(styles.progressBar, classNames?.progressBar)}
     >
-      {({ percentage, valueText, isIndeterminate }) => (
+      {({ percentage, valueText, isIndeterminate }: BaseProgressBarProps) => (
         <>
           {variant === 'linear' ? (
             <>
@@ -83,7 +86,7 @@ export function ProgressBar({
                   data-color={color}
                   className={clsx(
                     styles.progressBarFill,
-                    isIndeterminate && 'animate-[pulse_1.5s_infinite]',
+                    isIndeterminate && styles.indeterminate,
                   )}
                   style={{
                     width: `${isIndeterminate ? 100 : percentage}%`,

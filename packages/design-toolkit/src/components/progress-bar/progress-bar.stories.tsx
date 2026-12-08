@@ -10,6 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
+import { useEffect, useState } from 'react';
 import { ProgressBar } from './';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -51,4 +52,30 @@ export default meta;
 
 export const Default: StoryObj<typeof meta> = {
   render: ({ ...args }) => <ProgressBar {...args} />,
+};
+
+export const CircularIndeterminate: StoryObj<typeof meta> = {
+  render: ({ ...args }) => (
+    <ProgressBar {...args} variant='circular' isIndeterminate />
+  ),
+};
+
+export const CircularDeterminate: StoryObj<typeof meta> = {
+  render: ({ ...args }) => {
+    const [value, setValue] = useState(0);
+
+    useEffect(() => {
+      const interval = setInterval(() => {
+        setValue((prevValue) => (prevValue >= 100 ? 0 : prevValue + 10));
+      }, 1000);
+
+      return () => clearInterval(interval);
+    }, []);
+
+    return <ProgressBar {...args} value={value} variant='circular' />;
+  },
+};
+
+export const LinearIndeterminate: StoryObj<typeof meta> = {
+  render: ({ ...args }) => <ProgressBar {...args} isIndeterminate />,
 };
