@@ -12,21 +12,9 @@
       "source": "gohypergiant/agent-skills",
       "sourceType": "github"
     },
-    "accelint-eval-architect": {
-      "computedHash": "2529e6c2e5e416e2faffa997a58a8b348a240fcf1a4d7bfde970cc71c03511ce",
-      "skillPath": "skills/accelint-eval-architect/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
     "accelint-nextjs-best-practices": {
       "computedHash": "fdf368cbe4d051b92350bed57e08dbde707eb99d2af3a171be2fcc67c9a7beb0",
       "skillPath": "skills/accelint-nextjs-best-practices/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-persona-review": {
-      "computedHash": "b10647c5a500694cbaa878b3830c87a95f67f465dbdfecd627759ffe22c2fef0",
-      "skillPath": "skills/accelint-persona-review/SKILL.md",
       "source": "gohypergiant/agent-skills",
       "sourceType": "github"
     },
@@ -48,51 +36,9 @@
       "source": "gohypergiant/agent-skills",
       "sourceType": "github"
     },
-    "accelint-skill-manager": {
-      "computedHash": "79fec103fad32b1c3e240a5c0355c4c7409b71c30ee1ca9d90f4e26615f83e6b",
-      "skillPath": "skills/accelint-skill-manager/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-skill-prose": {
-      "computedHash": "20ea12598c7310fccd6b4ca044598f42f3ccd28bfbb15d543b9e7abfdc0b596e",
-      "skillPath": "skills/accelint-skill-prose/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
     "accelint-tanstack-query-best-practices": {
       "computedHash": "be497ccccc36f869a1b4bc2ebb9f20a6efb433f6b2d810d508c900610dd75c7e",
       "skillPath": "skills/accelint-tanstack-query-best-practices/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-ts-audit-all": {
-      "computedHash": "d3b2bdf89e316a8d272d8dc4953b45879119615b4095a89a8c9671c3211264c0",
-      "skillPath": "skills/accelint-ts-audit-all/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-ts-best-practices": {
-      "computedHash": "c9ba07098be0ff7c7acffe8c80233178556303eeaf11ace7adcfbd644f3f0835",
-      "skillPath": "skills/accelint-ts-best-practices/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-ts-documentation": {
-      "computedHash": "6a1f2d303da29e73ca97cc86d20aa143178151a743b65315e19b44b24185113a",
-      "skillPath": "skills/accelint-ts-documentation/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-ts-performance": {
-      "computedHash": "3d59435b849a5fc05b0e11fb11cc784c62b2f7f8cc5a6511a40ddf43731b67a4",
-      "skillPath": "skills/accelint-ts-performance/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-ts-testing": {
-      "computedHash": "95444f04439deae6aa07663b5652d3dfa5120ded357b52861f6ac5352cd08a5b",
-      "skillPath": "skills/accelint-ts-testing/SKILL.md",
       "source": "gohypergiant/agent-skills",
       "sourceType": "github"
     }
