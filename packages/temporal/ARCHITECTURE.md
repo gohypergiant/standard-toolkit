@@ -20,7 +20,9 @@ packages/temporal/
 ├── CHANGELOG.md           # Release history
 ├── catalog-info.yaml      # Constellation/Backstage ownership metadata
 ├── package.json           # Published package metadata and subpath exports
-├── tsconfig.json          # TypeScript library configuration
+├── tsconfig.json          # Solution-style TypeScript config
+├── tsconfig.dist.json     # Shipped-source TypeScript config (tsdown build)
+├── tsconfig.dev.json      # Typecheck config for `pnpm typecheck` (source, tests, helpers)
 ├── tsdown.config.ts       # ESM build configuration
 ├── typedoc.mjs            # API documentation generator config
 ├── vitest.config.js       # Shared Vitest configuration entry

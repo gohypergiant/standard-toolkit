@@ -10,8 +10,33 @@
  * governing permissions and limitations under the License.
  */
 
+import {
+  type ILogLayer,
+  type LogLayerPlugin,
+  LogLevel,
+  type PluginBeforeDataOutParams,
+} from '@loglayer/shared';
 import { describe, expect, test } from 'vitest';
 import { environmentPlugin } from './environment';
+
+/**
+ * Invokes the optional `onBeforeDataOut` hook with both arguments the LogLayer
+ * plugin contract declares. The hook ignores `loglayer` and `logLevel`, so an empty
+ * stub and a default level suffice.
+ */
+function runOnBeforeDataOut(
+  plugin: LogLayerPlugin,
+  params: Partial<PluginBeforeDataOutParams>,
+) {
+  if (!plugin.onBeforeDataOut) {
+    throw new Error('plugin is missing the onBeforeDataOut hook');
+  }
+
+  return plugin.onBeforeDataOut(
+    { logLevel: LogLevel.info, ...params },
+    {} as ILogLayer,
+  );
+}
 
 describe('environmentPlugin', () => {
   describe('Plugin creation', () => {
@@ -61,7 +86,7 @@ describe('environmentPlugin', () => {
         isProductionEnv: false,
       });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({ server: true });
     });
@@ -72,7 +97,7 @@ describe('environmentPlugin', () => {
         isProductionEnv: false,
       });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({ server: false });
     });
@@ -85,7 +110,7 @@ describe('environmentPlugin', () => {
         isProductionEnv: false,
       });
 
-      const result = plugin.onBeforeDataOut({
+      const result = runOnBeforeDataOut(plugin, {
         data: { requestId: 'abc-123', userId: 42 },
       });
 
@@ -103,7 +128,7 @@ describe('environmentPlugin', () => {
       });
       const originalData = { key: 'value' };
 
-      plugin.onBeforeDataOut({ data: originalData });
+      runOnBeforeDataOut(plugin, { data: originalData });
 
       expect(originalData).toEqual({ key: 'value' });
       expect(originalData).not.toHaveProperty('server');
@@ -115,7 +140,7 @@ describe('environmentPlugin', () => {
         isProductionEnv: false,
       });
 
-      const result = plugin.onBeforeDataOut({});
+      const result = runOnBeforeDataOut(plugin, {});
 
       expect(result).toEqual({ server: true });
     });
@@ -126,7 +151,7 @@ describe('environmentPlugin', () => {
         isProductionEnv: false,
       });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({ server: false });
     });
@@ -137,7 +162,7 @@ describe('environmentPlugin', () => {
         isProductionEnv: false,
       });
 
-      const result = plugin.onBeforeDataOut({ data: { server: false } });
+      const result = runOnBeforeDataOut(plugin, { data: { server: false } });
 
       expect(result).toEqual({ server: true });
     });
@@ -150,7 +175,7 @@ describe('environmentPlugin', () => {
         isProductionEnv: true,
       });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       // isProductionEnv is reserved for future use; server context is still injected
       expect(result).toEqual({ server: false });
@@ -162,7 +187,7 @@ describe('environmentPlugin', () => {
         isProductionEnv: false,
       });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({ server: true });
     });

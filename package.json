@@ -78,6 +78,7 @@
     "preview": "pnpm turbo run preview",
     "preview:filter": "pnpm turbo-filter preview",
     "test": "pnpm turbo run test",
+    "typecheck": "pnpm turbo run typecheck",
     "typecheck:scripts": "pnpm tsc --noEmit -p scripts"
   },
   "type": "module"

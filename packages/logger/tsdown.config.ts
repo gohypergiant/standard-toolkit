@@ -22,6 +22,7 @@ export default defineConfig({
     '!**/__fixtures__',
   ],
   clean: true,
+  tsconfig: 'tsconfig.dist.json',
   dts: true,
   format: 'esm',
   sourcemap: true,

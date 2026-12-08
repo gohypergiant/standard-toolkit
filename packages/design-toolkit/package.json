@@ -514,7 +514,7 @@
     "build-storybook": "pnpm storybook build",
     "check": "pnpm biome check --write . && pnpm format:prettier",
     "constellation-tracker": "pnpm exec constellation-tracker",
-    "dev": "pnpm tsc --watch",
+    "dev": "tsdown --watch --no-clean",
     "format": "pnpm format:biome && pnpm format:prettier",
     "format:biome": "pnpm biome format . --write --verbose",
     "format:biome:check": "pnpm biome format . --verbose",
@@ -529,7 +529,8 @@
     "preview:docs": "pnpm storybook dev --docs -p 6006",
     "test": "pnpm vitest --dir=src",
     "test:watch": "pnpm vitest --dir=src --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "pnpm tsc --noEmit -p tsconfig.dist.json",
+    "typecheck:dev": "pnpm tsc --noEmit -p tsconfig.dev.json"
   },
   "sideEffects": [
     "**/*.css"
