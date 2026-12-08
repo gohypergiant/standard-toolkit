@@ -39,26 +39,7 @@
   .progressBarFill {
     @apply absolute top-0 left-0 h-full rounded-full transition-all;
     @apply origin-left animate-[fill_2s_ease-out_forwards];
-
-    @variant color-accent {
-      @apply bg-(--fg-accent-primary-bold);
-    }
-
-    @variant color-serious {
-      @apply bg-(--fg-serious-bold);
-    }
-
-    @variant color-critical {
-      @apply bg-(--fg-critical-bold);
-    }
-
-    @variant color-advisory {
-      @apply bg-(--fg-advisory-bold);
-    }
-
-    @variant color-info {
-      @apply bg-(--fg-info-bold);
-    }
+    @apply bg-(--fg-accent-primary-bold);
   }
 
   .circularProgressBar {
@@ -71,26 +52,7 @@
 
   .circularProgressBarFill {
     @apply absolute top-0 left-0 h-full w-full rounded-full;
-
-    @variant color-accent {
-      @apply stroke-(--fg-accent-primary-bold);
-    }
-
-    @variant color-serious {
-      @apply stroke-(--fg-serious-bold);
-    }
-
-    @variant color-critical {
-      @apply stroke-(--fg-critical-bold);
-    }
-
-    @variant color-advisory {
-      @apply stroke-(--fg-advisory-bold);
-    }
-
-    @variant color-info {
-      @apply stroke-(--fg-info-bold);
-    }
+    @apply stroke-(--fg-accent-primary-bold);
   }
 
   .indeterminate {

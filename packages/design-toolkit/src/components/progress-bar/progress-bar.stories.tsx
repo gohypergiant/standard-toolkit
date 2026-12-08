@@ -36,11 +36,6 @@ const meta = {
       control: 'number',
       table: { defaultValue: { summary: '50' } },
     },
-    color: {
-      control: 'select',
-      options: ['accent', 'critical', 'serious', 'advisory', 'info'],
-      table: { defaultValue: { summary: 'accent' } },
-    },
     isIndeterminate: {
       control: 'boolean',
       table: { defaultValue: { summary: 'false' } },
@@ -51,12 +46,16 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj<typeof meta> = {
-  render: ({ ...args }) => <ProgressBar {...args} />,
+  render: ({ ...args }) => (
+    <ProgressBar {...args} includeLabel includePercentage />
+  ),
 };
 
 export const CircularIndeterminate: StoryObj<typeof meta> = {
   render: ({ ...args }) => (
-    <ProgressBar {...args} variant='circular' isIndeterminate />
+    <div className='size-48'>
+      <ProgressBar {...args} variant='circular' isIndeterminate />
+    </div>
   ),
 };
 

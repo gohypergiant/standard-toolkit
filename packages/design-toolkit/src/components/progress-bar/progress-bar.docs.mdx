@@ -4,20 +4,26 @@ import * as ProgressBarStories from './progress-bar.stories';
 
 <Meta of={ProgressBarStories} />
 
-# Popover
+# Progress Bar
 
-A floating content container positioned relative to a trigger element. Built on React Aria's Popover and Dialog, it provides accessible contextual overlays for information, actions, or forms.
+Placeholder content for loading states with spinning, pulsing, or filling animations. Handles both indeterminate and determinate states.
 
-## Basic
+## Linear
 
 ```tsx
- <ProgressBar
-   label='Loading...'
-   value={50}
-  />
+ <ProgressBar />
 ```
 
 <Canvas of={ProgressBarStories.Default} />
+
+## Circular
+
+```tsx
+ <ProgressBar variant='circular' />
+```
+
+<Canvas of={ProgressBarStories.CircularIndeterminate} />
+
 
 ## Props
 
@@ -25,21 +31,21 @@ A floating content container positioned relative to a trigger element. Built on 
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `classNames` | `{ label?: string; percentage?: string; progressBar?: string }` | - | Custom class names |
-| `label` | `string` | - | an object defined below |
-| `includeLabel` | `ClassNames` | - | an object defined below |
-| `includePercentage` | `(isOpen: boolean) => void` | - | Open state change handler |
-| `color` | `'accent' \| 'critical' \| 'serious' \| 'info' \| 'advisory'` | `accent` | Open state change handler |
+| `classNames` | `object` | - | Custom class names defined below |
+| `label` | `string` | 'Loading...' | the label for the component. Does not display when variant is `circular`. |
+| `includeLabel` | `boolean` | false | Whether to display the component label. Does not display when variant is `circular`. |
+| `includePercentage` | `boolean` | false | Whether to display the percentage. Does not display when variant is `circular`. |
 | `variant` | `'linear \| 'circular'` | `linear` | The direction the Progress Bar flows |
 | `children` | `ReactNode` | - | Trigger element and Popover |
 
 ### ClassNames
 
-| Prop | Type | | Description |
+| Prop | Type | Description |
 |------|------|-------------|
-| `label` | `string` | Custom CSS applied to the label component |
-| `percentage` | `string` | Custom CSS applied to the percentage component |
-| `progressBar` | `string` | Custom CSS applied to the base component |
+| `label` | `string` | the label component |
+| `percentage` | `string` | the percentage label component |
+| `svg` | `string` | the svg component on the circular variant |
+| `progressBar` | `string` | the base component |
 
 
 ## Related

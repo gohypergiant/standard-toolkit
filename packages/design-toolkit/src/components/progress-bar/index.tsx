@@ -41,7 +41,6 @@ import type { ProgressBarProps } from './types';
  * @param props.label - The label for the progress bar.
  * @param props.includeLabel - Whether to include the label in the progress bar. Defaults to true.
  * @param props.includePercentage - Whether to include the percentage in the progress bar. Defaults to true.
- * @param props.color - The color of the progress bar. Defaults to accent.
  * @param props.variant - The variant of the progress bar. Defaults to linear.
  * @returns The rendered ProgressBar component.
  */
@@ -49,8 +48,8 @@ import type { ProgressBarProps } from './types';
 export function ProgressBar({
   classNames,
   label = 'Loading...',
-  includeLabel = true,
-  includePercentage = true,
+  includeLabel = false,
+  includePercentage = false,
   color = 'accent',
   variant = 'linear',
   ...rest
@@ -95,7 +94,13 @@ export function ProgressBar({
               </div>
             </>
           ) : (
-            <svg fill='none' width='100%' height='100%' viewBox='0 0 32 32'>
+            <svg
+              fill='none'
+              width='100%'
+              height='100%'
+              viewBox='0 0 32 32'
+              className={classNames?.svg}
+            >
               <title>{`Loading at ${valueText}`}</title>
               <circle
                 cx='50%'
