@@ -16,7 +16,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import {
   ProgressBar as AriaProgressBar,
-  type ProgressBarProps as BaseProgressBarProps,
+  type ProgressBarRenderProps,
 } from 'react-aria-components/ProgressBar';
 import { Label } from '../label';
 import styles from './styles.module.css';
@@ -46,6 +46,10 @@ import type { ProgressBarProps } from './types';
  * @returns The rendered ProgressBar component.
  */
 
+// SVG strokes are centered, so subtract half the stroke width from the radius to create an inner stroke.
+const STROKE_WIDTH = 4;
+const RADIUS = `calc(50% - ${STROKE_WIDTH / 2}px)`;
+
 export function ProgressBar({
   classNames,
   label = 'Loading...',
@@ -55,19 +59,17 @@ export function ProgressBar({
   variant = 'linear',
   ...rest
 }: ProgressBarProps) {
-  // SVG strokes are centered, so subtract half the stroke width from the radius to create an inner stroke.
-  const strokeWidth = 4;
-  const radius = `calc(50% - ${strokeWidth / 2}px)`;
-
   return (
     <AriaProgressBar
       {...rest}
       className={clsx(styles.progressBar, classNames?.progressBar)}
+      aria-label={label}
+      name='progress-bar'
     >
-      {({ percentage, valueText, isIndeterminate }: BaseProgressBarProps) => (
+      {({ percentage, valueText, isIndeterminate }: ProgressBarRenderProps) => (
         <>
           {variant === 'linear' ? (
-            <div className='w-200 max-w-full'>
+            <div className={clsx(styles.linear, classNames?.linear)}>
               <div className='fg-disabled flex justify-between gap-s'>
                 {includeLabel && (
                   <Label
@@ -78,10 +80,14 @@ export function ProgressBar({
                   </Label>
                 )}
                 {includePercentage && (
-                  <span className='text-sm'>{valueText}</span>
+                  <span
+                    className={clsx(styles.percentage, classNames?.percentage)}
+                  >
+                    {valueText}
+                  </span>
                 )}
               </div>
-              <div className='relative h-xs max-w-full overflow-hidden rounded-full bg-surface-muted'>
+              <div className={styles.linearFillContainer}>
                 <div
                   data-color={color}
                   className={clsx(
@@ -100,23 +106,24 @@ export function ProgressBar({
               width='100%'
               height='100%'
               viewBox='0 0 32 32'
-              className={classNames?.svg}
+              className={classNames?.circular}
+              aria-labelledby='circular-progress-bar-title'
             >
-              <title>{`Loading at ${valueText}`}</title>
+              <title id='circular-progress-bar-title'>{`Loading at ${valueText}`}</title>
               <circle
                 cx='50%'
                 cy='50%'
-                r={radius}
+                r={RADIUS}
                 className={clsx(styles.circularProgressBar)}
-                strokeWidth={strokeWidth}
+                strokeWidth={STROKE_WIDTH}
               />
               <circle
                 cx='50%'
                 cy='50%'
-                r={radius}
+                r={RADIUS}
                 data-color={color}
                 className={clsx(styles.circularProgressBarFill)}
-                strokeWidth={strokeWidth}
+                strokeWidth={STROKE_WIDTH}
                 // Normalize the path length to 100 so we can easily set stroke-dashoffset to a percentage.
                 pathLength='100'
                 // Add extra gap between dashes so 0% works in Chrome.

@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import type { ProgressBarProps as BaseProps } from 'react-aria/useProgressBar';
+import type { ProgressBarProps as BaseProps } from 'react-aria-components/ProgressBar';
 
 export type ProgressBarProps = Omit<BaseProps, 'children' | 'className'> & {
   /** CSS class names for progress bar elements. */
@@ -21,8 +21,10 @@ export type ProgressBarProps = Omit<BaseProps, 'children' | 'className'> & {
     label?: string;
     /** Class name for the progress bar percentage text. */
     percentage?: string;
-    /** Class name for the circular svg. */
-    svg?: string;
+    /** Class name for the base circular component. */
+    circular?: string;
+    /** Class name for the base linear component */
+    linear?: string;
   };
   /** The label for the progress bar. */
   label?: string;

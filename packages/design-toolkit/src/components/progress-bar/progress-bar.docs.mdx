@@ -24,6 +24,18 @@ Placeholder content for loading states with spinning, pulsing, or filling animat
 
 <Canvas of={ProgressBarStories.CircularIndeterminate} />
 
+## Colors
+
+```tsx
+ <ProgressBar color='accent' />
+ <ProgressBar color='critical' />
+ <ProgressBar color='serious' />
+ <ProgressBar color='advisory' />
+ <ProgressBar color='info' />
+```
+
+<Canvas of={ProgressBarStories.Colors} />
+
 
 ## Props
 
@@ -33,6 +45,7 @@ Placeholder content for loading states with spinning, pulsing, or filling animat
 |------|------|---------|-------------|
 | `classNames` | `object` | - | Custom class names defined below |
 | `label` | `string` | 'Loading...' | the label for the component. Does not display when variant is `circular`. |
+| `color` | `'accent' \| 'critical' \| 'serious' \| 'advisory' \| 'info'` | 'accent' | the color for the loading bar on the component|
 | `includeLabel` | `boolean` | false | Whether to display the component label. Does not display when variant is `circular`. |
 | `includePercentage` | `boolean` | false | Whether to display the percentage. Does not display when variant is `circular`. |
 | `variant` | `'linear \| 'circular'` | `linear` | The direction the Progress Bar flows |
@@ -44,9 +57,13 @@ Placeholder content for loading states with spinning, pulsing, or filling animat
 |------|------|-------------|
 | `label` | `string` | the label component |
 | `percentage` | `string` | the percentage label component |
-| `svg` | `string` | the svg component on the circular variant |
+| `circular` | `string` | the svg component on the circular variant |
+| `linear` | `string` | the base component on the linear variant |
 | `progressBar` | `string` | the base component |
 
+## Accessibility
+
+- Respects `prefers-reduced-motion` for animations
 
 ## Related
 

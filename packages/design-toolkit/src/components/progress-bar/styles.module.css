@@ -37,8 +37,11 @@
   }
 
   .progressBarFill {
-    @apply absolute top-0 left-0 h-full rounded-full transition-all;
-    @apply origin-left animate-[fill_2s_ease-out_forwards];
+    @apply absolute top-0 left-0 h-full origin-left rounded-full transition-all;
+
+    @variant motion-safe {
+      @apply animate-[fill_2s_ease-out_forwards];
+    }
 
     @variant color-accent {
       @apply bg-(--fg-accent-primary-bold);
@@ -59,6 +62,14 @@
     @variant color-info {
       @apply bg-(--fg-info-bold);
     }
+  }
+
+  .linear {
+    @apply w-200 max-w-full;
+  }
+
+  .linearFillContainer {
+    @apply h-xs relative max-w-full overflow-hidden;
   }
 
   .circularProgressBar {
@@ -94,6 +105,12 @@
   }
 
   .indeterminate {
-    @apply animate-[pulse_1.5s_infinite];
+    @variant motion-safe {
+      @apply animate-[pulse_1.5s_infinite];
+    }
+  }
+
+  .percentage {
+    @apply text-sm font-bold;
   }
 }
