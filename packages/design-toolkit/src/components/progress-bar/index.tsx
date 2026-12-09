@@ -69,7 +69,7 @@ export function ProgressBar({
         <>
           {variant === 'linear' ? (
             <div className={clsx(styles.linear, classNames?.linear)}>
-              <div className='fg-disabled flex justify-between gap-s'>
+              <div className='flex justify-between gap-s'>
                 {includeLabel && (
                   <Label
                     isRequired

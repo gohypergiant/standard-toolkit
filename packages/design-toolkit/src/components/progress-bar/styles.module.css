@@ -69,7 +69,7 @@
   }
 
   .linearFillContainer {
-    @apply h-xs relative max-w-full overflow-hidden;
+    @apply h-xs bg-interactive-muted relative max-w-full overflow-hidden rounded-full;
   }
 
   .circularProgressBar {
