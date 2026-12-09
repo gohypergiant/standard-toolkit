@@ -42,7 +42,11 @@ import type { SaveIndicatorProps, Status } from './types';
 function SavingView() {
   return (
     <span className={styles.saveIndicator}>
-      <ProgressBar variant='circular' classNames={{ circular: 'h-24' }} />
+      <ProgressBar
+        variant='circular'
+        classNames={{ circular: 'h-24' }}
+        isIndeterminate
+      />
       <span className='fg-primary-muted'>Saving...</span>
     </span>
   );

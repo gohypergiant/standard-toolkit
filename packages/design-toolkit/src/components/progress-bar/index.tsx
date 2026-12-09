@@ -66,92 +66,97 @@ export function ProgressBar({
       aria-label={label}
       name='progress-bar'
     >
-      {({ percentage, valueText, isIndeterminate }: ProgressBarRenderProps) => (
-        <>
-          {variant === 'linear' ? (
-            <div className={clsx(styles.linear, classNames?.linear)}>
-              <div className='fg-disabled flex justify-between gap-s'>
-                {includeLabel && (
-                  <Label
-                    isRequired
-                    className={clsx(styles.label, classNames?.label)}
-                  >
-                    {label}
-                  </Label>
-                )}
-                {includePercentage && (
-                  <span
-                    className={clsx(styles.percentage, classNames?.percentage)}
-                  >
-                    {valueText}
-                  </span>
-                )}
-              </div>
-              <div className={styles.linearFillContainer}>
-                <div
-                  data-color={color}
-                  className={clsx(
-                    styles.progressBarFill,
-                    isIndeterminate && styles.indeterminate,
+      {({ percentage, valueText, isIndeterminate }: ProgressBarRenderProps) => {
+        return (
+          <>
+            {variant === 'linear' ? (
+              <div className={clsx(styles.linear, classNames?.linear)}>
+                <div className='fg-disabled flex justify-between gap-s'>
+                  {includeLabel && (
+                    <Label
+                      isRequired
+                      className={clsx(styles.label, classNames?.label)}
+                    >
+                      {label}
+                    </Label>
                   )}
-                  style={{
-                    width: `${isIndeterminate ? 100 : percentage}%`,
-                  }}
-                />
-              </div>
-            </div>
-          ) : (
-            <svg
-              fill='none'
-              width='100%'
-              height='100%'
-              viewBox='0 0 32 32'
-              className={classNames?.circular}
-              aria-labelledby='circular-progress-bar-title'
-            >
-              <title id='circular-progress-bar-title'>{`Loading at ${valueText}`}</title>
-              <circle
-                cx='50%'
-                cy='50%'
-                r={RADIUS}
-                className={clsx(styles.circularProgressBar)}
-                strokeWidth={STROKE_WIDTH}
-              />
-              <circle
-                cx='50%'
-                cy='50%'
-                r={RADIUS}
-                data-color={color}
-                className={clsx(styles.circularProgressBarFill)}
-                strokeWidth={STROKE_WIDTH}
-                // Normalize the path length to 100 so we can easily set stroke-dashoffset to a percentage.
-                pathLength='100'
-                // Add extra gap between dashes so 0% works in Chrome.
-                strokeDasharray='100 200'
-                strokeDashoffset={
-                  100 -
-                  (isIndeterminate || percentage == null ? 25 : percentage)
-                }
-                strokeLinecap='round'
-                style={{
-                  rotate: '-90deg',
-                  transformOrigin: 'center center',
-                }}
-              >
-                {isIndeterminate && (
-                  <animateTransform
-                    attributeName='transform'
-                    type='rotate'
-                    dur='0.75s'
-                    values='0;360'
-                    repeatCount='indefinite'
+                  {includePercentage && (
+                    <span
+                      className={clsx(
+                        styles.percentage,
+                        classNames?.percentage,
+                      )}
+                    >
+                      {valueText}
+                    </span>
+                  )}
+                </div>
+                <div className={styles.linearFillContainer}>
+                  <div
+                    data-color={color}
+                    className={clsx(
+                      styles.progressBarFill,
+                      isIndeterminate && styles.sIindeterminate,
+                    )}
+                    style={{
+                      width: `${isIndeterminate ? 100 : percentage}%`,
+                    }}
                   />
-                )}
-              </circle>
-            </svg>
-          )}
-        </>
-      )}
+                </div>
+              </div>
+            ) : (
+              <svg
+                fill='none'
+                width='100%'
+                height='100%'
+                viewBox='0 0 32 32'
+                className={classNames?.circular}
+                aria-labelledby='circular-progress-bar-title'
+              >
+                <title id='circular-progress-bar-title'>{`Loading at ${valueText}`}</title>
+                <circle
+                  cx='50%'
+                  cy='50%'
+                  r={RADIUS}
+                  className={clsx(styles.circularProgressBar)}
+                  strokeWidth={STROKE_WIDTH}
+                />
+                <circle
+                  cx='50%'
+                  cy='50%'
+                  r={RADIUS}
+                  data-color={color}
+                  className={clsx(styles.circularProgressBarFill)}
+                  strokeWidth={STROKE_WIDTH}
+                  // Normalize the path length to 100 so we can easily set stroke-dashoffset to a percentage.
+                  pathLength='100'
+                  // Add extra gap between dashes so 0% works in Chrome.
+                  strokeDasharray='100 200'
+                  strokeDashoffset={
+                    100 -
+                    (isIndeterminate || percentage == null ? 25 : percentage)
+                  }
+                  strokeLinecap='round'
+                  style={{
+                    rotate: '-90deg',
+                    transformOrigin: 'center center',
+                  }}
+                >
+                  {isIndeterminate && (
+                    <animateTransform
+                      attributeName='transform'
+                      type='rotate'
+                      dur='0.75s'
+                      values='0;360'
+                      repeatCount='indefinite'
+                    />
+                  )}
+                </circle>
+              </svg>
+            )}
+          </>
+        );
+      }}
     </AriaProgressBar>
   );
 }

@@ -25,13 +25,13 @@ const meta = {
   title: 'Components/SaveIndicator',
   component: SaveIndicator,
   args: {
-    status: 'idle',
+    status: 'pending',
   },
   argTypes: {
     status: {
       control: 'select',
       options: ['idle', 'pending', 'error', 'success'],
-      table: { defaultValue: { summary: 'idle' } },
+      table: { defaultValue: { summary: 'pending' } },
     },
   },
 } satisfies Meta<typeof SaveIndicator>;
