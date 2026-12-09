@@ -1,0 +1,61 @@
+/*
+ * Copyright 2026 Hypergiant Galactic Systems Inc. All rights reserved.
+ * This file is licensed to you under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License. You may obtain a copy
+ * of the License at https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
+ * OF ANY KIND, either express or implied. See the License for the specific language
+ * governing permissions and limitations under the License.
+ */
+
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { ProgressBar } from './index';
+
+describe('ProgressBar', () => {
+  it('renders the progress bar with default props', () => {
+    render(<ProgressBar value={50} />);
+    const progressBar = screen.getByRole('progressbar');
+    expect(progressBar).toBeInTheDocument();
+    expect(progressBar).toHaveAttribute('aria-valuenow', '50');
+  });
+
+  it('renders the progress bar with a label and percentage', () => {
+    render(
+      <ProgressBar
+        value={75}
+        label='Loading...'
+        includeLabel
+        includePercentage
+      />,
+    );
+    const progressBar = screen.getByRole('progressbar');
+    expect(progressBar).toBeInTheDocument();
+    expect(progressBar).toHaveAttribute('aria-valuenow', '75');
+    expect(screen.getByText('Loading...')).toBeInTheDocument();
+    expect(screen.getByText('75%')).toBeInTheDocument();
+  });
+
+  it('renders the circular variant of the progress bar', () => {
+    render(<ProgressBar value={30} variant='circular' />);
+    const progressBar = screen.getByRole('progressbar');
+    expect(progressBar).toBeInTheDocument();
+    expect(progressBar).toHaveAttribute('aria-valuenow', '30');
+  });
+
+  it('renders the indeterminate state of the progress bar', () => {
+    render(<ProgressBar isIndeterminate />);
+    const progressBar = screen.getByRole('progressbar');
+    expect(progressBar).toBeInTheDocument();
+    expect(progressBar).not.toHaveAttribute('aria-valuenow');
+  });
+
+  it('renders the indeterminate state of the circular progress bar', () => {
+    render(<ProgressBar isIndeterminate variant='circular' />);
+    const progressBar = screen.getByRole('progressbar');
+    expect(progressBar).toBeInTheDocument();
+    expect(progressBar).not.toHaveAttribute('aria-valuenow');
+  });
+});
