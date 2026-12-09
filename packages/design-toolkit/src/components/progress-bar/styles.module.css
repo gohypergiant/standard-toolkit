@@ -29,7 +29,7 @@
   }
 
   .progressBar {
-    @apply flex w-200 max-w-full flex-col gap-2;
+    @apply flex flex-col gap-2;
 
     transition:
       transform var(--animation-duration-normal),
@@ -39,11 +39,30 @@
   .progressBarFill {
     @apply absolute top-0 left-0 h-full rounded-full transition-all;
     @apply origin-left animate-[fill_2s_ease-out_forwards];
-    @apply bg-(--fg-accent-primary-bold);
+
+    @variant color-accent {
+      @apply bg-(--fg-accent-primary-bold);
+    }
+
+    @variant color-serious {
+      @apply bg-(--fg-serious-bold);
+    }
+
+    @variant color-critical {
+      @apply bg-(--fg-critical-bold);
+    }
+
+    @variant color-advisory {
+      @apply bg-(--fg-advisory-bold);
+    }
+
+    @variant color-info {
+      @apply bg-(--fg-info-bold);
+    }
   }
 
   .circularProgressBar {
-    @apply relative h-32 w-32 stroke-(--bg-interactive-muted);
+    @apply relative h-32 w-fit max-w-32 stroke-(--bg-interactive-muted);
 
     transition:
       transform var(--animation-duration-normal),
@@ -52,7 +71,26 @@
 
   .circularProgressBarFill {
     @apply absolute top-0 left-0 h-full w-full rounded-full;
-    @apply stroke-(--fg-accent-primary-bold);
+
+    @variant color-accent {
+      @apply stroke-(--fg-accent-primary-bold);
+    }
+
+    @variant color-serious {
+      @apply stroke-(--fg-serious-bold);
+    }
+
+    @variant color-critical {
+      @apply stroke-(--fg-critical-bold);
+    }
+
+    @variant color-advisory {
+      @apply stroke-(--fg-advisory-bold);
+    }
+
+    @variant color-info {
+      @apply stroke-(--fg-info-bold);
+    }
   }
 
   .indeterminate {

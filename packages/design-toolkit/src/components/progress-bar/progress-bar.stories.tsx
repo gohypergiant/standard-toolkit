@@ -10,6 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
+import { clsx } from '@accelint/design-foundation/lib/utils';
 import { useEffect, useState } from 'react';
 import { ProgressBar } from './';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -79,4 +80,26 @@ export const CircularDeterminate: StoryObj<typeof meta> = {
 
 export const LinearIndeterminate: StoryObj<typeof meta> = {
   render: ({ ...args }) => <ProgressBar {...args} isIndeterminate />,
+};
+
+export const Colors: StoryObj<typeof meta> = {
+  render: ({ ...args }) => (
+    <div
+      className={clsx(
+        'flex h-48 w-fit gap-m',
+        args.variant === 'linear' && 'flex-col',
+      )}
+    >
+      {['accent', 'critical', 'serious', 'advisory', 'info'].map((color) => (
+        <ProgressBar
+          key={color}
+          {...args}
+          value={50}
+          color={
+            color as 'accent' | 'critical' | 'serious' | 'advisory' | 'info'
+          }
+        />
+      ))}
+    </div>
+  ),
 };

@@ -41,6 +41,7 @@ import type { ProgressBarProps } from './types';
  * @param props.label - The label for the progress bar.
  * @param props.includeLabel - Whether to include the label in the progress bar. Defaults to true.
  * @param props.includePercentage - Whether to include the percentage in the progress bar. Defaults to true.
+ * @param props.color - The color of the progress bar. Defaults to accent.
  * @param props.variant - The variant of the progress bar. Defaults to linear.
  * @returns The rendered ProgressBar component.
  */
@@ -66,7 +67,7 @@ export function ProgressBar({
       {({ percentage, valueText, isIndeterminate }: BaseProgressBarProps) => (
         <>
           {variant === 'linear' ? (
-            <>
+            <div className='w-200 max-w-full'>
               <div className='fg-disabled flex justify-between gap-s'>
                 {includeLabel && (
                   <Label
@@ -92,7 +93,7 @@ export function ProgressBar({
                   }}
                 />
               </div>
-            </>
+            </div>
           ) : (
             <svg
               fill='none'

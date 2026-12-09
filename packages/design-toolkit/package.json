@@ -331,6 +331,8 @@
     "./components/popover/title": "./dist/components/popover/title.js",
     "./components/popover/trigger": "./dist/components/popover/trigger.js",
     "./components/popover/types": "./dist/components/popover/types.js",
+    "./components/progress-bar": "./dist/components/progress-bar/index.js",
+    "./components/progress-bar/types": "./dist/components/progress-bar/types.js",
     "./components/query-builder": "./dist/components/query-builder/index.js",
     "./components/query-builder/action-element": "./dist/components/query-builder/action-element.js",
     "./components/query-builder/actions": "./dist/components/query-builder/actions.js",

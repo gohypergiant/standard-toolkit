@@ -30,6 +30,8 @@ export type ProgressBarProps = Omit<BaseProps, 'children' | 'className'> & {
   includeLabel?: boolean;
   /** Whether to include the percentage in the progress bar. Defaults to true. */
   includePercentage?: boolean;
+  /** The color of the progress bar. Defaults to accent. */
+  color?: 'accent' | 'critical' | 'serious' | 'advisory' | 'info';
   /** The variant of the progress bar. Defaults to linear. */
   variant?: 'linear' | 'circular';
 };
