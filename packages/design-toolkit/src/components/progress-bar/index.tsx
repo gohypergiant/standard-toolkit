@@ -36,7 +36,6 @@ import type { ProgressBarProps } from './types';
  *   />
  *
  * @param props - {@link ProgressBarProps}
- * @param props.children - Content to render inside the progress bar.
  * @param props.classNames - CSS class names for progress bar elements.
  * @param props.label - The label for the progress bar.
  * @param props.includeLabel - Whether to include the label in the progress bar. Defaults to true.

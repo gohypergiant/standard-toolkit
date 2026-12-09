@@ -1,0 +1,137 @@
+---
+title: ProgressBar
+description: Placeholder content component for loading states with pulsing animation
+source: packages/design-toolkit/src/components/progress-bar/index.tsx
+source_sha: 
+doc_sha: 
+deprecated: false
+updated: 2026-12-09
+---
+
+Placeholder content component for loading states. Displays a pulsing placeholder while content is being fetched, providing visual feedback during asynchronous operations.
+
+## Usage
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+export function Loading() {
+  return (
+      <ProgressBar />
+  );
+}
+```
+
+## Reference
+
+```typescript
+interface ProgressBarProps {
+  variant?: 'linear' | 'circle';
+  classNames?: object;
+  label?: string;
+  color?: 'accent' | 'info' | 'serious' | 'advisory' | 'critical';
+  includeLabel?: boolean;
+  includePercentage?: boolean;
+}
+```
+
+### Props
+
+| Prop | Type | Default | Required |
+|------|------|---------|----------|
+| `classNames` | `object` | - | no|
+| `label` | `string` | 'Loading...' | no |
+| `color` | `'accent' \| 'critical' \| 'serious' \| 'advisory' \| 'info'` | 'accent' | no |
+| `includeLabel` | `boolean` | false | no |
+| `includePercentage` | `boolean` | false | no |
+| `variant` | `'linear \| 'circular'` | `linear` | no |
+
+### ClassNames
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `label` | `string` | the label component |
+| `percentage` | `string` | the percentage label component |
+| `circular` | `string` | the svg component on the circular variant |
+| `linear` | `string` | the base component on the linear variant |
+| `progressBar` | `string` | the base component |
+
+#### `variant`
+
+Controls the shape of the loading indicator:
+- `linear` - Linear loader with left to right fill animation
+- `circular` - Circular loader with spinning or clockwise filling animation
+
+> **Good to know:** The components have default max widths and sizes but can be overridden using the classNames prop.
+
+## Examples
+
+### Example: Applying Styles
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<div>
+  <ProgressBar classNames={{ linear: 'w-350' }} />
+  <ProgressBar variant="circular" classNames={{ circular: 'w-350' }} />
+</div>
+```
+
+### Example: Indeterminate
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<div>
+  <ProgressBar isIndeterminate/>
+  <ProgressBar variant="circular" isIndeterminate />
+</div>
+```
+
+### Example: Determinate
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<div>
+  <ProgressBar value={50} />
+  <ProgressBar variant="circular" value={50} />
+</div>
+```
+
+
+### Example: Theme Colors
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<div className="card">
+  <ProgressBar />
+  <ProgressBar color='critical' />
+  <ProgressBar color='serious' />
+  <ProgressBar color='advisory' />
+  <ProgressBar color='info' />
+</div>
+
+<div className="card">
+  <ProgressBar variant="circle" />
+  <ProgressBar variant="circle" color='critical' />
+  <ProgressBar variant="circle" color='serious' />
+  <ProgressBar variant="circle" color='advisory' />
+  <ProgressBar variant="circle" color='info' />
+</div>
+```
+
+
+### Example: Save Button
+
+```tsx
+import { Button, ProgressBar } from '@accelint/design-toolkit';
+
+  <Button>
+    <ProgressBar variant="circular" isIndeterminate />
+    Saving...
+  </Button>
+```
+
+> **Good to know:** The ProgressBar component includes three animations by default: a pulse, fill, and spin. These animation run automatically and require no configuration.

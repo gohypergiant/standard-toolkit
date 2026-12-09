@@ -111,6 +111,6 @@
   }
 
   .percentage {
-    @apply text-sm font-bold;
+    @apply text-body-s font-bold;
   }
 }
