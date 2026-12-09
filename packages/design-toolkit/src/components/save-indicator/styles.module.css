@@ -61,7 +61,7 @@
 
   .fade {
     @variant motion-safe {
-      @apply animate-[fade_.5s_ease-out_1.5s_forwards];
+      @apply animate-[fade_.25s_ease-out_1.5s_forwards];
     }
   }
 }
