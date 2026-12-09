@@ -46,9 +46,7 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj<typeof meta> = {
-  render: ({ ...args }) => (
-    <ProgressBar {...args} includeLabel includePercentage />
-  ),
+  render: ({ ...args }) => <ProgressBar {...args} />,
 };
 
 export const CircularIndeterminate: StoryObj<typeof meta> = {
@@ -71,7 +69,11 @@ export const CircularDeterminate: StoryObj<typeof meta> = {
       return () => clearInterval(interval);
     }, []);
 
-    return <ProgressBar {...args} value={value} variant='circular' />;
+    return (
+      <div className='size-48'>
+        <ProgressBar {...args} value={value} variant='circular' />
+      </div>
+    );
   },
 };
 
