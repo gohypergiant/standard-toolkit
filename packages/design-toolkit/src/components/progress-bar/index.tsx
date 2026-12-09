@@ -96,7 +96,7 @@ export function ProgressBar({
                     data-color={color}
                     className={clsx(
                       styles.progressBarFill,
-                      isIndeterminate && styles.sIindeterminate,
+                      isIndeterminate && styles.isIndeterminate,
                     )}
                     style={{
                       width: `${isIndeterminate ? 100 : percentage}%`,

@@ -13,7 +13,7 @@
 @reference '@accelint/design-foundation/styles';
 
 @layer components.l1 {
-  @keyframes saved-fade {
+  @keyframes fade {
     from {
       opacity: 1;
     }
@@ -24,7 +24,7 @@
   }
 
   .saveIndicator {
-    @apply gap-xxs text-label-xs flex items-center;
+    @apply gap-xxs flex items-center;
 
     transition:
       transform var(--animation-duration-normal),
@@ -59,9 +59,9 @@
     }
   }
 
-  .savedFade {
+  .fade {
     @variant motion-safe {
-      @apply animate-[saved-fade_2s_ease-out_forwards];
+      @apply animate-[fade_.5s_ease-out_1.5s_forwards];
     }
   }
 }

@@ -65,9 +65,7 @@ function FailedView() {
 
 function SavedView() {
   return (
-    <span
-      className={`${styles.saveIndicator} fg-normal-bold ${styles.savedFade}`}
-    >
+    <span className={`${styles.saveIndicator} fg-normal-bold ${styles.fade}`}>
       <Icon size='small'>
         <Check />
       </Icon>
