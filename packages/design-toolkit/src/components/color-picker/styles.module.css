@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .container {
-    @apply gap-xs flex flex-col;
+    @apply flex flex-col gap-xs;
   }
 
   .picker {
-    @apply gap-s p-xxs flex flex-wrap;
+    @apply flex flex-wrap gap-s p-xxs;
   }
 
   .item {
@@ -54,11 +54,11 @@
   }
 
   .colorArea {
-    @apply rounded-medium size-full min-h-[192px];
+    @apply size-full min-h-[192px] rounded-medium;
   }
 
   .colorThumb {
-    @apply bg-surface-default size-[18px] rounded-full border-2 transition-shadow;
+    @apply size-[18px] rounded-full border-2 bg-surface-default transition-shadow;
     border-color: var(--border-surface-default);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
@@ -78,7 +78,7 @@
   }
 
   .hueSliderThumb {
-    @apply outline-static top-1/2 size-5 rounded-full border-2 transition-all;
+    @apply top-1/2 size-5 rounded-full border-2 outline-static transition-all;
     box-shadow:
       0 0 0 1px rgba(0, 0, 0, 0.1),
       inset 0 0 0 1px rgba(0, 0, 0, 0.1);
@@ -93,19 +93,19 @@
   }
 
   .rgbFieldsContainer {
-    @apply gap-xs grid grid-cols-3;
+    @apply grid grid-cols-3 gap-xs;
   }
 
   .rgbField {
-    @apply gap-xs flex flex-col;
+    @apply flex flex-col gap-xs;
   }
 
   .rgbFieldLabel {
-    @apply fg-primary-muted text-body-xs font-medium;
+    @apply text-body-xs font-medium fg-primary-muted;
   }
 
   .rgbFieldInput {
-    @apply bg-surface-default fg-primary-bold rounded-medium px-s py-xs text-body-s w-full border transition-colors;
+    @apply w-full rounded-medium border bg-surface-default px-s py-xs text-body-s fg-primary-bold transition-colors;
     border-color: var(--border-surface-bold);
 
     @variant focus {

@@ -18,11 +18,11 @@
   }
 
   .header {
-    @apply p-m flex flex-row items-center justify-between;
+    @apply flex flex-row items-center justify-between p-m;
   }
 
   .headerTitle {
-    @apply fg-primary-bold text-header-l;
+    @apply text-header-l fg-primary-bold;
   }
 
   .headerActions {
@@ -30,7 +30,7 @@
   }
 
   .card {
-    @apply rounded-large bg-surface-raised p-s pb-m flex w-full flex-col text-wrap outline outline-transparent transition-all;
+    @apply flex w-full flex-col rounded-large bg-surface-raised p-s pb-m text-wrap outline outline-transparent transition-all;
 
     @variant hover {
       @apply outline-interactive-hover;
@@ -55,15 +55,15 @@
   }
 
   .cardHeader {
-    @apply gap-s text-header-m flex flex-row items-center justify-between p-0;
+    @apply flex flex-row items-center justify-between gap-s p-0 text-header-m;
   }
 
   .cardBody {
-    @apply fg-primary-muted text-body-m;
+    @apply text-body-m fg-primary-muted;
   }
 
   .cardTitle {
-    @apply fg-primary-bold font-medium;
+    @apply font-medium fg-primary-bold;
   }
 
   .cardActions {
@@ -71,43 +71,43 @@
   }
 
   .column {
-    @apply p-xs flex h-full flex-1 flex-col items-center overflow-x-hidden overflow-y-auto outline outline-transparent;
+    @apply flex h-full flex-1 flex-col items-center overflow-x-hidden overflow-y-auto p-xs outline outline-transparent;
 
     min-width: 210px;
 
     @variant focus-visible {
-      @apply rounded-large outline-interactive-hover outline;
+      @apply rounded-large outline outline-interactive-hover;
     }
 
     @variant drop-target {
-      @apply rounded-large outline-accent-primary-bold outline;
+      @apply rounded-large outline outline-accent-primary-bold;
     }
   }
 
   .columnItems {
-    @apply gap-xs p-m flex h-full w-full flex-row overflow-x-auto;
+    @apply flex h-full w-full flex-row gap-xs overflow-x-auto p-m;
   }
 
   .columnHeader {
-    @apply fg-primary-bold gap-m bg-surface-default p-s text-header-m flex w-full items-center justify-between;
+    @apply flex w-full items-center justify-between gap-m bg-surface-default p-s text-header-m fg-primary-bold;
   }
 
   .columnHeaderActions {
-    @apply fg-primary-muted gap-s flex flex-row items-center;
+    @apply flex flex-row items-center gap-s fg-primary-muted;
   }
 
   .columnTitle {
-    @apply fg-primary-bold gap-s text-body-s flex flex-row items-center font-medium;
+    @apply flex flex-row items-center gap-s text-body-s font-medium fg-primary-bold;
   }
 
   .columnContent {
-    @apply my-s gap-s relative flex h-full w-full flex-1 flex-grow flex-col flex-nowrap overflow-y-auto px-px;
+    @apply relative my-s flex h-full w-full flex-1 flex-grow flex-col flex-nowrap gap-s overflow-y-auto px-px;
 
     min-height: 200px;
   }
 
   .columnContentActions {
-    @apply fg-primary-bold shadow-elevation-overlay gap-s bg-surface-default py-xs text-body-s w-full items-center justify-start font-medium;
+    @apply w-full items-center justify-start gap-s bg-surface-default py-xs text-body-s font-medium fg-primary-bold shadow-elevation-overlay;
 
     @variant hover {
       @apply cursor-pointer;

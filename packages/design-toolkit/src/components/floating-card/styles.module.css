@@ -21,11 +21,11 @@
   }
 
   .panel {
-    @apply bg-surface-default rounded-large shadow-elevation-overlay-bold pointer-events-auto absolute flex flex-col overflow-hidden;
+    @apply pointer-events-auto absolute flex flex-col overflow-hidden rounded-large bg-surface-default shadow-elevation-overlay-bold;
   }
 
   .header {
-    @apply p-xs gap-xs text-header-m @container/floating-card-header flex h-32 shrink-0 cursor-grab items-center;
+    @apply @container/floating-card-header flex h-32 shrink-0 cursor-grab items-center gap-xs p-xs text-header-m;
   }
 
   /* A pinned card cannot be moved, so its header stops advertising a drag. */
@@ -34,17 +34,17 @@
   }
 
   .headerSide {
-    @apply gap-xs flex h-full items-center;
+    @apply flex h-full items-center gap-xs;
   }
 
   .headerActions {
-    @apply gap-xs ml-auto flex h-full items-center;
+    @apply ml-auto flex h-full items-center gap-xs;
   }
 
   /* Zero width + pointer-events-none lets the title visually overflow the flex
      row without consuming space or swallowing the header's drag gesture. */
   .headerTitleContainer {
-    @apply text-header-m pl-xs pointer-events-none h-full w-0;
+    @apply pointer-events-none h-full w-0 pl-xs text-header-m;
   }
 
   /* Explicit width based on the header's container query width so long titles
@@ -77,13 +77,13 @@
 
   .resize-n,
   .resize-s {
-    @apply h-xxs inset-x-0;
+    @apply inset-x-0 h-xxs;
     cursor: ns-resize;
   }
 
   .resize-e,
   .resize-w {
-    @apply w-xxs inset-y-0;
+    @apply inset-y-0 w-xxs;
     cursor: ew-resize;
   }
 
@@ -107,7 +107,7 @@
   .resize-nw,
   .resize-se,
   .resize-sw {
-    @apply size-s z-1;
+    @apply z-1 size-s;
   }
 
   .resize-ne {

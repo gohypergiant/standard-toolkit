@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .group {
-    @apply gap-xs flex;
+    @apply flex gap-xs;
 
     @variant orientation-horizontal {
       @apply flex-wrap;
@@ -30,7 +30,7 @@
   }
 
   .radio {
-    @apply gap-m flex cursor-pointer items-center;
+    @apply flex cursor-pointer items-center gap-m;
 
     &.labelStart {
       .label {
@@ -47,7 +47,7 @@
     }
 
     .label {
-      @apply fg-primary-bold text-body-s;
+      @apply text-body-s fg-primary-bold;
 
       @variant group-disabled/radio {
         @apply fg-disabled;
@@ -56,10 +56,10 @@
   }
 
   .control {
-    @apply my-xxs size-l outline-interactive flex shrink-0 grow-0 items-center justify-center rounded-full outline-2;
+    @apply my-xxs flex size-l shrink-0 grow-0 items-center justify-center rounded-full outline-2 outline-interactive;
 
     &:before {
-      @apply size-s block rounded-full;
+      @apply block size-s rounded-full;
       content: '';
     }
 
@@ -76,7 +76,7 @@
     }
 
     @variant group-selected/radio {
-      @apply outline-accent-primary-bold outline-1;
+      @apply outline-1 outline-accent-primary-bold;
 
       &:before {
         @apply bg-(--fg-accent-primary-bold);
@@ -99,7 +99,7 @@
       }
 
       @variant group-pressed/radio {
-        @apply outline-info-pressed outline-2;
+        @apply outline-2 outline-info-pressed;
 
         &:before {
           @apply bg-(--fg-accent-primary-pressed);

@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .container {
-    @apply bg-surface-raised rounded-medium p-s space-y-s flex w-full flex-col;
+    @apply flex w-full flex-col space-y-s rounded-medium bg-surface-raised p-s;
     min-width: 270px;
 
     /* Media Chrome theming - maps design tokens to media-chrome CSS variables */
@@ -35,15 +35,15 @@
   }
 
   .titleRow {
-    @apply fg-primary-bold text-header-l text-center;
+    @apply text-center text-header-l fg-primary-bold;
   }
 
   .errorMessage {
-    @apply text-body-m fg-serious-bold text-center;
+    @apply text-center text-body-m fg-serious-bold;
   }
 
   .timeRow {
-    @apply gap-s flex items-center;
+    @apply flex items-center gap-s;
   }
 
   .controls {
@@ -68,10 +68,10 @@
   }
 
   .volumeGroup {
-    @apply gap-s flex;
+    @apply flex gap-s;
   }
 
   .playbackGroup {
-    @apply gap-xs flex items-center justify-center;
+    @apply flex items-center justify-center gap-xs;
   }
 }

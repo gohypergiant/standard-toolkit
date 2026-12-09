@@ -15,7 +15,7 @@
 @layer components.l1 {
   .sidenav {
     --sidenav-width: 64px;
-    @apply fg-primary-bold gap-xs bg-surface-default p-m absolute left-0 row-span-full flex h-full flex-col;
+    @apply absolute left-0 row-span-full flex h-full flex-col gap-xs bg-surface-default p-m fg-primary-bold;
 
     @variant motion-safe {
       transition: transform var(--animation-duration-normal)
@@ -38,7 +38,7 @@
   }
 
   .content {
-    @apply gap-xs flex h-full max-h-full w-fit flex-col;
+    @apply flex h-full max-h-full w-fit flex-col gap-xs;
 
     @variant group-open/sidenav {
       @apply w-full;
@@ -50,7 +50,7 @@
   }
 
   .avatar {
-    @apply gap-x-m grid w-full grid-rows-2 items-center;
+    @apply grid w-full grid-rows-2 items-center gap-x-m;
     grid-template-areas: 'content heading' 'content text';
     grid-template-columns: auto 1fr;
 
@@ -63,12 +63,12 @@
     }
 
     .heading {
-      @apply fg-primary-bold text-body-m text-left normal-case;
+      @apply text-left text-body-m fg-primary-bold normal-case;
       grid-area: heading;
     }
 
     .text {
-      @apply fg-primary-muted text-body-s grow text-left;
+      @apply grow text-left text-body-s fg-primary-muted;
       grid-area: text;
     }
   }
@@ -84,7 +84,7 @@
   }
 
   .item {
-    @apply gap-s rounded-medium p-xs text-body-m flex w-full cursor-pointer items-center justify-center;
+    @apply flex w-full cursor-pointer items-center justify-center gap-s rounded-medium p-xs text-body-m;
 
     @variant hover {
       @apply bg-interactive-muted-hover;
@@ -95,11 +95,11 @@
     }
 
     @variant pressed {
-      @apply fg-a11y-on-accent bg-accent-primary-pressed;
+      @apply bg-accent-primary-pressed fg-a11y-on-accent;
     }
 
     @variant selected {
-      @apply fg-a11y-on-accent bg-accent-primary-bold;
+      @apply bg-accent-primary-bold fg-a11y-on-accent;
 
       @variant hover {
         @apply bg-accent-primary-hover;
@@ -119,7 +119,7 @@
     }
 
     @variant disabled {
-      @apply fg-disabled cursor-not-allowed;
+      @apply cursor-not-allowed fg-disabled;
     }
 
     @variant group-open/sidenav {
@@ -132,11 +132,11 @@
   }
 
   .text {
-    @apply text-body-s grow text-left;
+    @apply grow text-left text-body-s;
   }
 
   .link {
-    @apply gap-s rounded-medium p-xs text-body-m flex w-full cursor-pointer items-center justify-center;
+    @apply flex w-full cursor-pointer items-center justify-center gap-s rounded-medium p-xs text-body-m;
 
     @variant hover {
       @apply bg-interactive-muted-hover;
@@ -147,12 +147,12 @@
     }
 
     @variant pressed {
-      @apply fg-a11y-on-accent bg-accent-primary-pressed;
+      @apply bg-accent-primary-pressed fg-a11y-on-accent;
     }
 
     /* RAC Link sets data-current when aria-current is passed. */
     @variant current {
-      @apply fg-a11y-on-accent bg-accent-primary-bold;
+      @apply bg-accent-primary-bold fg-a11y-on-accent;
 
       @variant hover {
         @apply bg-accent-primary-hover;
@@ -172,7 +172,7 @@
     }
 
     @variant disabled {
-      @apply fg-disabled cursor-not-allowed;
+      @apply cursor-not-allowed fg-disabled;
     }
 
     @variant group-open/sidenav {
@@ -185,14 +185,14 @@
   }
 
   .menu {
-    @apply text-body-s relative;
+    @apply relative text-body-s;
 
     .heading {
-      @apply text-body-s flex-1 text-left normal-case;
+      @apply flex-1 text-left text-body-s normal-case;
     }
 
     .item {
-      @apply gap-s rounded-medium p-s text-body-s flex w-full cursor-pointer items-center text-left;
+      @apply flex w-full cursor-pointer items-center gap-s rounded-medium p-s text-left text-body-s;
 
       @variant hover {
         @apply bg-interactive-muted-hover;
@@ -203,7 +203,7 @@
       }
 
       @variant pressed {
-        @apply fg-a11y-on-accent bg-accent-primary-pressed;
+        @apply bg-accent-primary-pressed fg-a11y-on-accent;
       }
 
       /*
@@ -212,7 +212,7 @@
        * aria-current is passed. Both use the same active style.
        */
       &:where([data-selected], :checked, [data-current]) {
-        @apply fg-a11y-on-accent bg-accent-primary-bold;
+        @apply bg-accent-primary-bold fg-a11y-on-accent;
 
         @variant hover {
           @apply bg-accent-primary-hover;
@@ -232,7 +232,7 @@
       }
 
       @variant disabled {
-        @apply fg-disabled cursor-not-allowed;
+        @apply cursor-not-allowed fg-disabled;
       }
 
       @variant group-expanded/menu {
@@ -246,7 +246,7 @@
   }
 
   .trigger {
-    @apply gap-s rounded-medium p-xs flex w-full cursor-pointer items-center justify-center;
+    @apply flex w-full cursor-pointer items-center justify-center gap-s rounded-medium p-xs;
 
     @variant hover {
       @apply bg-interactive-muted-hover;
@@ -274,18 +274,18 @@
   }
 
   .panel {
-    @apply fg-primary-bold rounded-medium bg-surface-raised outline-static outline;
+    @apply rounded-medium bg-surface-raised fg-primary-bold outline outline-static;
 
     .heading {
       @apply rounded-t-medium bg-surface-overlay px-m py-s text-body-s normal-case;
     }
 
     .content {
-      @apply gap-xs bg-surface-default px-xs py-xs flex w-full flex-col;
+      @apply flex w-full flex-col gap-xs bg-surface-default px-xs py-xs;
     }
 
     .item {
-      @apply gap-s rounded-medium p-s text-body-s flex w-full cursor-pointer items-center text-left;
+      @apply flex w-full cursor-pointer items-center gap-s rounded-medium p-s text-left text-body-s;
 
       @variant hover {
         @apply bg-interactive-muted-hover;
@@ -296,7 +296,7 @@
       }
 
       @variant pressed {
-        @apply fg-a11y-on-accent bg-accent-primary-pressed;
+        @apply bg-accent-primary-pressed fg-a11y-on-accent;
       }
 
       /*
@@ -305,7 +305,7 @@
        * aria-current is passed. Both use the same active style.
        */
       &:where([data-selected], :checked, [data-current]) {
-        @apply fg-a11y-on-accent bg-accent-primary-bold;
+        @apply bg-accent-primary-bold fg-a11y-on-accent;
 
         @variant hover {
           @apply bg-accent-primary-hover;
@@ -325,7 +325,7 @@
       }
 
       @variant disabled {
-        @apply fg-disabled cursor-not-allowed;
+        @apply cursor-not-allowed fg-disabled;
       }
     }
   }
@@ -343,7 +343,7 @@
   }
 
   .toggle {
-    @apply gap-s rounded-medium p-xs flex cursor-pointer items-center;
+    @apply flex cursor-pointer items-center gap-s rounded-medium p-xs;
 
     @variant hover {
       @apply bg-interactive-muted-hover;
@@ -363,7 +363,7 @@
   }
 
   .tooltip {
-    @apply gap-s text-body-s absolute flex items-center whitespace-nowrap;
+    @apply absolute flex items-center gap-s text-body-s whitespace-nowrap;
 
     @variant group-disabled/item {
       @apply fg-disabled;

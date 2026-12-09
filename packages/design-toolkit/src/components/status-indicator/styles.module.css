@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .icon {
-    @apply size-m inline-flex;
+    @apply inline-flex size-m;
 
     @variant data-[status=good] {
       @apply rounded-full bg-(--fg-normal-bold);
@@ -32,7 +32,7 @@
     }
 
     @variant data-[status=pending] {
-      @apply outline-accent-primary-bold size-s rounded-full bg-transparent outline-2;
+      @apply size-s rounded-full bg-transparent outline-2 outline-accent-primary-bold;
     }
 
     @variant data-[status=unknown] {

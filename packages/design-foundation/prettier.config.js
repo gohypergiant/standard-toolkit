@@ -19,4 +19,7 @@ export default {
   ...baseConfig,
   tailwindAttributes: ['className', 'classNames', '@apply'],
   tailwindFunctions: ['clsx'],
+  // Tailwind v4 entry point (resolved relative to this file) so class sorting
+  // knows about the custom @theme values and @utility rules defined here.
+  tailwindStylesheet: './src/index.css',
 };

@@ -16,7 +16,7 @@
   .row {
     --height: attr(data-height px);
 
-    @apply py-xxs px-m relative flex items-center border-b;
+    @apply relative flex items-center border-b px-m py-xxs;
 
     height: var(--height);
     border-color: var(--outline-static);

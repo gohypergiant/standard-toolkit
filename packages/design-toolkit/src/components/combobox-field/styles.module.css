@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .field {
-    @apply gap-xs flex flex-col select-none;
+    @apply flex flex-col gap-xs select-none;
   }
 
   .control {
-    @apply rounded-medium px-s py-xs fg-primary-bold outline-interactive gap-xs flex items-center outline;
+    @apply flex items-center gap-xs rounded-medium px-s py-xs fg-primary-bold outline outline-interactive;
 
     @variant placeholder {
       @apply fg-primary-muted;
@@ -62,7 +62,7 @@
   }
 
   .input {
-    @apply font-display grow overflow-hidden text-ellipsis whitespace-nowrap outline-none;
+    @apply grow overflow-hidden font-display text-ellipsis whitespace-nowrap outline-none;
 
     @variant group-size-medium/combobox-field {
       @apply text-body-s;
@@ -86,7 +86,7 @@
   }
 
   .description {
-    @apply fg-primary-muted text-body-xs;
+    @apply text-body-xs fg-primary-muted;
 
     @variant group-disabled/combobox-field {
       @apply fg-disabled;
@@ -94,7 +94,7 @@
   }
 
   .error {
-    @apply fg-serious-bold text-body-xs;
+    @apply text-body-xs fg-serious-bold;
   }
 
   .popover {

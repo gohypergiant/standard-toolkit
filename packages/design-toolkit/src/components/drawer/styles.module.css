@@ -175,7 +175,7 @@
   }
 
   .drawer {
-    @apply bg-surface-default text-body-m pointer-events-none relative flex flex-col;
+    @apply pointer-events-none relative flex flex-col bg-surface-default text-body-m;
     min-width: 0;
     min-height: 0;
 
@@ -249,7 +249,7 @@
   }
 
   .menu {
-    @apply rounded-large bg-surface-default p-xs gap-xs absolute flex;
+    @apply absolute flex gap-xs rounded-large bg-surface-default p-xs;
 
     @variant group-placement-top/drawer {
       @apply top-full left-1/2 flex-row rounded-t-none;
@@ -323,7 +323,7 @@
   }
 
   .panel {
-    @apply gap-s p-l hidden h-full min-h-0 flex-col overflow-hidden;
+    @apply hidden h-full min-h-0 flex-col gap-s overflow-hidden p-l;
 
     @variant group-open/drawer {
       @apply flex;
@@ -331,15 +331,15 @@
   }
 
   .view {
-    @apply gap-s flex h-full flex-col;
+    @apply flex h-full flex-col gap-s;
   }
 
   .header {
-    @apply gap-s flex flex-row items-center justify-between pt-px pr-px;
+    @apply flex flex-row items-center justify-between gap-s pt-px pr-px;
   }
 
   .title {
-    @apply fg-primary-bold w-fit;
+    @apply w-fit fg-primary-bold;
 
     &.large {
       @apply text-header-l;
@@ -351,11 +351,11 @@
   }
 
   .content {
-    @apply fg-primary-bold flex max-h-full flex-1 flex-col overflow-y-auto;
+    @apply flex max-h-full flex-1 flex-col overflow-y-auto fg-primary-bold;
   }
 
   .footer {
-    @apply fg-primary-bold mt-s flex flex-row items-center justify-end;
+    @apply mt-s flex flex-row items-center justify-end fg-primary-bold;
   }
 }
 

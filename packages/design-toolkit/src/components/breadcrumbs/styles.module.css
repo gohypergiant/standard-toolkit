@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .list {
-    @apply fg-primary-muted gap-s flex items-center;
+    @apply flex items-center gap-s fg-primary-muted;
   }
 
   .item {
-    @apply gap-s flex items-center;
+    @apply flex items-center gap-s;
 
     @variant current {
       @apply fg-accent-primary-bold;
