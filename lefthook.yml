@@ -24,11 +24,8 @@ pre-commit:
             run: pnpm biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
             stage_fixed: true
     - name: format-deps
-      # NOTE: check (biome --write, which includes **/*.json) and format-deps
-      # (syncpack) can both rewrite a staged package.json. Running them in
-      # parallel means the last writer wins; sequentially, syncpack's output
-      # always took precedence. If this causes churn, move format-deps into the
-      # piped group above, after check.
+      # Safe to run in parallel with check: biome.json excludes package.json,
+      # so syncpack is the only writer of those files
       glob: "**/package.json"
       run: pnpm run format:deps
       stage_fixed: true
