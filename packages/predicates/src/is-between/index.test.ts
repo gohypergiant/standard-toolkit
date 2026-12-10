@@ -20,11 +20,11 @@ it('should correctly test if the value is between the two tuple elements', () =>
       fc.tuple(fc.integer(), fc.integer()),
       fc.integer(),
       (bounds, value) => {
-        const sorted = [...bounds].sort();
-        return (
-          isBetween(bounds)(value) ===
-          (value >= sorted[0] && value <= sorted[1])
-        );
+        const [lo, hi] = [...bounds].sort();
+        if (lo === undefined || hi === undefined) {
+          throw new Error('bounds must contain two elements');
+        }
+        return isBetween(bounds)(value) === (value >= lo && value <= hi);
       },
     ),
     {

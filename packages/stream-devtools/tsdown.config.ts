@@ -15,6 +15,7 @@ import solid from 'vite-plugin-solid';
 import { getBanner } from '../../scripts/license.js';
 
 export default defineConfig({
+  tsconfig: 'tsconfig.dist.json',
   // solid JSX needs the babel transform — rolldown/oxc has no native
   // support. The React wrapper entry must NOT be solid-compiled: excluded
   // here, its JSX falls through to rolldown's default React transform.

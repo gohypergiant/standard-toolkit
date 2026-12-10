@@ -15,6 +15,7 @@ import { getBanner } from '../../scripts/license.js';
 
 export default defineConfig({
   plugins: [],
+  tsconfig: 'tsconfig.dist.json',
   entry: [
     'src/**/*.{ts,tsx}',
     '!src/**/*.{d,stories,test,test-d,bench}.{ts,tsx}',

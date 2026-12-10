@@ -14,7 +14,7 @@ import { expect, test } from 'vitest';
 import { every } from '.';
 
 const isEven = (x: number) => !(x & 1);
-const emptyArr = [];
+const emptyArr: number[] = [];
 const evenArr = [2, 4, 6, 8, 10];
 const oddArr = [0, 3, 5, 7, 9, 11];
 

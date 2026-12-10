@@ -10,9 +10,34 @@
  * governing permissions and limitations under the License.
  */
 
+import {
+  type ILogLayer,
+  type LogLayerPlugin,
+  LogLevel,
+  type PluginBeforeDataOutParams,
+} from '@loglayer/shared';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { callsitePlugin } from './callsite';
 import type { CallSite } from 'callsites';
+
+/**
+ * Invokes the optional `onBeforeDataOut` hook with both arguments the LogLayer
+ * plugin contract declares. The hook ignores `loglayer` and `logLevel`, so an empty
+ * stub and a default level suffice.
+ */
+function runOnBeforeDataOut(
+  plugin: LogLayerPlugin,
+  params: Partial<PluginBeforeDataOutParams>,
+) {
+  if (!plugin.onBeforeDataOut) {
+    throw new Error('plugin is missing the onBeforeDataOut hook');
+  }
+
+  return plugin.onBeforeDataOut(
+    { logLevel: LogLevel.info, ...params },
+    {} as ILogLayer,
+  );
+}
 
 // Mock the callsites module
 vi.mock('callsites', () => ({
@@ -86,7 +111,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
         callSite: '/src/user.ts:100:5',
@@ -125,7 +150,7 @@ describe('callsitePlugin', () => {
 
         const plugin = callsitePlugin({ isProductionEnv: false });
 
-        const result = plugin.onBeforeDataOut({ data: {} });
+        const result = runOnBeforeDataOut(plugin, { data: {} });
 
         expect(result).toEqual({
           callSite: '/src/main.ts:50:15',
@@ -157,7 +182,7 @@ describe('callsitePlugin', () => {
       const plugin = callsitePlugin({ isProductionEnv: false });
       const existingData = { userId: 123, action: 'login' };
 
-      const result = plugin.onBeforeDataOut({ data: existingData });
+      const result = runOnBeforeDataOut(plugin, { data: existingData });
 
       expect(result).toEqual({
         userId: 123,
@@ -190,7 +215,7 @@ describe('callsitePlugin', () => {
       const plugin = callsitePlugin({ isProductionEnv: false });
       const originalData = { key: 'value' };
 
-      plugin.onBeforeDataOut({ data: originalData });
+      runOnBeforeDataOut(plugin, { data: originalData });
 
       expect(originalData).toEqual({ key: 'value' });
       expect(originalData).not.toHaveProperty('callSite');
@@ -221,7 +246,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
         callSite: 'eval at <anonymous> (/src/dynamic.ts:42:10):5:2',
@@ -251,7 +276,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
         callSite: '/src/processor.ts:100:12',
@@ -265,7 +290,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
         callSite: 'unknown',
@@ -277,7 +302,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
         callSite: 'unknown',
@@ -289,7 +314,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
         callSite: 'unknown',
@@ -319,7 +344,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       // When no level found, levelLine = 0, so it uses callsite at index 1
       expect(result).toEqual({
@@ -340,7 +365,7 @@ describe('callsitePlugin', () => {
       const nextCallsite = {
         getFunctionName: () => null,
         getFileName: () => '/src/user.ts',
-        getLineNumber: () => undefined,
+        getLineNumber: () => null,
         getColumnNumber: () => 20,
         isEval: () => false,
         getEvalOrigin: () => undefined,
@@ -350,10 +375,10 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
-        callSite: '/src/user.ts:undefined:20',
+        callSite: '/src/user.ts:null:20',
       });
     });
 
@@ -371,7 +396,7 @@ describe('callsitePlugin', () => {
         getFunctionName: () => null,
         getFileName: () => '/src/user.ts',
         getLineNumber: () => 50,
-        getColumnNumber: () => undefined,
+        getColumnNumber: () => null,
         isEval: () => false,
         getEvalOrigin: () => undefined,
       } as CallSite;
@@ -380,10 +405,10 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
-        callSite: '/src/user.ts:50:undefined',
+        callSite: '/src/user.ts:50:null',
       });
     });
 
@@ -399,7 +424,7 @@ describe('callsitePlugin', () => {
 
       const nextCallsite = {
         getFunctionName: () => null,
-        getFileName: () => undefined,
+        getFileName: () => null,
         getLineNumber: () => 30,
         getColumnNumber: () => 8,
         isEval: () => false,
@@ -410,10 +435,10 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
-        callSite: 'undefined:30:8',
+        callSite: 'null:30:8',
       });
     });
 
@@ -431,7 +456,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
         callSite: 'unknown',
@@ -461,7 +486,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
         callSite: '/src/anonymous.ts:100:25',
@@ -493,7 +518,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({});
+      const result = runOnBeforeDataOut(plugin, {});
 
       expect(result).toEqual({
         callSite: '/src/user.ts:20:10',
@@ -523,7 +548,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: false });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
         callSite: '/src/test.ts:25:12',
@@ -555,7 +580,7 @@ describe('callsitePlugin', () => {
 
       const plugin = callsitePlugin({ isProductionEnv: true });
 
-      const result = plugin.onBeforeDataOut({ data: {} });
+      const result = runOnBeforeDataOut(plugin, { data: {} });
 
       expect(result).toEqual({
         callSite: '/src/prod.ts:50:20',

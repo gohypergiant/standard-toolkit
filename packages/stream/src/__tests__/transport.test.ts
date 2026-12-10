@@ -85,6 +85,14 @@ describe('EventSourceTransport', () => {
 describe('WebSocketTransport', () => {
   const sockets: MockWebSocket[] = [];
 
+  function socketAt(index: number): MockWebSocket {
+    const socket = sockets[index];
+    if (!socket) {
+      throw new Error(`Expected a WebSocket at index ${index}`);
+    }
+    return socket;
+  }
+
   class TrackingWebSocket extends MockWebSocket {
     constructor(url: string) {
       super(url);
@@ -108,12 +116,12 @@ describe('WebSocketTransport', () => {
     new WebSocketTransport('http://cortex:8080/ws/health', handlers);
 
     expect(sockets).toHaveLength(1);
-    expect(sockets[0].url).toBe('ws://cortex:8080/ws/health');
+    expect(socketAt(0).url).toBe('ws://cortex:8080/ws/health');
 
     await vi.advanceTimersByTimeAsync(0);
     expect(handlers.onOpen).toHaveBeenCalledTimes(1);
 
-    sockets[0].simulateMessage({ tick: 1 });
+    socketAt(0).simulateMessage({ tick: 1 });
     expect(handlers.onMessage).toHaveBeenCalledWith('{"tick":1}');
   });
 
@@ -124,7 +132,7 @@ describe('WebSocketTransport', () => {
     expect(handlers.onOpen).toHaveBeenCalledTimes(1);
 
     // Server drops the open connection: error surfaces, retry #1 after ~1s.
-    sockets[0].simulateServerClose();
+    socketAt(0).simulateServerClose();
     expect(handlers.onError).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(999);
     expect(sockets).toHaveLength(1);
@@ -132,7 +140,7 @@ describe('WebSocketTransport', () => {
     expect(sockets).toHaveLength(2);
 
     // Refused before it ever opens: retry #2 doubles to ~2s.
-    sockets[1].simulateServerClose();
+    socketAt(1).simulateServerClose();
     await vi.advanceTimersByTimeAsync(1999);
     expect(sockets).toHaveLength(2);
     await vi.advanceTimersByTimeAsync(1);
@@ -143,7 +151,7 @@ describe('WebSocketTransport', () => {
     expect(handlers.onOpen).toHaveBeenCalledTimes(2);
 
     // …so the next drop retries at the ~1s base again, not ~4s.
-    sockets[2].simulateServerClose();
+    socketAt(2).simulateServerClose();
     await vi.advanceTimersByTimeAsync(1001);
     expect(sockets).toHaveLength(4);
   });
@@ -153,7 +161,7 @@ describe('WebSocketTransport', () => {
     const transport = new WebSocketTransport('ws://cortex/ws', handlers);
     await vi.advanceTimersByTimeAsync(0);
 
-    sockets[0].simulateServerClose();
+    socketAt(0).simulateServerClose();
     transport.close();
 
     await vi.advanceTimersByTimeAsync(60_000);
@@ -167,7 +175,7 @@ describe('WebSocketTransport', () => {
 
     transport.close();
     // The browser fires onclose after close(); the transport must ignore it.
-    sockets[0].onclose?.(new Event('close'));
+    socketAt(0).onclose?.(new Event('close'));
 
     expect(handlers.onError).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(60_000);

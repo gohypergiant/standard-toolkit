@@ -56,7 +56,8 @@
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",
-    "test": "pnpm vitest run"
+    "test": "pnpm vitest run",
+    "typecheck": "pnpm tsc --noEmit"
   },
   "sideEffects": false,
   "subPath": "packages/postcss-tailwind-css-modules",

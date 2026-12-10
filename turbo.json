@@ -37,6 +37,9 @@
       "cache": false,
       "dependsOn": ["^constellation-tracker"]
     },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
     "lint": {},
     "lint:package": {},
     "license": {
