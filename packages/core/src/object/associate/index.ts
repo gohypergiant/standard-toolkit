@@ -41,7 +41,7 @@ export const associate =
 /**
  * {@inheritDoc associate}
  */
-export const assoc = associate;
+export const assoc: typeof associate = associate;
 
 /**
  * Sets the `val` of `prop` in `obj`. Returning a new, deep copy of the object.
@@ -83,4 +83,4 @@ export const associateDeep =
 /**
  * {@inheritDoc associateDeep}
  */
-export const assocDeep = associateDeep;
+export const assocDeep: typeof associateDeep = associateDeep;

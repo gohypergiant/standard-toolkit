@@ -34,7 +34,7 @@ import type { Predicate } from '@/types';
  */
 export const findLastIndex =
   <T>(predicate: Predicate<T>) =>
-  (arr: T[]) => {
+  (arr: T[]): number => {
     const len = arr.length;
 
     for (let i = len - 1; i >= 0; i--) {

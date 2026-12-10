@@ -28,8 +28,10 @@
  * // true
  * ```
  */
-export const xor = (a: unknown) => (b: unknown) =>
-  Boolean((a ? 1 : 0) ^ (b ? 1 : 0));
+export const xor =
+  (a: unknown) =>
+  (b: unknown): boolean =>
+    Boolean((a ? 1 : 0) ^ (b ? 1 : 0));
 
 /**
  * Logical Exclusive (Function Result) Disjunction `(a(x) ^ b(x))`.
@@ -54,5 +56,5 @@ export const xor = (a: unknown) => (b: unknown) =>
 export const xorFn =
   <T>(a: (x: T) => unknown) =>
   (b: (x: T) => unknown) =>
-  (c: T) =>
+  (c: T): boolean =>
     Boolean((a(c) ? 1 : 0) ^ (b(c) ? 1 : 0));

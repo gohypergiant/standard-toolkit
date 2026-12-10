@@ -31,7 +31,7 @@
  */
 export const unshift =
   <T>(arr: T[]) =>
-  (x: T) => {
+  (x: T): T[] => {
     const len = arr.length;
     const res = new Array<T>(len + 1);
 

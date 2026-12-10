@@ -28,7 +28,7 @@
  * // false
  * ```
  */
-export const not = <T>(x: T) => !x;
+export const not = <T>(x: T): boolean => !x;
 
 /**
  * Logical (Function Result) Not (Negation) `(!a(b))`.
@@ -51,5 +51,5 @@ export const not = <T>(x: T) => !x;
  */
 export const notFn =
   <T>(a: (x: T) => unknown) =>
-  (b: T) =>
+  (b: T): boolean =>
     !a(b);

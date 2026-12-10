@@ -33,4 +33,4 @@
  * // 4
  * ```
  */
-export const identity = <A>(x: A) => x;
+export const identity = <A>(x: A): A => x;

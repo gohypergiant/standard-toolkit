@@ -34,7 +34,7 @@
 export const slice =
   (start: number) =>
   (end: number) =>
-  <T>(arr: T[]) => {
+  <T>(arr: T[]): T[] => {
     const minY = Math.min(end, arr.length);
     const res = new Array<T>(minY - start);
 

@@ -33,7 +33,7 @@ import type { Comparator } from '@/types';
  */
 export const some =
   <T>(comparator: Comparator<T>) =>
-  (arr: T[]) => {
+  (arr: T[]): boolean => {
     const len = arr.length;
 
     for (let i = 0; i < len; i++) {

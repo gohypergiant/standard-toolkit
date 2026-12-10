@@ -32,7 +32,7 @@
  */
 export const or =
   <A>(a: A) =>
-  <B>(b: B) =>
+  <B>(b: B): boolean =>
     Boolean(a) || Boolean(b);
 
 /**
@@ -60,7 +60,7 @@ export const or =
 export const orFn =
   <T, A>(a: (x: T) => A) =>
   <B>(b: (y: T) => B) =>
-  (c: T) =>
+  (c: T): boolean =>
     Boolean(a(c)) || Boolean(b(c));
 
 /**
@@ -85,7 +85,7 @@ export const orFn =
  */
 export const swappedOr =
   <A>(a: A) =>
-  <B>(b: B) =>
+  <B>(b: B): boolean =>
     Boolean(b) || Boolean(a);
 
 /**
@@ -113,5 +113,5 @@ export const swappedOr =
 export const swappedOrFn =
   <T, A>(a: (x: T) => A) =>
   <B>(b: (y: T) => B) =>
-  (c: T) =>
+  (c: T): boolean =>
     Boolean(b(c)) || Boolean(a(c));

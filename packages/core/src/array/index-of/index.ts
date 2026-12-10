@@ -32,7 +32,7 @@
  */
 export const indexOf =
   <T>(x: T) =>
-  (arr: T[]) => {
+  (arr: T[]): number => {
     const len = arr.length;
 
     for (let i = 0; i < len; i++) {
