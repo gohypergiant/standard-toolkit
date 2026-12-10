@@ -19,7 +19,7 @@
   }
 
   .chunk-label {
-    @apply font-display text-body-s fg-primary-muted flex justify-center;
+    @apply flex justify-center font-display text-body-s fg-primary-muted;
     transform: translateX(-50%);
   }
 
@@ -32,7 +32,7 @@
   }
 
   .chunk-tick {
-    @apply fg-disabled h-[6px] w-px bg-current;
+    @apply h-[6px] w-px bg-current fg-disabled;
   }
 
   .timeline {

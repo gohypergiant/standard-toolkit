@@ -14,6 +14,7 @@ import { defineConfig } from 'tsdown';
 import { getBanner } from '../../scripts/license.js';
 
 export default defineConfig({
+  tsconfig: 'tsconfig.dist.json',
   plugins: [],
   entry: [
     'src/**/*.{ts,tsx}',

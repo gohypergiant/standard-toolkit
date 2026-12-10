@@ -15,7 +15,7 @@ metadata:
     accelint_core@0.6.0, accelint_design-foundation@3.2.2, accelint_geo@0.8.0,
     accelint_icons@3.2.0, accelint_logger@1.1.0, accelint_math@0.2.0,
     accelint_postcss-tailwind-css-modules@1.1.0, accelint_predicates@0.5.3,
-    accelint_prettier-config@0.2.1, accelint_temporal@0.1.6,
+    accelint_oxfmt-config@0.1.0, accelint_temporal@0.1.6,
     accelint_typescript-config@0.1.4, accelint_vitest-config@0.1.6
   annotations:
     backstage.io/edit-url: https://github.com/gohypergiant/standard-toolkit/blob/main/packages/design-toolkit/catalog-info.yaml
@@ -47,7 +47,7 @@ spec:
     - component:accelint_math
     - component:accelint_postcss-tailwind-css-modules
     - component:accelint_predicates
-    - component:accelint_prettier-config
+    - component:accelint_oxfmt-config
     - component:accelint_temporal
     - component:accelint_typescript-config
     - component:accelint_vitest-config

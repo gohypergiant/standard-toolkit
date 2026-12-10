@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .field {
-    @apply gap-xs flex w-fit flex-col;
+    @apply flex w-fit flex-col gap-xs;
   }
 
   .control {
-    @apply gap-xs rounded-medium px-s py-xs font-display fg-primary-bold outline-interactive flex w-full items-center outline;
+    @apply flex w-full items-center gap-xs rounded-medium px-s py-xs font-display fg-primary-bold outline outline-interactive;
 
     @variant group-size-medium/time-field {
       @apply text-body-s;
@@ -60,7 +60,7 @@
     }
 
     @variant focus-visible {
-      @apply fg-a11y-on-accent bg-accent-primary-bold outline-none;
+      @apply bg-accent-primary-bold fg-a11y-on-accent outline-none;
     }
 
     &:where([data-type='literal']) {
@@ -69,7 +69,7 @@
   }
 
   .description {
-    @apply fg-primary-muted text-body-xs;
+    @apply text-body-xs fg-primary-muted;
 
     @variant group-disabled/time-field {
       @apply fg-disabled;
@@ -77,6 +77,6 @@
   }
 
   .error {
-    @apply fg-serious-bold text-body-xs;
+    @apply text-body-xs fg-serious-bold;
   }
 }

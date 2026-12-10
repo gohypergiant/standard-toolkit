@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .switch {
-    @apply gap-s flex cursor-pointer items-center;
+    @apply flex cursor-pointer items-center gap-s;
     scroll-margin: 0 !important;
     scroll-padding: 0 !important;
 
@@ -32,10 +32,10 @@
   }
 
   .control {
-    @apply rounded-round p-xxs outline-interactive flex bg-transparent outline;
+    @apply flex rounded-round bg-transparent p-xxs outline outline-interactive;
 
     &:before {
-      @apply size-m mr-l block rounded-full bg-(--fg-primary-muted);
+      @apply mr-l block size-m rounded-full bg-(--fg-primary-muted);
       content: '';
 
       @variant motion-safe {
@@ -75,7 +75,7 @@
       @apply outline-accent-primary-bold;
 
       &:before {
-        @apply ml-l mr-0 bg-(--fg-accent-primary-bold);
+        @apply mr-0 ml-l bg-(--fg-accent-primary-bold);
       }
 
       @variant group-hover/switch {
@@ -104,7 +104,7 @@
     }
 
     @variant group-disabled/switch {
-      @apply outline-interactive-disabled bg-transparent;
+      @apply bg-transparent outline-interactive-disabled;
 
       &:before {
         @apply bg-(--fg-disabled);
@@ -117,7 +117,7 @@
   }
 
   .label {
-    @apply fg-primary-bold text-body-s;
+    @apply text-body-s fg-primary-bold;
 
     @variant group-disabled/switch {
       @apply fg-disabled;

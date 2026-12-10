@@ -149,7 +149,7 @@ This package has no server, database, or hosted runtime of its own. It is a publ
 
 **Testing Frameworks:** Vitest with jsdom, React Testing Library, `@testing-library/user-event`, and `@testing-library/jest-dom`. Storybook is used for interactive review, and UI ecosystem workflows include visual regression and MemLab checks.
 
-**Code Quality Tools:** Biome, Prettier for CSS/Tailwind formatting, TypeScript type-checking, publint, Turbo, and repo-wide formatting/lint automation.
+**Code Quality Tools:** Biome, Oxfmt for CSS/Tailwind formatting, TypeScript type-checking, publint, Turbo, and repo-wide formatting/lint automation.
 
 ## 9. Future Considerations / Roadmap
 

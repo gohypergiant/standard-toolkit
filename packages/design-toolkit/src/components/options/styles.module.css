@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .list {
-    @apply rounded-medium bg-surface-overlay shadow-elevation-overlay outline-static overflow-x-clip overflow-y-auto outline select-none;
+    @apply overflow-x-clip overflow-y-auto rounded-medium bg-surface-overlay shadow-elevation-overlay outline outline-static select-none;
     max-height: 200px;
   }
 
@@ -23,11 +23,11 @@
   }
 
   .header {
-    @apply fg-primary-muted m-xs my-s text-header-xs;
+    @apply m-xs my-s text-header-xs fg-primary-muted;
   }
 
   .item {
-    @apply fg-primary-bold gap-s p-s text-body-s relative flex cursor-pointer items-center outline outline-transparent;
+    @apply relative flex cursor-pointer items-center gap-s p-s text-body-s fg-primary-bold outline outline-transparent;
 
     &:before {
       @apply pointer-events-none absolute top-0 left-0 h-full;
@@ -64,7 +64,7 @@
         }
 
         @variant hover {
-          @apply fg-a11y-on-accent bg-accent-primary-bold;
+          @apply bg-accent-primary-bold fg-a11y-on-accent;
         }
 
         @variant focus-visible {
@@ -72,7 +72,7 @@
         }
 
         @variant pressed {
-          @apply fg-accent-primary-bold bg-accent-primary-pressed;
+          @apply bg-accent-primary-pressed fg-accent-primary-bold;
 
           &:before {
             @apply bg-(--outline-accent-primary-pressed);
@@ -102,7 +102,7 @@
         }
 
         @variant hover {
-          @apply fg-a11y-on-utility bg-serious-bold;
+          @apply bg-serious-bold fg-a11y-on-utility;
 
           &:before {
             @apply bg-(--outline-serious-hover);
@@ -110,11 +110,11 @@
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-utility bg-serious-bold;
+          @apply bg-serious-bold fg-a11y-on-utility;
         }
 
         @variant pressed {
-          @apply fg-serious-bold bg-serious-pressed;
+          @apply bg-serious-pressed fg-serious-bold;
 
           &:before {
             @apply bg-(--outline-serious-pressed);
@@ -144,7 +144,7 @@
         }
 
         @variant hover {
-          @apply fg-a11y-on-utility bg-critical-bold;
+          @apply bg-critical-bold fg-a11y-on-utility;
 
           &:before {
             @apply bg-(--outline-critical-hover);
@@ -152,11 +152,11 @@
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-utility bg-critical-bold;
+          @apply bg-critical-bold fg-a11y-on-utility;
         }
 
         @variant pressed {
-          @apply fg-critical-bold bg-critical-pressed;
+          @apply bg-critical-pressed fg-critical-bold;
 
           &:before {
             @apply bg-(--outline-critical-pressed);
@@ -187,7 +187,7 @@
   }
 
   .content {
-    @apply gap-xxs flex min-w-0 flex-auto flex-col;
+    @apply flex min-w-0 flex-auto flex-col gap-xxs;
   }
 
   /* TODO: simplify, icon & label have the same colors, move up to item, and there is some overlap with description (only apply overrides for description) */
@@ -378,7 +378,7 @@
   }
 
   .highlight {
-    @apply fg-accent-primary-bold bg-transparent;
+    @apply bg-transparent fg-accent-primary-bold;
 
     @variant group-hover/options-item {
       color: inherit;
@@ -398,7 +398,7 @@
   }
 
   .description {
-    @apply fg-primary-muted text-body-xs truncate;
+    @apply truncate text-body-xs fg-primary-muted;
 
     @variant group-hover/options-item {
       @apply fg-primary-bold;

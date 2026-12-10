@@ -27,6 +27,14 @@ const meta = {
   component: ProgressBar,
   args: {
     value: 50,
+    variant: 'linear',
+    format: 'percent',
+    color: 'accent',
+    disableAnimations: false,
+    isIndeterminate: false,
+    includeLabel: false,
+    includeValueLabel: false,
+    label: 'Loading...',
   },
   argTypes: {
     label: {
@@ -40,6 +48,15 @@ const meta = {
     isIndeterminate: {
       control: 'boolean',
       table: { defaultValue: { summary: 'false' } },
+    },
+    disableAnimations: {
+      control: 'boolean',
+      table: { defaultValue: { summary: 'false' } },
+    },
+    format: {
+      control: 'select',
+      options: ['percent', 'unit', 'currency', 'decimal'],
+      table: { defaultValue: { summary: 'percentage' } },
     },
   },
 } satisfies Meta<typeof ProgressBar>;
@@ -80,6 +97,53 @@ export const CircularDeterminate: StoryObj<typeof meta> = {
 
 export const LinearIndeterminate: StoryObj<typeof meta> = {
   render: ({ ...args }) => <ProgressBar {...args} isIndeterminate />,
+};
+
+export const Currency: StoryObj<typeof meta> = {
+  render: ({ ...args }) => (
+    <ProgressBar
+      {...args}
+      format='currency'
+      disableAnimations
+      value={50}
+      min={0}
+      max={100}
+      includeValueLabel
+      includeLabel
+      label='Budget'
+    />
+  ),
+};
+
+export const Unit: StoryObj<typeof meta> = {
+  render: ({ ...args }) => (
+    <ProgressBar
+      {...args}
+      format='unit'
+      disableAnimations
+      value={50}
+      min={0}
+      max={12}
+      label='Disk space'
+      includeValueLabel
+      includeLabel
+      unit='megabyte'
+    />
+  ),
+};
+
+export const Decimal: StoryObj<typeof meta> = {
+  render: ({ ...args }) => (
+    <ProgressBar
+      {...args}
+      format='decimal'
+      disableAnimations
+      value={50}
+      includeLabel
+      includeValueLabel
+      label='Reading goal'
+    />
+  ),
 };
 
 export const Colors: StoryObj<typeof meta> = {

@@ -10,9 +10,10 @@
  * governing permissions and limitations under the License.
  */
 
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ProgressBar } from './index';
+import type { ProgressBarProps } from './types';
 
 describe('ProgressBar', () => {
   it('renders the progress bar with default props', () => {
@@ -28,7 +29,7 @@ describe('ProgressBar', () => {
         value={75}
         label='Loading...'
         includeLabel
-        includePercentage
+        includeValueLabel
       />,
     );
     const progressBar = screen.getByRole('progressbar');
@@ -57,5 +58,76 @@ describe('ProgressBar', () => {
     const progressBar = screen.getByRole('progressbar');
     expect(progressBar).toBeInTheDocument();
     expect(progressBar).not.toHaveAttribute('aria-valuenow');
+  });
+
+  it.each([
+    'accent',
+    'critical',
+    'serious',
+    'advisory',
+    'info',
+  ] as ProgressBarProps['color'][])(
+    'renders the colors of the progress bar',
+    (color) => {
+      render(<ProgressBar color={color} />);
+      const progressBar = screen.getByRole('progressbar');
+      expect(progressBar).toBeInTheDocument();
+      expect(progressBar).toHaveAttribute('data-color', color);
+    },
+  );
+
+  it('should disable animations when a user opts to do so', () => {
+    render(<ProgressBar value={50} disableAnimations />);
+    const progressBar = screen.getByRole('progressbar');
+    expect(progressBar).not.toHaveClass('fill');
+  });
+
+  it('should not disable animations when isIndeterminate is true, even when the user has opted to disable animations', () => {
+    render(<ProgressBar value={50} isIndeterminate disableAnimations />);
+    const progressBarContainer = screen.getByRole('progressbar');
+    // animation is added to fill, which is a child element
+    const progressBarFill =
+      within(progressBarContainer).getByTestId('progress-fill');
+    expect(progressBarFill).not.toHaveClass('indeterminate');
+  });
+
+  it('should apply the correct formatting options when a user adds the currency format prop', () => {
+    render(
+      <ProgressBar
+        value={50}
+        format='currency'
+        includeLabel
+        includeValueLabel
+      />,
+    );
+    const valueText = screen.getByText('$50.00');
+    expect(valueText).toBeInTheDocument();
+  });
+
+  it('should apply the correct formatting options when a user adds the unit format prop', () => {
+    render(
+      <ProgressBar
+        value={50}
+        format='unit'
+        unit='megabyte'
+        includeLabel
+        includeValueLabel
+      />,
+    );
+    const valueText = screen.getByText('50 MB');
+    expect(valueText).toBeInTheDocument();
+  });
+
+  it('should apply the correct formatting options when a user adds the decimals format prop', () => {
+    render(
+      <ProgressBar
+        value={50}
+        format='decimal'
+        includeLabel
+        includeValueLabel
+      />,
+    );
+    const valueText = screen.getByText('50');
+    expect(valueText).toBeInTheDocument();
   });
 });

@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .carousel {
-    @apply gap-s flex flex-col;
+    @apply flex flex-col gap-s;
   }
 
   .viewer {
-    @apply p-s flex w-full items-center justify-center;
+    @apply flex w-full items-center justify-center p-s;
   }
 
   .viewer-item {
@@ -30,15 +30,15 @@
   }
 
   .controls {
-    @apply gap-s flex w-full flex-row items-center;
+    @apply flex w-full flex-row items-center gap-s;
   }
 
   .gallery-container {
-    @apply gap-x-s flex w-full flex-row overflow-x-hidden py-1;
+    @apply flex w-full flex-row gap-x-s overflow-x-hidden py-1;
   }
 
   .position {
-    @apply gap-s flex flex-row items-center;
+    @apply flex flex-row items-center gap-s;
   }
 }
 
@@ -48,7 +48,7 @@
     height: 32px;
 
     @variant selected {
-      @apply outline-accent-primary-bold fg-a11y-on-utility outline-2;
+      @apply fg-a11y-on-utility outline-2 outline-accent-primary-bold;
     }
   }
 

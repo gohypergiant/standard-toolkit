@@ -14,29 +14,29 @@
 
 @layer components.l1 {
   .container {
-    @apply rounded-medium font-display outline-interactive-hover bg-surface-default outline;
+    @apply rounded-medium bg-surface-default font-display outline outline-interactive-hover;
 
     min-width: 128px;
   }
 
   .hero {
-    @apply mb-s bg-surface-muted p-s flex flex-col;
+    @apply mb-s flex flex-col bg-surface-muted p-s;
   }
 
   .loading {
-    @apply mb-s bg-surface-muted p-s gap-s flex flex-col;
+    @apply mb-s flex flex-col gap-s bg-surface-muted p-s;
   }
 
   .header {
-    @apply fg-primary-bold text-body-m;
+    @apply text-body-m fg-primary-bold;
   }
 
   .subheader {
-    @apply fg-primary-muted text-body-xs;
+    @apply text-body-xs fg-primary-muted;
   }
 
   .data {
-    @apply fg-primary-muted px-s text-body-xs;
+    @apply px-s text-body-xs fg-primary-muted;
   }
 
   .details-list {

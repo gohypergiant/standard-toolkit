@@ -15,6 +15,14 @@ ls:
   .*.tsx: kebabcase
 
 ignore:
+  - '*/*/*/__tests__'
+  - '*/*/*/*/__tests__'
+  - '*/*/*/*/__fixtures__'
+  - '*/*/*/*/*/__fixtures__'
+  - '*/*/*/*/*/*/__fixtures__'
+  - '*/*/*/*/*/__internal__'
+  - '*/*/*/*/*/__screenshots__'
+  - '*/*/*/SYNTHESIS-LOG.md'
   - .changeset
   - .git
   - .github
@@ -28,14 +36,33 @@ ignore:
   - EPISTEMIC-MAP.md
   - node_modules
   - 'apps/docs'
-  - '**/.next'
-  - '**/.ladle'
-  - '**/.storybook'
-  - '**/.turbo'
-  - '**/__*__'
-  - '**/build'
-  - '**/coverage'
-  - '**/dist'
-  - '**/node_modules'
-  - '**/.docusaurus'
-  - '**/SYNTHESIS-LOG.md'
+  - .next
+  - '*/.next'
+  - '*/*/.next'
+  - .ladle
+  - '*/.ladle'
+  - '*/*/.ladle'
+  - .storybook
+  - '*/.storybook'
+  - '*/*/.storybook'
+  - .turbo
+  - '*/.turbo'
+  - '*/*/.turbo'
+  - build
+  - '*/build'
+  - '*/*/build'
+  - coverage
+  - '*/coverage'
+  - '*/*/coverage'
+  - dist
+  - '*/dist'
+  - '*/*/dist'
+  - node_modules
+  - '*/node_modules'
+  - '*/*/node_modules'
+  - .docusaurus
+  - '*/.docusaurus'
+  - '*/*/.docusaurus'
+  - SYNTHESIS-LOG.md
+  - '*/SYNTHESIS-LOG.md'
+  - '*/*/SYNTHESIS-LOG.md'

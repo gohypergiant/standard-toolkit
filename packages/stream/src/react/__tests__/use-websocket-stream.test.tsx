@@ -21,6 +21,14 @@ import type { ReactNode } from 'react';
 
 describe('useWebSocketStream', () => {
   const sockets: MockWebSocket[] = [];
+
+  function socketAt(index: number): MockWebSocket {
+    const socket = sockets[index];
+    if (!socket) {
+      throw new Error(`Expected a WebSocket at index ${index}`);
+    }
+    return socket;
+  }
   let client: StreamClient;
 
   class TrackingWebSocket extends MockWebSocket {
@@ -67,12 +75,12 @@ describe('useWebSocketStream', () => {
       expect(result.current.isConnected).toBe(true);
     });
     expect(sockets).toHaveLength(1);
-    expect(sockets[0].url).toBe('ws://cortex:8080/ws/stream');
+    expect(socketAt(0).url).toBe('ws://cortex:8080/ws/stream');
     expect(client.getStreamCache().get(['ws-stream'])?.transport).toBe(
       'websocket',
     );
 
-    sockets[0].simulateMessage({ count: 7 });
+    socketAt(0).simulateMessage({ count: 7 });
     await waitFor(() => {
       expect(result.current.data).toEqual({ count: 7 });
     });

@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .container {
-    @apply gap-s flex flex-row;
+    @apply flex flex-row gap-s;
   }
 }
 

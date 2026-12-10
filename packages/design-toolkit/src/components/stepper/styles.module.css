@@ -26,7 +26,7 @@
   }
 
   .list {
-    @apply gap-xs flex;
+    @apply flex gap-xs;
 
     @variant orientation-horizontal {
       @apply relative w-full flex-row;
@@ -38,7 +38,7 @@
   }
 
   .step {
-    @apply gap-xs fg-primary-muted rounded-small relative flex cursor-pointer items-center;
+    @apply relative flex cursor-pointer items-center gap-xs rounded-small fg-primary-muted;
     min-width: 100px;
 
     @variant hover {
@@ -54,35 +54,35 @@
     }
 
     @variant current {
-      @apply fg-accent-primary-bold bg-accent-primary-muted;
+      @apply bg-accent-primary-muted fg-accent-primary-bold;
 
       @variant hover {
-        @apply fg-accent-primary-hover bg-accent-primary-hover;
+        @apply bg-accent-primary-hover fg-accent-primary-hover;
       }
 
       @variant focus-visible {
-        @apply fg-accent-primary-hover bg-accent-primary-hover;
+        @apply bg-accent-primary-hover fg-accent-primary-hover;
       }
 
       @variant pressed {
-        @apply fg-accent-primary-pressed bg-interactive-muted-pressed;
+        @apply bg-interactive-muted-pressed fg-accent-primary-pressed;
       }
     }
 
     @variant visited {
-      @apply fg-normal-bold bg-normal-muted;
+      @apply bg-normal-muted fg-normal-bold;
 
       @variant hover {
-        @apply fg-normal-hover bg-normal-hover;
+        @apply bg-normal-hover fg-normal-hover;
       }
 
       @variant focus-visible {
-        @apply fg-normal-hover bg-normal-hover;
+        @apply bg-normal-hover fg-normal-hover;
       }
     }
 
     @variant disabled {
-      @apply fg-disabled bg-interactive-disabled cursor-not-allowed;
+      @apply cursor-not-allowed bg-interactive-disabled fg-disabled;
     }
 
     /* Connectors for horizontal orientation */
@@ -121,6 +121,6 @@
   }
 
   .panel {
-    @apply fg-primary-bold p-m;
+    @apply p-m fg-primary-bold;
   }
 }

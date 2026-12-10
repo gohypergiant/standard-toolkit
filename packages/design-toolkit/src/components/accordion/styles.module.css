@@ -22,7 +22,7 @@
   }
 
   .header {
-    @apply fg-primary-bold gap-s px-s py-xs rounded-medium flex w-full items-center outline-none;
+    @apply flex w-full items-center gap-s rounded-medium px-s py-xs fg-primary-bold outline-none;
 
     @variant focus-visible-within {
       @apply bg-interactive-muted-hover;
@@ -37,7 +37,7 @@
     }
 
     @variant group-disabled/accordion {
-      @apply fg-disabled cursor-not-allowed;
+      @apply cursor-not-allowed fg-disabled;
     }
   }
 
