@@ -13,7 +13,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "prettier": "^3.7.4",
-    "tsdown": "^0.18.0"
+    "tsdown": "^0.18.0",
+    "typescript": "^5.9.3"
   },
   "engines": {
     "node": ">=22",
@@ -326,7 +327,8 @@
     "generate:icons": "svgr --no-prettier --config-file svgr.config.mjs -- src/svg",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
-    "lint:package": "pnpm publint"
+    "lint:package": "pnpm publint",
+    "typecheck": "pnpm tsc --noEmit -p tsconfig.json"
   },
   "subPath": "packages/icons",
   "title": "Accelint Icons",
