@@ -15,4 +15,4 @@
  * that is a point in the Atlantic Ocean, specifically in the Gulf of Guinea,
  * and is also known as "Null Island"
  */
-export const DEFAULT_COORDINATE = [Number.NaN, Number.NaN];
+export const DEFAULT_COORDINATE: [number, number] = [Number.NaN, Number.NaN];
