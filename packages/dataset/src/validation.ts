@@ -11,6 +11,14 @@
  */
 
 import { z } from 'zod';
+import type {
+  AnyDataset,
+  LayerConfigType,
+  LayerDatasetField,
+  LayerDatasetFieldTypes,
+  LayerDatasetMetadata,
+  LayerServiceType,
+} from './types/datasets';
 
 /**
  * Supported data formats for layer datasets.
@@ -19,12 +27,18 @@ const layerDataTypeSchema = z.enum(['GEOJSON', 'ARROW', 'Unknown']);
 /**
  * Service protocols supported for dataset integration.
  */
-const layerServiceTypeSchema = z.enum(['VTS', 'WMS', 'WFS', 'FS', 'Unknown']);
+const layerServiceTypeSchema: z.ZodType<LayerServiceType> = z.enum([
+  'VTS',
+  'WMS',
+  'WFS',
+  'FS',
+  'Unknown',
+]);
 
 /**
  * Data type specification for proper handling and validation.
  */
-const layerDatasetFieldTypeSchema = z.enum([
+const layerDatasetFieldTypeSchema: z.ZodType<LayerDatasetFieldTypes> = z.enum([
   'bool',
   'date',
   'datetime',
@@ -45,7 +59,7 @@ const layerDatasetFieldTypeSchema = z.enum([
 /**
  * Built-in layer types for Deck.gl visualization layers.
  */
-const layerConfigTypeSchema = z.union([
+const layerConfigTypeSchema: z.ZodType<LayerConfigType | string> = z.union([
   z.enum(['icon', 'point', 'path', 'polygon', 'raster']),
   // NOTE: For custom, extended layer types
   z.string(),
@@ -54,7 +68,7 @@ const layerConfigTypeSchema = z.union([
 /**
  * Configuration for a single field within a dataset schema.
  */
-const layerDatasetFieldSchema = z.object({
+const layerDatasetFieldSchema: z.ZodType<LayerDatasetField> = z.object({
   id: z.string(),
   visible: z.boolean(),
   nullable: z.boolean(),
@@ -73,13 +87,15 @@ const layerDatasetFieldSchema = z.object({
 /**
  * Service integration and rendering metadata for datasets.
  */
-const layerDatasetMetadataSchema = z.object({
+const layerDatasetMetadataSchema: z.ZodType<LayerDatasetMetadata> = z.object({
   table: z.string(),
   serviceUrls: z.array(z.string()).optional(),
   serviceVersion: z
     .string()
     .regex(/^\d+\.\d+\.\d+$/, 'Invalid version: must be x.y.z')
-    .optional(),
+    .optional() as z.ZodType<
+    LayerDatasetMetadata['serviceVersion'] | undefined
+  >,
   serviceLayer: z.string().optional(),
   backend: z.string().optional(),
   vendorParams: z.record(z.string(), z.unknown()).optional(),
@@ -107,7 +123,7 @@ const layerDatasetMetadataSchema = z.object({
  * const validateDataset = validate(anyDatasetSchema);
  * ```
  */
-export const anyDatasetSchema = z.object({
+export const anyDatasetSchema: z.ZodType<AnyDataset> = z.object({
   id: z.string(),
   level: z.enum(['generated', 'user']),
   visible: z.boolean(),
@@ -185,4 +201,6 @@ export function validateSchema<T>(schema: z.ZodType<T>): (data: unknown) => T {
  * const dataset = validateDatasetConfig(rawDataset);
  * ```
  */
-export const validateDatasetConfig = validateSchema(anyDatasetSchema);
+export const validateDatasetConfig: ReturnType<
+  typeof validateSchema<AnyDataset>
+> = validateSchema(anyDatasetSchema);
