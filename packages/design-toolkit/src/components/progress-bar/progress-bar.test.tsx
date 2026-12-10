@@ -46,6 +46,18 @@ describe('ProgressBar', () => {
     expect(progressBar).toHaveAttribute('aria-valuenow', '30');
   });
 
+  it('uses a default accessible name when no label is provided', () => {
+    render(<ProgressBar value={50} />);
+    expect(screen.getByRole('progressbar')).toHaveAccessibleName('Loading...');
+  });
+
+  it('uses the label as the accessible name when provided', () => {
+    render(<ProgressBar value={50} label='Uploading...' />);
+    expect(screen.getByRole('progressbar')).toHaveAccessibleName(
+      'Uploading...',
+    );
+  });
+
   it('renders the indeterminate state of the progress bar', () => {
     render(<ProgressBar isIndeterminate />);
     const progressBar = screen.getByRole('progressbar');

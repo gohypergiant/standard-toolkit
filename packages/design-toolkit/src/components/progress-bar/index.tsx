@@ -27,9 +27,9 @@
  *
  * @param props - {@link ProgressBarProps}
  * @param props.classNames - CSS class names for progress bar elements.
- * @param props.label - The label for the progress bar.
- * @param props.includeLabel - Whether to include the label in the progress bar. Defaults to true.
- * @param props.includePercentage - Whether to include the percentage in the progress bar. Defaults to true.
+ * @param props.label - The accessible name of the progress bar, also shown as visible text when `includeLabel` is true. Defaults to 'Loading...'.
+ * @param props.includeLabel - Whether to show the label as visible text (linear variant only). Defaults to false.
+ * @param props.includeValueLabel - Whether to show the formatted value as visible text (linear variant only). Defaults to false.
  * @param props.color - The color of the progress bar. Defaults to accent.
  * @param props.variant - The variant of the progress bar. Defaults to linear.
  * @param props.format - The format of the value of the progress bar. Defaults to percent.
@@ -150,8 +150,7 @@ export function ProgressBar({
   return (
     <AriaProgressBar
       className={clsx(styles.progressBar, classNames?.progressBar)}
-      aria-labelledby={label}
-      aria-name='progress-bar'
+      aria-label={label}
       data-color={color}
       formatOptions={{
         style: format,
