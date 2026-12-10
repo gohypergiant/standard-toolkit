@@ -58,13 +58,13 @@ export type DistanceUnit = keyof typeof DISTANCE_UNIT_SYMBOLS;
  * const meters = 2 * METERS_PER_UNIT.nauticalmiles; // 3704
  * ```
  */
-export const METERS_PER_UNIT: Record<DistanceUnit, number> = {
+export const METERS_PER_UNIT: Readonly<Record<DistanceUnit, number>> = {
   kilometers: 1000,
   meters: 1,
   nauticalmiles: 1852,
   miles: 1609.344,
   feet: 0.3048,
-} as const;
+};
 
 /**
  * Display symbol for a distance unit (e.g., 'km', 'NM', 'mi').

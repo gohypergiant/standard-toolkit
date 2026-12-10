@@ -60,7 +60,7 @@ interface ProcessedRule extends Rule {
  */
 const tailwindCssModulesPlugin: {
   (): Plugin;
-  postcss: boolean;
+  postcss: true;
 } = (): Plugin => {
   const transform = parser((selectors: Root) => {
     selectors.walkClasses((currentClassNode: ClassName) => {

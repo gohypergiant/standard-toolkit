@@ -206,7 +206,9 @@ describe.each`
   describe.each(['LATLON', 'LONLAT'] as [Format, Format])(
     'exhaustive errors for DD %s',
     (format) => {
-      it.each(EXHAUSTIVE_ERRORS[system][format] as string[])('%s', (input) => {
+      it.each(
+        EXHAUSTIVE_ERRORS[system as keyof typeof EXHAUSTIVE_ERRORS][format],
+      )('%s', (input) => {
         expect(parser(format, input)[1].length).toBeGreaterThan(0);
       });
     },

@@ -14,8 +14,7 @@
  * THIS IS A GENERATED FILE. DO NOT ALTER DIRECTLY.
  */
 
-import type { SVGProps } from 'react';
-import type { JSX } from 'react/jsx-runtime';
+import type { JSX, SVGProps } from 'react';
 
 interface Props {
   title?: string;

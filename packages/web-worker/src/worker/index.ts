@@ -48,6 +48,26 @@ type Events = Record<string, MessageDataResult>;
 // TODO: allow for transferables to be nullable?
 export type Action<T> = [T, Transferable[]];
 
+/**
+ * Main-thread handle returned by {@link create} for calling worker actions.
+ *
+ * @template Functions - Map of action names to the functions the worker exposes.
+ */
+export type WorkerClient<Functions extends Actions> = {
+  /** Calls a worker action by name and resolves with its result. */
+  run: <
+    FunctionName extends keyof Functions,
+    FunctionCall extends Functions[FunctionName],
+  >(
+    functionName: FunctionName,
+    ...args: Parameters<FunctionCall>
+  ) => Promise<ReturnType<FunctionCall>>;
+  /** Removes the message listener and terminates a dedicated worker. */
+  destroy: () => void;
+  /** The underlying Worker or SharedWorker. */
+  instance: Worker | SharedWorker;
+};
+
 function isSharedWorker(w: Worker | SharedWorker) {
   return w instanceof SharedWorker;
 }
@@ -108,17 +128,7 @@ function isSharedWorker(w: Worker | SharedWorker) {
  */
 export function create<Functions extends Actions>(
   createFn: () => Worker | SharedWorker,
-): {
-  run: <
-    FunctionName extends keyof Functions,
-    FunctionCall extends Functions[FunctionName],
-  >(
-    functionName: FunctionName,
-    ...args: Parameters<FunctionCall>
-  ) => Promise<ReturnType<FunctionCall>>;
-  destroy: () => void;
-  instance: Worker | SharedWorker;
-} {
+): WorkerClient<Functions> {
   const emitter: Emitter<Events> = mitt<Events>();
 
   // Re-assigning type since we set to undefined during terminate call

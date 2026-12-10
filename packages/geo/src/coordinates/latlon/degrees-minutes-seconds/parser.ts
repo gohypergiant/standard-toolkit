@@ -20,7 +20,7 @@ import {
   SYMBOLS,
 } from '../internal';
 import { inRange } from '../internal/in-range';
-import { createParser } from '../internal/parse-format';
+import { createParser, type Parser } from '../internal/parse-format';
 import type { ParseResults } from '../internal/parse';
 
 type DegreesMinutesSeconds = {
@@ -195,12 +195,11 @@ function identifyPieces(half: string[]):
  * // [[45.504231, -122.419400], []]
  * ```
  */
-export const parseDegreesMinutesSeconds: ReturnType<
-  typeof createParser<DegreesMinutesSeconds>
-> = createParser<DegreesMinutesSeconds>({
-  formats,
-  identifyErrors,
-  identifyPieces,
-});
+export const parseDegreesMinutesSeconds: Parser =
+  createParser<DegreesMinutesSeconds>({
+    formats,
+    identifyErrors,
+    identifyPieces,
+  });
 
 export { identifyErrors as _identifyErrors, identifyPieces as _identifyPieces };

@@ -54,10 +54,13 @@ describe('validateDatasetConfig - Service/Data Type Combinations', () => {
     ['GEOJSON', 'WMS'],
     ['GEOJSON', 'WFS'],
     ['GEOJSON', 'FS'],
+    ['GEOJSON', 'REST'],
     ['ARROW', 'VTS'],
     ['ARROW', 'WMS'],
     ['ARROW', 'FS'],
+    ['ARROW', 'REST'],
     ['Unknown', 'Unknown'],
+    ['Unknown', 'REST'],
   ] as const)('should validate %s/%s combination', (dataType, serviceType) => {
     const ds = genericDatasetConfig(dataType, serviceType);
 
