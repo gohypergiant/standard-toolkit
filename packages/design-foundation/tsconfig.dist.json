@@ -14,6 +14,8 @@
     "lib": ["ESNext", "DOM"],
     "rootDir": "./",
     "outDir": "dist",
+    "isolatedDeclarations": true,
+    "allowJs": false,
     "paths": {
       "@/*": ["./src/*"]
     },
