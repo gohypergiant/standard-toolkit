@@ -15,6 +15,7 @@
  */
 
 import type { SVGProps } from 'react';
+import type { JSX } from 'react/jsx-runtime';
 
 interface Props {
   title?: string;
@@ -24,7 +25,7 @@ export const SvgSurfaceGroupFriend = ({
   title,
   titleId,
   ...props
-}: SVGProps<SVGSVGElement> & Props) => {
+}: SVGProps<SVGSVGElement> & Props): JSX.Element => {
   const { fill } = props;
   const fillColor = fill ?? '#FF69B4';
   const hasTitle = typeof title === 'string' && Boolean(title.trim());

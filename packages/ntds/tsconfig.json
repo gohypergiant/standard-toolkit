@@ -12,6 +12,8 @@
     "jsx": "react-jsx",
     "rootDir": ".",
     "outDir": "dist",
+    "isolatedDeclarations": true,
+    "allowJs": false,
     "types": [],
     "paths": {
       "@/*": ["./src/*"]

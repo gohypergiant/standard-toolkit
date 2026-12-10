@@ -30,5 +30,5 @@ import { doesEndWith } from '../does-end-with';
  * isJsFile('style.css'); // true
  * ```
  */
-export const doesNotEndWith = (suffix: string) =>
+export const doesNotEndWith = (suffix: string): ((input: string) => boolean) =>
   compose(not, doesEndWith(suffix));

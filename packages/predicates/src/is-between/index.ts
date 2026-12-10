@@ -37,7 +37,9 @@ import { isLesserEqual } from '../is-lesser-equal';
  * isInRange(50); // true
  * ```
  */
-export const isBetween = (bounds: [number, number]) => {
+export const isBetween = (
+  bounds: [number, number],
+): ((c: number) => boolean) => {
   const sorted = [...bounds].sort() as [number, number];
 
   return andFn(isGreaterEqual(sorted[0]))(isLesserEqual(sorted[1]));

@@ -106,7 +106,7 @@ function detailedErrors(input: string) {
  * ```
  */
 // biome-ignore lint/suspicious/noExplicitAny: Format is unused
-export function parseUTM(_format: any, input: string) {
+export function parseUTM(_format: any, input: string): ParseResults {
   try {
     // Preprocess: ensure space between zone and hemisphere for geodesy parser
     // Convert "18N 585628 4511644" to "18 N 585628 4511644"

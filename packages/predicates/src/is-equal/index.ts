@@ -38,4 +38,4 @@ import { equality } from '@accelint/core';
  * const twos = numbers.filter(isEqual(2)); // [2, 2]
  * ```
  */
-export const isEqual = equality;
+export const isEqual: typeof equality = equality;

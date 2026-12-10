@@ -32,7 +32,7 @@ const MAX_ABSOLUTE_VALUE = 90;
  * isLatitude(NaN);  // false
  * ```
  */
-export function isLatitude(val: unknown) {
+export function isLatitude(val: unknown): boolean {
   if (!isFiniteNumber(val)) {
     return false;
   }
