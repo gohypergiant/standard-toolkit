@@ -116,7 +116,7 @@
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "pnpm tsc --noEmit -p tsconfig.json"
   },
   "sideEffects": false,
   "subPath": "packages/ntds",
