@@ -24,38 +24,30 @@
   }
 
   .saveIndicator {
-    @apply gap-xxs flex items-center;
+    @apply flex h-full items-center gap-xs;
 
     transition:
       transform var(--animation-duration-normal),
       opacity var(--animation-duration-normal);
   }
 
-  .progressBarFill {
-    @apply absolute top-0 left-0 h-full origin-left rounded-full transition-all;
+  .icon {
+    @apply fg-info-bold;
 
-    @variant motion-safe {
-      @apply animate-[fill_2s_ease-out_forwards];
+    &.success {
+      @apply fg-normal-bold;
     }
 
-    @variant color-accent {
-      @apply bg-(--fg-accent-primary-bold);
+    &.error {
+      @apply fg-critical-bold;
     }
+  }
 
-    @variant color-serious {
-      @apply bg-(--fg-serious-bold);
-    }
+  .label {
+    @apply text-body-m;
 
-    @variant color-critical {
-      @apply bg-(--fg-critical-bold);
-    }
-
-    @variant color-advisory {
-      @apply bg-(--fg-advisory-bold);
-    }
-
-    @variant color-info {
-      @apply bg-(--fg-info-bold);
+    @variant size-small {
+      @apply text-body-s;
     }
   }
 

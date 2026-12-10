@@ -14,24 +14,37 @@ import { useEffect, useState } from 'react';
 import { SaveIndicator } from './';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-/**
- * The `<SaveIndicator>` component is a direct wrapper around the `SaveIndicator` component from
- * `react-aria-components`.
- *
- * Please see the documentation for that component <a href="https://react-spectrum.adobe.com/react-aria/Popover.html">here</a>.
- */
-
 const meta = {
   title: 'Components/SaveIndicator',
   component: SaveIndicator,
   args: {
     status: 'pending',
+    successMessage: 'Saved',
+    pendingMessage: 'Saving...',
+    errorMessage: 'Error',
+    isIconOnly: false,
   },
   argTypes: {
     status: {
       control: 'select',
       options: ['idle', 'pending', 'error', 'success'],
       table: { defaultValue: { summary: 'pending' } },
+    },
+    successMessage: {
+      control: 'text',
+      table: { defaultValue: { summary: 'Saved' } },
+    },
+    pendingMessage: {
+      control: 'text',
+      table: { defaultValue: { summary: 'Saving...' } },
+    },
+    errorMessage: {
+      control: 'text',
+      table: { defaultValue: { summary: 'Error' } },
+    },
+    isIconOnly: {
+      control: 'boolean',
+      table: { defaultValue: { summary: 'false' } },
     },
   },
 } satisfies Meta<typeof SaveIndicator>;
@@ -46,6 +59,18 @@ export const Default: StoryObj<typeof meta> = {
       setStatus(args.status);
     }, [args.status]);
 
-    return <SaveIndicator status={status} />;
+    return <SaveIndicator {...args} status={status} />;
+  },
+};
+
+export const IconOnly: StoryObj<typeof meta> = {
+  render: ({ ...args }) => {
+    const [status, setStatus] = useState(args.status);
+
+    useEffect(() => {
+      setStatus(args.status);
+    }, [args.status]);
+
+    return <SaveIndicator {...args} status={status} isIconOnly />;
   },
 };

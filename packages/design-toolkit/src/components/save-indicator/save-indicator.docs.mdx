@@ -4,9 +4,9 @@ import * as SaveIndicatorStories from './save-indicator.stories';
 
 <Meta of={SaveIndicatorStories} />
 
-# Progress Bar
+# Save Indicator
 
-Placeholder content for loading states with spinning, pulsing, or filling animations. Handles both indeterminate and determinate states.
+A component that indicates the active state of an ongoing or recent save. It features two variants, one with icon and label and one icon only.
 
 ## Linear
 
@@ -20,27 +20,24 @@ Placeholder content for loading states with spinning, pulsing, or filling animat
 
 ## Props
 
-### Progress Bar
+### Save Indicator
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `classNames` | `object` | - | Custom class names defined below |
-| `label` | `string` | 'Loading...' | the label for the component. Does not display when variant is `circular`. |
-| `color` | `'accent' \| 'critical' \| 'serious' \| 'advisory' \| 'info'` | 'accent' | the color for the loading bar on the component|
-| `includeLabel` | `boolean` | false | Whether to display the component label. Does not display when variant is `circular`. |
-| `includePercentage` | `boolean` | false | Whether to display the percentage. Does not display when variant is `circular`. |
-| `variant` | `'linear \| 'circular'` | `linear` | The direction the Progress Bar flows |
-| `children` | `ReactNode` | - | Trigger element and Popover |
+| `status` | `'idle' \| 'pending' \| 'success' \| 'error'` | - | Status depicted in the component |
+| `successMessage` | `string` | - | Override for success message |
+| `pendingMessage` | `string` | - | Override for pending message |
+| `errorMessage` | `string` | - | Override for error message |
+| `isIconOnly` | `boolean` | false | Whether the icon should be icon only or include both icon and label |
 
 ### ClassNames
 
 | Prop | Type | Description |
 |------|------|-------------|
+| `container` | `string` | the base component |
+| `icon` | `string` | the icon component |
 | `label` | `string` | the label component |
-| `percentage` | `string` | the percentage label component |
-| `circular` | `string` | the svg component on the circular variant |
-| `linear` | `string` | the base component on the linear variant |
-| `progressBar` | `string` | the base component |
 
 ## Accessibility
 
