@@ -43,7 +43,7 @@
   }
 
   .tab {
-    @apply gap-xs fg-primary-muted rounded-small p-s relative flex cursor-pointer items-center;
+    @apply relative flex cursor-pointer items-center gap-xs rounded-small p-s fg-primary-muted;
     max-width: 200px;
 
     @variant hover {
@@ -59,18 +59,18 @@
     }
 
     @variant selected {
-      @apply fg-accent-primary-bold bg-accent-primary-muted;
+      @apply bg-accent-primary-muted fg-accent-primary-bold;
 
       @variant hover {
-        @apply fg-accent-primary-hover bg-accent-primary-hover;
+        @apply bg-accent-primary-hover fg-accent-primary-hover;
       }
 
       @variant focus-visible {
-        @apply fg-accent-primary-hover bg-accent-primary-hover;
+        @apply bg-accent-primary-hover fg-accent-primary-hover;
       }
 
       @variant pressed {
-        @apply fg-accent-primary-pressed bg-interactive-muted-pressed;
+        @apply bg-interactive-muted-pressed fg-accent-primary-pressed;
       }
     }
 
@@ -142,7 +142,7 @@
     }
 
     @variant disabled {
-      @apply fg-disabled cursor-not-allowed;
+      @apply cursor-not-allowed fg-disabled;
 
       @variant selected {
         @apply bg-interactive-disabled;
@@ -157,6 +157,6 @@
   }
 
   .panel {
-    @apply fg-primary-bold p-s;
+    @apply p-s fg-primary-bold;
   }
 }

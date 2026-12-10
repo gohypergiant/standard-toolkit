@@ -19,7 +19,9 @@ packages/bus/
 ├── CHANGELOG.md          # Release history and behavior changes
 ├── catalog-info.yaml     # Backstage/Constellation metadata for ownership and lifecycle
 ├── package.json          # Published package metadata, scripts, and subpath exports
-├── tsconfig.json         # TypeScript config for DOM-oriented library build
+├── tsconfig.json         # Solution-style TypeScript config
+├── tsconfig.dist.json    # Shipped-source config for tsdown
+├── tsconfig.dev.json     # Program `pnpm typecheck` runs (source, tests, helpers)
 ├── tsdown.config.ts      # ESM build configuration and externalization rules
 ├── typedoc.mjs           # API documentation generator config
 ├── vitest.config.js      # jsdom-based test configuration

@@ -109,7 +109,7 @@
     "build:icons:masked": "pnpm exec smeegl --in ./icons/masked --out ./src/spritesheets/masked --crc DEC --target SPRITESHEET",
     "check": "pnpm biome check --write .",
     "constellation-tracker": "pnpm exec constellation-tracker",
-    "dev": "pnpm tsc --watch",
+    "dev": "tsdown --watch --no-clean",
     "format": "pnpm biome format . --write --verbose",
     "format:check": "pnpm biome format . --verbose",
     "index": "pnpm zx ../../scripts/build-index.ts packages/ntds",

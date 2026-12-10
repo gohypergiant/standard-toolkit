@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .mediaControls {
-    @apply p-s flex items-center;
+    @apply flex items-center p-s;
 
     @variant disabled {
       @apply opacity-50;
@@ -22,7 +22,7 @@
   }
 
   .volumeSlider {
-    @apply gap-s flex items-center;
+    @apply flex items-center gap-s;
 
     @variant disabled {
       @apply cursor-not-allowed opacity-50;
@@ -30,7 +30,7 @@
   }
 
   .volumeLabel {
-    @apply fg-primary-muted text-body-s;
+    @apply text-body-s fg-primary-muted;
   }
 
   .volumeRange {
@@ -121,7 +121,7 @@
   }
 
   .timeDisplayText {
-    @apply fg-primary-bold text-body-s tabular-nums;
+    @apply text-body-s fg-primary-bold tabular-nums;
   }
 
   .playbackRate {
@@ -129,7 +129,7 @@
   }
 
   .playbackRateText {
-    @apply fg-primary-muted text-body-s tabular-nums;
+    @apply text-body-s fg-primary-muted tabular-nums;
   }
 
   .currentTimeDisplay {

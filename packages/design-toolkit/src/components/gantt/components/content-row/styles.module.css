@@ -13,7 +13,7 @@
 @reference '@accelint/design-foundation/styles';
 
 @utility bracket-pseudo-base {
-  @apply rounded-small absolute border border-current border-t-transparent border-b-transparent border-l-transparent content-[''];
+  @apply absolute rounded-small border border-current border-t-transparent border-b-transparent border-l-transparent content-[''];
   left: 4px;
 }
 
@@ -42,7 +42,7 @@
     --outline-color: var(--outline-interactive);
     --elapsed-color: var(--bg-interactive-muted);
 
-    @apply rounded-small p-xs absolute flex flex-nowrap items-center overflow-hidden whitespace-nowrap;
+    @apply absolute flex flex-nowrap items-center overflow-hidden rounded-small p-xs whitespace-nowrap;
 
     height: var(--block-height);
     border: 1px solid transparent;
@@ -133,7 +133,7 @@
   }
 
   .bracket {
-    @apply rounded-bl-small rounded-tl-small absolute left-0 h-full border border-r-transparent border-b-current bg-transparent;
+    @apply absolute left-0 h-full rounded-tl-small rounded-bl-small border border-r-transparent border-b-current bg-transparent;
     width: 6px;
   }
 

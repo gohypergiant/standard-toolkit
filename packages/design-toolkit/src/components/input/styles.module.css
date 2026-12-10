@@ -15,7 +15,7 @@
 @layer components.l1 {
   .container {
     --length: attr(data-length type(<number>), 0);
-    @apply gap-s rounded-medium px-s py-xs font-display outline-interactive grid items-center outline;
+    @apply grid items-center gap-s rounded-medium px-s py-xs font-display outline outline-interactive;
     grid-template-areas: 'input clear';
     grid-template-columns: 1fr min-content;
 
@@ -44,7 +44,7 @@
     }
 
     @variant disabled {
-      @apply fg-disabled outline-interactive-disabled cursor-not-allowed;
+      @apply cursor-not-allowed fg-disabled outline-interactive-disabled;
     }
 
     @variant read-only {
@@ -172,7 +172,7 @@
   }
 
   .clear {
-    @apply -my-xs -mr-s invisible;
+    @apply invisible -my-xs -mr-s;
     grid-area: clear;
 
     @variant group-focus-within/input {

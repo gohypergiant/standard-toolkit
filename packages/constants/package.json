@@ -50,13 +50,14 @@
     "build": "pnpm tsdown",
     "check": "pnpm biome check --write .",
     "constellation-tracker": "pnpm exec constellation-tracker",
-    "dev": "pnpm tsc --watch",
+    "dev": "tsdown --watch --no-clean",
     "format": "pnpm biome format . --write --verbose",
     "format:check": "pnpm biome format . --verbose",
     "index": "pnpm zx ../../scripts/build-index.ts packages/constants",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
-    "lint:package": "pnpm publint"
+    "lint:package": "pnpm publint",
+    "typecheck": "pnpm tsc --noEmit -p tsconfig.dev.json"
   },
   "sideEffects": false,
   "subPath": "packages/constants",

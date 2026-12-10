@@ -6,6 +6,7 @@
     "./src/**/*.test.tsx",
     "./src/test/**/*",
     "./.storybook/*.tsx",
+    "./image.d.ts",
     "**/*.bench.ts",
     "**/*.test-d.ts"
   ],

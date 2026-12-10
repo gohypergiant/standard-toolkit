@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .headerCell {
-    @apply fg-primary-muted gap-xxs text-body-s flex items-center justify-between border-1 border-transparent text-left align-middle font-medium;
+    @apply flex items-center justify-between gap-xxs border-1 border-transparent text-left align-middle text-body-s font-medium fg-primary-muted;
 
     &.cozy {
       @apply p-m pr-none;
@@ -25,7 +25,7 @@
     }
 
     &.crammed {
-      @apply p-xxs overflow-hidden text-ellipsis whitespace-nowrap;
+      @apply overflow-hidden p-xxs text-ellipsis whitespace-nowrap;
     }
 
     @variant hover {
@@ -33,7 +33,7 @@
     }
 
     @variant selected {
-      @apply bg-accent-primary-muted visible;
+      @apply visible bg-accent-primary-muted;
 
       border-top-color: var(--outline-accent-primary-bold);
       box-shadow:
@@ -43,18 +43,18 @@
   }
 
   .cell {
-    @apply fg-primary-bold font-display text-body-s text-left align-middle;
+    @apply text-left align-middle font-display text-body-s fg-primary-bold;
 
     &.cozy {
-      @apply p-m min-w-l;
+      @apply min-w-l p-m;
     }
 
     &.compact {
-      @apply p-s min-w-l;
+      @apply min-w-l p-s;
     }
 
     &.crammed {
-      @apply p-xxs min-w-0 overflow-hidden text-ellipsis whitespace-nowrap;
+      @apply min-w-0 overflow-hidden p-xxs text-ellipsis whitespace-nowrap;
     }
 
     @variant selected {
@@ -83,7 +83,7 @@
     }
 
     @variant selected {
-      @apply bg-accent-primary-muted border-l-2 border-l-(--outline-accent-primary-bold);
+      @apply border-l-2 border-l-(--outline-accent-primary-bold) bg-accent-primary-muted;
     }
   }
 

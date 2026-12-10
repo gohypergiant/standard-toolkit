@@ -32,7 +32,7 @@ import { callNextSecond, remainder } from './utils';
  * ```
  */
 export function setClockInterval(cb: () => void, ms: number): () => void {
-  let timeout: number | undefined;
+  let timeout: ReturnType<typeof setTimeout> | undefined;
   let isCancelled = false;
 
   function repeat(): void {
@@ -85,7 +85,7 @@ export function setClockInterval(cb: () => void, ms: number): () => void {
  * ```
  */
 export function setClockTimeout(cb: () => void, ms: number): () => void {
-  let timeout: number | undefined;
+  let timeout: ReturnType<typeof setTimeout> | undefined;
   let isCancelled = false;
 
   function execute(): void {

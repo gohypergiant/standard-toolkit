@@ -93,14 +93,15 @@
     "bench": "pnpm vitest bench --run --dir src",
     "build": "pnpm tsdown",
     "check": "pnpm biome check --write .",
-    "dev": "pnpm tsc --watch",
+    "dev": "tsdown --watch --no-clean",
     "format": "pnpm biome format . --write --verbose",
     "format:check": "pnpm biome format . --verbose",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",
     "test": "pnpm vitest --dir=src",
-    "test:watch": "pnpm vitest --dir=src --watch"
+    "test:watch": "pnpm vitest --dir=src --watch",
+    "typecheck": "pnpm tsc --noEmit -p tsconfig.dev.json"
   },
   "sideEffects": false,
   "type": "module",

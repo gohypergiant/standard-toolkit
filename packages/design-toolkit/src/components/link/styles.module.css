@@ -14,24 +14,24 @@
 
 @layer components.l1 {
   .link {
-    @apply fg-accent-primary-bold inline-flex cursor-pointer items-center align-bottom;
+    @apply inline-flex cursor-pointer items-center align-bottom fg-accent-primary-bold;
     padding-inline: 0.5ch;
     gap: 0.5ch;
 
     @variant hover {
-      @apply fg-accent-primary-hover bg-accent-primary-muted;
+      @apply bg-accent-primary-muted fg-accent-primary-hover;
     }
 
     @variant focus-visible {
-      @apply fg-accent-primary-hover bg-accent-primary-muted;
+      @apply bg-accent-primary-muted fg-accent-primary-hover;
     }
 
     @variant pressed {
-      @apply fg-accent-primary-pressed bg-accent-primary-muted;
+      @apply bg-accent-primary-muted fg-accent-primary-pressed;
     }
 
     @variant disabled {
-      @apply fg-disabled cursor-not-allowed;
+      @apply cursor-not-allowed fg-disabled;
     }
   }
 }

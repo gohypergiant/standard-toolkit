@@ -642,7 +642,7 @@ describe('Composed Dataset Lenses', () => {
     });
 
     it('should extract different backend types', () => {
-      const mapserverDataset: LayerDataset<'GEOJSON', 'WFS'> = {
+      const mapserverDataset: LayerDataset<'ARROW', 'WFS'> = {
         ...dataset,
         metadata: {
           ...dataset.metadata,
@@ -689,7 +689,7 @@ describe('Composed Dataset Lenses', () => {
     });
 
     it('should extract arbitrary vendor params', () => {
-      const customVendorDataset: LayerDataset<'GEOJSON', 'WFS'> = {
+      const customVendorDataset: LayerDataset<'ARROW', 'WFS'> = {
         ...dataset,
         metadata: {
           ...dataset.metadata,

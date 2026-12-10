@@ -36,6 +36,14 @@ storybook-static
 **/memlab/reports/memlab-report.html
 apps/next/test-results/
 
-# Agent audits
-.agents/audit/*
-apps/docs/next-env.d.ts
+# Agent skill artifacts
+.agents/*
+!.agents/skills/
+.fallow/
+.pi/tasks
+
+# Auditkit working files (transient)
+.auditkit/audit/
+.auditkit/worktrees/
+
+# .auditkit/history/ is NOT ignored

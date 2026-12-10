@@ -21,7 +21,9 @@ packages/dataset/
 ├── CHANGELOG.md            # Release history
 ├── catalog-info.yaml       # Constellation/Backstage ownership metadata
 ├── package.json            # Published package metadata and subpath exports
-├── tsconfig.json           # TypeScript library configuration
+├── tsconfig.json           # Solution-style TypeScript config
+├── tsconfig.dist.json      # Shipped source config for tsdown
+├── tsconfig.dev.json       # Source, tests and helpers; the program `pnpm typecheck` runs
 ├── tsdown.config.ts        # ESM build configuration
 ├── typedoc.mjs             # API documentation generator config
 ├── vitest.config.js        # Shared Vitest configuration entry

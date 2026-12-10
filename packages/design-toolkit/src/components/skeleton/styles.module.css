@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .skeleton {
-    @apply fg-primary-bold bg-interactive-disabled;
+    @apply bg-interactive-disabled fg-primary-bold;
 
     @variant motion-safe {
       @apply animate-pulse;
@@ -25,7 +25,7 @@
     }
 
     &.rectangle {
-      @apply rounded-small h-lh w-full;
+      @apply h-lh w-full rounded-small;
     }
   }
 }

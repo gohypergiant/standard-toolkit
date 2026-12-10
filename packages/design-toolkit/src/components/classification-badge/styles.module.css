@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .badge {
-    @apply px-s py-xs text-header-m inline-flex items-center justify-center rounded-full font-medium uppercase;
+    @apply inline-flex items-center justify-center rounded-full px-s py-xs text-header-m font-medium uppercase;
 
     @variant size-medium {
       @apply text-header-s;
@@ -25,27 +25,27 @@
     }
 
     &.missing {
-      @apply fg-critical-bold bg-classification-missing;
+      @apply bg-classification-missing fg-critical-bold;
     }
 
     &.unclassified {
-      @apply fg-a11y-on-utility bg-classification-unclass;
+      @apply bg-classification-unclass fg-a11y-on-utility;
     }
 
     &.cui {
-      @apply fg-a11y-on-utility bg-classification-cui;
+      @apply bg-classification-cui fg-a11y-on-utility;
     }
 
     &.confidential {
-      @apply fg-a11y-on-utility bg-classification-confidential;
+      @apply bg-classification-confidential fg-a11y-on-utility;
     }
 
     &.secret {
-      @apply fg-a11y-on-utility bg-classification-secret;
+      @apply bg-classification-secret fg-a11y-on-utility;
     }
 
     &.top-secret {
-      @apply fg-inverse-bold bg-classification-top-secret;
+      @apply bg-classification-top-secret fg-inverse-bold;
 
       @variant light {
         @apply fg-primary-bold;
@@ -53,7 +53,7 @@
     }
 
     &.ts-sci {
-      @apply fg-inverse-bold bg-classification-ts-sci;
+      @apply bg-classification-ts-sci fg-inverse-bold;
 
       @variant light {
         @apply fg-primary-bold;

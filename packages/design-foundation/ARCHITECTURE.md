@@ -22,7 +22,8 @@ packages/design-foundation/
 ├── catalog-info.yaml          # Constellation/Backstage ownership metadata
 ├── package.json               # Published package metadata and subpath exports
 ├── tsconfig.json              # Solution-style TypeScript config
-├── tsconfig.dist.json         # Source build TypeScript config
+├── tsconfig.dist.json         # Shipped source config for tsdown
+├── tsconfig.dev.json          # Source, tests and helpers; the program `pnpm typecheck` runs
 ├── tsdown.config.ts           # ESM build configuration
 ├── vite.config.ts             # Package-local Vite support
 └── ARCHITECTURE.md            # This document
@@ -144,7 +145,7 @@ This package has no server, database, or hosted runtime. It is a published styli
 
 **Testing Frameworks:** Vitest with the shared no-DOM base config. Tests are focused on CSS/token helper behavior rather than component rendering.
 
-**Code Quality Tools:** Biome, Prettier for CSS-oriented formatting, publint, Turbo, tsdown, and repo-wide formatting/lint automation.
+**Code Quality Tools:** Biome, Oxfmt for CSS-oriented formatting, publint, Turbo, tsdown, and repo-wide formatting/lint automation.
 
 ## 9. Future Considerations / Roadmap
 

@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .slider {
-    @apply gap-s isolate flex;
+    @apply isolate flex gap-s;
 
     @variant layout-grid {
       @apply grid;
@@ -50,7 +50,7 @@
   }
 
   .label {
-    @apply fg-primary-bold order-1;
+    @apply order-1 fg-primary-bold;
 
     @variant group-layout-grid/slider {
       @apply col-start-1;
@@ -66,7 +66,7 @@
   }
 
   .inputs {
-    @apply gap-s order-5 flex;
+    @apply order-5 flex gap-s;
 
     @variant group-layout-grid/slider {
       @apply col-start-3 row-start-1;
@@ -86,11 +86,11 @@
   }
 
   .input {
-    @apply fg-primary-bold rounded-medium px-s py-xs font-display text-body-m outline-interactive outline;
+    @apply rounded-medium px-s py-xs font-display text-body-m fg-primary-bold outline outline-interactive;
     width: 50px;
 
     @variant group-disabled/slider {
-      @apply fg-disabled outline-interactive-disabled cursor-not-allowed;
+      @apply cursor-not-allowed fg-disabled outline-interactive-disabled;
     }
   }
 
@@ -117,35 +117,35 @@
   }
 
   .trackBackground {
-    @apply bg-surface-muted absolute rounded-full;
+    @apply absolute rounded-full bg-surface-muted;
 
     @variant group-orientation-horizontal/slider {
-      @apply h-xxs top-1/2 w-full -translate-y-1/2;
+      @apply top-1/2 h-xxs w-full -translate-y-1/2;
     }
 
     @variant group-orientation-vertical/slider {
-      @apply w-xxs left-1/2 h-full -translate-x-1/2;
+      @apply left-1/2 h-full w-xxs -translate-x-1/2;
     }
   }
 
   .trackValue {
-    @apply bg-accent-primary-bold absolute rounded-full;
+    @apply absolute rounded-full bg-accent-primary-bold;
 
     @variant group-orientation-horizontal/slider {
-      @apply h-xxs top-1/2 -translate-y-1/2;
+      @apply top-1/2 h-xxs -translate-y-1/2;
       left: calc(var(--track-value-start) * 100%);
       right: calc(100% - var(--track-value-end) * 100%);
     }
 
     @variant group-orientation-vertical/slider {
-      @apply w-xxs left-1/2 -translate-x-1/2;
+      @apply left-1/2 w-xxs -translate-x-1/2;
       bottom: calc(var(--track-value-start) * 100%);
       top: calc(100% - var(--track-value-end) * 100%);
     }
   }
 
   .thumb {
-    @apply h-m w-m z-10 rounded-full bg-(--fg-accent-primary-bold) outline-transparent;
+    @apply z-10 h-m w-m rounded-full bg-(--fg-accent-primary-bold) outline-transparent;
 
     @variant hover {
       @apply bg-(--fg-accent-primary-hover);
@@ -153,7 +153,7 @@
 
     @variant dragging {
       --tw-ring-color: rgba(110, 209, 255, 0.08);
-      @apply outline-interactive-hover bg-(--fg-a11y-on-accent) ring-8 outline;
+      @apply bg-(--fg-a11y-on-accent) ring-8 outline outline-interactive-hover;
     }
 
     @variant group-orientation-horizontal/slider {
@@ -170,7 +170,7 @@
   }
 
   .minValue {
-    @apply fg-primary-muted font-display text-body-m flex items-center;
+    @apply flex items-center font-display text-body-m fg-primary-muted;
 
     @variant group-orientation-vertical/slider {
       @apply order-4 col-start-1 row-start-4;
@@ -194,7 +194,7 @@
   }
 
   .maxValue {
-    @apply fg-primary-muted font-display text-body-m order-4 flex items-center;
+    @apply order-4 flex items-center font-display text-body-m fg-primary-muted;
 
     @variant group-orientation-vertical/slider {
       @apply order-2;
@@ -245,7 +245,7 @@
   }
 
   .markerDot {
-    @apply bg-surface-overlay rounded-full;
+    @apply rounded-full bg-surface-overlay;
     @apply h-xs w-xs;
 
     @variant group-orientation-horizontal/slider {
@@ -262,7 +262,7 @@
   }
 
   .markerLabel {
-    @apply fg-primary-muted font-display text-body-xs whitespace-nowrap;
+    @apply font-display text-body-xs whitespace-nowrap fg-primary-muted;
 
     @variant group-orientation-horizontal/slider {
       @apply mt-m;

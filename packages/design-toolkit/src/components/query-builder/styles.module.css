@@ -18,15 +18,15 @@
   }
 
   .ruleGroup {
-    @apply gap-s rounded-medium p-s outline-info-bold col-span-full flex flex-col outline;
+    @apply col-span-full flex flex-col gap-s rounded-medium p-s outline outline-info-bold;
   }
 
   .header {
-    @apply gap-s flex;
+    @apply flex gap-s;
   }
 
   .body {
-    @apply gap-x-s grid;
+    @apply grid gap-x-s;
 
     @variant empty {
       @apply hidden;
@@ -46,7 +46,7 @@
   }
 
   .rule {
-    @apply gap-xs py-s flex;
+    @apply flex gap-xs py-s;
 
     &.horizontal {
       @apply items-center;

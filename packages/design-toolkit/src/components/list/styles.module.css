@@ -14,18 +14,18 @@
 
 @layer components.l1 {
   .list {
-    @apply gap-xxs flex h-full w-full flex-col overflow-y-auto select-none;
+    @apply flex h-full w-full flex-col gap-xxs overflow-y-auto select-none;
   }
 
   .item {
-    @apply fg-primary-bold pt-xs pb-xs pr-s pl-s text-body-s bg-surface-default rounded-medium gap-s relative flex cursor-pointer items-center outline outline-transparent;
+    @apply relative flex cursor-pointer items-center gap-s rounded-medium bg-surface-default pt-xs pr-s pb-xs pl-s text-body-s fg-primary-bold outline outline-transparent;
 
     @variant hover {
-      @apply fg-a11y-on-accent bg-interactive-muted-hover;
+      @apply bg-interactive-muted-hover fg-a11y-on-accent;
     }
 
     @variant focus-visible {
-      @apply fg-a11y-on-accent bg-interactive-muted-hover;
+      @apply bg-interactive-muted-hover fg-a11y-on-accent;
     }
 
     @variant pressed {
@@ -58,11 +58,11 @@
   }
 
   .content {
-    @apply gap-xxs flex min-w-0 flex-auto flex-col;
+    @apply flex min-w-0 flex-auto flex-col gap-xxs;
   }
 
   .title {
-    @apply fg-primary-bold truncate;
+    @apply truncate fg-primary-bold;
 
     &.compact {
       @apply text-header-s;
@@ -78,7 +78,7 @@
   }
 
   .description {
-    @apply fg-primary-muted truncate;
+    @apply truncate fg-primary-muted;
 
     &.compact {
       @apply text-body-xs;

@@ -17,6 +17,7 @@
     "@types/node": "^24",
     "lefthook": "^2.0.11",
     "oxc-parser": "^0.149.0",
+    "oxfmt": "^0.82.0",
     "publint": "^0.3.16",
     "rimraf": "^6.1.2",
     "syncpack": "^14.0.0-alpha.32",
@@ -78,6 +79,7 @@
     "preview": "pnpm turbo run preview",
     "preview:filter": "pnpm turbo-filter preview",
     "test": "pnpm turbo run test",
+    "typecheck": "pnpm turbo run typecheck",
     "typecheck:scripts": "pnpm tsc --noEmit -p scripts"
   },
   "type": "module"

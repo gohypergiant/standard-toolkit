@@ -13,7 +13,7 @@
 import { expect, test } from 'vitest';
 import { some } from '.';
 
-const emptyArr = [];
+const emptyArr: number[] = [];
 const someEvenArr = [1, 3, 6, 9, 10];
 const mostlyZeroArr = [0, 0, 6, 0, 0];
 const oddArr = [1, 3, 5, 7, 9, 11];

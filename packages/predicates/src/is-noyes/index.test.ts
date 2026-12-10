@@ -43,8 +43,8 @@ describe('boolean predicates', () => {
     ${isTrue}      | ${[...truthy, ' true']}               | ${[...falsy, 'any string', {}, [], /abc/]}
     ${isYes}       | ${[...truthy, ' yes', 'YeS ', 'y']}   | ${[...falsy, 'no', 'string with yes', 2]}
   `('$predicate.name', ({ predicate, ...lists }: Config) => {
-    describe.each(['positive', 'negative'])('%s matches', (list) => {
-      it.each(lists[list] as unknown[])('%j', (val) => {
+    describe.each(['positive', 'negative'] as const)('%s matches', (list) => {
+      it.each(lists[list])('%j', (val) => {
         expect(predicate(val)).toBe(list === 'positive');
       });
     });
