@@ -10,7 +10,10 @@
  * governing permissions and limitations under the License.
  */
 
-import type { ProgressBarProps as BaseProps } from 'react-aria-components/ProgressBar';
+import type {
+  ProgressBarProps as BaseProps,
+  ProgressBarRenderProps,
+} from 'react-aria-components/ProgressBar';
 
 export type ProgressBarProps = Omit<BaseProps, 'children' | 'className'> & {
   /** CSS class names for progress bar elements. */
@@ -19,8 +22,8 @@ export type ProgressBarProps = Omit<BaseProps, 'children' | 'className'> & {
     progressBar?: string;
     /** Class name for the progress bar label. */
     label?: string;
-    /** Class name for the progress bar percentage text. */
-    percentage?: string;
+    /** Class name for the progress bar value. */
+    valueLabel?: string;
     /** Class name for the base circular component. */
     circular?: string;
     /** Class name for the base linear component */
@@ -28,12 +31,36 @@ export type ProgressBarProps = Omit<BaseProps, 'children' | 'className'> & {
   };
   /** The label for the progress bar. */
   label?: string;
-  /** Whether to include the label in the progress bar. Defaults to true. */
+  /** Whether to include the label in the progress bar. Defaults to false. */
   includeLabel?: boolean;
-  /** Whether to include the percentage in the progress bar. Defaults to true. */
-  includePercentage?: boolean;
+  /** Whether to include the value label in the progress bar. Defaults to false. */
+  includeValueLabel?: boolean;
   /** The color of the progress bar. Defaults to accent. */
   color?: 'accent' | 'critical' | 'serious' | 'advisory' | 'info';
   /** The variant of the progress bar. Defaults to linear. */
   variant?: 'linear' | 'circular';
+  /** The format of the progress bar value. Defaults to percentage. Aligns to Intl.NumberFormatOptions.  */
+  format?: 'percent' | 'unit' | 'currency' | 'decimal';
+  /** Only necessary when format is `unit`. This value will appear in the valueLabel when included. */
+  unit?: Intl.NumberFormatOptions['unit'];
+  /** Whether to disable animations for the progress bar. Defaults to false. Only applies to linear determinate variant. Ignored when isIndeterminate is true. */
+  disableAnimations?: boolean;
 };
+
+type SharedProps = Pick<ProgressBarProps, 'classNames' | 'color'> &
+  Pick<ProgressBarRenderProps, 'isIndeterminate' | 'variant' | 'percentage'>;
+
+export type LinearProps = SharedProps &
+  Required<
+    Pick<
+      ProgressBarProps,
+      | 'label'
+      | 'includeLabel'
+      | 'valueText'
+      | 'includeValueLabel'
+      | 'disableAnimations'
+    >
+  >;
+
+export type CircularProps = SharedProps &
+  Required<Pick<ProgressBarProps, 'value'>>;

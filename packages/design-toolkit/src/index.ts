@@ -616,7 +616,11 @@ export type {
   PopoverProps,
   PopoverTriggerProps,
 } from './components/popover/types';
-export type { ProgressBarProps } from './components/progress-bar/types';
+export type {
+  CircularProps,
+  LinearProps,
+  ProgressBarProps,
+} from './components/progress-bar/types';
 export type {
   ClassNames,
   DefaultRQBProps,
