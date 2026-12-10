@@ -81,26 +81,27 @@ const systems = [
  * // Array of degrees-minutes-seconds strings with errors
  * ```
  */
-export const EXHAUSTIVE_ERRORS = Object.fromEntries(
-  systems.map(({ designation, ...system }) => {
-    // for both format options
-    const options = ['LAT LON', 'LON LAT'].map((format) => [
-      // create object key: 'LATLON' or 'LONLAT'
-      format.replace(' ', ''),
+export const EXHAUSTIVE_ERRORS: ReturnType<typeof Object.fromEntries> =
+  Object.fromEntries(
+    systems.map(({ designation, ...system }) => {
+      // for both format options
+      const options = ['LAT LON', 'LON LAT'].map((format) => [
+        // create object key: 'LATLON' or 'LONLAT'
+        format.replace(' ', ''),
 
-      // cross-join each variation of LAT with each variation of LON in the system
-      cartesian(
-        ...format.split(' ').map((key) => system[key as keyof typeof system]),
-      )
-        // input not including this isn't an error so no need for variation
-        .map((pair) => pair.join(' / '))
-        // fill the generated template with actual values
-        .flatMap((t) => fillTemplate(t, values)),
-    ]);
+        // cross-join each variation of LAT with each variation of LON in the system
+        cartesian(
+          ...format.split(' ').map((key) => system[key as keyof typeof system]),
+        )
+          // input not including this isn't an error so no need for variation
+          .map((pair) => pair.join(' / '))
+          // fill the generated template with actual values
+          .flatMap((t) => fillTemplate(t, values)),
+      ]);
 
-    return [designation, Object.fromEntries(options)];
-  }),
-);
+      return [designation, Object.fromEntries(options)];
+    }),
+  );
 
 /**
  * Fills a coordinate template with test values, generating variations with errors.

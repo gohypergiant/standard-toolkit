@@ -13,6 +13,8 @@
   ],
   "compilerOptions": {
     "rootDir": "src",
+    "isolatedDeclarations": true,
+    "allowJs": false,
     "outDir": "dist",
     "paths": {
       "@/*": ["./src/*"]

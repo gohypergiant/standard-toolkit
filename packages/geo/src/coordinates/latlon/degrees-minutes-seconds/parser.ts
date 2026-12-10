@@ -76,7 +76,7 @@ const formats = {
  * ```
  */
 function identifyErrors(format: Format) {
-  return (arg: DegreesMinutesSeconds | undefined, i: number) => {
+  return (arg: DegreesMinutesSeconds | undefined, i: number): ParseResults => {
     if (!arg) {
       return [[], ['Invalid coordinate value.']] as ParseResults;
     }
@@ -130,7 +130,14 @@ function identifyErrors(format: Format) {
  * // { bear: 'W', deg: '122', min: '25', sec: '9.84' }
  * ```
  */
-function identifyPieces(half: string[]) {
+function identifyPieces(half: string[]):
+  | {
+      bear: string;
+      deg: string;
+      min: string;
+      sec: string;
+    }
+  | undefined {
   if (half.length < 1 || half.length > 4) {
     return;
   }
@@ -188,7 +195,9 @@ function identifyPieces(half: string[]) {
  * // [[45.504231, -122.419400], []]
  * ```
  */
-export const parseDegreesMinutesSeconds = createParser<DegreesMinutesSeconds>({
+export const parseDegreesMinutesSeconds: ReturnType<
+  typeof createParser<DegreesMinutesSeconds>
+> = createParser<DegreesMinutesSeconds>({
   formats,
   identifyErrors,
   identifyPieces,

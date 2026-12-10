@@ -53,7 +53,7 @@ const axisTypeTest = (k: keyof typeof SYMBOL_PATTERNS, t: string) =>
  */
 export const createParser =
   <T>(config: FormatParserConfig<T | undefined>) =>
-  (format: Format, input: string) =>
+  (format: Format, input: string): ParseResults =>
     parseWithConfig(config, format, input);
 
 /**

@@ -112,7 +112,7 @@ function genomeSequencer(acc: string, t: string) {
  * // 0 (pattern doesn't match genome sequence)
  * ```
  */
-export function getGenomeIndex(tokens: Tokens) {
+export function getGenomeIndex(tokens: Tokens): number {
   const seq = tokens.reduce(genomeSequencer, '');
 
   return GENOME_PATTERN.test(seq)

@@ -23,7 +23,7 @@
  * capture(/a/, /b/, /c/) === /(abc)/
  * ```
  */
-export const capture = (...p: RegExp[]) =>
+export const capture = (...p: RegExp[]): RegExp =>
   new RegExp(`(${merge(...p).source})`);
 
 /**
@@ -43,7 +43,10 @@ export const capture = (...p: RegExp[]) =>
  * ```
  *
  */
-export const fromTemplate = (dict: Record<string, RegExp>, template: string) =>
+export const fromTemplate = (
+  dict: Record<string, RegExp>,
+  template: string,
+): RegExp =>
   merge(
     /^/,
     ...(template.match(/(\s+)|([^\s]+)/g) ?? []).map(
@@ -64,7 +67,7 @@ export const fromTemplate = (dict: Record<string, RegExp>, template: string) =>
  * group(/a/, /b/, /c/) === /(?:abc)/
  * ```
  */
-export const group = (...p: RegExp[]) =>
+export const group = (...p: RegExp[]): RegExp =>
   new RegExp(`(?:${merge(...p).source})`);
 
 /**
@@ -80,7 +83,7 @@ export const group = (...p: RegExp[]) =>
  * merge(/a/, /b/, /c/) === /abc/
  * ```
  */
-export const merge = (...all: RegExp[]) =>
+export const merge = (...all: RegExp[]): RegExp =>
   all.reduce((acc, next) => new RegExp(acc?.source + next.source));
 
 /**
@@ -95,5 +98,5 @@ export const merge = (...all: RegExp[]) =>
  * optional(/a/, /b/, /c/) === /(?:abc)?/
  * ```
  */
-export const optional = (...p: RegExp[]) =>
+export const optional = (...p: RegExp[]): RegExp =>
   new RegExp(`(?:${merge(...p).source})?`);

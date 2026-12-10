@@ -114,7 +114,7 @@ function detailedErrors(input: string) {
  * ```
  */
 // biome-ignore lint/suspicious/noExplicitAny: Format is unused
-export function parseMGRS(_format: any, input: string) {
+export function parseMGRS(_format: any, input: string): ParseResults {
   try {
     const point = Mgrs.parse(input).toUtm().toLatLon();
 

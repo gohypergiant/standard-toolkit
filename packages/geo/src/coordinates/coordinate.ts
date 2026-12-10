@@ -115,7 +115,13 @@ type OutputCache = Map<CoordinateSystem, CoordinateCache>;
  * const coord = createMGRS('18T WL 80000 00000');
  * ```
  */
-export const coordinateSystems = Object.freeze({
+export const coordinateSystems: Readonly<{
+  readonly dd: CoordinateSystem;
+  readonly ddm: CoordinateSystem;
+  readonly dms: CoordinateSystem;
+  readonly mgrs: CoordinateSystem;
+  readonly utm: CoordinateSystem;
+}> = Object.freeze({
   dd: systemDecimalDegrees,
   ddm: systemDegreesDecimalMinutes,
   dms: systemDegreesMinutesSeconds,

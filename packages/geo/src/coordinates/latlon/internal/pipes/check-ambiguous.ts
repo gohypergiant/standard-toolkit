@@ -36,7 +36,10 @@ import type { Tokens } from '../lexer';
  * // Returns tokens with error=false (divider present, not ambiguous)
  * ```
  */
-export function checkAmbiguousGrouping(tokens: Tokens, _format?: Format) {
+export function checkAmbiguousGrouping(
+  tokens: Tokens,
+  _format?: Format,
+): ReturnType<typeof pipesResult> {
   if (tokens.includes(SYMBOLS.DIVIDER)) {
     return pipesResult(tokens, false);
   }

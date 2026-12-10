@@ -104,4 +104,5 @@ const toDecimalDegrees = (value: number, withOrdinal?: boolean): string => {
  * // '37.774900° N / 122.419400° W'
  * ```
  */
-export const formatDecimalDegrees = createFormatter(toDecimalDegrees);
+export const formatDecimalDegrees: ReturnType<typeof createFormatter> =
+  createFormatter(toDecimalDegrees);

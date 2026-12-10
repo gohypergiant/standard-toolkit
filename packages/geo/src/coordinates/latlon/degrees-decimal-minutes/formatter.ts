@@ -133,6 +133,5 @@ const toDegreesDecimalMinutes = (value: number): string => {
  * // '37° 46.4940' N / 122° 25.1640' W'
  * ```
  */
-export const formatDegreesDecimalMinutes = createFormatter(
-  toDegreesDecimalMinutes,
-);
+export const formatDegreesDecimalMinutes: ReturnType<typeof createFormatter> =
+  createFormatter(toDegreesDecimalMinutes);

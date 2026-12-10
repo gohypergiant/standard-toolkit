@@ -42,7 +42,7 @@ export const BEARINGS = {
 } as const;
 
 export const FORMATS = ['LATLON', 'LONLAT'] as const;
-export const FORMATS_DEFAULT = FORMATS[0];
+export const FORMATS_DEFAULT: (typeof FORMATS)[0] = FORMATS[0];
 
 export const LIMITS = { LATLON: [90, 180], LONLAT: [180, 90] } as const;
 
@@ -53,7 +53,18 @@ export const SYMBOLS = {
   DIVIDER: '/',
 };
 
-export const SYMBOL_PATTERNS = {
+export const SYMBOL_PATTERNS: {
+  readonly LAT: RegExp;
+  readonly LON: RegExp;
+  readonly NSEW: RegExp;
+  readonly NEGATIVE_BEARINGS: RegExp;
+  readonly NEGATIVE_SIGN: RegExp;
+  readonly DEGREES: RegExp;
+  readonly MINUTES: RegExp;
+  readonly SECONDS: RegExp;
+  readonly DIVIDER: RegExp;
+  readonly DMS: RegExp;
+} = {
   LAT: new RegExp(`[${BEARINGS.LAT.join('')}]`),
   LON: new RegExp(`[${BEARINGS.LON.join('')}]`),
   NSEW: new RegExp(`[${[...BEARINGS.LAT, ...BEARINGS.LON].join('')}]`),
@@ -117,7 +128,19 @@ const decimalSecAndMin = (symbol: RegExp) =>
     /(?!\d)/,
   );
 
-export const PARTIAL_PATTERNS = {
+export const PARTIAL_PATTERNS: {
+  readonly ' ': RegExp;
+  readonly '/': RegExp;
+  readonly NS: RegExp;
+  readonly EW: RegExp;
+  readonly degLatDec: RegExp;
+  readonly degLonDec: RegExp;
+  readonly degLat: RegExp;
+  readonly degLon: RegExp;
+  readonly min: RegExp;
+  readonly minDec: RegExp;
+  readonly secDec: RegExp;
+} = {
   ' ': /\s*/,
   '/': Patterning.capture(SYMBOL_PATTERNS.DIVIDER),
   NS: Patterning.optional(Patterning.capture(SYMBOL_PATTERNS.LAT)),

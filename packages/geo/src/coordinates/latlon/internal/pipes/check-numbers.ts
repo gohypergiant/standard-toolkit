@@ -43,7 +43,9 @@ import type { Tokens } from '../lexer';
  * // Returns error: 'Too many numbers.'
  * ```
  */
-export function checkNumberValues(tokens: Tokens) {
+export function checkNumberValues(
+  tokens: Tokens,
+): ReturnType<typeof pipesResult> {
   const simple = simpler(tokens);
 
   if ((simple.match(/N/g) ?? []).length < 2) {
