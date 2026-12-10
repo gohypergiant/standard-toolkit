@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-10-07T00:00:00.000Z",
+  "generated": "2026-12-10T16:08:06.000Z",
   "entries": [
     {
       "source": "packages/bus/src/broadcast/index.ts",
@@ -549,6 +549,14 @@
       "source_sha": "6d3f2ffa271fa4d98a9a78af4cf953ed76546ebb",
       "doc_sha": "c1a63127d69e08d51c27dc38ba414375af6be844",
       "updated": "2026-05-28T00:00:00Z"
+    },
+    {
+      "source": "packages/design-toolkit/src/components/progress-bar/index.tsx",
+      "doc": "apps/docs/content/docs/toolkits/design-toolkit/components/progress-bar.mdx",
+      "entities": ["ProgressBar"],
+      "source_sha": "351d73988afeba95d5f88cebf4976119a7460e7b",
+      "doc_sha": "bea909848879894f0839fedcd06e49af9038b5de",
+      "updated": "2026-12-10T16:08:06.000Z"
     },
     {
       "source": "packages/formatters/src/bearing/index.ts",
