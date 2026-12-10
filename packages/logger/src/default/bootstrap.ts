@@ -67,7 +67,7 @@ export function bootstrap({
   groups = {},
   pretty = true,
   prefix = '',
-}: LoggerOptions) {
+}: LoggerOptions): LogLayer {
   const isProductionEnv = env === 'production';
   const isServer = typeof window === 'undefined';
   const defaultTransport = pretty

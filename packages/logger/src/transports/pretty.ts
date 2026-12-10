@@ -10,7 +10,10 @@
  * governing permissions and limitations under the License.
  */
 
-import { getSimplePrettyTerminal } from '@loglayer/transport-simple-pretty-terminal';
+import {
+  getSimplePrettyTerminal,
+  type SimplePrettyTerminalTransport,
+} from '@loglayer/transport-simple-pretty-terminal';
 import type { LogLevel } from '../definitions';
 
 /** Configuration props for {@link prettyTransport}. */
@@ -35,7 +38,9 @@ type PrettyTransportProps = {
  * const transport = prettyTransport({ level: 'debug' });
  * ```
  */
-export function prettyTransport({ level }: PrettyTransportProps) {
+export function prettyTransport({
+  level,
+}: PrettyTransportProps): SimplePrettyTerminalTransport {
   return getSimplePrettyTerminal({
     viewMode: 'message-only',
     level,
