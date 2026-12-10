@@ -47,6 +47,26 @@ export function TabsProvider({ children, ...props }: ProviderProps<TabsProps>) {
 
 export const TabContext = createContext<ContextValue<TabProps, Element>>(null);
 
+/**
+ * Sets default props for all Tab components within, such as alignment or
+ * flex behavior, so individual tabs do not need to repeat them.
+ *
+ * @param props - ProviderProps with TabProps.
+ * @param props.children - Child components that receive the context.
+ * @returns The TabContext provider wrapping children.
+ *
+ * @example
+ * ```tsx
+ * <Tabs>
+ *   <TabList>
+ *     <TabProvider align="center" flex={false}>
+ *       <Tab id="profile">Profile</Tab>
+ *       <Tab id="settings">Settings</Tab>
+ *     </TabProvider>
+ *   </TabList>
+ * </Tabs>
+ * ```
+ */
 export function TabProvider({ children, ...props }: ProviderProps<TabProps>) {
   return <TabContext.Provider value={props}>{children}</TabContext.Provider>;
 }

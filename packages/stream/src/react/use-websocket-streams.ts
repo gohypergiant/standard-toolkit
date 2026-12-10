@@ -39,6 +39,14 @@ export type UseWebSocketStreamsOptions<
  * of WS stream configs, same reconcile/combine semantics. Each stream keeps
  * the singular hook's WS behavior (http(s) uri conversion, doubling-backoff
  * reconnect, one streamKey = one transport).
+ *
+ * @example
+ * const results = useWebSocketStreams(
+ *   datasets.map((dataset) => ({
+ *     streamKey: ['activations-ws', dataset.id],
+ *     uri: `${baseUri}/ws/datasets/${dataset.id}`,
+ *   })),
+ * );
  */
 export function useWebSocketStreams<
   T = unknown,

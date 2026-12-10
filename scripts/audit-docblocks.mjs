@@ -89,7 +89,11 @@ function getExportedFunctionNames(node) {
     return [];
   }
 
-  if (declaration.type === 'FunctionDeclaration') {
+  // TSDeclareFunction covers overload signatures and `export declare function`
+  if (
+    declaration.type === 'FunctionDeclaration' ||
+    declaration.type === 'TSDeclareFunction'
+  ) {
     return [declaration.id.name];
   }
 
@@ -166,12 +170,21 @@ function checkFile(filePath, publicNames) {
   }
 
   const issues = [];
+  const overloadedNames = new Set();
   let previousEnd = 0;
 
   for (const node of program.body) {
     const jsDoc = getJSDocComment(node, comments, previousEnd);
+    const isOverloadSignature = node.declaration?.type === 'TSDeclareFunction';
 
     for (const name of getExportedFunctionNames(node)) {
+      if (isOverloadSignature) {
+        overloadedNames.add(name);
+      } else if (overloadedNames.has(name)) {
+        // Callers only see the overload signatures, which are checked instead
+        continue;
+      }
+
       const requiresExample = publicNames.has(name) || isComponentOrHook(name);
       const missing = getMissingSections(jsDoc, requiresExample);
 

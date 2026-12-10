@@ -53,6 +53,19 @@ const isInvalidExecutionContextForEventFunction =
  * @template T - The callback function type.
  * @param fn - The callback function to stabilize.
  * @returns A stable reference to the callback that can be safely used in effects.
+ * @throws {Error} When the returned function is called during render.
+ *
+ * @example
+ * ```typescript
+ * const onMessage = useEffectEvent((message: string) => {
+ *   console.log(roomId, message);
+ * });
+ *
+ * useEffect(() => {
+ *   const connection = connect(onMessage);
+ *   return () => connection.close();
+ * }, []);
+ * ```
  */
 // biome-ignore lint/suspicious/noExplicitAny: Support any type of callback with any parameters
 export function useEffectEvent<const T extends (...args: any[]) => void>(

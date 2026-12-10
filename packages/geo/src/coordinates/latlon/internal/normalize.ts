@@ -43,6 +43,25 @@ export type CoordinateInput = string | CoordinateTuple | CoordinateObject;
 const LAT_KEYS = ['lat', 'latitude'];
 const LON_KEYS = ['lon', 'longitude'];
 
+/**
+ * Checks whether a coordinate input is a two-element numeric tuple.
+ *
+ * Only the shape is checked: the tuple's axis order (`[lat, lon]` vs
+ * `[lon, lat]`) cannot be inferred, so pair this with `tupleToLatLon` and an
+ * explicit format. Values are not range-checked.
+ *
+ * @param input - Coordinate input (string, tuple, or object) to test.
+ * @returns `true` if `input` is an array of exactly two numbers, otherwise `false`.
+ *
+ * @example
+ * ```typescript
+ * isCoordinateTuple([40.7128, -74.006]);
+ * // true
+ *
+ * isCoordinateTuple('40.7128, -74.006');
+ * // false
+ * ```
+ */
 export function isCoordinateTuple(
   input: CoordinateInput,
 ): input is CoordinateTuple {
@@ -54,6 +73,27 @@ export function isCoordinateTuple(
   );
 }
 
+/**
+ * Checks whether a coordinate input is an object with both latitude and
+ * longitude keys.
+ *
+ * Key matching is case-insensitive and accepts `lat`/`latitude` and
+ * `lon`/`longitude`. Only key presence is checked, not the value types; use
+ * `normalizeObjectToLatLon` to extract the values.
+ *
+ * @param input - Coordinate input (string, tuple, or object) to test.
+ * @returns `true` if `input` is a non-array object with a latitude key and a
+ *   longitude key, otherwise `false`.
+ *
+ * @example
+ * ```typescript
+ * isCoordinateObject({ LATITUDE: 40.7128, lon: -74.006 });
+ * // true
+ *
+ * isCoordinateObject({ x: 10, y: 20 });
+ * // false
+ * ```
+ */
 export function isCoordinateObject(
   input: CoordinateInput,
 ): input is CoordinateObject {
@@ -127,6 +167,27 @@ export function normalizeObjectToLatLon(obj: CoordinateObject): {
   return { lat, lon };
 }
 
+/**
+ * Converts a coordinate tuple to a `{ lat, lon }` object using an explicit
+ * axis order.
+ *
+ * The caller must supply the tuple's order because it cannot be inferred
+ * reliably from the values. No range validation is performed.
+ *
+ * @param format - Axis order of `tuple`: `'LATLON'` for `[lat, lon]` or
+ *   `'LONLAT'` for `[lon, lat]` (GeoJSON order).
+ * @param tuple - Two-element coordinate tuple in the given order.
+ * @returns Object with `lat` and `lon` in decimal degrees.
+ *
+ * @example
+ * ```typescript
+ * tupleToLatLon('LATLON', [40.7128, -74.006]);
+ * // { lat: 40.7128, lon: -74.006 }
+ *
+ * tupleToLatLon('LONLAT', [-74.006, 40.7128]);
+ * // { lat: 40.7128, lon: -74.006 }
+ * ```
+ */
 export function tupleToLatLon(
   format: Format,
   tuple: CoordinateTuple,

@@ -19,7 +19,7 @@
  * @remarks
  * pure function
  *
- * @playground
+ * @example
  * ```ts
  * import { booleanToNumber } from '@accelint/converters';
  *

@@ -52,6 +52,17 @@ export type GanttStoreProps = {
   startTimeMs: number;
 };
 
+/**
+ * Creates the zustand store holding the Gantt's scroll state.
+ *
+ * Tracks horizontal position (epoch ms), vertical row scroll (px), and total
+ * virtualized height (px), with `subscribeWithSelector` so layout hooks can
+ * subscribe to individual values.
+ *
+ * @param props - Store options.
+ * @param props.startTimeMs - Initial horizontal position in epoch milliseconds.
+ * @returns A new Gantt store instance.
+ */
 export const createGanttStore = ({ startTimeMs }: GanttStoreProps) => {
   return createStore<GanttState & GanttActions>()(
     subscribeWithSelector((set) => ({

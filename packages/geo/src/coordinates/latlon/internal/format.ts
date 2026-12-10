@@ -49,6 +49,15 @@ export type FormatOptions = {
  * @returns The joined round-trip string, e.g. `"37 46.494 N / 122 25.164 W"`.
  *
  * @remarks pure function
+ *
+ * @example
+ * ```typescript
+ * formatCoordinateSystem('LATLON', [37.7749, -122.4194], String);
+ * // '37.7749 N / 122.4194 W'
+ *
+ * formatCoordinateSystem('LONLAT', [-122.4194, 37.7749], String);
+ * // '122.4194 W / 37.7749 N'
+ * ```
  */
 export const formatCoordinateSystem = (
   format: Format,

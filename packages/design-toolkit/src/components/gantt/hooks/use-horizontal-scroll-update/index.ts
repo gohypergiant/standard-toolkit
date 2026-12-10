@@ -21,6 +21,20 @@ type UseHorizontalScrollUpdateValue = {
   onScroll: (event: UIEvent<HTMLDivElement>) => void;
 };
 
+/**
+ * Provides a scroll handler that converts horizontal scroll into a timeline position in the store.
+ *
+ * Must be used inside a `Gantt`.
+ *
+ * @returns An `onScroll` handler to attach to the horizontally scrolling element.
+ *
+ * @example
+ * ```tsx
+ * const { onScroll } = useHorizontalScrollUpdate();
+ *
+ * return <div onScroll={onScroll}>{children}</div>;
+ * ```
+ */
 export function useHorizontalScrollUpdate(): UseHorizontalScrollUpdateValue {
   const { totalBounds, msPerPx } = useTemporalDataContext();
   const setCurrentPositionMs = useGanttStore(selectors.setCurrentPositionMs);

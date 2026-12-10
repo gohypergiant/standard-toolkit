@@ -15,6 +15,17 @@ import { TIMELINE_CHUNK_WIDTH_PX } from '../../constants';
 import { formatTimestampLabel } from '../../utils/formatting';
 import styles from '../styles.module.css';
 
+/**
+ * Single tick mark drawn beneath a timeline chunk label.
+ *
+ * @example
+ * ```tsx
+ * <div className={styles['chunk-ticks-container']}>
+ *   <Tick />
+ *   <Tick />
+ * </div>
+ * ```
+ */
 export function Tick() {
   return (
     <div className={styles['chunk-tick-container']}>
@@ -27,6 +38,19 @@ type TimelineChunkProps = {
   timestampMs: number;
 };
 
+/**
+ * One fixed-width interval of the timeline header, showing a formatted time label and tick marks.
+ *
+ * Exposes its timestamp via `data-timestamp`, which the resize observer uses
+ * to locate chunks.
+ *
+ * @example
+ * ```tsx
+ * {timelineChunks.map((chunk) => (
+ *   <TimelineChunk key={chunk.timestampMs} timestampMs={chunk.timestampMs} />
+ * ))}
+ * ```
+ */
 export function TimelineChunk({ timestampMs }: TimelineChunkProps) {
   return (
     <div

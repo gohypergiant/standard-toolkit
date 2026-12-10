@@ -13,6 +13,19 @@
 
 import { useGanttContext } from '@/components/gantt/context';
 
+/**
+ * Returns the client height of the Gantt root element, read during render.
+ *
+ * Must be used inside a `Gantt`.
+ *
+ * @returns Height in pixels, or 0 before the root element is mounted.
+ *
+ * @example
+ * ```tsx
+ * const rootElementHeight = useRootElementHeight();
+ * const rowAreaHeight = rootElementHeight - GANTT_HEADER_HEIGHT_PX;
+ * ```
+ */
 export function useRootElementHeight() {
   const { rootElement } = useGanttContext();
 

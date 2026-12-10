@@ -23,6 +23,18 @@ import type { KanbanComponentProps } from './types';
  * @param props.children - Action button elements.
  * @param props.className - Optional CSS class name.
  * @returns The rendered KanbanCardHeaderActions component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanCardHeader>
+ *   <KanbanCardHeaderTitle>{card.title}</KanbanCardHeaderTitle>
+ *   <KanbanCardHeaderActions>
+ *     <Button variant='flat' onPress={() => handleEdit(card.id)}>
+ *       Edit
+ *     </Button>
+ *   </KanbanCardHeaderActions>
+ * </KanbanCardHeader>
+ * ```
  */
 export function KanbanCardHeaderActions({
   children,

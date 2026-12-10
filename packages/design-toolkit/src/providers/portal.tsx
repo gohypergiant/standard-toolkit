@@ -27,6 +27,19 @@ import { useIsSSR } from 'react-aria/SSRProvider';
  * @param props.inject - Optional element to inject as portal container.
  * @param props.children - Content to render within the portal context.
  * @returns The portal provider wrapping children.
+ *
+ * @example
+ * ```tsx
+ * // Render popovers, tooltips, and dialogs inside a specific container
+ * // instead of document.body (the default)
+ * const containerRef = useRef<HTMLDivElement>(null);
+ *
+ * <div ref={containerRef}>
+ *   <PortalProvider parentRef={containerRef}>
+ *     <App />
+ *   </PortalProvider>
+ * </div>
+ * ```
  */
 export function PortalProvider({
   parentRef,

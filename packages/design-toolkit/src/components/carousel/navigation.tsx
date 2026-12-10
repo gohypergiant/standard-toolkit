@@ -31,6 +31,14 @@ import type { ButtonProps } from '../button/types';
  * @param props.className - Additional CSS class name.
  * @returns The previous navigation button.
  *
+ * @example
+ * ```tsx
+ * <Carousel items={items} currentPosition={position} setCurrentPosition={setPosition}>
+ *   <CarouselViewer />
+ *   <CarouselPrevious />
+ *   <CarouselNext />
+ * </Carousel>
+ * ```
  */
 export function CarouselPrevious({
   className,
@@ -73,6 +81,15 @@ export function CarouselPrevious({
  * @param props - The control props.
  * @param props.className - Additional CSS class name.
  * @returns The next navigation button.
+ *
+ * @example
+ * ```tsx
+ * <Carousel items={items} currentPosition={position} setCurrentPosition={setPosition}>
+ *   <CarouselViewer />
+ *   <CarouselPrevious />
+ *   <CarouselNext />
+ * </Carousel>
+ * ```
  */
 export function CarouselNext({
   className,

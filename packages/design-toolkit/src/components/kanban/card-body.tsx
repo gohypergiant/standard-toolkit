@@ -23,6 +23,16 @@ import type { KanbanComponentProps } from './types';
  * @param props.children - Card body content.
  * @param props.className - Optional CSS class name.
  * @returns The rendered KanbanCardBody component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanCard card={card}>
+ *   <KanbanCardHeader>
+ *     <KanbanCardHeaderTitle>{card.title}</KanbanCardHeaderTitle>
+ *   </KanbanCardHeader>
+ *   <KanbanCardBody>{card.body}</KanbanCardBody>
+ * </KanbanCard>
+ * ```
  */
 export function KanbanCardBody({
   children,

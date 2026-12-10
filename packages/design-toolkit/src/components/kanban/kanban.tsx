@@ -42,6 +42,13 @@ export const DragContext = createContext<{ activeId: string | null } | null>(
  * Hook to access the active drag state.
  * Must be used within a Kanban component.
  * @returns The drag context with activeId.
+ *
+ * @example
+ * ```tsx
+ * // Inside a component rendered within <Kanban>
+ * const { activeId } = useDragContext();
+ * const isAnotherCardDragging = activeId !== null && activeId !== card.id;
+ * ```
  */
 export const useDragContext = () => {
   const context = useContext(DragContext);

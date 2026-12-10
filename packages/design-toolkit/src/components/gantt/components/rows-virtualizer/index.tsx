@@ -52,6 +52,22 @@ function RowsVirtualizerRoot({
   );
 }
 
+/**
+ * Virtualizes the content-side rows and sizes them to the full timeline width.
+ *
+ * Also drives threshold notifications for the content area and restores the
+ * horizontal scroll position when the data bounds or timescale change. Must be
+ * rendered inside a `Gantt`.
+ *
+ * @example
+ * ```tsx
+ * <ContentRowsVirtualizer>
+ *   {rows.map((row) => (
+ *     <GanttContentRow key={row.id}>{row.elements}</GanttContentRow>
+ *   ))}
+ * </ContentRowsVirtualizer>
+ * ```
+ */
 export function ContentRowsVirtualizer({ children }: PropsWithChildren) {
   const { ganttContentElement } = useGanttContext();
   const { totalBounds, msPerPx } = useTemporalDataContext();
@@ -72,6 +88,20 @@ export function ContentRowsVirtualizer({ children }: PropsWithChildren) {
   );
 }
 
+/**
+ * Virtualizes the panel-side rows, exposing them as an accessible list.
+ *
+ * Must be rendered inside a `Gantt`.
+ *
+ * @example
+ * ```tsx
+ * <PanelRowsVirtualizer>
+ *   {rows.map((row) => (
+ *     <GanttPanelRow key={row.id}>{row.name}</GanttPanelRow>
+ *   ))}
+ * </PanelRowsVirtualizer>
+ * ```
+ */
 export function PanelRowsVirtualizer({ children }: PropsWithChildren) {
   return <RowsVirtualizerRoot role='list'>{children}</RowsVirtualizerRoot>;
 }

@@ -18,6 +18,20 @@ import { selectors } from '@/components/gantt/store';
 import styles from '../styles.module.css';
 import type { PropsWithChildren } from 'react';
 
+/**
+ * Sizes the vertical scroll area to the full virtualized row height plus the header.
+ *
+ * Gives the root container a scrollbar that reflects every row even though
+ * only a slice is rendered, while its children stay stuck to the visible
+ * area at the root element's height. Requires the Gantt and store contexts.
+ *
+ * @example
+ * ```tsx
+ * <VirtualizedContentHeightContainer>
+ *   <LayoutContainer>{children}</LayoutContainer>
+ * </VirtualizedContentHeightContainer>
+ * ```
+ */
 export function VirtualizedContentHeightContainer({
   children,
 }: PropsWithChildren) {

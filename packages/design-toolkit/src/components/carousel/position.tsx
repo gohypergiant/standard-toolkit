@@ -25,6 +25,14 @@ import styles from './style.module.css';
  * @param props - The position display props.
  * @param props.className - Additional CSS class name.
  * @returns The carousel position indicator.
+ *
+ * @example
+ * ```tsx
+ * <Carousel items={items} currentPosition={position} setCurrentPosition={setPosition}>
+ *   <CarouselViewer />
+ *   <CarouselPosition />
+ * </Carousel>
+ * ```
  */
 export function CarouselPosition({
   className,

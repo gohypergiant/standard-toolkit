@@ -14,6 +14,22 @@
 import { useTemporalDataContext } from '@/components/gantt/context/temporal-data';
 import type { GanttTimeBounds } from '@/components/gantt/types';
 
+/**
+ * Computes how much of a time range has elapsed relative to the Gantt's current time.
+ *
+ * The range is first clipped to the rendered region, so the percentage
+ * describes the visible portion of the element. Must be used inside a `Gantt`.
+ *
+ * @param props - Start and end of the range in epoch milliseconds.
+ * @returns Elapsed percentage from 0 to 100; 0 when the clipped range is empty.
+ *
+ * @example
+ * ```tsx
+ * const elapsedPct = useElapsedPercentage({ startMs: startTimeMs, endMs: endTimeMs });
+ *
+ * return <Range {...props} data-elapsed-pct={elapsedPct} />;
+ * ```
+ */
 export function useElapsedPercentage(props: GanttTimeBounds): number {
   const { currentTimeMs, renderedRegionBounds } = useTemporalDataContext();
 

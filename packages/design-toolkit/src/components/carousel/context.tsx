@@ -33,6 +33,15 @@ export const CarouselContext = createContext<CarouselProps>({
  * @param props.currentPosition - Zero-based index of the active item.
  * @param props.setCurrentPosition - Callback to update the active item.
  * @returns The context provider wrapping children.
+ *
+ * @example
+ * ```tsx
+ * // Usually rendered for you by <Carousel>; use directly only for custom roots
+ * <CarouselProvider items={items} currentPosition={position} setCurrentPosition={setPosition}>
+ *   <CarouselViewer />
+ *   <CarouselPosition />
+ * </CarouselProvider>
+ * ```
  */
 export function CarouselProvider({
   children,

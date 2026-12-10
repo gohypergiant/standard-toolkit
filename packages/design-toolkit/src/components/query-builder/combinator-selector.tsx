@@ -30,6 +30,18 @@ const operatorDescriptions: Record<string, string> = {
  *
  * @param props - CombinatorSelectorProps from react-querybuilder.
  * @returns The rendered CombinatorSelector component.
+ *
+ * @example
+ * ```tsx
+ * // QueryBuilder uses this by default; pass it explicitly when composing
+ * // your own controlElements map for react-querybuilder.
+ * <QueryBuilder
+ *   fields={fields}
+ *   query={query}
+ *   onQueryChange={setQuery}
+ *   controlElements={{ combinatorSelector: CombinatorSelector }}
+ * />
+ * ```
  */
 export function CombinatorSelector({
   options,

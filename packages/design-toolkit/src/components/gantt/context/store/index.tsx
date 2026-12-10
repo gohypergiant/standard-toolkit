@@ -28,6 +28,17 @@ import {
 
 export const GanttStoreContext = createContext<GanttStore | null>(null);
 
+/**
+ * Creates a Gantt scroll store once per mount and provides it to descendants.
+ *
+ * @param props - Provider props.
+ * @param props.startTimeMs - Initial horizontal position in epoch milliseconds.
+ *
+ * @example
+ * ```tsx
+ * <GanttStoreProvider startTimeMs={midpointMs}>{children}</GanttStoreProvider>
+ * ```
+ */
 export function GanttStoreProvider({
   children,
   startTimeMs,
@@ -53,6 +64,21 @@ function useGanttStoreBase() {
   return store;
 }
 
+/**
+ * Subscribes to a slice of the Gantt store, re-rendering when the selected value changes.
+ *
+ * Use `useGanttStoreApi` instead when you need to read or subscribe without re-rendering.
+ *
+ * @template T - Type of the selected value.
+ * @param selector - Picks a value from the store state and actions.
+ * @returns The selected value.
+ * @throws {Error} If called outside of a GanttStoreProvider.
+ *
+ * @example
+ * ```tsx
+ * const setCurrentPositionMs = useGanttStore(selectors.setCurrentPositionMs);
+ * ```
+ */
 export function useGanttStore<T>(
   selector: (state: GanttState & GanttActions) => T,
 ): T {
@@ -61,6 +87,18 @@ export function useGanttStore<T>(
   return useStore(store, selector);
 }
 
+/**
+ * Returns the raw Gantt store for imperative reads, writes, and subscriptions without re-rendering.
+ *
+ * @returns The zustand store instance from the nearest `GanttStoreProvider`.
+ * @throws {Error} If called outside of a GanttStoreProvider.
+ *
+ * @example
+ * ```tsx
+ * const store = useGanttStoreApi();
+ * const { currentPositionMs } = store.getState();
+ * ```
+ */
 export function useGanttStoreApi() {
   return useGanttStoreBase() satisfies GanttStore;
 }

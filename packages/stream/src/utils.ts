@@ -14,7 +14,15 @@ import { hashKey, partialMatchKey } from '@tanstack/query-core';
 import type { Stream } from './stream';
 import type { StreamFilters } from './types';
 
-/** True when the stream passes every provided filter (absent = pass). */
+/**
+ * True when the stream passes every provided filter (absent = pass). Use it
+ * to apply `StreamFilters` to streams read from the cache.
+ *
+ * @example
+ * const errored = cache
+ *   .getAll()
+ *   .filter((stream) => matchStream({ status: 'error' }, stream));
+ */
 export function matchStream(
   filters: StreamFilters | undefined,
   stream: Stream,

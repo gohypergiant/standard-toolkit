@@ -741,52 +741,6 @@ function getPolygonPosition(
 }
 
 /**
- * Get 2D position for label based on geometry type.
- *
- * Calculates label positioning using pixel-based offsets for consistent placement
- * at all zoom levels. Handles Point, LineString, Polygon, and Circle geometries.
- *
- * Priority for positioning:
- * 1. Per-shape properties in styleProperties (highest)
- * 2. Global labelOptions from layer props
- * 3. Default values (fallback)
- *
- * Returns null if no valid coordinates can be determined.
- *
- * @param shape - The shape to position a label for
- * @param options - Optional global label positioning options
- * @returns Label position information or null if coordinates are invalid
- *
- * @example
- * ```typescript
- * import { getLabelPosition2d } from '@accelint/map-toolkit/deckgl/shapes/display-shape-layer/utils/labels';
- * import type { Shape, LabelPositionOptions } from '@accelint/map-toolkit/deckgl/shapes/display-shape-layer/utils/labels';
- *
- * const shape: Shape = {
- *   id: 'point-1',
- *   name: 'Location',
- *   label: 'LOC',
- *   feature: {
- *     type: 'Feature',
- *     geometry: { type: 'Point', coordinates: [-122.4, 37.8] },
- *     properties: {},
- *   },
- * };
- *
- * // Get default positioning
- * const position = getLabelPosition2d(shape);
- * // Returns: { coordinates: [-122.4, 37.8], textAnchor: 'middle', alignmentBaseline: 'top', pixelOffset: [0, 10] }
- *
- * // Use custom global options
- * const options: LabelPositionOptions = {
- *   pointLabelVerticalAnchor: 'bottom',
- *   pointLabelOffset: [0, -15],
- * };
- * const customPosition = getLabelPosition2d(shape, options);
- * ```
- */
-
-/**
  * Build a closed polygon ring from all outer-ring vertices of a MultiPolygon.
  * Single pass avoids .flatMap() + .slice() + spread intermediate allocations.
  * Returns an empty array if no valid points are found.
@@ -812,6 +766,51 @@ function buildWagonWheelRing(geometry: MultiPolygon): number[][] {
   return ring;
 }
 
+/**
+ * Get 2D position for label based on geometry type.
+ *
+ * Calculates label positioning using pixel-based offsets for consistent placement
+ * at all zoom levels. Handles Point, LineString, Polygon, and Circle geometries.
+ *
+ * Priority for positioning:
+ * 1. Per-shape properties in styleProperties (highest)
+ * 2. Global labelOptions from layer props
+ * 3. Default values (fallback)
+ *
+ * Returns null if no valid coordinates can be determined.
+ *
+ * @param shape - The shape to position a label for
+ * @param options - Optional global label positioning options
+ * @returns Label position information or null if coordinates are invalid
+ *
+ * @example
+ * ```typescript
+ * import type { LabelPositionOptions, Shape } from '@accelint/map-toolkit/deckgl/shapes';
+ * import { getLabelPosition2d } from './utils/labels';
+ *
+ * const shape: Shape = {
+ *   id: 'point-1',
+ *   name: 'Location',
+ *   label: 'LOC',
+ *   feature: {
+ *     type: 'Feature',
+ *     geometry: { type: 'Point', coordinates: [-122.4, 37.8] },
+ *     properties: {},
+ *   },
+ * };
+ *
+ * // Get default positioning
+ * const position = getLabelPosition2d(shape);
+ * // Returns: { coordinates: [-122.4, 37.8], textAnchor: 'middle', alignmentBaseline: 'top', pixelOffset: [0, 10] }
+ *
+ * // Use custom global options
+ * const options: LabelPositionOptions = {
+ *   pointLabelVerticalAnchor: 'bottom',
+ *   pointLabelOffset: [0, -15],
+ * };
+ * const customPosition = getLabelPosition2d(shape, options);
+ * ```
+ */
 export function getLabelPosition2d(
   shape: Shape,
   options?: LabelPositionOptions,

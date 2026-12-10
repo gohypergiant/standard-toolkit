@@ -15,7 +15,21 @@ import { Range, type RangeProps } from '../base-elements/range';
 import styles from './styles.module.css';
 import { useElapsedPercentage } from './use-elapsed-percentage';
 
-/** Time-range element rendered as a filled bar on the timeline. Supports elapsed-percentage styling and child content. */
+/**
+ * Time-range element rendered as a filled bar on the timeline. Supports elapsed-percentage styling and child content.
+ *
+ * The elapsed portion (relative to the Gantt's `currentTimeMs`) is exposed via
+ * `data-elapsed-pct` for styling. Render inside a `GanttContentRow`.
+ *
+ * @example
+ * ```tsx
+ * <GanttContentRow>
+ *   <GanttBlock startTimeMs={task.startMs} endTimeMs={task.endMs} color='serious'>
+ *     {task.name}
+ *   </GanttBlock>
+ * </GanttContentRow>
+ * ```
+ */
 export function GanttBlock({
   children,
   startTimeMs,
