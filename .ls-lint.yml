@@ -44,4 +44,4 @@ ignore:
   - '*/*/*/*/__*__'
   - '*/*/*/*/*/__*__'
   - '*/*/*/*/*/*/__*__'
-  - '*/*/*/SYNTHESIS-LOG.md'
+  - 'openspec/changes/archive/SYNTHESIS-LOG.md'
