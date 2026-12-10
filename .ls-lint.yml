@@ -45,4 +45,3 @@ ignore:
   - '*/*/*/*/*/__*__'
   - '*/*/*/*/*/*/__*__'
   - '*/*/*/SYNTHESIS-LOG.md'
-  - '*/*/*/*/SYNTHESIS-LOG.md'
