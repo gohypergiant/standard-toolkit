@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .field {
-    @apply gap-xs flex flex-col;
+    @apply flex flex-col gap-xs;
   }
 
   .description {
-    @apply fg-primary-muted text-body-xs;
+    @apply text-body-xs fg-primary-muted;
 
     @variant group-disabled/text-field {
       @apply fg-disabled;
@@ -26,7 +26,7 @@
   }
 
   .error {
-    @apply fg-serious-bold text-body-xs;
+    @apply text-body-xs fg-serious-bold;
   }
 }
 

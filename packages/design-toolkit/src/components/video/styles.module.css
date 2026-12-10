@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .container {
-    @apply bg-surface-raised rounded-medium relative flex w-full flex-col;
+    @apply relative flex w-full flex-col rounded-medium bg-surface-raised;
     min-width: 270px;
     --video-controls-height: 84px;
     padding-bottom: var(--video-controls-height);
@@ -33,7 +33,7 @@
   }
 
   .video {
-    @apply rounded-t-medium aspect-video w-full;
+    @apply aspect-video w-full rounded-t-medium;
     object-fit: contain;
     background: black;
   }
@@ -45,7 +45,7 @@
   }
 
   .loadingOverlay {
-    @apply rounded-t-medium fg-primary-muted pointer-events-none absolute top-0 right-0 left-0 flex items-center justify-center;
+    @apply pointer-events-none absolute top-0 right-0 left-0 flex items-center justify-center rounded-t-medium fg-primary-muted;
     bottom: var(--video-controls-height);
   }
 
@@ -56,7 +56,7 @@
   }
 
   .errorOverlay {
-    @apply rounded-t-medium fg-serious-bold gap-s pointer-events-none absolute top-0 right-0 left-0 flex items-center justify-center;
+    @apply pointer-events-none absolute top-0 right-0 left-0 flex items-center justify-center gap-s rounded-t-medium fg-serious-bold;
     bottom: var(--video-controls-height);
   }
 
@@ -65,7 +65,7 @@
   }
 
   .timeRow {
-    @apply gap-s flex items-center;
+    @apply flex items-center gap-s;
   }
 
   .controls {
@@ -86,14 +86,14 @@
   }
 
   .rightGroup {
-    @apply gap-xs justify-end;
+    @apply justify-end gap-xs;
   }
 
   .volumeGroup {
-    @apply gap-s flex;
+    @apply flex gap-s;
   }
 
   .playbackGroup {
-    @apply gap-xs flex items-center justify-center;
+    @apply flex items-center justify-center gap-xs;
   }
 }

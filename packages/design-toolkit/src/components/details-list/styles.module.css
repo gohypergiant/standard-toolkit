@@ -14,12 +14,12 @@
 
 @layer components.l1 {
   .list {
-    @apply gap-x-m font-display text-body-m grid;
+    @apply grid gap-x-m font-display text-body-m;
     grid-template-columns: auto 1fr;
   }
 
   .label {
-    @apply fg-primary-muted col-start-1;
+    @apply col-start-1 fg-primary-muted;
 
     &.left {
       @apply text-left;
@@ -35,7 +35,7 @@
   }
 
   .value {
-    @apply fg-primary-bold col-start-2;
+    @apply col-start-2 fg-primary-bold;
 
     &.left {
       @apply text-left;

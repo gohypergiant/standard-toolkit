@@ -32,7 +32,7 @@
   }
 
   .modal {
-    @apply bg-surface-overlay shadow-elevation-overlay flex flex-col justify-center;
+    @apply flex flex-col justify-center bg-surface-overlay shadow-elevation-overlay;
 
     @variant motion-safe {
       @variant entering {
@@ -53,7 +53,7 @@
   }
 
   .dialog {
-    @apply fg-primary-muted text-body-m flex flex-col font-light;
+    @apply flex flex-col text-body-m font-light fg-primary-muted;
 
     @variant focus-visible {
       @apply outline-none;
@@ -84,7 +84,7 @@
   }
 
   .content {
-    @apply fg-primary-muted flex flex-col;
+    @apply flex flex-col fg-primary-muted;
 
     @variant group-size-small/dialog {
       @apply gap-xs;
@@ -96,7 +96,7 @@
   }
 
   .footer {
-    @apply gap-xs flex justify-end;
+    @apply flex justify-end gap-xs;
 
     @variant group-size-small/dialog {
       @apply mt-l;

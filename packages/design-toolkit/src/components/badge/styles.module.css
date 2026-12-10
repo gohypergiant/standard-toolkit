@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .badge {
-    @apply fg-primary-bold px-xs text-body-xs inline-flex items-center justify-center rounded-full outline;
+    @apply inline-flex items-center justify-center rounded-full px-xs text-body-xs fg-primary-bold outline;
 
     @variant empty {
       @apply size-s px-none;

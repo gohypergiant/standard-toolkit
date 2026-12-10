@@ -19,4 +19,8 @@ export default {
   ...baseConfig,
   tailwindAttributes: ['className', 'classNames', '@apply'],
   tailwindFunctions: ['clsx'],
+  // Tailwind v4 entry point (resolved relative to this file). Points at the
+  // design-foundation source rather than its `./styles` export, which is
+  // build output (dist/index.css) and may not exist when formatting runs.
+  tailwindStylesheet: '../design-foundation/src/index.css',
 };

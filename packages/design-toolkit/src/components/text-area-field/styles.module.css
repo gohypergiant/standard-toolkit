@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .field {
-    @apply gap-xs flex flex-col;
+    @apply flex flex-col gap-xs;
   }
 
   .input {
-    @apply fg-primary-bold rounded-medium p-s font-display outline-interactive block w-full outline;
+    @apply block w-full rounded-medium p-s font-display fg-primary-bold outline outline-interactive;
 
     @variant placeholder-shown {
       @apply fg-primary-muted;
@@ -58,7 +58,7 @@
   }
 
   .description {
-    @apply fg-primary-muted text-body-xs;
+    @apply text-body-xs fg-primary-muted;
 
     @variant group-disabled/text-area-field {
       @apply fg-disabled;
@@ -66,6 +66,6 @@
   }
 
   .error {
-    @apply fg-serious-bold text-body-xs;
+    @apply text-body-xs fg-serious-bold;
   }
 }

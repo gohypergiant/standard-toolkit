@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .key {
-    @apply fg-primary-bold p-xs text-header-s font-primary w-fit min-w-xl uppercase;
+    @apply w-fit min-w-xl p-xs font-primary text-header-s fg-primary-bold uppercase;
 
     &.flat {
       @apply bg-transparent;
@@ -25,12 +25,12 @@
     }
 
     &.outline {
-      @apply rounded-medium bg-surface-default outline-static outline;
+      @apply rounded-medium bg-surface-default outline outline-static;
       box-shadow: 0 3px var(--outline-static);
     }
   }
 
   .set {
-    @apply fg-primary-muted gap-xs text-header-m flex items-center;
+    @apply flex items-center gap-xs text-header-m fg-primary-muted;
   }
 }

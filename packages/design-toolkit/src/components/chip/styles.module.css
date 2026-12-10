@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .list {
-    @apply gap-xs flex w-fit flex-wrap;
+    @apply flex w-fit flex-wrap gap-xs;
   }
 
   .chip {
-    @apply fg-primary-bold gap-xxs inline-flex w-fit items-center justify-center rounded-full outline;
+    @apply inline-flex w-fit items-center justify-center gap-xxs rounded-full fg-primary-bold outline;
 
     @variant size-medium {
       @apply px-s py-xs text-body-s;
@@ -50,18 +50,18 @@
   }
 
   .selectable {
-    @apply outline-interactive cursor-pointer select-none;
+    @apply cursor-pointer outline-interactive select-none;
 
     @variant hover {
-      @apply outline-interactive-hover outline-2;
+      @apply outline-2 outline-interactive-hover;
     }
 
     @variant focus-visible {
-      @apply outline-interactive-hover outline-2;
+      @apply outline-2 outline-interactive-hover;
     }
 
     @variant pressed {
-      @apply outline-accent-primary-pressed outline-1;
+      @apply outline-1 outline-accent-primary-pressed;
     }
 
     @variant selected {
@@ -81,7 +81,7 @@
     }
 
     @variant disabled {
-      @apply fg-disabled outline-interactive-disabled cursor-not-allowed;
+      @apply cursor-not-allowed fg-disabled outline-interactive-disabled;
 
       @variant selected {
         @apply bg-interactive-disabled;
@@ -90,7 +90,7 @@
   }
 
   .deletable {
-    @apply gap-xs outline-interactive fg-primary-muted cursor-default select-none;
+    @apply cursor-default gap-xs fg-primary-muted outline-interactive select-none;
 
     @variant has-group-hover/button {
       @apply fg-hover;
@@ -105,7 +105,7 @@
     }
 
     @variant disabled {
-      @apply fg-disabled bg-interactive-disabled outline-interactive-disabled cursor-not-allowed;
+      @apply cursor-not-allowed bg-interactive-disabled fg-disabled outline-interactive-disabled;
     }
   }
 }
@@ -119,7 +119,7 @@
     }
 
     @variant focus-visible {
-      @apply fg-primary-bold bg-transparent;
+      @apply bg-transparent fg-primary-bold;
     }
 
     @variant pressed {

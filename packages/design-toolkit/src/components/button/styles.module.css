@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .button {
-    @apply rounded-medium flex w-fit shrink-0 cursor-pointer items-center justify-center outline outline-transparent select-none;
+    @apply flex w-fit shrink-0 cursor-pointer items-center justify-center rounded-medium outline outline-transparent select-none;
 
     @variant motion-safe {
       transition:
@@ -50,7 +50,7 @@
 
     &.filled {
       @variant color-mono-muted {
-        @apply fg-primary-bold bg-interactive-muted;
+        @apply bg-interactive-muted fg-primary-bold;
 
         @variant hover {
           @apply bg-interactive-muted-hover;
@@ -61,28 +61,28 @@
         }
 
         @variant pressed {
-          @apply fg-primary-muted bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-primary-muted;
         }
       }
 
       @variant color-mono-bold {
-        @apply fg-inverse-bold bg-interactive-bold;
+        @apply bg-interactive-bold fg-inverse-bold;
 
         @variant hover {
-          @apply fg-disabled bg-interactive-bold-hover;
+          @apply bg-interactive-bold-hover fg-disabled;
         }
 
         @variant focus-visible {
-          @apply fg-disabled bg-interactive-bold-hover;
+          @apply bg-interactive-bold-hover fg-disabled;
         }
 
         @variant pressed {
-          @apply fg-inverse-muted bg-interactive-bold-pressed;
+          @apply bg-interactive-bold-pressed fg-inverse-muted;
         }
       }
 
       @variant color-accent {
-        @apply fg-a11y-on-accent bg-accent-primary-bold;
+        @apply bg-accent-primary-bold fg-a11y-on-accent;
 
         @variant hover {
           @apply bg-accent-primary-hover;
@@ -93,12 +93,12 @@
         }
 
         @variant pressed {
-          @apply fg-accent-primary-bold bg-accent-primary-pressed;
+          @apply bg-accent-primary-pressed fg-accent-primary-bold;
         }
       }
 
       @variant color-serious {
-        @apply fg-a11y-on-utility bg-serious-bold;
+        @apply bg-serious-bold fg-a11y-on-utility;
 
         @variant hover {
           @apply bg-serious-hover;
@@ -109,12 +109,12 @@
         }
 
         @variant pressed {
-          @apply fg-serious-bold bg-serious-pressed;
+          @apply bg-serious-pressed fg-serious-bold;
         }
       }
 
       @variant color-critical {
-        @apply fg-a11y-on-utility bg-critical-bold;
+        @apply bg-critical-bold fg-a11y-on-utility;
 
         @variant hover {
           @apply bg-critical-hover;
@@ -125,12 +125,12 @@
         }
 
         @variant pressed {
-          @apply fg-critical-bold bg-critical-pressed;
+          @apply bg-critical-pressed fg-critical-bold;
         }
       }
 
       @variant disabled {
-        @apply fg-disabled bg-interactive-disabled;
+        @apply bg-interactive-disabled fg-disabled;
       }
     }
 
@@ -147,7 +147,7 @@
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-pressed;
         }
       }
 
@@ -163,7 +163,7 @@
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-pressed;
         }
       }
 
@@ -171,15 +171,15 @@
         @apply fg-accent-primary-bold;
 
         @variant hover {
-          @apply fg-a11y-on-accent bg-accent-primary-hover;
+          @apply bg-accent-primary-hover fg-a11y-on-accent;
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-accent bg-accent-primary-hover;
+          @apply bg-accent-primary-hover fg-a11y-on-accent;
         }
 
         @variant pressed {
-          @apply fg-accent-primary-pressed bg-accent-primary-pressed;
+          @apply bg-accent-primary-pressed fg-accent-primary-pressed;
         }
       }
 
@@ -187,15 +187,15 @@
         @apply fg-serious-bold;
 
         @variant hover {
-          @apply fg-a11y-on-accent bg-serious-hover;
+          @apply bg-serious-hover fg-a11y-on-accent;
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-accent bg-serious-hover;
+          @apply bg-serious-hover fg-a11y-on-accent;
         }
 
         @variant pressed {
-          @apply fg-serious-pressed bg-serious-pressed;
+          @apply bg-serious-pressed fg-serious-pressed;
         }
       }
 
@@ -203,20 +203,20 @@
         @apply fg-critical-bold;
 
         @variant hover {
-          @apply fg-a11y-on-accent bg-critical-hover;
+          @apply bg-critical-hover fg-a11y-on-accent;
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-accent bg-critical-hover;
+          @apply bg-critical-hover fg-a11y-on-accent;
         }
 
         @variant pressed {
-          @apply fg-critical-pressed bg-critical-pressed;
+          @apply bg-critical-pressed fg-critical-pressed;
         }
       }
 
       @variant disabled {
-        @apply fg-disabled bg-transparent;
+        @apply bg-transparent fg-disabled;
       }
     }
 
@@ -235,7 +235,7 @@
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-pressed;
         }
       }
 
@@ -251,7 +251,7 @@
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-pressed;
         }
       }
 
@@ -259,15 +259,15 @@
         @apply fg-accent-primary-bold;
 
         @variant hover {
-          @apply fg-accent-primary-hover bg-interactive-muted-hover;
+          @apply bg-interactive-muted-hover fg-accent-primary-hover;
         }
 
         @variant focus-visible {
-          @apply fg-accent-primary-hover bg-interactive-muted-hover;
+          @apply bg-interactive-muted-hover fg-accent-primary-hover;
         }
 
         @variant pressed {
-          @apply fg-accent-primary-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-accent-primary-pressed;
         }
       }
 
@@ -275,15 +275,15 @@
         @apply fg-serious-bold;
 
         @variant hover {
-          @apply fg-serious-hover bg-interactive-muted-hover;
+          @apply bg-interactive-muted-hover fg-serious-hover;
         }
 
         @variant focus-visible {
-          @apply fg-serious-hover bg-interactive-muted-hover;
+          @apply bg-interactive-muted-hover fg-serious-hover;
         }
 
         @variant pressed {
-          @apply fg-serious-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-serious-pressed;
         }
       }
 
@@ -291,20 +291,20 @@
         @apply fg-critical-bold;
 
         @variant hover {
-          @apply fg-critical-hover bg-interactive-muted-hover;
+          @apply bg-interactive-muted-hover fg-critical-hover;
         }
 
         @variant focus-visible {
-          @apply fg-critical-hover bg-interactive-muted-hover;
+          @apply bg-interactive-muted-hover fg-critical-hover;
         }
 
         @variant pressed {
-          @apply fg-critical-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-critical-pressed;
         }
       }
 
       @variant disabled {
-        @apply fg-disabled bg-transparent;
+        @apply bg-transparent fg-disabled;
       }
 
       @variant size-large {
@@ -326,87 +326,87 @@
 
     &.outline {
       @variant color-mono-muted {
-        @apply fg-primary-bold outline-interactive bg-transparent outline;
+        @apply bg-transparent fg-primary-bold outline outline-interactive;
 
         @variant hover {
-          @apply bg-interactive-muted-hover outline-interactive-hover outline-2;
+          @apply bg-interactive-muted-hover outline-2 outline-interactive-hover;
         }
 
         @variant focus-visible {
-          @apply bg-interactive-muted-hover outline-interactive-hover outline-2;
+          @apply bg-interactive-muted-hover outline-2 outline-interactive-hover;
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed outline-interactive-pressed outline-2;
+          @apply bg-interactive-muted-pressed fg-pressed outline-2 outline-interactive-pressed;
         }
       }
 
       @variant color-mono-bold {
-        @apply fg-primary-bold outline-mono-bold bg-transparent outline;
+        @apply bg-transparent fg-primary-bold outline outline-mono-bold;
 
         @variant hover {
-          @apply bg-interactive-muted-hover outline-interactive-hover outline-2;
+          @apply bg-interactive-muted-hover outline-2 outline-interactive-hover;
         }
 
         @variant focus-visible {
-          @apply bg-interactive-muted-hover outline-interactive-hover outline-2;
+          @apply bg-interactive-muted-hover outline-2 outline-interactive-hover;
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed outline-mono-bold-pressed outline-2;
+          @apply bg-interactive-muted-pressed fg-pressed outline-2 outline-mono-bold-pressed;
         }
       }
 
       @variant color-accent {
-        @apply fg-primary-bold outline-accent-primary-bold bg-transparent outline;
+        @apply bg-transparent fg-primary-bold outline outline-accent-primary-bold;
 
         @variant hover {
-          @apply fg-a11y-on-accent bg-accent-primary-hover outline-accent-primary-hover outline-2;
+          @apply bg-accent-primary-hover fg-a11y-on-accent outline-2 outline-accent-primary-hover;
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-accent bg-accent-primary-hover outline-accent-primary-hover outline-2;
+          @apply bg-accent-primary-hover fg-a11y-on-accent outline-2 outline-accent-primary-hover;
         }
 
         @variant pressed {
-          @apply fg-accent-primary-bold bg-accent-primary-pressed outline-accent-primary-pressed outline-2;
+          @apply bg-accent-primary-pressed fg-accent-primary-bold outline-2 outline-accent-primary-pressed;
         }
       }
 
       @variant color-serious {
-        @apply fg-primary-bold outline-serious-bold bg-transparent outline;
+        @apply bg-transparent fg-primary-bold outline outline-serious-bold;
 
         @variant hover {
-          @apply fg-a11y-on-accent bg-serious-hover outline-serious-hover outline-2;
+          @apply bg-serious-hover fg-a11y-on-accent outline-2 outline-serious-hover;
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-accent bg-serious-hover outline-serious-hover outline-2;
+          @apply bg-serious-hover fg-a11y-on-accent outline-2 outline-serious-hover;
         }
 
         @variant pressed {
-          @apply fg-serious-bold bg-serious-pressed outline-serious-pressed outline-2;
+          @apply bg-serious-pressed fg-serious-bold outline-2 outline-serious-pressed;
         }
       }
 
       @variant color-critical {
-        @apply fg-primary-bold outline-critical-bold bg-transparent outline;
+        @apply bg-transparent fg-primary-bold outline outline-critical-bold;
 
         @variant hover {
-          @apply fg-a11y-on-accent bg-critical-hover outline-critical-hover outline-2;
+          @apply bg-critical-hover fg-a11y-on-accent outline-2 outline-critical-hover;
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-accent bg-critical-hover outline-critical-hover outline-2;
+          @apply bg-critical-hover fg-a11y-on-accent outline-2 outline-critical-hover;
         }
 
         @variant pressed {
-          @apply fg-critical-pressed bg-critical-pressed outline-critical-pressed outline-2;
+          @apply bg-critical-pressed fg-critical-pressed outline-2 outline-critical-pressed;
         }
       }
 
       @variant disabled {
-        @apply fg-disabled outline-interactive-disabled pointer-events-none;
+        @apply pointer-events-none fg-disabled outline-interactive-disabled;
       }
     }
   }
@@ -422,7 +422,7 @@
 
     &.flat {
       @variant color-mono-muted {
-        @apply fg-primary-muted bg-transparent;
+        @apply bg-transparent fg-primary-muted;
 
         @variant hover {
           @apply bg-interactive-muted-hover;
@@ -433,11 +433,11 @@
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-pressed;
         }
 
         @variant selected {
-          @apply fg-primary-muted bg-interactive-muted outline-interactive-hover outline;
+          @apply bg-interactive-muted fg-primary-muted outline outline-interactive-hover;
 
           @variant hover {
             @apply bg-interactive-muted-hover outline-2;
@@ -448,13 +448,13 @@
           }
 
           @variant pressed {
-            @apply fg-pressed bg-interactive-muted-pressed outline-interactive-pressed outline-2;
+            @apply bg-interactive-muted-pressed fg-pressed outline-2 outline-interactive-pressed;
           }
         }
       }
 
       @variant color-mono-bold {
-        @apply fg-primary-bold bg-transparent;
+        @apply bg-transparent fg-primary-bold;
 
         @variant hover {
           @apply bg-interactive-muted-hover;
@@ -465,127 +465,127 @@
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-pressed;
         }
 
         @variant selected {
-          @apply fg-primary-bold outline-mono-bold outline;
+          @apply fg-primary-bold outline outline-mono-bold;
 
           @variant hover {
-            @apply fg-hover bg-interactive-muted-hover outline-mono-bold-hover outline-2;
+            @apply bg-interactive-muted-hover fg-hover outline-2 outline-mono-bold-hover;
           }
 
           @variant focus-visible {
-            @apply bg-interactive-muted-hover outline-mono-bold-hover outline-2;
+            @apply bg-interactive-muted-hover outline-2 outline-mono-bold-hover;
           }
 
           @variant pressed {
-            @apply fg-pressed bg-interactive-muted-pressed outline-interactive-pressed outline-2;
+            @apply bg-interactive-muted-pressed fg-pressed outline-2 outline-interactive-pressed;
           }
         }
       }
 
       @variant color-accent {
-        @apply fg-primary-bold bg-transparent;
+        @apply bg-transparent fg-primary-bold;
 
         @variant hover {
-          @apply fg-accent-primary-hover bg-accent-primary-muted;
+          @apply bg-accent-primary-muted fg-accent-primary-hover;
         }
 
         @variant focus-visible {
-          @apply fg-accent-primary-hover bg-accent-primary-muted;
+          @apply bg-accent-primary-muted fg-accent-primary-hover;
         }
 
         @variant pressed {
-          @apply fg-accent-primary-bold bg-accent-primary-pressed;
+          @apply bg-accent-primary-pressed fg-accent-primary-bold;
         }
 
         @variant selected {
-          @apply fg-a11y-on-accent bg-accent-primary-bold outline-accent-primary-bold outline;
+          @apply bg-accent-primary-bold fg-a11y-on-accent outline outline-accent-primary-bold;
 
           @variant hover {
-            @apply fg-a11y-on-accent bg-accent-primary-hover outline-accent-primary-hover outline-2;
+            @apply bg-accent-primary-hover fg-a11y-on-accent outline-2 outline-accent-primary-hover;
           }
 
           @variant focus-visible {
-            @apply fg-a11y-on-accent bg-accent-primary-hover outline-accent-primary-hover outline-2;
+            @apply bg-accent-primary-hover fg-a11y-on-accent outline-2 outline-accent-primary-hover;
           }
 
           @variant pressed {
-            @apply fg-accent-primary-bold bg-accent-primary-pressed outline-accent-primary-pressed outline-2;
+            @apply bg-accent-primary-pressed fg-accent-primary-bold outline-2 outline-accent-primary-pressed;
           }
         }
       }
 
       @variant color-serious {
-        @apply fg-serious-bold bg-transparent;
+        @apply bg-transparent fg-serious-bold;
 
         @variant hover {
-          @apply fg-serious-hover bg-serious-bold;
+          @apply bg-serious-bold fg-serious-hover;
         }
 
         @variant focus-visible {
-          @apply fg-serious-hover bg-serious-muted;
+          @apply bg-serious-muted fg-serious-hover;
         }
 
         @variant pressed {
-          @apply fg-serious-bold bg-serious-pressed;
+          @apply bg-serious-pressed fg-serious-bold;
         }
 
         @variant selected {
-          @apply fg-primary-bold bg-serious-muted outline-serious-bold outline;
+          @apply bg-serious-muted fg-primary-bold outline outline-serious-bold;
 
           @variant hover {
-            @apply fg-primary-bold bg-serious-hover outline-serious-hover outline-2;
+            @apply bg-serious-hover fg-primary-bold outline-2 outline-serious-hover;
           }
 
           @variant focus-visible {
-            @apply fg-primary-bold bg-serious-hover outline-serious-hover outline-2;
+            @apply bg-serious-hover fg-primary-bold outline-2 outline-serious-hover;
           }
 
           @variant pressed {
-            @apply fg-serious-pressed bg-serious-pressed outline-serious-pressed outline-2;
+            @apply bg-serious-pressed fg-serious-pressed outline-2 outline-serious-pressed;
           }
         }
       }
 
       @variant color-critical {
-        @apply fg-critical-bold bg-transparent;
+        @apply bg-transparent fg-critical-bold;
 
         @variant hover {
-          @apply fg-critical-hover bg-critical-muted;
+          @apply bg-critical-muted fg-critical-hover;
         }
 
         @variant focus-visible {
-          @apply fg-critical-hover bg-critical-muted;
+          @apply bg-critical-muted fg-critical-hover;
         }
 
         @variant pressed {
-          @apply fg-critical-bold bg-critical-pressed;
+          @apply bg-critical-pressed fg-critical-bold;
         }
 
         @variant selected {
-          @apply fg-primary-bold bg-critical-muted outline-critical-bold outline;
+          @apply bg-critical-muted fg-primary-bold outline outline-critical-bold;
 
           @variant hover {
-            @apply fg-a11y-on-accent bg-critical-hover outline-2;
+            @apply bg-critical-hover fg-a11y-on-accent outline-2;
           }
 
           @variant focus-visible {
-            @apply fg-a11y-on-accent bg-critical-hover outline-2;
+            @apply bg-critical-hover fg-a11y-on-accent outline-2;
           }
 
           @variant pressed {
-            @apply fg-critical-bold bg-critical-pressed outline-critical-pressed outline-2;
+            @apply bg-critical-pressed fg-critical-bold outline-2 outline-critical-pressed;
           }
         }
       }
 
       @variant disabled {
-        @apply fg-disabled bg-transparent;
+        @apply bg-transparent fg-disabled;
 
         @variant selected {
-          @apply fg-disabled bg-interactive-disabled outline-interactive-disabled;
+          @apply bg-interactive-disabled fg-disabled outline-interactive-disabled;
         }
       }
     }
@@ -603,22 +603,22 @@
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-pressed;
         }
 
         @variant selected {
-          @apply fg-primary-muted bg-interactive-muted;
+          @apply bg-interactive-muted fg-primary-muted;
 
           @variant hover {
-            @apply fg-primary-bold bg-interactive-muted-hover;
+            @apply bg-interactive-muted-hover fg-primary-bold;
           }
 
           @variant focus-visible {
-            @apply fg-primary-bold bg-interactive-muted-hover;
+            @apply bg-interactive-muted-hover fg-primary-bold;
           }
 
           @variant pressed {
-            @apply fg-pressed bg-interactive-muted-pressed;
+            @apply bg-interactive-muted-pressed fg-pressed;
           }
         }
       }
@@ -635,14 +635,14 @@
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-pressed;
         }
 
         @variant selected {
-          @apply fg-inverse-bold bg-interactive-bold;
+          @apply bg-interactive-bold fg-inverse-bold;
 
           @variant hover {
-            @apply fg-inverse-bold bg-interactive-bold-hover;
+            @apply bg-interactive-bold-hover fg-inverse-bold;
           }
 
           @variant focus-visible {
@@ -650,7 +650,7 @@
           }
 
           @variant pressed {
-            @apply fg-pressed bg-interactive-muted-pressed;
+            @apply bg-interactive-muted-pressed fg-pressed;
           }
         }
       }
@@ -659,30 +659,30 @@
         @apply fg-primary-bold;
 
         @variant hover {
-          @apply fg-accent-primary-hover bg-accent-primary-muted;
+          @apply bg-accent-primary-muted fg-accent-primary-hover;
         }
 
         @variant focus-visible {
-          @apply fg-accent-primary-hover bg-accent-primary-muted;
+          @apply bg-accent-primary-muted fg-accent-primary-hover;
         }
 
         @variant pressed {
-          @apply fg-accent-primary-pressed bg-accent-primary-pressed;
+          @apply bg-accent-primary-pressed fg-accent-primary-pressed;
         }
 
         @variant selected {
-          @apply fg-accent-primary-hover bg-accent-primary-muted;
+          @apply bg-accent-primary-muted fg-accent-primary-hover;
 
           @variant hover {
-            @apply fg-a11y-on-accent bg-accent-primary-hover;
+            @apply bg-accent-primary-hover fg-a11y-on-accent;
           }
 
           @variant focus-visible {
-            @apply fg-a11y-on-accent bg-accent-primary-hover;
+            @apply bg-accent-primary-hover fg-a11y-on-accent;
           }
 
           @variant pressed {
-            @apply fg-accent-primary-pressed bg-accent-primary-pressed;
+            @apply bg-accent-primary-pressed fg-accent-primary-pressed;
           }
         }
       }
@@ -691,30 +691,30 @@
         @apply fg-serious-bold;
 
         @variant hover {
-          @apply fg-serious-hover bg-serious-muted;
+          @apply bg-serious-muted fg-serious-hover;
         }
 
         @variant focus-visible {
-          @apply fg-serious-hover bg-serious-muted;
+          @apply bg-serious-muted fg-serious-hover;
         }
 
         @variant pressed {
-          @apply fg-serious-pressed bg-serious-pressed;
+          @apply bg-serious-pressed fg-serious-pressed;
         }
 
         @variant selected {
-          @apply fg-serious-bold bg-serious-muted;
+          @apply bg-serious-muted fg-serious-bold;
 
           @variant hover {
-            @apply fg-primary-bold bg-serious-hover;
+            @apply bg-serious-hover fg-primary-bold;
           }
 
           @variant focus-visible {
-            @apply fg-primary-bold bg-serious-hover;
+            @apply bg-serious-hover fg-primary-bold;
           }
 
           @variant pressed {
-            @apply fg-serious-pressed bg-serious-pressed;
+            @apply bg-serious-pressed fg-serious-pressed;
           }
         }
       }
@@ -723,209 +723,209 @@
         @apply fg-critical-bold;
 
         @variant hover {
-          @apply fg-critical-hover bg-critical-muted;
+          @apply bg-critical-muted fg-critical-hover;
         }
 
         @variant focus-visible {
-          @apply fg-critical-hover bg-critical-muted;
+          @apply bg-critical-muted fg-critical-hover;
         }
 
         @variant pressed {
-          @apply fg-critical-pressed bg-critical-pressed;
+          @apply bg-critical-pressed fg-critical-pressed;
         }
 
         @variant selected {
-          @apply fg-critical-bold bg-critical-muted;
+          @apply bg-critical-muted fg-critical-bold;
 
           @variant hover {
-            @apply fg-a11y-on-accent bg-critical-hover;
+            @apply bg-critical-hover fg-a11y-on-accent;
           }
 
           @variant focus-visible {
-            @apply fg-a11y-on-accent bg-critical-hover;
+            @apply bg-critical-hover fg-a11y-on-accent;
           }
 
           @variant pressed {
-            @apply fg-critical-pressed bg-critical-pressed;
+            @apply bg-critical-pressed fg-critical-pressed;
           }
         }
       }
 
       @variant disabled {
-        @apply fg-disabled bg-transparent;
+        @apply bg-transparent fg-disabled;
 
         @variant selected {
-          @apply fg-disabled bg-interactive-disabled;
+          @apply bg-interactive-disabled fg-disabled;
         }
       }
     }
 
     &.outline {
       @variant color-mono-muted {
-        @apply fg-primary-bold outline-interactive bg-transparent outline;
+        @apply bg-transparent fg-primary-bold outline outline-interactive;
 
         @variant hover {
-          @apply bg-interactive-muted-hover outline-interactive-hover outline-2;
+          @apply bg-interactive-muted-hover outline-2 outline-interactive-hover;
         }
 
         @variant focus-visible {
-          @apply bg-interactive-muted-hover outline-interactive-hover outline-2;
+          @apply bg-interactive-muted-hover outline-2 outline-interactive-hover;
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed outline-interactive-pressed outline-2;
+          @apply bg-interactive-muted-pressed fg-pressed outline-2 outline-interactive-pressed;
         }
 
         @variant selected {
-          @apply fg-primary-muted bg-interactive-muted outline-interactive-hover outline;
+          @apply bg-interactive-muted fg-primary-muted outline outline-interactive-hover;
 
           @variant hover {
-            @apply fg-hover bg-interactive-muted-hover outline-2;
+            @apply bg-interactive-muted-hover fg-hover outline-2;
           }
 
           @variant focus-visible {
-            @apply fg-hover bg-interactive-muted-hover outline-2;
+            @apply bg-interactive-muted-hover fg-hover outline-2;
           }
 
           @variant pressed {
-            @apply fg-pressed bg-interactive-muted-pressed outline-interactive-pressed outline-2;
+            @apply bg-interactive-muted-pressed fg-pressed outline-2 outline-interactive-pressed;
           }
         }
       }
 
       @variant color-mono-bold {
-        @apply fg-primary-bold outline-mono-bold bg-transparent outline;
+        @apply bg-transparent fg-primary-bold outline outline-mono-bold;
 
         @variant hover {
-          @apply bg-interactive-muted-hover outline-mono-bold-hover outline-2;
+          @apply bg-interactive-muted-hover outline-2 outline-mono-bold-hover;
         }
 
         @variant focus-visible {
-          @apply bg-interactive-muted-hover outline-mono-bold-hover outline-2;
+          @apply bg-interactive-muted-hover outline-2 outline-mono-bold-hover;
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed;
+          @apply bg-interactive-muted-pressed fg-pressed;
         }
 
         @variant selected {
-          @apply fg-primary-bold bg-interactive-muted-hover outline-mono-bold outline;
+          @apply bg-interactive-muted-hover fg-primary-bold outline outline-mono-bold;
 
           @variant hover {
-            @apply fg-inverse-bold bg-interactive-bold-hover outline-mono-bold-hover outline-2;
+            @apply bg-interactive-bold-hover fg-inverse-bold outline-2 outline-mono-bold-hover;
           }
 
           @variant focus-visible {
-            @apply fg-inverse-bold bg-interactive-bold-hover outline-mono-bold-hover outline-2;
+            @apply bg-interactive-bold-hover fg-inverse-bold outline-2 outline-mono-bold-hover;
           }
 
           @variant pressed {
-            @apply fg-pressed bg-interactive-muted-pressed outline-mono-bold-pressed outline-2;
+            @apply bg-interactive-muted-pressed fg-pressed outline-2 outline-mono-bold-pressed;
           }
         }
       }
 
       @variant color-accent {
-        @apply fg-primary-bold outline-mono-bold bg-transparent outline;
+        @apply bg-transparent fg-primary-bold outline outline-mono-bold;
 
         @variant hover {
-          @apply fg-hover bg-accent-primary-muted outline-accent-primary-hover outline-2;
+          @apply bg-accent-primary-muted fg-hover outline-2 outline-accent-primary-hover;
         }
 
         @variant focus-visible {
-          @apply fg-hover bg-accent-primary-muted outline-accent-primary-hover outline-2;
+          @apply bg-accent-primary-muted fg-hover outline-2 outline-accent-primary-hover;
         }
 
         @variant pressed {
-          @apply fg-pressed bg-interactive-muted-pressed outline-accent-primary-pressed outline-2;
+          @apply bg-interactive-muted-pressed fg-pressed outline-2 outline-accent-primary-pressed;
         }
 
         @variant selected {
-          @apply fg-primary-bold bg-accent-primary-muted outline-accent-primary-bold outline;
+          @apply bg-accent-primary-muted fg-primary-bold outline outline-accent-primary-bold;
 
           @variant hover {
-            @apply fg-a11y-on-accent bg-accent-primary-hover outline-accent-primary-hover outline-2;
+            @apply bg-accent-primary-hover fg-a11y-on-accent outline-2 outline-accent-primary-hover;
           }
 
           @variant focus-visible {
-            @apply fg-a11y-on-accent bg-accent-primary-hover outline-accent-primary-hover outline-2;
+            @apply bg-accent-primary-hover fg-a11y-on-accent outline-2 outline-accent-primary-hover;
           }
 
           @variant pressed {
-            @apply fg-accent-primary-pressed bg-accent-primary-pressed outline-accent-primary-pressed outline-2;
+            @apply bg-accent-primary-pressed fg-accent-primary-pressed outline-2 outline-accent-primary-pressed;
           }
         }
       }
 
       @variant color-serious {
-        @apply fg-primary-bold outline-serious-bold bg-transparent outline;
+        @apply bg-transparent fg-primary-bold outline outline-serious-bold;
 
         @variant hover {
-          @apply fg-primary-bold bg-serious-bold outline-serious-hover outline-2;
+          @apply bg-serious-bold fg-primary-bold outline-2 outline-serious-hover;
         }
 
         @variant focus-visible {
-          @apply fg-primary-bold bg-serious-muted outline-serious-hover outline-2;
+          @apply bg-serious-muted fg-primary-bold outline-2 outline-serious-hover;
         }
 
         @variant pressed {
-          @apply fg-serious-bold bg-serious-pressed outline-serious-pressed outline-2;
+          @apply bg-serious-pressed fg-serious-bold outline-2 outline-serious-pressed;
         }
 
         @variant selected {
-          @apply fg-serious-bold bg-serious-muted outline-serious-hover;
+          @apply bg-serious-muted fg-serious-bold outline-serious-hover;
 
           @variant hover {
-            @apply fg-primary-bold bg-serious-hover outline-serious-hover;
+            @apply bg-serious-hover fg-primary-bold outline-serious-hover;
           }
 
           @variant focus-visible {
-            @apply fg-primary-bold bg-serious-hover outline-serious-hover;
+            @apply bg-serious-hover fg-primary-bold outline-serious-hover;
           }
 
           @variant pressed {
-            @apply fg-serious-pressed bg-serious-pressed outline-serious-pressed outline-2;
+            @apply bg-serious-pressed fg-serious-pressed outline-2 outline-serious-pressed;
           }
         }
       }
 
       @variant color-critical {
-        @apply fg-primary-bold outline-critical-bold bg-transparent outline;
+        @apply bg-transparent fg-primary-bold outline outline-critical-bold;
 
         @variant hover {
-          @apply fg-primary-bold bg-critical-bold outline-critical-hover outline-2;
+          @apply bg-critical-bold fg-primary-bold outline-2 outline-critical-hover;
         }
 
         @variant focus-visible {
-          @apply fg-primary-bold bg-critical-muted outline-critical-hover outline-2;
+          @apply bg-critical-muted fg-primary-bold outline-2 outline-critical-hover;
         }
 
         @variant pressed {
-          @apply fg-critical-bold bg-critical-pressed outline-critical-pressed outline-2;
+          @apply bg-critical-pressed fg-critical-bold outline-2 outline-critical-pressed;
         }
 
         @variant selected {
-          @apply fg-critical-bold bg-critical-muted outline-critical-hover;
+          @apply bg-critical-muted fg-critical-bold outline-critical-hover;
 
           @variant hover {
-            @apply fg-primary-bold bg-critical-hover outline-critical-hover;
+            @apply bg-critical-hover fg-primary-bold outline-critical-hover;
           }
 
           @variant focus-visible {
-            @apply fg-primary-bold bg-critical-hover outline-critical-hover;
+            @apply bg-critical-hover fg-primary-bold outline-critical-hover;
           }
 
           @variant pressed {
-            @apply fg-critical-pressed bg-critical-pressed outline-critical-pressed outline-2;
+            @apply bg-critical-pressed fg-critical-pressed outline-2 outline-critical-pressed;
           }
         }
       }
 
       @variant disabled {
-        @apply fg-disabled outline-interactive-disabled bg-transparent;
+        @apply bg-transparent fg-disabled outline-interactive-disabled;
 
         @variant selected {
-          @apply fg-disabled bg-interactive-disabled outline-interactive-disabled;
+          @apply bg-interactive-disabled fg-disabled outline-interactive-disabled;
         }
       }
     }

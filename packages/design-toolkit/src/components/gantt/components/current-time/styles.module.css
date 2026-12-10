@@ -16,19 +16,19 @@
   .current-time-marker {
     --top: attr(data-top px);
 
-    @apply font-display text-body-xs fg-primary-bold pointer-events-none absolute z-10 flex flex-col items-center justify-center;
+    @apply pointer-events-none absolute z-10 flex flex-col items-center justify-center font-display text-body-xs fg-primary-bold;
     top: var(--top);
     transform: translateX(calc(var(--translate-x) - 50%));
   }
 
   .current-time-label {
-    @apply outline-accent-primary-bold p-xs text-body-xs border;
+    @apply border p-xs text-body-xs outline-accent-primary-bold;
     border-color: var(--outline-accent-primary-bold);
     border-radius: 3px;
   }
 
   .current-time-indicator {
-    @apply fg-accent-primary-bold w-px;
+    @apply w-px fg-accent-primary-bold;
     --dash: 6px;
     --gap: 6px;
     --border: 3px;

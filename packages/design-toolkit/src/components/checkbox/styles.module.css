@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .group {
-    @apply gap-xs flex;
+    @apply flex gap-xs;
 
     @variant orientation-horizontal {
       @apply flex-wrap;
@@ -30,7 +30,7 @@
   }
 
   .checkbox {
-    @apply gap-m flex cursor-pointer items-center;
+    @apply flex cursor-pointer items-center gap-m;
     scroll-margin: 0 !important;
     scroll-padding: 0 !important;
 
@@ -49,7 +49,7 @@
     }
 
     .label {
-      @apply fg-primary-bold text-body-s;
+      @apply text-body-s fg-primary-bold;
 
       @variant group-disabled/checkbox {
         @apply fg-disabled;
@@ -58,7 +58,7 @@
   }
 
   .control {
-    @apply size-l rounded-small outline-interactive fg-info-bold my-xxs flex items-center justify-center outline;
+    @apply my-xxs flex size-l items-center justify-center rounded-small fg-info-bold outline outline-interactive;
 
     @variant group-hover/checkbox {
       @apply outline-interactive-hover;
@@ -77,7 +77,7 @@
     }
 
     @variant group-indeterminate/checkbox {
-      @apply fg-a11y-on-accent bg-accent-primary-bold outline-accent-primary-bold;
+      @apply bg-accent-primary-bold fg-a11y-on-accent outline-accent-primary-bold;
 
       @variant group-hover/checkbox {
         @apply bg-accent-primary-hover outline-accent-primary-hover;
@@ -97,7 +97,7 @@
     }
 
     @variant group-selected/checkbox {
-      @apply fg-a11y-on-accent bg-accent-primary-bold outline-accent-primary-bold;
+      @apply bg-accent-primary-bold fg-a11y-on-accent outline-accent-primary-bold;
 
       @variant group-hover/checkbox {
         @apply bg-accent-primary-hover outline-accent-primary-hover;
