@@ -10,17 +10,9 @@
  * governing permissions and limitations under the License.
  */
 
-import baseConfig from '@accelint/prettier-config/config';
-
-/**
- * @type {import("prettier").Config & import('prettier-plugin-tailwindcss').PluginOptions}}
- */
-export default {
-  ...baseConfig,
-  tailwindAttributes: ['className', 'classNames', '@apply'],
-  tailwindFunctions: ['clsx'],
-  // Tailwind v4 entry point (resolved relative to this file). Points at the
-  // design-foundation source rather than its `./styles` export, which is
-  // build output (dist/index.css) and may not exist when formatting runs.
-  tailwindStylesheet: '../design-foundation/src/index.css',
+export const oxfmtConfig = {
+  printWidth: 80,
+  singleQuote: true,
+  sortPackageJson: false,
+  sortTailwindcss: {},
 };

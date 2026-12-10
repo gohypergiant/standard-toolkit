@@ -10,16 +10,31 @@
  * governing permissions and limitations under the License.
  */
 
-import baseConfig from '@accelint/prettier-config/config';
+import { oxfmtConfig } from '@accelint/oxfmt-config/config';
 
-/**
- * @type {import("prettier").Config & import('prettier-plugin-tailwindcss').PluginOptions}}
- */
 export default {
-  ...baseConfig,
-  tailwindAttributes: ['className', 'classNames', '@apply'],
-  tailwindFunctions: ['clsx'],
-  // Tailwind v4 entry point (resolved relative to this file) so class sorting
-  // knows about the custom @theme values and @utility rules defined here.
-  tailwindStylesheet: './src/index.css',
+  ...oxfmtConfig,
+  ignorePatterns: [
+    '**/*.cjs',
+    '**/*.cts',
+    '**/*.html',
+    '**/*.js',
+    '**/*.json',
+    '**/*.jsonc',
+    '**/*.jsx',
+    '**/*.md',
+    '**/*.mdx',
+    '**/*.mjs',
+    '**/*.mts',
+    '**/*.ts',
+    '**/*.tsx',
+    '**/*.yaml',
+    '**/*.yml',
+  ],
+  sortTailwindcss: {
+    ...oxfmtConfig.sortTailwindcss,
+    attributes: ['className', 'classNames'],
+    functions: ['clsx'],
+    stylesheet: '../design-foundation/src/theme.css',
+  },
 };

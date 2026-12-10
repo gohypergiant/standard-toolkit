@@ -145,7 +145,7 @@ This package has no server, database, or hosted runtime. It is a published styli
 
 **Testing Frameworks:** Vitest with the shared no-DOM base config. Tests are focused on CSS/token helper behavior rather than component rendering.
 
-**Code Quality Tools:** Biome, Prettier for CSS-oriented formatting, publint, Turbo, tsdown, and repo-wide formatting/lint automation.
+**Code Quality Tools:** Biome, Oxfmt for CSS-oriented formatting, publint, Turbo, tsdown, and repo-wide formatting/lint automation.
 
 ## 9. Future Considerations / Roadmap
 

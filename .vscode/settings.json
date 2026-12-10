@@ -10,7 +10,7 @@
     "pnpm-lock.yaml": true
   },
   "[css]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[json]": {
     "editor.defaultFormatter": "biomejs.biome"
@@ -25,7 +25,7 @@
     "editor.defaultFormatter": "yzhang.markdown-all-in-one"
   },
   "[tailwindcss]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[typescript]": {
     "editor.defaultFormatter": "biomejs.biome"

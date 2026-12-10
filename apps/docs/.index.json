@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-10-07T00:00:00.000Z",
+  "generated": "2026-12-09T21:59:16.000Z",
   "entries": [
     {
       "source": "packages/bus/src/broadcast/index.ts",
@@ -1828,6 +1828,14 @@
       "source_sha": "27b5f260b4f15e9e0f01d5e1ad2b41dd411a34e6",
       "doc_sha": "ae45ecef6d6ebe048965f88b184581701c7bdad4",
       "updated": "2026-07-14T00:00:00.000Z"
+    },
+    {
+      "source": "tooling/oxfmt-config/config.js",
+      "doc": "apps/docs/content/docs/tooling/oxfmt-config/index.mdx",
+      "entities": ["oxfmtConfig"],
+      "source_sha": "2f6f98eef9d757a33ca087711de925af1c13a1ae",
+      "doc_sha": "32d24c4e9bfc9f7173389682772845774391ae7d",
+      "updated": "2026-12-09T21:59:16.000Z"
     },
     {
       "source": "tooling/prettier-config/prettier.config.js",

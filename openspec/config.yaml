@@ -53,9 +53,10 @@ context: |
                         (*.memlab.ts), Vitest browser mode via
                         @vitest/browser-playwright on Chromium for visual
                         regression (*.visual.tsx)
-  - Linting/Formatting: Biome 2 (shared @accelint/biome-config); Prettier +
-                        prettier-plugin-tailwindcss for CSS in design-toolkit
-                        and design-foundation only; ls-lint (kebab-case
+  - Linting/Formatting: Biome 2 (shared @accelint/biome-config); Oxfmt for
+                        CSS in design-toolkit and design-foundation;
+                        @accelint/prettier-config remains unchanged; ls-lint
+                        (kebab-case
                         files enforced); syncpack (dep consistency); publint
                         (package.json correctness); lefthook pre-commit runs
                         `check` (Biome + license headers + barrel index) and
