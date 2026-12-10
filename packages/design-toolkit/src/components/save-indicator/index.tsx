@@ -13,11 +13,11 @@
 'use client';
 
 import 'client-only';
+import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Check, Warning } from '@accelint/icons';
 import { Icon } from '../icon';
 import { ProgressBar } from '../progress-bar';
 import styles from './styles.module.css';
-import type { ComponentType } from 'react';
 import type { SaveIndicatorProps, Status } from './types';
 
 /**
@@ -28,56 +28,45 @@ import type { SaveIndicatorProps, Status } from './types';
  *
  * @example
  * // Basic SaveIndicator
- * <SaveIndicator
- *    status='pending'
- *   />
+ * <SaveIndicator status='pending' />
  *
  * @param props - {@link SaveIndicatorProps}
- * @param props.children - Content to render inside the progress bar.
- * @param props.classNames - CSS class names for progress bar elements.
  * @param props.status - The status for the save indicator. Can be "pending", "error", or "success".
+ * @param props.successMessage - Custom message to show when the component is in a success state.
+ * @param props.errorMessage - Custom message to show when the component is in an error state.
+ * @param props.pendingMessage - Custom message to show when the component is in a pending state.
+ * @param props.isIconOnly - Whether to display only the icon without the message.
+ * @param props.classNames - CSS class names for progress bar elements.
  * @returns The rendered SaveIndicator component.
  */
 
-function SavingView() {
-  return (
-    <span className={styles.saveIndicator}>
-      <ProgressBar
-        variant='circular'
-        classNames={{ circular: 'h-24' }}
-        isIndeterminate
-      />
-      <span className='fg-primary-muted'>Saving...</span>
-    </span>
-  );
-}
+const getIcon = (status: Status) => {
+  switch (status) {
+    case 'success':
+      return <Check title='success' />;
+    case 'error':
+      return <Warning title='error' />;
+    default:
+      return <ProgressBar variant='circular' isIndeterminate />;
+  }
+};
 
-function FailedView() {
-  return (
-    <span className={`${styles.saveIndicator} fg-critical-bold`}>
-      <Icon size='small'>
-        <Warning />
-      </Icon>
-      Failed
-    </span>
-  );
-}
+const getMessage = (
+  status: Status,
+  overrides: Record<Status, string | undefined>,
+) => {
+  if (overrides[status] != null) {
+    return overrides[status];
+  }
 
-function SavedView() {
-  return (
-    <span className={`${styles.saveIndicator} fg-normal-bold ${styles.fade}`}>
-      <Icon size='small'>
-        <Check />
-      </Icon>
-      Saved
-    </span>
-  );
-}
-
-const STATE_VIEWS: Partial<Record<Status, ComponentType>> = {
-  pending: SavingView,
-  error: FailedView,
-  success: SavedView,
+  switch (status) {
+    case 'success':
+      return 'Saved';
+    case 'error':
+      return 'Error';
+    default:
+      return 'Saving...';
+  }
 };
 
 /**
@@ -88,16 +77,42 @@ const STATE_VIEWS: Partial<Record<Status, ComponentType>> = {
  * stays in the layout (transparent, width intact) — render trailing row
  * content BEFORE this component or it strands past the invisible text.
  */
-export function SaveIndicator({ status }: Readonly<SaveIndicatorProps>) {
-  const View = status && STATE_VIEWS[status];
-
-  if (!View) {
+export function SaveIndicator({
+  status,
+  successMessage = 'Saved',
+  errorMessage = 'Error',
+  pendingMessage = 'Saving...',
+  classNames,
+  isIconOnly = false,
+}: Readonly<SaveIndicatorProps>) {
+  if (status === 'idle') {
     return null;
   }
 
+  const defaultMessages = {
+    success: successMessage,
+    pending: pendingMessage,
+    error: errorMessage,
+    idle: undefined,
+  };
+  const StatusIcon = getIcon(status);
+  const message = getMessage(status, defaultMessages);
+
   return (
-    <output aria-live='polite' className={styles.saveIndicator}>
-      <View />
-    </output>
+    <div className={clsx(styles.saveIndicator, classNames?.container)}>
+      <Icon
+        size='small'
+        className={clsx(
+          styles.icon,
+          status === 'error' && styles.error,
+          status === 'success' && styles.success,
+        )}
+      >
+        {StatusIcon}
+      </Icon>
+      <p className={clsx(styles.label, classNames?.label)}>
+        {!isIconOnly && message}
+      </p>
+    </div>
   );
 }
