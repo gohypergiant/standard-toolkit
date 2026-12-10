@@ -37,7 +37,7 @@
  * console.log(toBoolean('000.000'));  // false
  * ```
  */
-export function toBoolean(val: unknown) {
+export function toBoolean(val: unknown): boolean {
   return !(
     !val ||
     `${val}`.trim().toLowerCase() === 'false' ||
