@@ -30,7 +30,7 @@ import { eventStore } from '@/stores/event-store';
  * globalUnbind();
  * ```
  */
-export function globalUnbind() {
+export function globalUnbind(): void {
   if (!isClient) {
     return;
   }

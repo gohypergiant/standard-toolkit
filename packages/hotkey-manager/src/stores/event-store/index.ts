@@ -62,7 +62,9 @@ type EventActions = {
  * }
  * ```
  */
-export const eventStore = createStore<EventState & EventActions>()(
+export const eventStore: ReturnType<
+  ReturnType<typeof createStore<EventState & EventActions>>
+> = createStore<EventState & EventActions>()(
   immer((set, get) => ({
     bound: false,
     setBound: (bound) => set({ bound }),

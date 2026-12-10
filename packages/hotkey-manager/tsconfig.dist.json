@@ -7,13 +7,16 @@
     "**/*.bench.ts",
     "**/*.test-d.ts",
     "**/*.test.ts",
-    "**/*.test.tsx"
+    "**/*.test.tsx",
+    "src/test"
   ],
   "compilerOptions": {
     "jsx": "react-jsx",
     "lib": ["ESNext", "DOM"],
     "rootDir": "src",
     "outDir": "dist",
+    "isolatedDeclarations": true,
+    "allowJs": false,
     "paths": {
       "@/*": ["./src/*"]
     },

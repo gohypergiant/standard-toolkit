@@ -84,7 +84,9 @@ type HotkeyActions = {
  * state.unregisterHotkey('save-action');
  * ```
  */
-export const hotkeyStore = createStore<HotkeyState & HotkeyActions>()(
+export const hotkeyStore: ReturnType<
+  ReturnType<typeof createStore<HotkeyState & HotkeyActions>>
+> = createStore<HotkeyState & HotkeyActions>()(
   immer((set, get) => ({
     allHotkeys: new Map(),
     registeredKeyCombinations: new Map(),

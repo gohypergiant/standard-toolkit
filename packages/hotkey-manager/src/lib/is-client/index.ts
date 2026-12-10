@@ -25,4 +25,4 @@
  * }
  * ```
  */
-export const isClient = typeof window !== 'undefined';
+export const isClient: boolean = typeof window !== 'undefined';

@@ -30,7 +30,7 @@ import { eventStore } from '@/stores/event-store';
  * globalBind();
  * ```
  */
-export function globalBind() {
+export function globalBind(): void {
   // Exit if running on a server
   if (!isClient) {
     return;
