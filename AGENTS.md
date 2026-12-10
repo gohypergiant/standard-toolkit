@@ -161,3 +161,5 @@ A change is not done until it meets the repository’s quality bar and you repor
 - **[`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md)** — Review-time checklist, breaking-change disclosure, AI-usage label, and test-instruction expectations.
 - **[`.github/SECURITY.md`](./.github/SECURITY.md)** — Vulnerability-reporting procedure and security-contact expectations.
 - **[`CONTRIBUTING.md`](./CONTRIBUTING.md)** — Contributor workflow details, especially fork/PR expectations for external contributors.
+- **[`JARGON.md`](./JARGON.md)**: Internal terminology, acronyms, and shorthand used in this project, with plain English definitions
+  _(Reference this when a term, acronym, or piece of shorthand in this project isn't self-explanatory)_

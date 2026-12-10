@@ -1,0 +1,212 @@
+# Jargon
+
+<!-- Maintained by the jargon-extractor skill. Entries are sorted
+     alphabetically, case-insensitive. Re-run the skill to add or
+     update terms; avoid hand-editing the ordering. -->
+
+- **--noEmit**: A TypeScript compiler option that checks types but does not write compiled output files.
+- **@accelint scope**: The npm package namespace used for this repository's published packages, such as @accelint/bus.
+- **Accelint**: The organization or product family that publishes the Development Toolkit packages and employs its contributors. The sources do not expand the name.
+- **accelint-qrspi-apply**: A repository skill for implementing an approved QRSPI/OpenSpec change; it drives openspec-apply-change.
+- **accelint-qrspi-archive**: A repository skill for archiving an approved QRSPI/OpenSpec change and keeping specification indexes current.
+- **accelint-qrspi-propose**: A repository skill that starts a QRSPI proposal and drives the underlying openspec-propose skill.
+- **accessor**: In this context, a function or property that supplies data to a deck.gl layer.
+- **adapter**: Code that connects one interface or framework to another; here, a React adapter exposes stream-devtools to React.
+- **AGENTS.md**: A repository-specific instruction file that defines coding-agent behavior, guardrails, and verification requirements.
+- **Apache License, Version 2.0**: A permissive open-source software license whose terms for use, copying, modification, distribution, patents, and liability are set out in this file.
+- **API**: Application programming interface: a defined way for code or external consumers to use a package or service.
+- **AS IS BASIS**: A disclaimer stating that the Work is provided without promises about its quality, suitability, or freedom from defects.
+- **attribution notices**: Notices that identify authorship, copyright, or other required credit associated with material in the Work.
+- **Backstage**: A developer-portal and service-catalog platform; Constellation is described as Backstage-style.
+- **barrel**: A source file, commonly an index file, that re-exports items from other modules as a consolidated entry point.
+- **barrel index**: A generated src/index.ts export file; this repository says it must not be edited by hand.
+- **base map**: The background map layer that provides geographic context beneath application data.
+- **benchmark/profiler result**: A measurement from a performance test or profiling tool that identifies runtime cost or bottlenecks.
+- **beneficial ownership**: Ownership that provides the benefits of ownership, even if legal title is held in another name.
+- **Biome**: A formatter and linter used for TypeScript and JavaScript in this repository.
+- **boilerplate notice**: Standardized legal text intended to be reused with limited fields, such as the copyright year and owner name, filled in.
+- **BroadcastChannel**: A browser API for sending messages among same-origin browsing contexts; @accelint/bus uses it, with optional cross-tab communication.
+- **bus**: @accelint/bus, a typed event bus built on the browser BroadcastChannel API for decoupled communication.
+- **bus event dispatch**: Sending an event through the repository's event-bus mechanism; the specific bus implementation is not described here.
+- **C2**: Command and Control: the class of defense applications these packages serve.
+- **cacheComponents**: A Next.js configuration option enabled for apps/next; this file does not explain its behavior.
+- **camera**: In map-toolkit, the feature area that controls the map's viewing position, zoom, and orientation.
+- **CARTO basemaps**: Map styles provided by CARTO and used as map-toolkit defaults, including dark-matter and voyager.
+- **catalog-info.yaml**: A service-catalog metadata file maintained by constellation-tracker during version changes.
+- **changeset**: A versioning note that records a package change for a future release.
+- **Changesets**: The release-management tool used to record package version changes and publish packages to npm.
+- **Chromium**: The open-source browser engine and browser used here to run visual tests.
+- **CI**: Continuous integration: automated checks that run when code is proposed or changed.
+- **CI/CD**: Continuous Integration and Continuous Delivery/Deployment: automated checks and release workflows.
+- **code generation**: A build step that creates source or asset files automatically rather than having developers write them manually.
+- **Constellation**: Accelint's Backstage-style service catalog, supplied by catalog-info.yaml.
+- **constellation-tracker**: An internal tooling package that keeps catalog-info.yaml current for the Constellation catalog.
+- **Context7**: A documentation lookup service or tool named by this repository for obtaining library and API documentation.
+- **Contribution**: An original work, modification, or addition intentionally submitted to the Licensor for inclusion in the Work.
+- **Contributor**: The Licensor or a person or Legal Entity whose received Contribution has been incorporated into the Work.
+- **control**: For the Legal Entity definition, the power to direct an entity's management, ownership of 50% or more of its outstanding shares, or beneficial ownership of it.
+- **Conventional Commits**: A convention for structured commit messages that use standardized types and formatting.
+- **COP**: Common Operating Picture: the shared tactical map display that NTDS spritesheets target.
+- **counterclaim**: A claim brought by a defendant against the party that sued them.
+- **cross-claim**: A claim made by one party in a lawsuit against another party on the same side of that lawsuit.
+- **CSS Modules**: A CSS scoping approach that gives styles locally generated class names to avoid global collisions.
+- **CSS-heavy**: Describes a package whose implementation contains substantial Cascading Style Sheets styling work.
+- **dark-matter**: A named CARTO basemap style used as a default in map-toolkit.
+- **dataset lenses**: A project-specific mechanism in the dataset package for accessing or configuring typed geospatial data; the file gives no further definition.
+- **DD**: Decimal Degrees, a coordinate format.
+- **DDM**: Degrees-Decimal-Minutes, a coordinate format.
+- **deck.gl**: A WebGL-based framework for visualizing large-scale data on maps; map-toolkit provides deck.gl layers. Its accessor types are a noted source of difficult third-party generics.
+- **Dependabot**: GitHub's automated dependency-update service.
+- **Derivative Works**: New authored work based on or derived from the Work, where the changes as a whole are original authorship; separately linkable works are excluded by the License's definition.
+- **design token**: A named, reusable design value such as a color, spacing, or typography setting.
+- **Design Toolkit**: A DevTK library for design-related functionality, with its component documentation and examples published in a linked Storybook site. The README does not define its exact scope.
+- **design-foundation**: The package providing design tokens and the Tailwind CSS theme that underpins the UI ecosystem.
+- **design-toolkit**: The React component-library package built on react-aria-components and styled with CSS Modules.
+- **detect-secrets**: Yelp's tool for detecting secrets accidentally included in source code.
+- **Developer Toolkit**: The project this contribution guide covers; it is the repository’s named software toolkit.
+- **Development Toolkit**: This repository's collection of reusable libraries for web applications in the Accelint family of systems.
+- **DevTK**: Abbreviation for Development Toolkit, this repository’s collection of reusable libraries for Accelint web applications.
+- **DMS**: Degrees-Minutes-Seconds, a coordinate format.
+- **dts**: TypeScript declaration-file output that describes a package's public types.
+- **ESM-only**: Published only as ECMAScript modules rather than supporting the older CommonJS module format.
+- **event bus**: A communication mechanism where code publishes named events and other code subscribes without direct coupling.
+- **EventSource**: The browser API used to receive Server-Sent Events.
+- **false-clean**: A misleading successful typecheck result that does not actually check the relevant source files.
+- **FITNESS FOR A PARTICULAR PURPOSE**: A legal warranty that something is suitable for a specific intended use; this License disclaims that warranty.
+- **frame budget**: The maximum time available to do work for one rendered screen frame while maintaining the desired visual update rate.
+- **framework-agnostic**: Designed to work without depending on a specific UI framework.
+- **Fumadocs**: The documentation-site framework used by apps/docs.
+- **GARS**: Global Area Reference System, a map grid system used by map-toolkit grid layers.
+- **generated barrel**: A generated index file that re-exports a package's modules from one entry point.
+- **geo coordinate parsing/formatting**: Converting geographic coordinate values to or from a usable representation.
+- **geodesy**: The measurement and representation of the Earth; the geo package uses it for bearing and range calculations.
+- **GeoJSON**: A standard JSON-based format for geographic features and their properties.
+- **geospatial**: Related to locations, coordinates, and data displayed or analyzed on the Earth's surface.
+- **Git worktree**: A separate working directory linked to the same Git repository, allowing work on another branch or checkout.
+- **hold harmless**: An agreement not to hold another party responsible for specified liability or claims.
+- **hot path**: A code path that runs frequently or is performance-critical, so performance trade-offs need measurement and approval.
+- **Hypergiant GitHub SSO**: Hypergiant’s GitHub single sign-on (SSO) access control, which must authorize an SSH key before it can be used with Hypergiant repositories.
+- **indemnity**: An obligation to compensate or protect another party from specified losses or claims.
+- **JSDoc**: A comment format for documenting JavaScript and TypeScript code; the repository audits it before pushes without blocking them.
+- **layer update trigger**: In the deck.gl context, a signal or dependency that causes a rendering layer to update.
+- **lefthook**: A tool that manages Git hooks; it runs checks before commits and pushes in this repository.
+- **Legal Entity**: An acting entity together with entities it controls, is controlled by, or is under common control with, as defined by the License.
+- **Licensor**: The copyright owner or authorized entity that grants the License.
+- **lint:deps**: A repository lint command that checks dependency consistency.
+- **lint:fs**: A repository lint command whose name indicates a filesystem-focused check; its exact rules are not stated here.
+- **lint:package**: A repository lint command that uses publint to check packages.
+- **lint:rac**: A repository lint command; its acronym or exact purpose is not defined in this file.
+- **localStorage**: Browser-provided persistent key-value storage used here for audio/video preferences.
+- **ls-lint**: A filename-linting tool used here to enforce kebab-case filenames.
+- **MAJOR.MINOR.PATCH**: The three-part Semantic Versioning number format. MAJOR denotes breaking changes, MINOR denotes added compatible functionality, and PATCH denotes compatible fixes, documentation, or test improvements.
+- **manifest**: A project metadata file that declares package, dependency, or build information.
+- **map cursor**: A map-toolkit feature that controls or reports the cursor used over a map.
+- **map mode**: A map-toolkit state or feature controlling how a map is operating; the file does not define the available modes.
+- **Map Toolkit**: A DevTK library for map-related functionality, with its component documentation and examples published in a linked Storybook site. The README does not define its exact scope.
+- **map-toolkit**: A repository package concerned with map-related functionality; the file identifies its work as subject to a frame-budget constraint.
+- **MapLibre**: An open-source map-rendering library used by map-toolkit through react-map-gl.
+- **MemLab**: A tool used to detect browser memory leaks; apps/next supplies its test harness and driver.
+- **MERCHANTABILITY**: A legal warranty that goods are fit for their ordinary purpose; this License disclaims that warranty.
+- **MGRS**: Military Grid Reference System, a coordinate format.
+- **monorepo**: A single repository that contains multiple related packages and applications.
+- **namespaced event**: An event name organized with a namespace and action, such as map-mode:change:request, to avoid naming collisions.
+- **NGA grid libraries**: Grid-related libraries associated with the U.S. National Geospatial-Intelligence Agency; the specific libraries are not named in this file.
+- **noMutedPref**: A design-toolkit option that disables persistence of the audio/video mute preference.
+- **NON-INFRINGEMENT**: A warranty that use of the Work does not violate another party's intellectual-property rights; this License disclaims that warranty.
+- **NOTICE file**: A text file that may accompany the Work and contains informational attribution notices that redistributors of Derivative Works may need to reproduce.
+- **noVolumePref**: A design-toolkit option that disables persistence of the audio/video volume preference.
+- **npm provenance attestation**: Signed metadata that records how and where a published npm package was built; this repository has not configured it.
+- **NPM_TOKEN**: The secret environment variable used to authenticate npm publishing in release workflows.
+- **NTDS**: Naval Tactical Data System: the tactical symbology standard implemented by @accelint/ntds, which provides NTDS-compliant tactical-symbol SVG components and COP spritesheets.
+- **Object form**: A form produced by mechanically transforming or translating Source form, such as compiled code or generated documentation.
+- **octokit**: A JavaScript client library for GitHub's API, used by in-house PR coverage-comment scripts.
+- **OpenSpec**: The repository’s specification-driven change-management workflow, including stored change artifacts and supporting skills.
+- **openspec-apply-change**: An OpenSpec implementation skill invoked by accelint-qrspi-apply.
+- **openspec-archive-change**: An OpenSpec archival skill driven by accelint-qrspi-archive.
+- **openspec-explore**: An OpenSpec investigation skill to use when a bug's root cause is not obvious.
+- **openspec-propose**: An underlying OpenSpec skill used to create a proposal; this file does not describe its detailed behavior.
+- **optionalDependencies**: npm dependencies that may be absent without preventing a package from installing; map-toolkit uses them for optional mapping features.
+- **oxc-parser**: A parser used by scripts/build-index.ts to generate barrel indexes.
+- **package-scoped command**: A command limited to one workspace package rather than the whole repository.
+- **patent claims licensable**: Patent claims that a Contributor has the legal right to license.
+- **patent litigation**: A legal action involving an allegation of patent infringement.
+- **per-feature/per-frame utility**: A utility that runs for each data feature or each rendered frame, making it a potential hot path.
+- **per-frame hot path**: Code run repeatedly for rendering frames where extra work can harm interactive map performance.
+- **Playwright**: A browser-automation test framework used here for integration tests.
+- **pnpm**: A JavaScript package manager and command runner required by this repository instead of npm or Yarn.
+- **pnpm indexer**: A repository command that generates root barrel exports; its implementation is not described in this file.
+- **postMessage**: The browser messaging API used to exchange data with a Web Worker or other browsing context.
+- **PR-ready**: Ready to submit as a pull request for code review.
+- **Prettier**: A code formatter used for CSS in design-toolkit and design-foundation. Contributors should use repository or package scripts rather than running it directly for CSS-heavy packages.
+- **prettier-plugin-tailwindcss**: A Prettier plugin that sorts Tailwind CSS class names.
+- **Project DNA**: The project's canonical facts, patterns, standards, concepts, and QRSPI artifact rules, as defined by its OpenSpec configuration.
+- **public entrypoint**: A supported import or access path that external consumers use to reach a package's public functionality.
+- **publint**: A tool that validates package.json and published-package configuration; this repository uses it through lint:package.
+- **QRSPI**: The repository’s named structured engineering and change workflow, used with OpenSpec. The sources do not expand the acronym.
+- **QRSPI/OpenSpec change**: A change that has been planned and approved through the repository's QRSPI and OpenSpec workflow.
+- **RAC**: react-aria-components, the accessibility-first primitive library that design-toolkit wraps.
+- **React Aria**: A React accessibility library or component system whose existing accessibility semantics must be preserved.
+- **React Compiler**: A React optimization compiler; it is explicitly disabled in apps/next.
+- **react-aria-components**: An accessibility-focused React primitive library wrapped by design-toolkit; it is abbreviated as RAC elsewhere in the file.
+- **react-map-gl**: A React integration for map-rendering libraries, used here with MapLibre.
+- **reconnect backoff**: A strategy that increases the delay between repeated connection attempts after failures.
+- **Renovate**: An automated dependency-update tool that can be configured for a repository.
+- **repo entry point**: A repository-defined command or script intended as the standard way to perform a task.
+- **SAST**: Static Application Security Testing: automated analysis of source code for security issues.
+- **saved viewport**: A stored set of map view settings that can be restored later.
+- **Semgrep OSS**: The open-source edition of Semgrep, a static-analysis tool used for security scanning.
+- **Semver**: Semantic Versioning: a MAJOR.MINOR.PATCH convention in which version changes communicate compatibility impact, including breaking changes, backward-compatible features, and fixes.
+- **service mark**: A trademark used to identify services rather than goods.
+- **smeegl**: An internal tooling package that packages spritesheets and textures for deck.gl.
+- **SolidJS**: A JavaScript UI framework; stream-devtools uses it for its bundled core.
+- **solution-style tsconfig**: A TypeScript configuration that primarily references other configurations instead of listing source files directly; here it can report misleading false-clean results.
+- **Source form**: The preferred form for making changes, such as source code, documentation source, or configuration files.
+- **spec indices**: Indexes that track or organize specifications in the repository's OpenSpec workflow.
+- **Spreet**: The software or format on which the smeegl spritesheet and texture packager is based; the file gives no further definition.
+- **spritesheet**: A single image containing multiple smaller graphics for efficient rendering; here it contains tactical symbols or textures.
+- **SSE**: Server-Sent Events: a one-way server-to-browser event stream delivered through EventSource.
+- **SSH key**: A cryptographic credential used to authenticate a person or machine when connecting to a service such as GitHub without entering a password.
+- **SSO**: Single sign-on: an authentication system that lets a user access connected services through one organization-managed identity.
+- **standard library**: A shared collection of common, reusable code and utilities intended to be used by other applications; here the phrase describes DevTK's role for Accelint web applications.
+- **standard-toolkit**: The repository and monorepo containing the Development Toolkit packages and applications.
+- **Storybook**: A tool and hosted site for developing, browsing, documenting, and interacting with UI component examples; this repository publishes Storybook sites for Design Toolkit and Map Toolkit.
+- **stream**: @accelint/stream, a cache that shares long-lived SSE or WebSocket connections among consumers using the same streamKey.
+- **stream-devtools**: A developer-tools package that shows @accelint/stream status, observers, messages, and lifecycle information.
+- **streamKey**: The identifier used by @accelint/stream to determine which consumers share one connection.
+- **subagent**: A delegated agent process used for a focused portion of a larger task.
+- **sublicense**: To grant another party permission under rights that the grantor received under a license.
+- **SVG**: Scalable Vector Graphics, the vector-image format used for icon and tactical-symbol components.
+- **syncpack**: A monorepo dependency-management tool used here to check and format dependency versions consistently.
+- **Tailwind CSS**: A utility-first CSS framework; version 4 supplies the theme foundation used by design-foundation.
+- **TanStack Devtools**: Developer tools for inspecting TanStack-managed state; stream-devtools adds a Streams panel to them.
+- **TanStack Query**: A data-fetching and caching library whose style the stream package follows.
+- **Technical Steering Committee (TSC)**: The committee identified by the guide as governing Developer Toolkit development; its current members are listed in the file.
+- **third-party generics**: Generic TypeScript types supplied by an external library rather than this repository.
+- **tort**: A civil wrong, such as negligence, for which a court may award damages outside a contract claim.
+- **trademark**: A name, symbol, or other identifier that distinguishes the source of goods or services and can be legally protected.
+- **tree-shakeable**: Structured so bundlers can omit exported code that an application does not use.
+- **TruffleHog**: A secret-scanning tool used in CI and optionally in local pre-commit hooks.
+- **trust boundary**: A point where untrusted input enters a system and therefore requires validation or other safeguards.
+- **TSC**: Technical Steering Committee, the group that governs Developer Toolkit development; also the TypeScript compiler command used here to type-check code without producing output.
+- **tsconfig.dev.json**: The TypeScript configuration used for tests and Storybook in design-toolkit and map-toolkit, rather than for the shipped-source type gate.
+- **tsconfig.dist.json**: The TypeScript configuration used to typecheck shipped source in design-toolkit and map-toolkit; it is the required type-checking gate for those packages.
+- **tsdown**: The TypeScript build tool used by the packages; it emits build output but does not reliably typecheck the two noted packages.
+- **Turbo**: Turborepo, the build-system and task-runner that orchestrates tasks across this monorepo.
+- **turbo-filter**: An internal utility for filtering Turborepo tasks.
+- **Turborepo**: A build-system and task-runner for JavaScript/TypeScript monorepos.
+- **turf**: Turf.js, a JavaScript library for geospatial analysis that map-toolkit declares as an optional dependency.
+- **type gate**: A required check that determines whether code's TypeScript types are valid.
+- **typecheck:scripts**: A repository command that type-checks scripts; its exact scope is not further defined here.
+- **useEmit**: A React hook exported by the bus package for emitting events; its exact API is not defined here.
+- **useOn**: A React hook exported by the bus package for subscribing to events; its exact API is not defined here.
+- **UTM**: Universal Transverse Mercator, a coordinate coordinate system and format.
+- **verification gate**: The ordered set of required build, type-check, test, lint, and formatting checks that must pass before work is complete.
+- **viewport**: In map-toolkit, the currently visible map area and its view settings.
+- **visual regression**: Testing that compares rendered UI screenshots or visuals to detect unintended appearance changes.
+- **visual-regression baseline**: A stored expected UI image or rendering result used to detect unintended visual changes.
+- **Vitest browser mode**: Vitest's mode for running tests in a real browser; this repository uses it for visual regression tests on Chromium.
+- **voyager**: A named CARTO basemap style used as a default in map-toolkit.
+- **VRT**: Visual Regression Testing: Vitest browser-mode screenshot tests in apps/next.
+- **Web Worker**: A browser mechanism for running JavaScript in a background thread separate from the main UI thread.
+- **WebSocket**: A browser and network protocol for persistent two-way communication between a client and server.
+- **Work**: The authored material made available under this License, in Source or Object form, identified by an attached or included copyright notice.
