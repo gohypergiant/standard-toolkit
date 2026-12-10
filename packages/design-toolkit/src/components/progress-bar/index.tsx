@@ -119,31 +119,18 @@ function CircularProgressBar({
         cy='50%'
         r={RADIUS}
         data-color={color}
-        className={styles.circularProgressBarFill}
+        className={clsx(
+          styles.circularProgressBarFill,
+          isIndeterminate && styles.circularIndeterminate,
+        )}
         strokeWidth={STROKE_WIDTH}
         // Normalize the path length to 100 so we can easily set stroke-dashoffset to a percentage.
         pathLength='100'
         // Add extra gap between dashes so 0% works in Chrome.
         strokeDasharray='100 200'
-        strokeDashoffset={
-          100 - (isIndeterminate || percentage == null ? 25 : percentage)
-        }
+        strokeDashoffset={100 - (isIndeterminate ? 25 : (percentage ?? 0))}
         strokeLinecap='round'
-        style={{
-          rotate: '-90deg',
-          transformOrigin: 'center center',
-        }}
-      >
-        {isIndeterminate && (
-          <animateTransform
-            attributeName='transform'
-            type='rotate'
-            dur='0.75s'
-            values='0;360'
-            repeatCount='indefinite'
-          />
-        )}
-      </circle>
+      />
     </svg>
   );
 }
@@ -164,7 +151,7 @@ export function ProgressBar({
     <AriaProgressBar
       className={clsx(styles.progressBar, classNames?.progressBar)}
       aria-labelledby={label}
-      name='progress-bar'
+      aria-name='progress-bar'
       data-color={color}
       formatOptions={{
         style: format,
@@ -195,7 +182,6 @@ export function ProgressBar({
               isIndeterminate={isIndeterminate}
               percentage={percentage}
               variant={variant}
-              value={percentage}
             />
           )}
         </>
