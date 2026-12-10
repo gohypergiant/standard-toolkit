@@ -75,7 +75,7 @@
 - **Lint / format:** Use `pnpm run lint`, `pnpm run format`, and `pnpm run format:check`. Use `pnpm run lint:fs`, `pnpm run lint:deps`, `pnpm run lint:rac`, and `pnpm run lint:package` when working in areas those checks cover.
 - **Task runner / scripts:** Use root `package.json` scripts through `pnpm`. For spec-driven work, use `accelint-qrspi-propose`, `accelint-qrspi-apply`, and `accelint-qrspi-archive`; use `openspec-explore` for investigation, and fall back to the other `openspec-*` skills only when the QRSPI wrappers are unavailable. Use `pnpm changeset` for versioning notes when source changed.
 - **Path or location conventions:** Read the nearest package-level `AGENTS.md` before editing a workspace package. Check `apps/docs/.index.json` before adding docs. Treat root `src/index.ts` barrels as generated output.
-- **Tool preferences that are easy to get wrong:** Use `pnpm` only; never `npm` or `yarn`. `pnpm run build` does not typecheck; run `pnpm typecheck` in the package. `pnpm run format` and `pnpm run format:check` can regenerate license headers and barrel indexes through Turbo. `pnpm run lint:package` uses `publint`, while dependency consistency is checked by `pnpm run lint:deps`. For CSS-heavy packages, use the repo/package scripts rather than running Prettier directly.
+- **Tool preferences that are easy to get wrong:** Use `pnpm` only; never `npm` or `yarn`. `pnpm run build` does not typecheck; run `pnpm typecheck` in the package. `pnpm run format` and `pnpm run format:check` can regenerate license headers and barrel indexes through Turbo. `pnpm run lint:package` uses `publint`, while dependency consistency is checked by `pnpm run lint:deps`. For CSS-heavy packages, use the repo/package scripts rather than running Oxfmt directly.
 
 ## Decision Heuristics
 
@@ -161,5 +161,4 @@ A change is not done until it meets the repository’s quality bar and you repor
 - **[`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md)** — Review-time checklist, breaking-change disclosure, AI-usage label, and test-instruction expectations.
 - **[`.github/SECURITY.md`](./.github/SECURITY.md)** — Vulnerability-reporting procedure and security-contact expectations.
 - **[`CONTRIBUTING.md`](./CONTRIBUTING.md)** — Contributor workflow details, especially fork/PR expectations for external contributors.
-- **[`JARGON.md`](./JARGON.md)**: Internal terminology, acronyms, and shorthand used in this project, with plain English definitions
-  _(Reference this when a term, acronym, or piece of shorthand in this project isn't self-explanatory)_
+- **[`JARGON.md`](./JARGON.md)** — Plain-English definitions of project terminology, acronyms, and shorthand; check it when a term isn't self-explanatory.
