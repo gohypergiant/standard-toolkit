@@ -1,11 +1,60 @@
+# Standard `**` semantics, so `**/package.json` also matches the root file
+glob_matcher: doublestar
+
 pre-commit:
-  commands:
-    format:
-      # NOTE: this also will license and index
-      run: pnpm run check && pnpm run format:deps
+  parallel: true
+  skip:
+    - merge
+    - rebase
+  jobs:
+    - name: index-license-check
+      # Piped so each step sees the previous step's writes. Only staged files are
+      # licensed and checked; index regenerates only packages changed since HEAD.
+      group:
+        piped: true
+        jobs:
+          - name: index
+            glob: "**/src/**/*.{ts,tsx}"
+            run: pnpm turbo run index --filter='[HEAD]'
+          - name: license
+            glob: "**/*.{js,jsx,mts,ts,tsx}"
+            run: pnpm zx scripts/license.mjs {staged_files}
+            stage_fixed: true
+          - name: check
+            run: pnpm biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+            stage_fixed: true
+    - name: format-deps
+      # NOTE: check (biome --write, which includes **/*.json) and format-deps
+      # (syncpack) can both rewrite a staged package.json. Running them in
+      # parallel means the last writer wins; sequentially, syncpack's output
+      # always took precedence. If this causes churn, move format-deps into the
+      # piped group above, after check.
+      glob: "**/package.json"
+      run: pnpm run format:deps
       stage_fixed: true
 
 pre-push:
-  commands:
-    validate-docblocks:
+  parallel: true
+  skip:
+    - merge
+    - rebase
+  jobs:
+    - name: validate-docblocks
       run: pnpm run audit:docblocks || true
+    - name: typecheck
+      run: pnpm run typecheck
+    - name: typecheck-scripts
+      glob: "scripts/**"
+      run: pnpm run typecheck:scripts
+    - name: lint-deps
+      glob:
+        - "**/package.json"
+        - ".syncpackrc*"
+      run: pnpm run lint:deps
+    - name: lint-package
+      glob:
+        - "**/package.json"
+        - "packages/*/src/**"
+      run: pnpm run lint:package
+    - name: lint-fs
+      run: pnpm run lint:fs

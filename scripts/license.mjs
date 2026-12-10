@@ -15,7 +15,8 @@
 import { argv, fs, glob, path } from 'zx';
 import { COMMENT_STYLES, getFormattedHeader } from './license.js';
 
-const filesToParse = argv.files?.split(' ');
+// Files come from `--files="a b"` or as positional args (e.g. lefthook's {staged_files})
+const filesToParse = argv.files?.split(' ') ?? argv._;
 const files = await glob(
   filesToParse && filesToParse.length > 0
     ? filesToParse
