@@ -15,6 +15,7 @@
  */
 
 import type { SVGProps } from 'react';
+import type { JSX } from 'react/jsx-runtime';
 
 interface SVGRProps {
   title?: string;
@@ -24,7 +25,7 @@ const SvgBattleStation = ({
   title,
   titleId,
   ...props
-}: SVGProps<SVGSVGElement> & SVGRProps) => (
+}: SVGProps<SVGSVGElement> & SVGRProps): JSX.Element => (
   <svg
     xmlns='http://www.w3.org/2000/svg'
     fill='none'
