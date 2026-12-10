@@ -131,7 +131,7 @@ export function useEmit<
 export function useOn<
   Events extends BasicPayload = Payload<string, StructuredCloneable>,
   Type extends Events['type'] = Events['type'],
->(type: Type, callback: (data: ExtractEvent<Events, Type>) => void) {
+>(type: Type, callback: (data: ExtractEvent<Events, Type>) => void): void {
   const bus = useRef(Broadcast.getInstance<Events>());
   const onCallback = useEffectEvent(callback);
 
@@ -157,7 +157,7 @@ export function useOn<
 export function useOnce<
   Events extends BasicPayload = Payload<string, StructuredCloneable>,
   Type extends Events['type'] = Events['type'],
->(type: Type, callback: (data: ExtractEvent<Events, Type>) => void) {
+>(type: Type, callback: (data: ExtractEvent<Events, Type>) => void): void {
   const bus = useRef(Broadcast.getInstance<Events>());
   const onCallback = useEffectEvent(callback);
 
