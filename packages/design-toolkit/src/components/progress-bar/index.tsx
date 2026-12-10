@@ -12,15 +12,6 @@
 
 'use client';
 
-import 'client-only';
-import { clsx } from '@accelint/design-foundation/lib/utils';
-import {
-  ProgressBar as AriaProgressBar,
-  type ProgressBarRenderProps,
-} from 'react-aria-components/ProgressBar';
-import styles from './styles.module.css';
-import type { CircularProps, LinearProps, ProgressBarProps } from './types';
-
 /**
  * ProgressBar - A component for displaying progress information
  *
@@ -46,6 +37,15 @@ import type { CircularProps, LinearProps, ProgressBarProps } from './types';
  * @param props.disableAnimations - Whether to disable animations. Defaults to false. Ignored when isIndeterminate is true.
  * @returns The rendered ProgressBar component.
  */
+
+import 'client-only';
+import { clsx } from '@accelint/design-foundation/lib/utils';
+import {
+  ProgressBar as AriaProgressBar,
+  type ProgressBarRenderProps,
+} from 'react-aria-components/ProgressBar';
+import styles from './styles.module.css';
+import type { CircularProps, LinearProps, ProgressBarProps } from './types';
 
 // SVG strokes are centered, so subtract half the stroke width from the radius to create an inner stroke.
 const STROKE_WIDTH = 4;
@@ -77,6 +77,7 @@ function LinearProgressBar({
       <div className={styles.linearFillContainer}>
         <div
           data-color={color}
+          data-testid='progress-fill'
           className={clsx(
             styles.progressBarFill,
             !disableAnimations && styles.fill,
@@ -162,8 +163,9 @@ export function ProgressBar({
   return (
     <AriaProgressBar
       className={clsx(styles.progressBar, classNames?.progressBar)}
-      aria-label={label}
+      aria-labelledby={label}
       name='progress-bar'
+      data-color={color}
       formatOptions={{
         style: format,
         ...(format === 'unit' && { unit }),
