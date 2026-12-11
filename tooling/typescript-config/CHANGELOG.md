@@ -1,5 +1,11 @@
 # @accelint/typescript-config
 
+## 0.2.0
+
+### Minor Changes
+
+- aebc239: Add `tsc/dom/library-isolated` and `tsc/no-dom/library-isolated` presets. They extend the matching `library` preset with `isolatedDeclarations: true` and `allowJs: false`; `isolatedDeclarations` does not support `allowJs`.
+
 ## 0.1.4
 
 ### Patch Changes

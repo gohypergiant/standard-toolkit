@@ -1,5 +1,20 @@
 # @accelint/map-toolkit
 
+## 6.1.1
+
+### Patch Changes
+
+- Updated dependencies [bdbedfe]
+- Updated dependencies [aebc239]
+  - @accelint/geo@0.8.1
+  - @accelint/bus@4.0.1
+  - @accelint/constants@0.4.1
+  - @accelint/core@0.6.1
+  - @accelint/hotkey-manager@1.0.3
+  - @accelint/logger@1.1.1
+  - @accelint/math@0.2.1
+  - @accelint/formatters@0.2.1
+
 ## 6.1.0
 
 ### Minor Changes
@@ -134,10 +149,7 @@
       transformRequest: (url) =>
         url.startsWith("mapbox://")
           ? {
-              url: url.replace(
-                "mapbox://",
-                "https://tiles.internal.example.com/",
-              ),
+              url: url.replace("mapbox://", "https://tiles.internal.example.com/"),
             }
           : { url },
       maxBounds: [

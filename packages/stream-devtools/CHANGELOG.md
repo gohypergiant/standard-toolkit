@@ -1,5 +1,12 @@
 # @accelint/stream-devtools
 
+## 2.0.2
+
+### Patch Changes
+
+- Updated dependencies [aebc239]
+  - @accelint/stream@0.3.2
+
 ## 2.0.1
 
 ### Patch Changes

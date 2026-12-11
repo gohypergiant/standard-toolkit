@@ -1,5 +1,11 @@
 # @accelint/worker
 
+## 0.2.0
+
+### Minor Changes
+
+- aebc239: Export the `WorkerClient<Functions>` type, which describes the object `create()` returns. `create()` now declares it as its return type, which is the same shape as before.
+
 ## 0.1.7
 
 ### Patch Changes
