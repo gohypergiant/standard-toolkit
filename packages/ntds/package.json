@@ -115,7 +115,8 @@
     "index": "pnpm zx ../../scripts/build-index.ts packages/ntds",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
-    "lint:package": "pnpm publint"
+    "lint:package": "pnpm publint",
+    "typecheck": "pnpm tsc --noEmit -p tsconfig.json"
   },
   "sideEffects": false,
   "subPath": "packages/ntds",

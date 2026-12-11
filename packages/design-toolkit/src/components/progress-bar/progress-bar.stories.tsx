@@ -106,8 +106,8 @@ export const Currency: StoryObj<typeof meta> = {
       format='currency'
       disableAnimations
       value={50}
-      min={0}
-      max={100}
+      minValue={0}
+      maxValue={100}
       includeValueLabel
       includeLabel
       label='Budget'
@@ -121,9 +121,9 @@ export const Unit: StoryObj<typeof meta> = {
       {...args}
       format='unit'
       disableAnimations
-      value={50}
-      min={0}
-      max={12}
+      value={6}
+      minValue={0}
+      maxValue={12}
       label='Disk space'
       includeValueLabel
       includeLabel
@@ -138,7 +138,9 @@ export const Decimal: StoryObj<typeof meta> = {
       {...args}
       format='decimal'
       disableAnimations
-      value={50}
+      value={6}
+      minValue={0}
+      maxValue={12}
       includeLabel
       includeValueLabel
       label='Reading goal'

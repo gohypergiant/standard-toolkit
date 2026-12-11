@@ -48,19 +48,18 @@ export type ProgressBarProps = Omit<BaseProps, 'children' | 'className'> & {
 };
 
 type SharedProps = Pick<ProgressBarProps, 'classNames' | 'color'> &
-  Pick<ProgressBarRenderProps, 'isIndeterminate' | 'variant' | 'percentage'>;
+  Pick<ProgressBarRenderProps, 'isIndeterminate' | 'percentage'> & {
+    variant: 'linear' | 'circular';
+  };
 
 export type LinearProps = SharedProps &
+  Required<Pick<ProgressBarProps, 'label'>> &
   Required<
     Pick<
       ProgressBarProps,
-      | 'label'
-      | 'includeLabel'
-      | 'valueText'
-      | 'includeValueLabel'
-      | 'disableAnimations'
+      'includeLabel' | 'includeValueLabel' | 'disableAnimations'
     >
-  >;
+  > &
+  Required<Pick<ProgressBarRenderProps, 'valueText'>>;
 
-export type CircularProps = SharedProps &
-  Required<Pick<ProgressBarProps, 'value'>>;
+export type CircularProps = SharedProps;

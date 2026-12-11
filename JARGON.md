@@ -1,0 +1,76 @@
+# Jargon
+
+<!-- Maintained by the jargon-extractor skill. Entries are sorted
+     alphabetically, case-insensitive. Re-run the skill to add or
+     update terms; avoid hand-editing the ordering. -->
+
+- **Accelint**: The organization or product family that publishes the Development Toolkit packages, under the @accelint npm scope.
+- **accessor**: In this context, a function or property that supplies data to a deck.gl layer.
+- **barrel**: An index file that re-exports a package's modules from one entry point. Root src/index.ts barrels are generated with pnpm indexer and must not be edited by hand.
+- **Biome**: A formatter and linter used for TypeScript and JavaScript in this repository.
+- **bus**: @accelint/bus, a typed event bus built on the browser BroadcastChannel API for decoupled communication, with optional cross-tab delivery.
+- **C2**: Command and Control: the class of defense applications these packages serve.
+- **camera**: In map-toolkit, the feature area that controls the map's viewing position, zoom, and orientation.
+- **CARTO basemaps**: Map styles provided by CARTO; map-toolkit uses its dark-matter and voyager styles as defaults.
+- **changeset**: A versioning note, written with the Changesets tool, that records a package change for a future release.
+- **Constellation**: Accelint's Backstage-style service catalog, supplied by catalog-info.yaml.
+- **constellation-tracker**: An internal tooling package that keeps catalog-info.yaml current for the Constellation catalog.
+- **Context7**: A documentation lookup service or tool named by this repository for obtaining library and API documentation.
+- **COP**: Common Operating Picture: the shared tactical map display that NTDS spritesheets target.
+- **dataset lenses**: Functions in @accelint/dataset that give type-safe, immutable access to individual properties of a dataset configuration.
+- **DD**: Decimal Degrees, a coordinate format.
+- **DDM**: Degrees-Decimal-Minutes, a coordinate format.
+- **deck.gl**: A WebGL-based framework for visualizing large-scale data on maps; map-toolkit provides deck.gl layers.
+- **design-foundation**: The package providing design tokens and the Tailwind CSS theme that underpins the UI ecosystem.
+- **design-toolkit**: The React component-library package built on react-aria-components and styled with CSS Modules.
+- **detect-secrets**: Yelp's tool for detecting secrets accidentally included in source code.
+- **DevTK**: Abbreviation for Development Toolkit (also called Developer Toolkit): the collection of reusable libraries for Accelint web applications that lives in the standard-toolkit monorepo.
+- **DMS**: Degrees-Minutes-Seconds, a coordinate format.
+- **false-clean**: A misleading successful typecheck result that does not actually check the relevant source files.
+- **frame budget**: The maximum time available to do work for one rendered screen frame while maintaining the desired visual update rate.
+- **Fumadocs**: The documentation-site framework used by apps/docs.
+- **GARS**: Global Area Reference System, a map grid system used by map-toolkit grid layers.
+- **hot path**: Code that runs very often, such as once per data feature or rendered frame, so performance trade-offs there need measurement and approval.
+- **Hypergiant GitHub SSO**: Hypergiant’s GitHub single sign-on (SSO) access control, which must authorize an SSH key before it can be used with Hypergiant repositories.
+- **JSDoc**: A comment format for documenting JavaScript and TypeScript code; the repository audits it before pushes without blocking them.
+- **layer update trigger**: In the deck.gl context, a signal or dependency that causes a rendering layer to update.
+- **lefthook**: A tool that manages Git hooks; it runs checks before commits and pushes in this repository.
+- **lint:fs**: The repository command that runs ls-lint to check file and directory names.
+- **lint:rac**: The repository command that reports React Aria and React Spectrum packages installed at more than one version.
+- **ls-lint**: A filename-linting tool that enforces kebab-case names here; Markdown files and directories may also use SCREAMING_SNAKE_CASE.
+- **map cursor**: A map-toolkit feature that controls or reports the cursor used over a map.
+- **map mode**: A named interaction state of a map, managed in map-toolkit, with rules for which owner may change it.
+- **map-toolkit**: The package of React map components and deck.gl layers; its work is subject to a frame-budget constraint.
+- **MapLibre**: An open-source map-rendering library used by map-toolkit through react-map-gl.
+- **MemLab**: A tool used to detect browser memory leaks; apps/next supplies its test harness and driver.
+- **MGRS**: Military Grid Reference System, a coordinate format.
+- **namespaced event**: An event name organized with a namespace and action, such as map-mode:change:request, to avoid naming collisions.
+- **NGA grid libraries**: The @ngageoint grid, GARS, and MGRS JavaScript libraries from the U.S. National Geospatial-Intelligence Agency, optional dependencies of map-toolkit.
+- **NTDS**: Naval Tactical Data System: the tactical symbology standard implemented by @accelint/ntds, which provides NTDS-compliant tactical-symbol SVG components and COP spritesheets.
+- **OpenSpec**: The repository’s specification-driven change-management workflow, including stored change artifacts and supporting skills.
+- **oxc-parser**: A parser used by scripts/build-index.ts to generate barrel indexes.
+- **Oxfmt**: The formatter used for CSS in design-toolkit and design-foundation.
+- **Project DNA**: The project's canonical facts, patterns, standards, concepts, and QRSPI artifact rules, as defined by its OpenSpec configuration.
+- **publint**: A tool that validates package.json and published-package configuration; this repository uses it through lint:package.
+- **QRSPI**: The repository's structured engineering and change workflow, used with OpenSpec.
+- **RAC**: react-aria-components, the accessibility-focused React primitive library that design-toolkit wraps.
+- **Semgrep OSS**: The open-source edition of Semgrep, a static-analysis tool used for security scanning.
+- **smeegl**: An internal tooling package that packages spritesheets and textures for deck.gl.
+- **solution-style tsconfig**: A TypeScript configuration that primarily references other configurations instead of listing source files directly; here it can report misleading false-clean results.
+- **Spreet**: A command-line spritesheet generator that must be installed to use smeegl.
+- **spritesheet**: A single image containing multiple smaller graphics for efficient rendering; here it contains tactical symbols or textures.
+- **standard-toolkit**: The monorepo containing the Development Toolkit (DevTK) packages and applications.
+- **stream**: @accelint/stream, a cache that shares long-lived SSE or WebSocket connections among consumers using the same streamKey.
+- **stream-devtools**: A developer-tools package that shows @accelint/stream status, observers, messages, and lifecycle information.
+- **streamKey**: The identifier used by @accelint/stream to determine which consumers share one connection.
+- **syncpack**: A monorepo dependency-management tool used here to check and format dependency versions consistently.
+- **TruffleHog**: A secret-scanning tool used in CI and optionally in local pre-commit hooks.
+- **TSC**: Technical Steering Committee, the group that governs Developer Toolkit development; members are listed in CONTRIBUTING.md. Not to be confused with tsc, the TypeScript compiler.
+- **tsdown**: The TypeScript build tool used by the packages. It strips types and succeeds despite type errors, so it is not a type gate for any package.
+- **Turbo**: Turborepo, the build system and task runner that orchestrates tasks across this monorepo.
+- **turbo-filter**: An internal utility for filtering Turborepo tasks.
+- **turf**: Turf.js, a JavaScript library for geospatial analysis that map-toolkit declares as an optional dependency.
+- **type gate**: A required check that code's TypeScript types are valid, run with pnpm typecheck.
+- **UTM**: Universal Transverse Mercator, a coordinate system and format.
+- **verification gate**: The ordered set of required build, type-check, test, lint, and formatting checks that must pass before work is complete.
+- **VRT**: Visual Regression Testing: Vitest browser-mode tests in apps/next that compare screenshots against stored baselines.
