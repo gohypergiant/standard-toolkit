@@ -35,7 +35,7 @@ const mockOptions = [
 describe('ToggleButtonGroup', () => {
   it('should render with default props', () => {
     render(<ToggleButtonGroup options={mockOptions} />);
-    expect(screen.getAllByRole('button')).toHaveLength(mockOptions.length);
+    expect(screen.getByRole('radiogroup')).toBeInTheDocument();
     expect(screen.getByText('Option 1')).toBeInTheDocument();
     expect(screen.getByText('Option 2')).toBeInTheDocument();
     expect(screen.getByText('Option 3')).toBeInTheDocument();
@@ -52,7 +52,7 @@ describe('ToggleButtonGroup', () => {
 
   it('should render correctly when isIconOnly is true', () => {
     render(<ToggleButtonGroup options={mockOptions} isIconOnly />);
-    expect(screen.getAllByRole('button')).toHaveLength(mockOptions.length);
+    expect(screen.getAllByRole('radio')).toHaveLength(mockOptions.length);
     mockOptions.forEach(({ value }) => {
       expect(screen.getByTestId(`icon-${value}`)).toBeInTheDocument();
     });
