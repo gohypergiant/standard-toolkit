@@ -26,6 +26,12 @@ type FormatParserConfig<T> = {
   identifyPieces: (half: string[]) => T;
 };
 
+/**
+ * Parser for one coordinate system: takes a format and an input string and
+ * returns the parsed coordinate with any errors.
+ */
+export type Parser = (format: Format, input: string) => ParseResults;
+
 const axisTypeTest = (k: keyof typeof SYMBOL_PATTERNS, t: string) =>
   SYMBOL_PATTERNS[k].test(t) && k;
 
@@ -52,7 +58,7 @@ const axisTypeTest = (k: keyof typeof SYMBOL_PATTERNS, t: string) =>
  * ```
  */
 export const createParser =
-  <T>(config: FormatParserConfig<T | undefined>) =>
+  <T>(config: FormatParserConfig<T | undefined>): Parser =>
   (format: Format, input: string): ParseResults =>
     parseWithConfig(config, format, input);
 

@@ -9,144 +9,13 @@
  * OF ANY KIND, either express or implied. See the License for the specific language
  * governing permissions and limitations under the License.
  */
-/** biome-ignore-all lint/style/useNamingConvention: Ignore naming convention for keycode enum */
 
 import type { SafeEnum } from '@accelint/core';
 
 /**
- * Common keycodes for the {@link KeyboardEvent}.
- *
- * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_code_values | Keyboard event code values}
- *
- * @example
- * ```typescript
- * import { Keycode, registerHotkey } from '@accelint/hotkey-manager';
- *
- * // Register a hotkey for Cmd+S
- * const saveHotkey = registerHotkey({
- *   key: {
- *     code: Keycode.KeyS,
- *     meta: true,
- *   },
- *   onKeyUp: () => console.log('Save triggered'),
- * });
- *
- * // Register a hotkey for Escape
- * const cancelHotkey = registerHotkey({
- *   key: {
- *     code: Keycode.Escape,
- *   },
- *   onKeyUp: () => console.log('Cancel triggered'),
- * });
- * ```
+ * Keycode values backing the frozen {@link Keycode} object.
  */
-export const Keycode: Readonly<{
-  readonly KeyA: 'KeyA';
-  readonly KeyB: 'KeyB';
-  readonly KeyC: 'KeyC';
-  readonly KeyD: 'KeyD';
-  readonly KeyE: 'KeyE';
-  readonly KeyF: 'KeyF';
-  readonly KeyG: 'KeyG';
-  readonly KeyH: 'KeyH';
-  readonly KeyI: 'KeyI';
-  readonly KeyJ: 'KeyJ';
-  readonly KeyK: 'KeyK';
-  readonly KeyL: 'KeyL';
-  readonly KeyM: 'KeyM';
-  readonly KeyN: 'KeyN';
-  readonly KeyO: 'KeyO';
-  readonly KeyP: 'KeyP';
-  readonly KeyQ: 'KeyQ';
-  readonly KeyR: 'KeyR';
-  readonly KeyS: 'KeyS';
-  readonly KeyT: 'KeyT';
-  readonly KeyU: 'KeyU';
-  readonly KeyV: 'KeyV';
-  readonly KeyW: 'KeyW';
-  readonly KeyX: 'KeyX';
-  readonly KeyY: 'KeyY';
-  readonly KeyZ: 'KeyZ';
-  readonly Digit0: 'Digit0';
-  readonly Digit1: 'Digit1';
-  readonly Digit2: 'Digit2';
-  readonly Digit3: 'Digit3';
-  readonly Digit4: 'Digit4';
-  readonly Digit5: 'Digit5';
-  readonly Digit6: 'Digit6';
-  readonly Digit7: 'Digit7';
-  readonly Digit8: 'Digit8';
-  readonly Digit9: 'Digit9';
-  readonly Slash: 'Slash';
-  readonly IntlBackslash: 'IntlBackslash';
-  readonly Equal: 'Equal';
-  readonly Minus: 'Minus';
-  readonly BracketRight: 'BracketRight';
-  readonly BracketLeft: 'BracketLeft';
-  readonly Enter: 'Enter';
-  readonly Quote: 'Quote';
-  readonly Semicolon: 'Semicolon';
-  readonly Tab: 'Tab';
-  readonly Space: 'Space';
-  readonly Backquote: 'Backquote';
-  readonly Backspace: 'Backspace';
-  readonly Escape: 'Escape';
-  readonly CapsLock: 'CapsLock';
-  readonly MetaLeft: 'MetaLeft';
-  readonly MetaRight: 'MetaRight';
-  readonly AltLeft: 'AltLeft';
-  readonly AltRight: 'AltRight';
-  readonly ControlLeft: 'ControlLeft';
-  readonly ControlRight: 'ControlRight';
-  readonly ShiftLeft: 'ShiftLeft';
-  readonly ShiftRight: 'ShiftRight';
-  readonly NumpadDecimal: 'NumpadDecimal';
-  readonly NumpadMultiply: 'NumpadMultiply';
-  readonly NumpadAdd: 'NumpadAdd';
-  readonly NumLock: 'NumLock';
-  readonly AudioVolumeUp: 'AudioVolumeUp';
-  readonly AudioVolumeDown: 'AudioVolumeDown';
-  readonly AudioVolumeMute: 'AudioVolumeMute';
-  readonly NumpadDivide: 'NumpadDivide';
-  readonly NumpadEnter: 'NumpadEnter';
-  readonly NumpadSubtract: 'NumpadSubtract';
-  readonly NumpadEqual: 'NumpadEqual';
-  readonly Numpad0: 'Numpad0';
-  readonly Numpad1: 'Numpad1';
-  readonly Numpad2: 'Numpad2';
-  readonly Numpad3: 'Numpad3';
-  readonly Numpad4: 'Numpad4';
-  readonly Numpad5: 'Numpad5';
-  readonly Numpad6: 'Numpad6';
-  readonly Numpad7: 'Numpad7';
-  readonly Numpad8: 'Numpad8';
-  readonly Numpad9: 'Numpad9';
-  readonly IntlYen: 'IntlYen';
-  readonly IntlRo: 'IntlRo';
-  readonly NumpadComma: 'NumpadComma';
-  readonly F1: 'F1';
-  readonly F2: 'F2';
-  readonly F3: 'F3';
-  readonly F4: 'F4';
-  readonly F5: 'F5';
-  readonly F6: 'F6';
-  readonly F7: 'F7';
-  readonly F8: 'F8';
-  readonly F9: 'F9';
-  readonly F10: 'F10';
-  readonly F11: 'F11';
-  readonly F12: 'F12';
-  readonly Insert: 'Insert';
-  readonly Home: 'Home';
-  readonly PageUp: 'PageUp';
-  readonly Delete: 'Delete';
-  readonly End: 'End';
-  readonly PageDown: 'PageDown';
-  readonly ArrowLeft: 'ArrowLeft';
-  readonly ArrowRight: 'ArrowRight';
-  readonly ArrowDown: 'ArrowDown';
-  readonly ArrowUp: 'ArrowUp';
-}> = Object.freeze({
+const KEYCODE_VALUES = {
   KeyA: 'KeyA',
   KeyB: 'KeyB',
   KeyC: 'KeyC',
@@ -252,7 +121,37 @@ export const Keycode: Readonly<{
   ArrowRight: 'ArrowRight',
   ArrowDown: 'ArrowDown',
   ArrowUp: 'ArrowUp',
-} as const);
+} as const;
+
+/**
+ * Common keycodes for the {@link KeyboardEvent}.
+ *
+ * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_code_values | Keyboard event code values}
+ *
+ * @example
+ * ```typescript
+ * import { Keycode, registerHotkey } from '@accelint/hotkey-manager';
+ *
+ * // Register a hotkey for Cmd+S
+ * const saveHotkey = registerHotkey({
+ *   key: {
+ *     code: Keycode.KeyS,
+ *     meta: true,
+ *   },
+ *   onKeyUp: () => console.log('Save triggered'),
+ * });
+ *
+ * // Register a hotkey for Escape
+ * const cancelHotkey = registerHotkey({
+ *   key: {
+ *     code: Keycode.Escape,
+ *   },
+ *   onKeyUp: () => console.log('Cancel triggered'),
+ * });
+ * ```
+ */
+export const Keycode: Readonly<typeof KEYCODE_VALUES> =
+  Object.freeze(KEYCODE_VALUES);
 
 /**
  * A [KeyboardEvent](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent) code.

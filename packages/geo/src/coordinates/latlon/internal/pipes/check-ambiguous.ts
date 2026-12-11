@@ -12,7 +12,7 @@
  */
 
 import { type Format, SYMBOL_PATTERNS, SYMBOLS } from '..';
-import { pipesResult } from '../pipes';
+import { type PipeResult, pipesResult } from '../pipes';
 import { simpler } from './simpler';
 import type { Tokens } from '../lexer';
 
@@ -39,7 +39,7 @@ import type { Tokens } from '../lexer';
 export function checkAmbiguousGrouping(
   tokens: Tokens,
   _format?: Format,
-): ReturnType<typeof pipesResult> {
+): PipeResult {
   if (tokens.includes(SYMBOLS.DIVIDER)) {
     return pipesResult(tokens, false);
   }

@@ -11,34 +11,26 @@
  */
 
 import { z } from 'zod';
-import type {
-  AnyDataset,
-  LayerConfigType,
-  LayerDatasetField,
-  LayerDatasetFieldTypes,
-  LayerDatasetMetadata,
-  LayerServiceType,
-} from './types/datasets';
 
 /**
- * Supported data formats for layer datasets.
+ * Zod enum schema type for a readonly tuple of string literals.
  */
-const layerDataTypeSchema = z.enum(['GEOJSON', 'ARROW', 'Unknown']);
-/**
- * Service protocols supported for dataset integration.
- */
-const layerServiceTypeSchema: z.ZodType<LayerServiceType> = z.enum([
+type EnumSchema<T extends readonly string[]> = z.ZodEnum<
+  z.core.util.ToEnum<T[number]>
+>;
+
+const LAYER_DATA_TYPES = ['GEOJSON', 'ARROW', 'Unknown'] as const;
+
+const LAYER_SERVICE_TYPES = [
   'VTS',
   'WMS',
   'WFS',
+  'REST',
   'FS',
   'Unknown',
-]);
+] as const;
 
-/**
- * Data type specification for proper handling and validation.
- */
-const layerDatasetFieldTypeSchema: z.ZodType<LayerDatasetFieldTypes> = z.enum([
+const LAYER_DATASET_FIELD_TYPES = [
   'bool',
   'date',
   'datetime',
@@ -54,13 +46,48 @@ const layerDatasetFieldTypeSchema: z.ZodType<LayerDatasetFieldTypes> = z.enum([
   'polygon',
   'str',
   'time',
-]);
+] as const;
+
+const LAYER_CONFIG_TYPES = [
+  'icon',
+  'point',
+  'path',
+  'polygon',
+  'raster',
+] as const;
+
+const DATASET_LEVELS = ['generated', 'user'] as const;
+
+const POSITION_FORMATS = ['XYZ', 'XY'] as const;
+
+const FILTER_DIALECTS = ['cql', 'gml'] as const;
+
+/**
+ * Supported data formats for layer datasets.
+ */
+const layerDataTypeSchema: EnumSchema<typeof LAYER_DATA_TYPES> =
+  z.enum(LAYER_DATA_TYPES);
+
+/**
+ * Service protocols supported for dataset integration.
+ */
+const layerServiceTypeSchema: EnumSchema<typeof LAYER_SERVICE_TYPES> =
+  z.enum(LAYER_SERVICE_TYPES);
+
+/**
+ * Data type specification for proper handling and validation.
+ */
+const layerDatasetFieldTypeSchema: EnumSchema<
+  typeof LAYER_DATASET_FIELD_TYPES
+> = z.enum(LAYER_DATASET_FIELD_TYPES);
 
 /**
  * Built-in layer types for Deck.gl visualization layers.
  */
-const layerConfigTypeSchema: z.ZodType<LayerConfigType | string> = z.union([
-  z.enum(['icon', 'point', 'path', 'polygon', 'raster']),
+const layerConfigTypeSchema: z.ZodUnion<
+  readonly [EnumSchema<typeof LAYER_CONFIG_TYPES>, z.ZodString]
+> = z.union([
+  z.enum(LAYER_CONFIG_TYPES),
   // NOTE: For custom, extended layer types
   z.string(),
 ]);
@@ -68,7 +95,21 @@ const layerConfigTypeSchema: z.ZodType<LayerConfigType | string> = z.union([
 /**
  * Configuration for a single field within a dataset schema.
  */
-const layerDatasetFieldSchema: z.ZodType<LayerDatasetField> = z.object({
+const layerDatasetFieldSchema: z.ZodObject<
+  {
+    id: z.ZodString;
+    visible: z.ZodBoolean;
+    nullable: z.ZodBoolean;
+    type: typeof layerDatasetFieldTypeSchema;
+    label: z.ZodString;
+    availableValues: z.ZodOptional<
+      z.ZodArray<
+        z.ZodObject<{ name: z.ZodString; label: z.ZodString }, z.core.$strip>
+      >
+    >;
+  },
+  z.core.$strip
+> = z.object({
   id: z.string(),
   visible: z.boolean(),
   nullable: z.boolean(),
@@ -87,15 +128,33 @@ const layerDatasetFieldSchema: z.ZodType<LayerDatasetField> = z.object({
 /**
  * Service integration and rendering metadata for datasets.
  */
-const layerDatasetMetadataSchema: z.ZodType<LayerDatasetMetadata> = z.object({
+const layerDatasetMetadataSchema: z.ZodObject<
+  {
+    table: z.ZodString;
+    serviceUrls: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    serviceVersion: z.ZodOptional<z.ZodString>;
+    serviceLayer: z.ZodOptional<z.ZodString>;
+    backend: z.ZodOptional<z.ZodString>;
+    vendorParams: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+    idProperty: z.ZodOptional<z.ZodString>;
+    geometryProperty: z.ZodString;
+    minZoom: z.ZodOptional<z.ZodNumber>;
+    maxZoom: z.ZodOptional<z.ZodNumber>;
+    positionFormat: z.ZodOptional<EnumSchema<typeof POSITION_FORMATS>>;
+    maxRequests: z.ZodOptional<z.ZodNumber>;
+    refetchInterval: z.ZodOptional<z.ZodNumber>;
+    defaultFields: z.ZodArray<z.ZodString>;
+    batchSize: z.ZodOptional<z.ZodNumber>;
+    filterDialect: z.ZodOptional<EnumSchema<typeof FILTER_DIALECTS>>;
+  },
+  z.core.$strip
+> = z.object({
   table: z.string(),
   serviceUrls: z.array(z.string()).optional(),
   serviceVersion: z
     .string()
     .regex(/^\d+\.\d+\.\d+$/, 'Invalid version: must be x.y.z')
-    .optional() as z.ZodType<
-    LayerDatasetMetadata['serviceVersion'] | undefined
-  >,
+    .optional(),
   serviceLayer: z.string().optional(),
   backend: z.string().optional(),
   vendorParams: z.record(z.string(), z.unknown()).optional(),
@@ -103,12 +162,12 @@ const layerDatasetMetadataSchema: z.ZodType<LayerDatasetMetadata> = z.object({
   geometryProperty: z.string(),
   minZoom: z.number().optional(),
   maxZoom: z.number().optional(),
-  positionFormat: z.enum(['XYZ', 'XY']).optional(),
+  positionFormat: z.enum(POSITION_FORMATS).optional(),
   maxRequests: z.number().optional(),
   refetchInterval: z.number().optional(),
   defaultFields: z.array(z.string()),
   batchSize: z.number().optional(),
-  filterDialect: z.enum(['cql', 'gml']).optional(),
+  filterDialect: z.enum(FILTER_DIALECTS).optional(),
 });
 
 /**
@@ -123,9 +182,27 @@ const layerDatasetMetadataSchema: z.ZodType<LayerDatasetMetadata> = z.object({
  * const validateDataset = validate(anyDatasetSchema);
  * ```
  */
-export const anyDatasetSchema: z.ZodType<AnyDataset> = z.object({
+export const anyDatasetSchema: z.ZodObject<
+  {
+    id: z.ZodString;
+    level: EnumSchema<typeof DATASET_LEVELS>;
+    visible: z.ZodBoolean;
+    mutatable: z.ZodBoolean;
+    name: z.ZodString;
+    description: z.ZodString;
+    serviceType: typeof layerServiceTypeSchema;
+    dataType: typeof layerDataTypeSchema;
+    presentationTypes: z.ZodRecord<
+      z.ZodString,
+      z.ZodNullable<z.ZodArray<typeof layerConfigTypeSchema>>
+    >;
+    fields: z.ZodArray<typeof layerDatasetFieldSchema>;
+    metadata: typeof layerDatasetMetadataSchema;
+  },
+  z.core.$strip
+> = z.object({
   id: z.string(),
-  level: z.enum(['generated', 'user']),
+  level: z.enum(DATASET_LEVELS),
   visible: z.boolean(),
   mutatable: z.boolean(),
   name: z.string(),
@@ -201,6 +278,6 @@ export function validateSchema<T>(schema: z.ZodType<T>): (data: unknown) => T {
  * const dataset = validateDatasetConfig(rawDataset);
  * ```
  */
-export const validateDatasetConfig: ReturnType<
-  typeof validateSchema<AnyDataset>
-> = validateSchema(anyDatasetSchema);
+export const validateDatasetConfig: (
+  data: unknown,
+) => z.output<typeof anyDatasetSchema> = validateSchema(anyDatasetSchema);

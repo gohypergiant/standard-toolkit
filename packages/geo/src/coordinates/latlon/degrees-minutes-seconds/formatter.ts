@@ -12,6 +12,7 @@
 
 import { createFormatter } from '../internal/format';
 import { type Axis, getHemisphere, type Hemisphere } from '../internal/ordinal';
+import type { Formatter } from '../internal/formatter';
 
 /** Default number of decimal places for degrees-minutes-seconds formatting. */
 export const DMS_PRECISION = 2;
@@ -143,5 +144,6 @@ const toDegreesMinutesSeconds = (value: number): string => {
  * // '37° 46' 29.64″ N / 122° 25' 9.84″ W'
  * ```
  */
-export const formatDegreesMinutesSeconds: ReturnType<typeof createFormatter> =
-  createFormatter(toDegreesMinutesSeconds);
+export const formatDegreesMinutesSeconds: Formatter = createFormatter(
+  toDegreesMinutesSeconds,
+);

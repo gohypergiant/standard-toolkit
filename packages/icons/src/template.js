@@ -23,7 +23,7 @@ export default (
   return tpl`
 ${disclaimer}
 ${imports};
-import type { JSX } from 'react/jsx-runtime';
+import type { JSX } from 'react';
 
 ${interfaces};
 

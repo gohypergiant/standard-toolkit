@@ -13,7 +13,7 @@
 /** Subscription base. Copied from @tanstack/query-core (not exported). */
 // biome-ignore lint/complexity/noBannedTypes: matches the @tanstack/query-core signature
 export class Subscribable<TListener extends Function> {
-  protected listeners: Set<TListener> = new Set<TListener>();
+  protected listeners: Set<TListener> = new Set();
 
   constructor() {
     this.subscribe = this.subscribe.bind(this);

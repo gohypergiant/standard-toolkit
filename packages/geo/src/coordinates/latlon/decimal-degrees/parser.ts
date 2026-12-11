@@ -19,7 +19,7 @@ import {
   SYMBOL_PATTERNS,
   SYMBOLS,
 } from '../internal';
-import { createParser } from '../internal/parse-format';
+import { createParser, type Parser } from '../internal/parse-format';
 import type { ParseResults } from '../internal/parse';
 
 type DecimalDegrees = {
@@ -176,9 +176,7 @@ function identifyPieces(half: string[]):
  * // [[45.5, -122.6], []]
  * ```
  */
-export const parseDecimalDegrees: ReturnType<
-  typeof createParser<DecimalDegrees>
-> = createParser<DecimalDegrees>({
+export const parseDecimalDegrees: Parser = createParser<DecimalDegrees>({
   formats,
   identifyErrors,
   identifyPieces,

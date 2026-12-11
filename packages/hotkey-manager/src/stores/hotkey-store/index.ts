@@ -12,7 +12,7 @@
 
 import { enableMapSet, type WritableDraft } from 'immer';
 import { immer } from 'zustand/middleware/immer';
-import { createStore } from 'zustand/vanilla';
+import { createStore, type Mutate, type StoreApi } from 'zustand/vanilla';
 import { keyToString } from '@/lib/key-to-string';
 import type { HotkeyConfig } from '@/types/hotkey-config';
 import type { HotkeyId } from '@/types/hotkey-id';
@@ -84,8 +84,9 @@ type HotkeyActions = {
  * state.unregisterHotkey('save-action');
  * ```
  */
-export const hotkeyStore: ReturnType<
-  ReturnType<typeof createStore<HotkeyState & HotkeyActions>>
+export const hotkeyStore: Mutate<
+  StoreApi<HotkeyState & HotkeyActions>,
+  [['zustand/immer', never]]
 > = createStore<HotkeyState & HotkeyActions>()(
   immer((set, get) => ({
     allHotkeys: new Map(),
