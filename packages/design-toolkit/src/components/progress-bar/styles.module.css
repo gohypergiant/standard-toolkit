@@ -22,12 +22,6 @@
     }
   }
 
-  @keyframes pulse {
-    50% {
-      opacity: 0.75;
-    }
-  }
-
   .progressBar {
     @apply flex flex-col gap-2;
 
@@ -97,7 +91,7 @@
   }
 
   .circularProgressBarFill {
-    @apply absolute top-0 left-0 h-full w-full rounded-full;
+    @apply absolute top-0 left-0 h-full w-full origin-center -rotate-90 rounded-full;
 
     @variant color-accent {
       @apply stroke-(--fg-accent-primary-bold);
@@ -117,6 +111,12 @@
 
     @variant color-info {
       @apply stroke-(--fg-info-bold);
+    }
+  }
+
+  .circularIndeterminate {
+    @variant motion-safe {
+      @apply animate-spin;
     }
   }
 }

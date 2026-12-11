@@ -26,12 +26,12 @@
     "url": "https://github.com/gohypergiant/standard-toolkit"
   },
   "scripts": {
-    "check": "pnpm biome check --write .",
+    "check": "pnpm biome check --write --no-errors-on-unmatched .",
     "constellation-tracker": "pnpm exec constellation-tracker",
-    "format": "pnpm biome format . --write --verbose",
-    "format:check": "pnpm biome format . --verbose",
+    "format": "pnpm biome format . --write --verbose --no-errors-on-unmatched",
+    "format:check": "pnpm biome format . --verbose --no-errors-on-unmatched",
     "license": "pnpm zx ../../scripts/license.mjs",
-    "lint": "pnpm biome lint . --verbose",
+    "lint": "pnpm biome lint . --verbose --no-errors-on-unmatched",
     "lint:package": "pnpm publint"
   },
   "sideEffects": false,
