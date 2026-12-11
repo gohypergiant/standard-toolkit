@@ -13,6 +13,11 @@
 import { composeLens, get, lensOptionalProp, lensProp } from '@accelint/core';
 import type { AnyDataset, LayerDatasetMetadata } from './types/datasets';
 
+/**
+ * Function that reads a value of type `V` from an object of type `T`.
+ */
+type Getter<T, V> = (obj: T) => V;
+
 // =============================================================================
 // DATASET ROOT PROPERTY LENSES
 // =============================================================================
@@ -38,7 +43,7 @@ const idLens = lensProp<AnyDataset>()('id');
  * const id = datasetId(dataset);
  * ```
  */
-export const datasetId = get(idLens);
+export const datasetId: Getter<AnyDataset, AnyDataset['id']> = get(idLens);
 
 /**
  * Lens focusing on the dataset's level property.
@@ -61,7 +66,8 @@ const levelLens = lensProp<AnyDataset>()('level');
  * const level = datasetLevel(dataset);
  * ```
  */
-export const datasetLevel = get(levelLens);
+export const datasetLevel: Getter<AnyDataset, AnyDataset['level']> =
+  get(levelLens);
 
 /**
  * Lens focusing on the dataset's visible property.
@@ -84,7 +90,8 @@ const visibleLens = lensProp<AnyDataset>()('visible');
  * const isVisible = datasetVisible(dataset);
  * ```
  */
-export const datasetVisible = get(visibleLens);
+export const datasetVisible: Getter<AnyDataset, AnyDataset['visible']> =
+  get(visibleLens);
 
 /**
  * Lens focusing on the dataset's mutatable property.
@@ -107,7 +114,8 @@ const mutatableLens = lensProp<AnyDataset>()('mutatable');
  * const canMutate = datasetMutatable(dataset);
  * ```
  */
-export const datasetMutatable = get(mutatableLens);
+export const datasetMutatable: Getter<AnyDataset, AnyDataset['mutatable']> =
+  get(mutatableLens);
 
 /**
  * Lens focusing on the dataset's name property.
@@ -131,7 +139,8 @@ const nameLens = lensProp<AnyDataset>()('name');
  * document.title = `Viewing ${name}`;
  * ```
  */
-export const datasetName = get(nameLens);
+export const datasetName: Getter<AnyDataset, AnyDataset['name']> =
+  get(nameLens);
 
 /**
  * Lens focusing on the dataset's description property.
@@ -154,7 +163,8 @@ const descriptionLens = lensProp<AnyDataset>()('description');
  * const description = datasetDescription(dataset);
  * ```
  */
-export const datasetDescription = get(descriptionLens);
+export const datasetDescription: Getter<AnyDataset, AnyDataset['description']> =
+  get(descriptionLens);
 
 /**
  * Lens focusing on the dataset's serviceType property.
@@ -177,7 +187,8 @@ const serviceTypeLens = lensProp<AnyDataset>()('serviceType');
  * const serviceType = datasetServiceType(dataset);
  * ```
  */
-export const datasetServiceType = get(serviceTypeLens);
+export const datasetServiceType: Getter<AnyDataset, AnyDataset['serviceType']> =
+  get(serviceTypeLens);
 
 /**
  * Lens focusing on the dataset's dataType property.
@@ -201,7 +212,8 @@ const dataTypeLens = lensProp<AnyDataset>()('dataType');
  * const parser = dataType === 'ARROW' ? arrowParser : geojsonParser;
  * ```
  */
-export const datasetDataType = get(dataTypeLens);
+export const datasetDataType: Getter<AnyDataset, AnyDataset['dataType']> =
+  get(dataTypeLens);
 
 /**
  * Lens focusing on the dataset's presentationTypes property.
@@ -226,7 +238,10 @@ const presentationTypesLens = lensProp<AnyDataset>()('presentationTypes');
  * const tempVisualizations = types.temperature; // ['heatmap', 'point']
  * ```
  */
-export const datasetPresentationTypes = get(presentationTypesLens);
+export const datasetPresentationTypes: Getter<
+  AnyDataset,
+  AnyDataset['presentationTypes']
+> = get(presentationTypesLens);
 
 /**
  * Lens focusing on the dataset's fields array.
@@ -251,7 +266,8 @@ const fieldsLens = lensProp<AnyDataset>()('fields');
  * const visibleFields = fields.filter(f => f.visible);
  * ```
  */
-export const datasetFields = get(fieldsLens);
+export const datasetFields: Getter<AnyDataset, AnyDataset['fields']> =
+  get(fieldsLens);
 
 /**
  * Lens focusing on the dataset's metadata property.
@@ -276,7 +292,8 @@ const metadataLens = lensProp<AnyDataset>()('metadata');
  * console.log(metadata.table); // 'weather_stations'
  * ```
  */
-export const datasetMetaData = get(metadataLens);
+export const datasetMetaData: Getter<AnyDataset, AnyDataset['metadata']> =
+  get(metadataLens);
 
 // =============================================================================
 // METADATA PROPERTY LENSES
@@ -303,7 +320,10 @@ const tableLens = lensProp<LayerDatasetMetadata>()('table');
  * const tableName = metaDataTable(metadata);
  * ```
  */
-export const metaDataTable = get(tableLens);
+export const metaDataTable: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['table']
+> = get(tableLens);
 
 /**
  * Extract the table name directly from a dataset.
@@ -320,7 +340,8 @@ export const metaDataTable = get(tableLens);
  * const query = `SELECT * FROM ${tableName}`;
  * ```
  */
-export const datasetTable = get(composeLens(metadataLens, tableLens));
+export const datasetTable: Getter<AnyDataset, LayerDatasetMetadata['table']> =
+  get(composeLens(metadataLens, tableLens));
 
 /**
  * Lens focusing on the metadata's serviceUrls field.
@@ -343,7 +364,10 @@ const serviceUrlsLens = lensOptionalProp<LayerDatasetMetadata>()('serviceUrls');
  * const urls = metaDataServiceUrls(metadata);
  * ```
  */
-export const metaDataServiceUrls = get(serviceUrlsLens);
+export const metaDataServiceUrls: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['serviceUrls']
+> = get(serviceUrlsLens);
 
 /**
  * Extract service URLs directly from a dataset.
@@ -360,9 +384,10 @@ export const metaDataServiceUrls = get(serviceUrlsLens);
  * const primaryEndpoint = urls?.[0];
  * ```
  */
-export const datasetServiceUrls = get(
-  composeLens(metadataLens, serviceUrlsLens),
-);
+export const datasetServiceUrls: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['serviceUrls']
+> = get(composeLens(metadataLens, serviceUrlsLens));
 
 /**
  * Lens focusing on the metadata's serviceVersion field.
@@ -387,7 +412,10 @@ const serviceVersionLens =
  * const version = metaDataServiceVersion(metadata);
  * ```
  */
-export const metaDataServiceVersion = get(serviceVersionLens);
+export const metaDataServiceVersion: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['serviceVersion']
+> = get(serviceVersionLens);
 
 /**
  * Extract the service version directly from a dataset.
@@ -404,9 +432,10 @@ export const metaDataServiceVersion = get(serviceVersionLens);
  * const url = `${baseUrl}?version=${version || '2.0.0'}`;
  * ```
  */
-export const datasetServiceVersion = get(
-  composeLens(metadataLens, serviceVersionLens),
-);
+export const datasetServiceVersion: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['serviceVersion']
+> = get(composeLens(metadataLens, serviceVersionLens));
 
 /**
  * Lens focusing on the metadata's serviceLayer field.
@@ -431,7 +460,10 @@ const serviceLayerLens =
  * const layer = metaDataServiceLayer(metadata);
  * ```
  */
-export const metaDataServiceLayer = get(serviceLayerLens);
+export const metaDataServiceLayer: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['serviceLayer']
+> = get(serviceLayerLens);
 
 /**
  * Extract the service layer identifier directly from a dataset.
@@ -448,9 +480,10 @@ export const metaDataServiceLayer = get(serviceLayerLens);
  * const url = baseUrl.replace('{layer}', layer || 'default');
  * ```
  */
-export const datasetServiceLayer = get(
-  composeLens(metadataLens, serviceLayerLens),
-);
+export const datasetServiceLayer: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['serviceLayer']
+> = get(composeLens(metadataLens, serviceLayerLens));
 
 /**
  * Lens focusing on the metadata's idProperty field.
@@ -474,7 +507,10 @@ const idPropertyLens = lensOptionalProp<LayerDatasetMetadata>()('idProperty');
  * const idProp = metaDataIdProperty(metadata);
  * ```
  */
-export const metaDataIdProperty = get(idPropertyLens);
+export const metaDataIdProperty: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['idProperty']
+> = get(idPropertyLens);
 
 /**
  * Extract the feature identifier property name directly from a dataset.
@@ -519,7 +555,10 @@ const geometryPropertyLens =
  * const geomProp = metaDataGeometryProperty(metadata);
  * ```
  */
-export const metaDataGeometryProperty = get(geometryPropertyLens);
+export const metaDataGeometryProperty: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['geometryProperty'] | undefined
+> = get(geometryPropertyLens);
 
 /**
  * Extract the geometry property name directly from a dataset.
@@ -562,7 +601,10 @@ const minZoomLens = lensOptionalProp<LayerDatasetMetadata>()('minZoom');
  * const minZoom = metaDataMinZoom(metadata);
  * ```
  */
-export const metaDataMinZoom = get(minZoomLens);
+export const metaDataMinZoom: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['minZoom'] | undefined
+> = get(minZoomLens);
 
 /**
  * Extract the minimum zoom level directly from a dataset.
@@ -578,7 +620,10 @@ export const metaDataMinZoom = get(minZoomLens);
  * const minZoom = datasetMinZoom(dataset);
  * ```
  */
-export const datasetMinZoom = get(composeLens(metadataLens, minZoomLens));
+export const datasetMinZoom: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['minZoom'] | undefined
+> = get(composeLens(metadataLens, minZoomLens));
 
 /**
  * Lens focusing on the metadata's maxZoom field.
@@ -601,7 +646,10 @@ const maxZoomLens = lensOptionalProp<LayerDatasetMetadata>()('maxZoom');
  * const maxZoom = metaDataMaxZoom(metadata);
  * ```
  */
-export const metaDataMaxZoom = get(maxZoomLens);
+export const metaDataMaxZoom: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['maxZoom'] | undefined
+> = get(maxZoomLens);
 
 /**
  * Extract the maximum zoom level directly from a dataset.
@@ -617,7 +665,10 @@ export const metaDataMaxZoom = get(maxZoomLens);
  * const maxZoom = datasetMaxZoom(dataset);
  * ```
  */
-export const datasetMaxZoom = get(composeLens(metadataLens, maxZoomLens));
+export const datasetMaxZoom: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['maxZoom'] | undefined
+> = get(composeLens(metadataLens, maxZoomLens));
 
 /**
  * Lens focusing on the metadata's positionFormat field.
@@ -641,7 +692,10 @@ const positionFormatLens =
  * const format = metaDataPositionFormat(metadata);
  * ```
  */
-export const metaDataPositionFormat = get(positionFormatLens);
+export const metaDataPositionFormat: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['positionFormat'] | undefined
+> = get(positionFormatLens);
 
 /**
  * Extract the position format directly from a dataset.
@@ -658,9 +712,10 @@ export const metaDataPositionFormat = get(positionFormatLens);
  * const accessors = format === 'XYZ' ? xyzAccessors : xyAccessors;
  * ```
  */
-export const datasetPositionFormat = get(
-  composeLens(metadataLens, positionFormatLens),
-);
+export const datasetPositionFormat: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['positionFormat'] | undefined
+> = get(composeLens(metadataLens, positionFormatLens));
 
 /**
  * Lens focusing on the metadata's maxRequests field.
@@ -683,7 +738,10 @@ const maxRequestsLens = lensOptionalProp<LayerDatasetMetadata>()('maxRequests');
  * const maxReq = metaDataMaxRequests(metadata);
  * ```
  */
-export const metaDataMaxRequests = get(maxRequestsLens);
+export const metaDataMaxRequests: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['maxRequests'] | undefined
+> = get(maxRequestsLens);
 
 /**
  * Extract the maximum concurrent requests directly from a dataset.
@@ -700,9 +758,10 @@ export const metaDataMaxRequests = get(maxRequestsLens);
  * const limit = maxReq || 6;
  * ```
  */
-export const datasetMaxRequests = get(
-  composeLens(metadataLens, maxRequestsLens),
-);
+export const datasetMaxRequests: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['maxRequests'] | undefined
+> = get(composeLens(metadataLens, maxRequestsLens));
 
 /**
  * Lens focusing on the metadata's refetchInterval field.
@@ -727,7 +786,10 @@ const refetchIntervalLens =
  * const interval = metaDataRefetchInterval(metadata);
  * ```
  */
-export const metaDataRefetchInterval = get(refetchIntervalLens);
+export const metaDataRefetchInterval: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['refetchInterval'] | undefined
+> = get(refetchIntervalLens);
 
 /**
  * Extract the refetch interval directly from a dataset.
@@ -746,9 +808,10 @@ export const metaDataRefetchInterval = get(refetchIntervalLens);
  * }
  * ```
  */
-export const datasetRefetchInterval = get(
-  composeLens(metadataLens, refetchIntervalLens),
-);
+export const datasetRefetchInterval: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['refetchInterval'] | undefined
+> = get(composeLens(metadataLens, refetchIntervalLens));
 
 /**
  * Lens focusing on the metadata's defaultFields field.
@@ -772,7 +835,10 @@ const defaultFieldsLens = lensProp<LayerDatasetMetadata>()('defaultFields');
  * const fields = metaDataDefaultFields(metadata);
  * ```
  */
-export const metaDataDefaultFields = get(defaultFieldsLens);
+export const metaDataDefaultFields: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['defaultFields']
+> = get(defaultFieldsLens);
 
 /**
  * Extract the default fields array directly from a dataset.
@@ -790,9 +856,10 @@ export const metaDataDefaultFields = get(defaultFieldsLens);
  * const url = `${endpoint}?fields=${queryFields}`;
  * ```
  */
-export const datasetDefaultFields = get(
-  composeLens(metadataLens, defaultFieldsLens),
-);
+export const datasetDefaultFields: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['defaultFields']
+> = get(composeLens(metadataLens, defaultFieldsLens));
 
 /**
  * Lens focusing on the metadata's batchSize field.
@@ -815,7 +882,10 @@ const batchSizeLens = lensOptionalProp<LayerDatasetMetadata>()('batchSize');
  * const size = metaDataBatchSize(metadata);
  * ```
  */
-export const metaDataBatchSize = get(batchSizeLens);
+export const metaDataBatchSize: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['batchSize'] | undefined
+> = get(batchSizeLens);
 
 /**
  * Extract the batch size directly from a dataset.
@@ -832,7 +902,10 @@ export const metaDataBatchSize = get(batchSizeLens);
  * const batchSize = size || 10000;
  * ```
  */
-export const datasetBatchSize = get(composeLens(metadataLens, batchSizeLens));
+export const datasetBatchSize: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['batchSize'] | undefined
+> = get(composeLens(metadataLens, batchSizeLens));
 
 /**
  * Lens focusing on the metadata's filterDialect field.
@@ -856,7 +929,10 @@ const filterDialectLens =
  * const dialect = metaDataFilterDialect(metadata);
  * ```
  */
-export const metaDataFilterDialect = get(filterDialectLens);
+export const metaDataFilterDialect: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['filterDialect'] | undefined
+> = get(filterDialectLens);
 
 /**
  * Extract the filter dialect directly from a dataset.
@@ -874,9 +950,10 @@ export const metaDataFilterDialect = get(filterDialectLens);
  * const filter = formatter(conditions);
  * ```
  */
-export const datasetFilterDialect = get(
-  composeLens(metadataLens, filterDialectLens),
-);
+export const datasetFilterDialect: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['filterDialect'] | undefined
+> = get(composeLens(metadataLens, filterDialectLens));
 
 /**
  * Lens focusing on the metadata's backend field.
@@ -899,7 +976,10 @@ const backendLens = lensOptionalProp<LayerDatasetMetadata>()('backend');
  * const backend = metaDataBackend(metadata);
  * ```
  */
-export const metaDataBackend = get(backendLens);
+export const metaDataBackend: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['backend'] | undefined
+> = get(backendLens);
 
 /**
  * Extract the backend implementation identifier directly from a dataset.
@@ -917,7 +997,10 @@ export const metaDataBackend = get(backendLens);
  * const adapter = getAdapter(backend || 'geoserver');
  * ```
  */
-export const datasetBackend = get(composeLens(metadataLens, backendLens));
+export const datasetBackend: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['backend'] | undefined
+> = get(composeLens(metadataLens, backendLens));
 
 /**
  * Lens focusing on the metadata's vendorParams field.
@@ -941,7 +1024,10 @@ const vendorParamsLens =
  * const vendorParams = metaDataVendorParams(metadata);
  * ```
  */
-export const metaDataVendorParams = get(vendorParamsLens);
+export const metaDataVendorParams: Getter<
+  LayerDatasetMetadata,
+  LayerDatasetMetadata['vendorParams'] | undefined
+> = get(vendorParamsLens);
 
 /**
  * Extract backend-specific vendor parameters directly from a dataset.
@@ -961,6 +1047,7 @@ export const metaDataVendorParams = get(vendorParamsLens);
  * }
  * ```
  */
-export const datasetVendorParams = get(
-  composeLens(metadataLens, vendorParamsLens),
-);
+export const datasetVendorParams: Getter<
+  AnyDataset,
+  LayerDatasetMetadata['vendorParams'] | undefined
+> = get(composeLens(metadataLens, vendorParamsLens));

@@ -12,6 +12,7 @@
  */
 
 import { cartesian } from '@/cartesian';
+import type { Format } from '.';
 
 type Values = {
   invalid: Record<string, string[]>;
@@ -43,6 +44,11 @@ const values: Values = {
     SS: '59.999999999',
   },
 };
+
+/**
+ * Error inputs keyed by system designation, then by coordinate order.
+ */
+type ExhaustiveErrors = Record<'DD' | 'DDM' | 'DMS', Record<Format, string[]>>;
 
 const systems = [
   {
@@ -81,7 +87,7 @@ const systems = [
  * // Array of degrees-minutes-seconds strings with errors
  * ```
  */
-export const EXHAUSTIVE_ERRORS = Object.fromEntries(
+export const EXHAUSTIVE_ERRORS: ExhaustiveErrors = Object.fromEntries(
   systems.map(({ designation, ...system }) => {
     // for both format options
     const options = ['LAT LON', 'LON LAT'].map((format) => [
@@ -100,7 +106,7 @@ export const EXHAUSTIVE_ERRORS = Object.fromEntries(
 
     return [designation, Object.fromEntries(options)];
   }),
-);
+) as ExhaustiveErrors;
 
 /**
  * Fills a coordinate template with test values, generating variations with errors.

@@ -42,4 +42,5 @@ import { isIn } from '../is-in';
  * const unauthorized = allRequests.filter(isNotIn(allowedIds)); // [104, 105]
  * ```
  */
-export const isNotIn = <T>(array: T[]) => compose(not, isIn<T>(array));
+export const isNotIn = <T>(array: T[]): ((value: T) => boolean) =>
+  compose(not, isIn<T>(array));

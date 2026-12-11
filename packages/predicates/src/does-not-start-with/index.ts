@@ -31,5 +31,6 @@ import { doesStartWith } from '../does-start-with';
  * doesNotStartWithHttp('ftp://example.com');   // true
  * ```
  */
-export const doesNotStartWith = (prefix: string) =>
-  compose(not, doesStartWith(prefix));
+export const doesNotStartWith = (
+  prefix: string,
+): ((input: string) => boolean) => compose(not, doesStartWith(prefix));

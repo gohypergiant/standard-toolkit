@@ -31,4 +31,4 @@
  * isNothing(false);     // false
  * ```
  */
-export const isNothing = (val: unknown) => val == null;
+export const isNothing = (val: unknown): val is null | undefined => val == null;

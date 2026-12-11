@@ -26,5 +26,5 @@ import { isClient } from '@/lib/is-client';
  * }
  * ```
  */
-export const isMac =
+export const isMac: boolean =
   isClient && window.navigator.userAgent.indexOf('Mac') !== -1;

@@ -16,8 +16,11 @@ import { violation } from '../latlon/internal/violation';
 
 type Match = [string, string, string, string];
 
+// Matched against whitespace-normalized input, so separators are a single
+// optional space. Northing requires a separating space after easting; two
+// adjacent optional digit groups backtrack quadratically on long digit runs.
 const PATTERN_PARTS =
-  /^((?:..)?)\s*(\w?)\s*(?:(\d+(?:\.\d*)?)?)\s*(?:(\d+(?:\.\d*)?)?)$/i;
+  /^((?:..)?) ?(\w?) ?(?:(\d+(?:\.\d*)?)(?: (\d+(?:\.\d*)?))?)?$/i;
 
 /**
  * Creates a ParseResults error tuple with formatted message.
@@ -106,7 +109,7 @@ function detailedErrors(input: string) {
  * ```
  */
 // biome-ignore lint/suspicious/noExplicitAny: Format is unused
-export function parseUTM(_format: any, input: string) {
+export function parseUTM(_format: any, input: string): ParseResults {
   try {
     // Preprocess: ensure space between zone and hemisphere for geodesy parser
     // Convert "18N 585628 4511644" to "18 N 585628 4511644"

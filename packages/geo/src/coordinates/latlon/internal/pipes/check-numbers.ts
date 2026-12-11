@@ -12,7 +12,7 @@
  */
 
 import { SYMBOLS } from '..';
-import { pipesResult } from '../pipes';
+import { type PipeResult, pipesResult } from '../pipes';
 import { simpler } from './simpler';
 import type { Tokens } from '../lexer';
 
@@ -43,7 +43,7 @@ import type { Tokens } from '../lexer';
  * // Returns error: 'Too many numbers.'
  * ```
  */
-export function checkNumberValues(tokens: Tokens) {
+export function checkNumberValues(tokens: Tokens): PipeResult {
   const simple = simpler(tokens);
 
   if ((simple.match(/N/g) ?? []).length < 2) {

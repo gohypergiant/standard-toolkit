@@ -36,7 +36,7 @@ type SomeFunction = (...args: any[]) => any;
 export const once = <T extends SomeFunction>(fn: T) => {
   let done = false;
 
-  return (...args: Parameters<T>) => {
+  return (...args: Parameters<T>): void => {
     if (!done) {
       fn(...args);
       done = true;

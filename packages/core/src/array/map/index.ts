@@ -35,7 +35,7 @@ import type { MapFn } from '@/types';
  */
 export const map =
   <T, R>(map: MapFn<T, R>) =>
-  (arr: T[]) => {
+  (arr: T[]): R[] => {
     const len = arr.length;
     const res = new Array<R>(len);
 

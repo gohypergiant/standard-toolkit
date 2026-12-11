@@ -94,6 +94,14 @@ type ToFloatArg = Parameters<CoordinateSystem['toFloat']>[0];
 type OutputCache = Map<CoordinateSystem, CoordinateCache>;
 
 /**
+ * Coordinate systems keyed by short name. Passed to `Object.freeze` explicitly
+ * so a key added to the value without the type fails to compile.
+ */
+type CoordinateSystems = Readonly<
+  Record<'dd' | 'ddm' | 'dms' | 'mgrs' | 'utm', CoordinateSystem>
+>;
+
+/**
  * Available coordinate systems for parsing, converting, and formatting geographic coordinates.
  *
  * Provides five coordinate notation systems:
@@ -115,13 +123,14 @@ type OutputCache = Map<CoordinateSystem, CoordinateCache>;
  * const coord = createMGRS('18T WL 80000 00000');
  * ```
  */
-export const coordinateSystems = Object.freeze({
-  dd: systemDecimalDegrees,
-  ddm: systemDegreesDecimalMinutes,
-  dms: systemDegreesMinutesSeconds,
-  mgrs: systemMGRS,
-  utm: systemUTM,
-} as const);
+export const coordinateSystems: CoordinateSystems =
+  Object.freeze<CoordinateSystems>({
+    dd: systemDecimalDegrees,
+    ddm: systemDegreesDecimalMinutes,
+    dms: systemDegreesMinutesSeconds,
+    mgrs: systemMGRS,
+    utm: systemUTM,
+  });
 
 const freezeCoordinate = (
   errors: Coordinate['errors'],

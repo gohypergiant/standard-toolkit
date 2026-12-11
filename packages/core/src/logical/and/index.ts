@@ -35,7 +35,7 @@
  */
 export const and =
   <A>(a: A) =>
-  <B>(b: B) =>
+  <B>(b: B): boolean =>
     Boolean(a) && Boolean(b);
 
 /**
@@ -63,5 +63,5 @@ export const and =
 export const andFn =
   <T, A>(a: (x: T) => A) =>
   <B>(b: (y: T) => B) =>
-  (c: T) =>
+  (c: T): boolean =>
     Boolean(a(c)) && Boolean(b(c));

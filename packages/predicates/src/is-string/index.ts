@@ -26,6 +26,7 @@
  * isString(null);             // false
  * ```
  */
-export function isString(val: unknown) {
+// biome-ignore lint/complexity/noBannedTypes: the function also accepts String wrapper objects
+export function isString(val: unknown): val is string | String {
   return typeof val === 'string' || val instanceof String;
 }

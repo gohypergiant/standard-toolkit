@@ -14,14 +14,14 @@
 
 // Legacy comma-separated: rgb(255, 128, 64) or rgba(255, 128, 64, 0.5)
 // Supports integers and percentages for both RGB and alpha
-export const CSS_RGBA_LEGACY_REGEX =
+export const CSS_RGBA_LEGACY_REGEX: RegExp =
   /^rgba?\(\s*(\d+(?:\.\d+)?%?)\s*,\s*(\d+(?:\.\d+)?%?)\s*,\s*(\d+(?:\.\d+)?%?)\s*(?:,\s*(\d+(?:\.\d+)?%?)\s*)?\)$/i;
 
 // Modern space-separated: rgb(255 128 64) or rgb(255 128 64 / 0.5)
 // Supports integers and percentages for both RGB and alpha
-export const CSS_RGBA_MODERN_REGEX =
+export const CSS_RGBA_MODERN_REGEX: RegExp =
   /^rgba?\(\s*(\d+(?:\.\d+)?%?)\s+(\d+(?:\.\d+)?%?)\s+(\d+(?:\.\d+)?%?)\s*(?:\/\s*(\d+(?:\.\d+)?%?)\s*)?\)$/i;
 
 // Hex color regex - matches #RGB, #RGBA, #RRGGBB, #RRGGBBAA (with or without #)
-export const HEX_REGEX =
+export const HEX_REGEX: RegExp =
   /^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;

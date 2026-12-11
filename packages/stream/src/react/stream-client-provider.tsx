@@ -16,9 +16,8 @@
 import * as React from 'react';
 import type { StreamClient } from '../index';
 
-export const StreamClientContext = React.createContext<
-  StreamClient | undefined
->(undefined);
+export const StreamClientContext: React.Context<StreamClient | undefined> =
+  React.createContext<StreamClient | undefined>(undefined);
 
 /**
  * Returns the StreamClient from the nearest `StreamClientProvider`, or the

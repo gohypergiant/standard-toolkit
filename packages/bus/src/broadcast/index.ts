@@ -42,16 +42,16 @@ export class Broadcast<
   Events extends BasicPayload = Payload<string, StructuredCloneable>,
 > {
   protected channel: BroadcastChannel | null = null;
-  protected channelName = DEFAULT_CONFIG.channelName;
+  protected channelName: string = DEFAULT_CONFIG.channelName;
   protected listeners: Partial<Record<Events['type'], Listener<Events>[]>> = {};
   protected emitOptions: Map<Events['type'], EmitOptions> = new Map();
 
   /**
    * A UUID for this instance to help identify source and target of events
    */
-  readonly id = uuid();
+  readonly id: UniqueId = uuid();
 
-  private _connected = new Set<UniqueId>();
+  private readonly _connected = new Set<UniqueId>();
   /**
    * A list of ids of other bus instances communicating with this instance
    */
@@ -100,7 +100,7 @@ export class Broadcast<
   /**
    * Initialize the BroadcastChannel and set up event listeners.
    */
-  protected init() {
+  protected init(): void {
     this.channel = new BroadcastChannel(this.channelName);
     this.channel.onmessage = this.onMessage;
     this.channel.onmessageerror = this.onError;
@@ -133,7 +133,7 @@ export class Broadcast<
    *
    * @param event - Incoming message event.
    */
-  protected onMessage = (event: MessageEvent<Events>) => {
+  protected onMessage = (event: MessageEvent<Events>): void => {
     this.handleListeners(event.data);
   };
 
@@ -142,7 +142,7 @@ export class Broadcast<
    *
    * @param error - Error event.
    */
-  protected onError = (error: MessageEvent<Error>) => {
+  protected onError = (error: MessageEvent<Error>): void => {
     console.error('BroadcastChannel message error', error);
   };
 
@@ -150,7 +150,7 @@ export class Broadcast<
    * Browser only, handler for tab visibility changes:
    * https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event
    */
-  protected onVisibilityChange = () => {
+  protected onVisibilityChange = (): void => {
     if (typeof document === 'undefined') {
       return;
     }
@@ -173,7 +173,7 @@ export class Broadcast<
    * `target === this.id`. If omitted, the event is treated as a broadcast within
    * this context (audience filtering may occur elsewhere).
    */
-  protected handleListeners(data: Events) {
+  protected handleListeners(data: Events): void {
     const handlers = this.listeners[data.type as Events['type']];
 
     // If no handler exists or if event targets a specific instance of Broadcast that isn't this instance, do nothing
@@ -198,7 +198,7 @@ export class Broadcast<
    * @param type - The event type.
    * @param id - The listener id.
    */
-  protected removeListener(type: Events['type'], id: UniqueId) {
+  protected removeListener(type: Events['type'], id: UniqueId): void {
     if (this.listeners[type]) {
       this.listeners[type] = this.listeners[type].filter(
         (handler) => handler.id !== id,
@@ -212,7 +212,10 @@ export class Broadcast<
    * @param type - The event type.
    * @param listener - The listener to register.
    */
-  protected addListener(type: Events['type'], listener: Listener<Events>) {
+  protected addListener(
+    type: Events['type'],
+    listener: Listener<Events>,
+  ): void {
     this.listeners[type] ??= [];
     this.listeners[type].push(listener);
   }
@@ -227,7 +230,7 @@ export class Broadcast<
    * of the connected property is the best solution to maintain the
    * correct list of connections
    */
-  ping() {
+  ping(): void {
     this._connected.clear();
 
     this.emit(CONNECTION_EVENT_TYPES.ping, undefined, { target: 'others' });
@@ -241,7 +244,7 @@ export class Broadcast<
    * @param type event type
    * @param options emit options
    */
-  setEventEmitOptions(type: Events['type'], options: EmitOptions | null) {
+  setEventEmitOptions(type: Events['type'], options: EmitOptions | null): void {
     if (options) {
       this.emitOptions.set(type, options);
     } else {
@@ -254,7 +257,7 @@ export class Broadcast<
    *
    * @param events map of event type & options
    */
-  setEventsEmitOptions(events: Map<Events['type'], EmitOptions | null>) {
+  setEventsEmitOptions(events: Map<Events['type'], EmitOptions | null>): void {
     for (const [type, options] of events) {
       this.setEventEmitOptions(type, options);
     }
@@ -265,7 +268,7 @@ export class Broadcast<
    *
    * @param options emit options
    */
-  setGlobalEmitOptions(options: EmitOptions | null) {
+  setGlobalEmitOptions(options: EmitOptions | null): void {
     this.setEventEmitOptions(this.id, options);
   }
 
@@ -295,7 +298,7 @@ export class Broadcast<
 
     this.addListener(type, { callback, id, once: false } as Listener<Events>);
 
-    return () => this.removeListener(type, id);
+    return (): void => this.removeListener(type, id);
   }
 
   /**
@@ -314,7 +317,7 @@ export class Broadcast<
 
     this.addListener(type, { callback, id, once: true } as Listener<Events>);
 
-    return () => this.removeListener(type, id);
+    return (): void => this.removeListener(type, id);
   }
 
   /**
@@ -326,7 +329,7 @@ export class Broadcast<
   off<Type extends Events['type']>(
     type: Type,
     callback: (data: ExtractEvent<Events, Type>) => void,
-  ) {
+  ): void {
     if (this.listeners[type]) {
       this.listeners[type] = this.listeners[type].filter(
         (listener) => listener.callback !== callback,
@@ -404,7 +407,7 @@ export class Broadcast<
    *
    * @param type - The event to delete.
    */
-  deleteEvent(type: Events['type']) {
+  deleteEvent(type: Events['type']): void {
     delete this.listeners[type];
 
     this.emitOptions.delete(type);
@@ -414,7 +417,7 @@ export class Broadcast<
    * Destroy the BroadcastChannel.
    * After calling this, no further messages will be received.
    */
-  destroy() {
+  destroy(): void {
     if (this.channel) {
       this.emit(CONNECTION_EVENT_TYPES.stop, undefined, { target: 'others' });
 

@@ -126,7 +126,7 @@ export const composeLens = <A, B, C>(
  */
 export const get =
   <T, V>(lensVal: Lens<T, V>) =>
-  (obj: T) =>
+  (obj: T): V =>
     lensVal.get(obj);
 
 /**
@@ -150,7 +150,7 @@ export const get =
 export const set =
   <T, V>(lensVal: Lens<T, V>) =>
   (value: V) =>
-  (obj: T) =>
+  (obj: T): T =>
     lensVal.set(obj)(value);
 
 // * NOTE: It hurts my head that I have to do a factory-like empty call just to get TS to play nicely.
@@ -176,7 +176,7 @@ export const set =
  */
 export const lensProp =
   <T extends object>() =>
-  <K extends keyof T>(prop: K) =>
+  <K extends keyof T>(prop: K): Lens<T, T[K]> =>
     lens(
       (obj: T) => property(obj)(prop),
       (obj) => (value) => associateDeep(obj)(prop)(value),
@@ -200,7 +200,7 @@ export const lensProp =
  */
 export const lensOptionalProp =
   <T extends object>() =>
-  <K extends keyof T>(prop: K) =>
+  <K extends keyof T>(prop: K): Lens<T, T[K] | undefined> =>
     lens(
       (obj: T) => optionalProperty(obj)(prop),
       (obj) => (value) => associateDeep(obj)(prop)(value as T[K]),

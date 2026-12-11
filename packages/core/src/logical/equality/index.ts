@@ -30,7 +30,10 @@
  * // false
  * ```
  */
-export const equality = (a: unknown) => (b: unknown) => a === b;
+export const equality =
+  (a: unknown) =>
+  (b: unknown): boolean =>
+    a === b;
 
 /**
  * Logical (Function Result) Equality (XNOR) `(a(x) === b(x))`.
@@ -57,5 +60,5 @@ export const equality = (a: unknown) => (b: unknown) => a === b;
 export const equalityFn =
   <T>(a: (x: T) => unknown) =>
   (b: (x: T) => unknown) =>
-  (c: T) =>
+  (c: T): boolean =>
     a(c) === b(c);

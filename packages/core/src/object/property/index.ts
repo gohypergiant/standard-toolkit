@@ -33,7 +33,7 @@
  */
 export const property =
   <T extends object>(obj: T) =>
-  <K extends keyof T>(prop: K) =>
+  <K extends keyof T>(prop: K): T[K] =>
     Array.isArray(obj) && Number.isFinite(Number.parseInt(prop as string, 10))
       ? (obj.at(Number.parseInt(prop as string, 10)) as T[K])
       : obj[prop];
@@ -41,7 +41,7 @@ export const property =
 /**
  * {@inheritDoc property}
  */
-export const prop = property;
+export const prop: typeof property = property;
 
 /**
  * Gets the optional value of `prop` in `obj`. Array index support.
@@ -74,4 +74,4 @@ export const optionalProperty =
 /**
  * {@inheritDoc optionalProperty}
  */
-export const optionalProp = optionalProperty;
+export const optionalProp: typeof optionalProperty = optionalProperty;

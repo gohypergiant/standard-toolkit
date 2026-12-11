@@ -30,7 +30,7 @@ import { createIterable } from '../create-iterable';
  * // [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
  * ```
  */
-export function range(start: number, end: number) {
+export function range(start: number, end: number): IterableIterator<number> {
   let counter = start;
 
   return createIterable(() => {

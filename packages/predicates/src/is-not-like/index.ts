@@ -46,5 +46,6 @@ import { isLike } from '../is-like';
  * const nonScriptFiles = files.filter(isNotLike(/\.(js|ts)$/)); // ['style.css', 'README.md']
  * ```
  */
-export const isNotLike = (pattern: string | RegExp) =>
-  compose(not, isLike(pattern));
+export const isNotLike = (
+  pattern: string | RegExp,
+): ((input: string) => boolean) => compose(not, isLike(pattern));

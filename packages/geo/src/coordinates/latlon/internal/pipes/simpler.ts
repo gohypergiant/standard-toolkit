@@ -35,5 +35,5 @@ import type { Tokens } from '../lexer';
  * @remarks
  * pure function
  */
-export const simpler = (tokens: Tokens) =>
+export const simpler = (tokens: Tokens): string =>
   tokens.map((t) => (/\d/.test(t) ? 'N' : 'B')).join('');

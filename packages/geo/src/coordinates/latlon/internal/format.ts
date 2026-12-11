@@ -14,6 +14,7 @@
 
 import { BEARINGS, type Format, SYMBOLS } from '.';
 import { getHemisphere } from './ordinal';
+import type { Formatter } from './formatter';
 
 /**
  * Display options for the `format*` coordinate formatters: text wrapped around
@@ -95,7 +96,7 @@ export const formatCoordinateSystem = (
  * ```
  */
 export const createFormatter =
-  (fn: (coord: number, withOrdinal?: boolean) => string) =>
+  (fn: (coord: number, withOrdinal?: boolean) => string): Formatter =>
   (coordinates: [number, number], config?: FormatOptions): string => {
     const [latitude, longitude] = coordinates;
     const latOrdinal = config?.withOrdinal

@@ -19,7 +19,7 @@ import {
   SYMBOL_PATTERNS,
   SYMBOLS,
 } from '../internal';
-import { createParser } from '../internal/parse-format';
+import { createParser, type Parser } from '../internal/parse-format';
 import type { ParseResults } from '../internal/parse';
 
 type DecimalDegrees = {
@@ -77,7 +77,7 @@ const formats = {
  * ```
  */
 function identifyErrors(format: Format) {
-  return (arg: DecimalDegrees | undefined, i: number) => {
+  return (arg: DecimalDegrees | undefined, i: number): ParseResults => {
     if (!arg) {
       return [[], ['Invalid coordinate value.']] as ParseResults;
     }
@@ -125,7 +125,12 @@ function identifyErrors(format: Format) {
  * // { bear: 'W', deg: '122.4' }
  * ```
  */
-function identifyPieces(half: string[]) {
+function identifyPieces(half: string[]):
+  | {
+      bear: string;
+      deg: string;
+    }
+  | undefined {
   if (half.length > 2 || half.length < 1) {
     return;
   }
@@ -171,7 +176,7 @@ function identifyPieces(half: string[]) {
  * // [[45.5, -122.6], []]
  * ```
  */
-export const parseDecimalDegrees = createParser<DecimalDegrees>({
+export const parseDecimalDegrees: Parser = createParser<DecimalDegrees>({
   formats,
   identifyErrors,
   identifyPieces,

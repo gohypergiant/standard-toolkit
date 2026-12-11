@@ -38,6 +38,7 @@
     "./coordinates/latlon/internal/create-cache": "./dist/coordinates/latlon/internal/create-cache.js",
     "./coordinates/latlon/internal/exhaustive-errors": "./dist/coordinates/latlon/internal/exhaustive-errors.js",
     "./coordinates/latlon/internal/format": "./dist/coordinates/latlon/internal/format.js",
+    "./coordinates/latlon/internal/formatter": "./dist/coordinates/latlon/internal/formatter.js",
     "./coordinates/latlon/internal/in-range": "./dist/coordinates/latlon/internal/in-range.js",
     "./coordinates/latlon/internal/lexer": "./dist/coordinates/latlon/internal/lexer.js",
     "./coordinates/latlon/internal/normalize": "./dist/coordinates/latlon/internal/normalize.js",

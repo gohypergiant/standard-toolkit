@@ -14,7 +14,7 @@
  * THIS IS A GENERATED FILE. DO NOT ALTER DIRECTLY.
  */
 
-import type { SVGProps } from 'react';
+import type { JSX, SVGProps } from 'react';
 
 interface Props {
   title?: string;
@@ -24,7 +24,7 @@ export const SvgBaseFriend = ({
   title,
   titleId,
   ...props
-}: SVGProps<SVGSVGElement> & Props) => {
+}: SVGProps<SVGSVGElement> & Props): JSX.Element => {
   const { fill } = props;
   const fillColor = fill ?? '#FF69B4';
   const hasTitle = typeof title === 'string' && Boolean(title.trim());
