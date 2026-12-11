@@ -347,6 +347,8 @@
     "./components/radio/context": "./dist/components/radio/context.js",
     "./components/radio/group": "./dist/components/radio/group.js",
     "./components/radio/types": "./dist/components/radio/types.js",
+    "./components/save-indicator": "./dist/components/save-indicator/index.js",
+    "./components/save-indicator/types": "./dist/components/save-indicator/types.js",
     "./components/search-field": "./dist/components/search-field/index.js",
     "./components/search-field/context": "./dist/components/search-field/context.js",
     "./components/search-field/types": "./dist/components/search-field/types.js",

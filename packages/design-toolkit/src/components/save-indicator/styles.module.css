@@ -1,0 +1,59 @@
+/*
+ * Copyright 2026 Hypergiant Galactic Systems Inc. All rights reserved.
+ * This file is licensed to you under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License. You may obtain a copy
+ * of the License at https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
+ * OF ANY KIND, either express or implied. See the License for the specific language
+ * governing permissions and limitations under the License.
+ */
+
+@reference '@accelint/design-foundation/styles';
+
+@layer components.l1 {
+  @keyframes fade {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  .saveIndicator {
+    @apply flex h-full items-center gap-xs;
+
+    transition:
+      transform var(--animation-duration-normal),
+      opacity var(--animation-duration-normal);
+  }
+
+  .icon {
+    @apply fg-info-bold;
+
+    &.success {
+      @apply fg-normal-bold;
+    }
+
+    &.error {
+      @apply fg-critical-bold;
+    }
+  }
+
+  .label {
+    @apply text-body-m;
+
+    @variant size-small {
+      @apply text-body-s;
+    }
+  }
+
+  .fade {
+    @variant motion-safe {
+      @apply animate-[fade_.25s_ease-out_1.5s_forwards];
+    }
+  }
+}
