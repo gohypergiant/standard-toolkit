@@ -1,47 +1,4 @@
 {
-  "skills": {
-    "accelint-ac-to-playwright": {
-      "computedHash": "",
-      "skillPath": "skills/accelint-ac-to-playwright/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-design-foundation": {
-      "computedHash": "3d180fc971d7ed463b5611cc30396847ddd0928175e8e70f87343ffd1b612edf",
-      "skillPath": "skills/accelint-design-foundation/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-nextjs-best-practices": {
-      "computedHash": "fdf368cbe4d051b92350bed57e08dbde707eb99d2af3a171be2fcc67c9a7beb0",
-      "skillPath": "skills/accelint-nextjs-best-practices/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-react-best-practices": {
-      "computedHash": "9f2217cca72e3bbe997ee137b7b13ea6204b6668b89f84312321d8c5e22dc4bb",
-      "skillPath": "skills/accelint-react-best-practices/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-react-testing": {
-      "computedHash": "8a3c93d9835ec7f0391481b06822506eb15add39e7028045dc4ca452727e6aa1",
-      "skillPath": "skills/accelint-react-testing/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-security-best-practices": {
-      "computedHash": "2f03590183b8977483d20dc2db9c0bd9b22906d71aaaa4d7a9256d2a6d3b9f2a",
-      "skillPath": "skills/accelint-security-best-practices/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    },
-    "accelint-tanstack-query-best-practices": {
-      "computedHash": "be497ccccc36f869a1b4bc2ebb9f20a6efb433f6b2d810d508c900610dd75c7e",
-      "skillPath": "skills/accelint-tanstack-query-best-practices/SKILL.md",
-      "source": "gohypergiant/agent-skills",
-      "sourceType": "github"
-    }
-  },
+  "skills": {},
   "version": 2
 }
