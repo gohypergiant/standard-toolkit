@@ -1,0 +1,242 @@
+---
+title: ProgressBar
+description: Accessible linear or circular progress indicator for determinate and indeterminate operations
+source: packages/design-toolkit/src/components/progress-bar/index.tsx
+source_sha: 351d73988afeba95d5f88cebf4976119a7460e7b
+doc_sha: bea909848879894f0839fedcd06e49af9038b5de
+deprecated: false
+updated: 2026-12-10
+---
+
+## Usage
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+export function Upload() {
+  return (
+    <ProgressBar
+      value={50}
+      label="Uploading..."
+      includeLabel
+      includeValueLabel
+    />
+  );
+}
+```
+
+## Reference
+
+```typescript
+type ProgressBarProps = Omit<AriaProgressBarProps, 'children' | 'className'> & {
+  classNames?: {
+    progressBar?: string;
+    label?: string;
+    valueLabel?: string;
+    circular?: string;
+    linear?: string;
+  };
+  label?: string;
+  includeLabel?: boolean;
+  includeValueLabel?: boolean;
+  color?: 'accent' | 'critical' | 'serious' | 'advisory' | 'info';
+  variant?: 'linear' | 'circular';
+  format?: 'percent' | 'unit' | 'currency' | 'decimal';
+  unit?: Intl.NumberFormatOptions['unit'];
+  disableAnimations?: boolean;
+};
+```
+
+### Props
+
+| Prop | Type | Default | Required |
+|------|------|---------|----------|
+| `value` | `number` | - | No |
+| `minValue` | `number` | `0` | No |
+| `maxValue` | `number` | `100` | No |
+| `isIndeterminate` | `boolean` | `false` | No |
+| `variant` | `'linear' \| 'circular'` | `'linear'` | No |
+| `color` | `'accent' \| 'critical' \| 'serious' \| 'advisory' \| 'info'` | `'accent'` | No |
+| `label` | `string` | `'Loading...'` | No |
+| `includeLabel` | `boolean` | `false` | No |
+| `includeValueLabel` | `boolean` | `false` | No |
+| `format` | `'percent' \| 'unit' \| 'currency' \| 'decimal'` | `'percent'` | No |
+| `unit` | `Intl.NumberFormatOptions['unit']` | - | Only when `format` is `'unit'` |
+| `disableAnimations` | `boolean` | `false` | No |
+| `classNames` | `object` | - | No |
+
+#### `variant`
+
+Controls the shape of the indicator:
+- `linear` - Horizontal bar that fills left to right
+- `circular` - Ring that fills clockwise, or spins when indeterminate
+
+The circular variant renders only the ring. It ignores `label`, `includeLabel`, and `includeValueLabel`, and sizes to its parent container.
+
+#### `format`
+
+Controls how `value` is formatted in the value label:
+- `percent` - Value as a percentage of the `minValue`-`maxValue` range (default)
+- `decimal` - Raw value as a plain number
+- `currency` - Raw value as US dollars (`$50.00`)
+- `unit` - Raw value with the unit set by `unit` (`50 MB`)
+
+> **Good to know:** `currency` is fixed to USD. For other currencies, pass your own `formatOptions` (inherited from React Aria), which overrides the built-in options.
+
+#### `unit`
+
+Any [Intl.NumberFormat unit](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#unit), such as `megabyte` or `kilometer`. Set it whenever `format` is `'unit'`.
+
+#### `label` and `includeLabel`
+
+`label` is only rendered as visible text when `includeLabel` is `true`. The circular variant never renders it.
+
+#### `disableAnimations`
+
+Turns off the fill animation on the linear determinate bar. It has no effect on the circular variant. When `isIndeterminate` is `true`, the indeterminate animation always runs.
+
+### ClassNames
+
+| Key | Applies to |
+|-----|------------|
+| `progressBar` | Root element, both variants |
+| `linear` | Wrapper of the linear variant |
+| `label` | Visible label text (linear only) |
+| `valueLabel` | Formatted value text (linear only) |
+| `circular` | SVG element of the circular variant |
+
+### Inherited Props
+
+ProgressBar inherits all props from React Aria's `ProgressBar` except `children` and `className`, including:
+- `value`, `minValue`, `maxValue` - Current value and its range
+- `isIndeterminate` - Shows a continuous animation when progress is unknown
+- `formatOptions` - Overrides the formatting derived from `format` and `unit`
+- `valueLabel` - Replaces the formatted value text
+- `aria-label`, `aria-labelledby` - Accessible naming
+
+See [React Aria ProgressBar](https://react-aria.adobe.com/ProgressBar) for the full API reference.
+
+## Examples
+
+### Example: Determinate progress with labels
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<ProgressBar
+  value={75}
+  label="Uploading..."
+  includeLabel
+  includeValueLabel
+/>
+```
+
+### Example: Indeterminate progress
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<>
+  <ProgressBar isIndeterminate />
+  <ProgressBar variant="circular" isIndeterminate />
+</>
+```
+
+### Example: Circular determinate
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<div className="size-48">
+  <ProgressBar variant="circular" value={50} />
+</div>
+```
+
+> **Good to know:** The circular variant fills its parent, so give the parent an explicit size.
+
+### Example: Currency
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<ProgressBar
+  value={50}
+  maxValue={100}
+  format="currency"
+  label="Budget"
+  includeLabel
+  includeValueLabel
+  disableAnimations
+/>
+```
+
+### Example: Units
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<ProgressBar
+  value={5}
+  maxValue={12}
+  format="unit"
+  unit="megabyte"
+  label="Disk space"
+  includeLabel
+  includeValueLabel
+  disableAnimations
+/>
+```
+
+### Example: Theme colors
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<>
+  <ProgressBar value={50} color="accent" />
+  <ProgressBar value={50} color="critical" />
+  <ProgressBar value={50} color="serious" />
+  <ProgressBar value={50} color="advisory" />
+  <ProgressBar value={50} color="info" />
+</>
+```
+
+### Example: Applying styles
+
+```tsx
+import { ProgressBar } from '@accelint/design-toolkit';
+
+<>
+  <ProgressBar value={50} classNames={{ linear: 'w-350' }} />
+  <ProgressBar
+    variant="circular"
+    value={50}
+    classNames={{ circular: 'w-350' }}
+  />
+</>
+```
+
+> **Good to know:** The linear variant defaults to a fixed width capped at its container. Override it with `classNames.linear`.
+
+### Example: Save button
+
+```tsx
+import { Button, ProgressBar } from '@accelint/design-toolkit';
+
+<Button>
+  <ProgressBar variant="circular" isIndeterminate />
+  Saving...
+</Button>
+```
+
+## Accessibility
+
+- Renders with `role="progressbar"` through React Aria. Determinate bars expose `aria-valuenow`; indeterminate bars omit it.
+- The linear fill and indeterminate animations only run when the user has not requested reduced motion.
+- The circular SVG is hidden from assistive technology. Pair it with visible text or an `aria-label` when the surrounding context does not describe the operation.
+
+## Related
+
+- [Skeleton](./skeleton.mdx) - Placeholder component for content that is still loading
+- [Button](./button.mdx) - Often paired with a circular ProgressBar to show a pending action
+- [React Aria ProgressBar](https://react-aria.adobe.com/ProgressBar) - Underlying primitive and inherited props
