@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-12-10T20:47:38.000Z",
+  "generated": "2026-12-11T22:53:58.000Z",
   "entries": [
     {
       "source": "packages/bus/src/broadcast/index.ts",
@@ -565,6 +565,14 @@
       "source_sha": "6c0a051c86d8140a53f14add0e3cdca5c00b04dc",
       "doc_sha": "8ad513b8d82261442e63a6f9907dfbfd80e345ec",
       "updated": "2026-12-10T20:47:38.000Z"
+    },
+    {
+      "source": "packages/design-toolkit/src/components/toggle-button-group/index.tsx",
+      "doc": "apps/docs/content/docs/toolkits/design-toolkit/components/toggle-button-group.mdx",
+      "entities": ["ToggleButtonGroup"],
+      "source_sha": "d979d7af594684ed8a0b19d82f9ad80782ba0916",
+      "doc_sha": "14b3b2c63ce2c6ff4576560f355ef13038165f89",
+      "updated": "2026-12-11T22:53:58.000Z"
     },
     {
       "source": "packages/formatters/src/bearing/index.ts",

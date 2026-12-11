@@ -1,0 +1,222 @@
+---
+title: ToggleButtonGroup
+description: Segmented group of toggle buttons with single or multiple selection, optional icons, and horizontal or vertical layout
+source: packages/design-toolkit/src/components/toggle-button-group/index.tsx
+source_sha: d979d7af594684ed8a0b19d82f9ad80782ba0916
+doc_sha: 14b3b2c63ce2c6ff4576560f355ef13038165f89
+deprecated: false
+updated: 2026-12-11
+---
+
+## Usage
+
+```tsx
+import { ToggleButtonGroup } from '@accelint/design-toolkit';
+import { ZoomIn, ZoomOut, ZoomTo } from '@accelint/icons';
+
+export function ZoomControls() {
+  return (
+    <ToggleButtonGroup
+      options={[
+        { value: 'zoom-in', label: 'Zoom in', icon: <ZoomIn /> },
+        { value: 'zoom-out', label: 'Zoom out', icon: <ZoomOut /> },
+        { value: 'zoom-to', label: 'Zoom to', icon: <ZoomTo /> },
+      ]}
+    />
+  );
+}
+```
+
+## Reference
+
+```typescript
+type ToggleButtonGroupProps = BaseToggleButtonGroupProps & {
+  options: { value: string | number; label?: string; icon?: React.ReactNode }[];
+  size?: 'xsmall' | 'small' | 'medium' | 'large';
+  orientation?: 'horizontal' | 'vertical';
+  selectionMode?: 'single' | 'multiple';
+  onSelectionChange?: (selectedKeys: Set<string | number>) => void;
+  isIconOnly?: boolean;
+  classNames?: {
+    container?: string;
+    button?: string;
+    icon?: string;
+  };
+};
+```
+
+### Props
+
+| Prop | Type | Default | Required |
+|------|------|---------|----------|
+| `options` | `{ value: string \| number; label?: string; icon?: React.ReactNode }[]` | - | Yes |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | No |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | No |
+| `selectionMode` | `'single' \| 'multiple'` | `'single'` | No |
+| `onSelectionChange` | `(selectedKeys: Set<string \| number>) => void` | - | No |
+| `isIconOnly` | `boolean` | `false` | No |
+| `classNames` | `{ container?: string; button?: string; icon?: string }` | - | No |
+
+#### `options`
+
+Renders one toggle button per entry, in array order.
+
+| Key | Type | Required | Description |
+|-----|------|----------|-------------|
+| `value` | `string \| number` | Yes | Identifies the option. Used as the button `id` and React key, so it must be unique within the group. Appears in the set passed to `onSelectionChange`. |
+| `label` | `string` | No | Visible button text. Also set as the button's `aria-label`. |
+| `icon` | `React.ReactNode` | No | Rendered inside an [Icon](./icon.mdx) sized to `size`. |
+
+#### `size`
+
+Controls button padding, text size, and icon size. In `horizontal` orientation it also sets the group height and a minimum button width.
+
+#### `orientation`
+
+- `horizontal` - Buttons sit in a row, separated by dividers
+- `vertical` - Buttons stack in a column, separated by dividers, and each stretches to the full width of the group
+
+The value is also forwarded to React Aria, which sets `aria-orientation` and decides which arrow keys move focus.
+
+#### `selectionMode`
+
+- `single` - At most one button is selected
+- `multiple` - Any number of buttons can be selected
+
+> **Good to know:** In `single` mode, pressing the selected button deselects it, so `onSelectionChange` can receive an empty set. Pass `disallowEmptySelection` to keep one button selected at all times.
+
+#### `onSelectionChange`
+
+Called with the full set of selected `value`s after each change, not just the value that changed. Values keep the type they have in `options`.
+
+#### `isIconOnly`
+
+Hides the label text and renders only the icon. An option without an `icon` renders an empty button in this mode.
+
+> **Good to know:** `classNames.icon` is not applied in icon-only mode.
+
+### ClassNames
+
+| Key | Applies to |
+|-----|------------|
+| `container` | Root group element |
+| `button` | Each toggle button |
+| `icon` | Icon wrapper inside each button. Applied only when the label is visible and the option has an `icon`. |
+
+### Inherited Props
+
+`ToggleButtonGroupProps` intersects React Aria's `ToggleButtonGroupProps`, and the remaining props are spread onto the React Aria group. Commonly used inherited props:
+
+- `defaultSelectedKeys` - Initial selection for uncontrolled use, as an iterable of option `value`s
+- `disallowEmptySelection` - Prevents the user from clearing the selection
+- `isDisabled` - Disables all buttons in the group
+- `aria-label` / `aria-labelledby` - Names the group. `aria-label` defaults to `'button-group'`.
+
+See [React Aria ToggleButtonGroup](https://react-aria.adobe.com/ToggleButtonGroup) for the full API reference.
+
+> **Good to know:** `selectedKeys` is accepted by the type but has no effect. The component removes it from the props and does not pass it on, so the group cannot be controlled. Use `defaultSelectedKeys` and `onSelectionChange` instead.
+
+> **Good to know:** A `className` prop replaces the built-in container styles instead of adding to them. Use `classNames.container` to add your own class. A `children` prop is ignored because buttons come from `options`.
+
+## Examples
+
+### Example: Multiple selection
+
+```tsx
+import { ToggleButtonGroup } from '@accelint/design-toolkit';
+import { ZoomIn, ZoomOut, ZoomTo } from '@accelint/icons';
+
+<ToggleButtonGroup
+  aria-label="Zoom tools"
+  selectionMode="multiple"
+  options={[
+    { value: 'zoom-in', label: 'Zoom in', icon: <ZoomIn /> },
+    { value: 'zoom-out', label: 'Zoom out', icon: <ZoomOut /> },
+    { value: 'zoom-to', label: 'Zoom to', icon: <ZoomTo /> },
+  ]}
+/>
+```
+
+### Example: Icon only
+
+```tsx
+import { ToggleButtonGroup } from '@accelint/design-toolkit';
+import { ZoomIn, ZoomOut, ZoomTo } from '@accelint/icons';
+
+<ToggleButtonGroup
+  isIconOnly
+  aria-label="Zoom tools"
+  options={[
+    { value: 'zoom-in', label: 'Zoom in', icon: <ZoomIn /> },
+    { value: 'zoom-out', label: 'Zoom out', icon: <ZoomOut /> },
+    { value: 'zoom-to', label: 'Zoom to', icon: <ZoomTo /> },
+  ]}
+/>
+```
+
+> **Good to know:** Keep `label` on every option in icon-only mode. It becomes the button's `aria-label`, which is the only accessible name the button has.
+
+### Example: Vertical orientation
+
+```tsx
+import { ToggleButtonGroup } from '@accelint/design-toolkit';
+import { ZoomIn, ZoomOut, ZoomTo } from '@accelint/icons';
+
+<ToggleButtonGroup
+  orientation="vertical"
+  aria-label="Zoom tools"
+  options={[
+    { value: 'zoom-in', label: 'Zoom in', icon: <ZoomIn /> },
+    { value: 'zoom-out', label: 'Zoom out', icon: <ZoomOut /> },
+    { value: 'zoom-to', label: 'Zoom to', icon: <ZoomTo /> },
+  ]}
+/>
+```
+
+### Example: Labels only
+
+```tsx
+import { ToggleButtonGroup } from '@accelint/design-toolkit';
+
+<ToggleButtonGroup
+  size="small"
+  aria-label="Layout"
+  options={[
+    { value: 'list', label: 'List' },
+    { value: 'grid', label: 'Grid' },
+  ]}
+/>
+```
+
+### Example: Initial selection and change handling
+
+```tsx
+import { ToggleButtonGroup } from '@accelint/design-toolkit';
+
+<ToggleButtonGroup
+  aria-label="View mode"
+  defaultSelectedKeys={['map']}
+  disallowEmptySelection
+  onSelectionChange={(selectedKeys) => console.log([...selectedKeys])}
+  options={[
+    { value: 'map', label: 'Map' },
+    { value: 'table', label: 'Table' },
+  ]}
+/>
+```
+
+## Accessibility
+
+- Each button's `aria-label` is set from its option's `label`. In icon-only mode this is the button's only accessible name.
+- With `selectionMode="single"`, the group has `role="radiogroup"` and each button has `role="radio"` with `aria-checked`.
+- With `selectionMode="multiple"`, the group has `role="toolbar"` (or `group` when nested inside another toolbar) and each button exposes its state through `aria-pressed`.
+- The group's default `aria-label` is `'button-group'`, which is not descriptive. Pass your own `aria-label` or `aria-labelledby`.
+- The group is a single tab stop. Arrow keys move focus between buttons along the `orientation` axis (Left and Right when horizontal, Up and Down when vertical), and Tab moves focus out of the group.
+
+## Related
+
+<!-- Auto-generated from imports -->
+- [Icon](./icon.mdx) - Wraps each option's icon and applies the group `size`
+
+<!-- Add manual links below -->
+- [React Aria ToggleButtonGroup](https://react-aria.adobe.com/ToggleButtonGroup) - Underlying primitive and inherited props
