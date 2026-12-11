@@ -78,7 +78,7 @@
     "url": "https://github.com/gohypergiant/standard-toolkit"
   },
   "scripts": {
-    "build": "pnpm generate && pnpm tsdown",
+    "build": "pnpm tsdown",
     "check": "pnpm biome check --write . && pnpm format:css",
     "constellation-tracker": "pnpm exec constellation-tracker",
     "dev": "tsdown --watch --no-clean",

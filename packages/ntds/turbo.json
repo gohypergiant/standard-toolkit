@@ -1,0 +1,20 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "generate": {
+      "dependsOn": ["^pre-build"],
+      "inputs": [
+        "icons/core/**",
+        "biome.json",
+        "$TURBO_ROOT$/biome.json",
+        "$TURBO_ROOT$/tooling/biome-config/*.json",
+        "$TURBO_ROOT$/scripts/license.js",
+        "$TURBO_ROOT$/scripts/license.mjs"
+      ],
+      "outputs": ["src/core/**"]
+    },
+    "index": {
+      "dependsOn": ["generate"]
+    }
+  }
+}
