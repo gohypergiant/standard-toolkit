@@ -1,0 +1,146 @@
+---
+title: SaveIndicator
+description: Compact icon and message that reports the pending, success, or error state of a save operation
+source: packages/design-toolkit/src/components/save-indicator/index.tsx
+source_sha: 6c0a051c86d8140a53f14add0e3cdca5c00b04dc
+doc_sha: 8ad513b8d82261442e63a6f9907dfbfd80e345ec
+deprecated: false
+updated: 2026-12-10
+---
+
+## Usage
+
+```tsx
+import { SaveIndicator } from '@accelint/design-toolkit';
+
+export function SaveStatus() {
+  return <SaveIndicator status="pending" />;
+}
+```
+
+## Reference
+
+```typescript
+type Status = 'idle' | 'pending' | 'error' | 'success';
+
+type SaveIndicatorProps = {
+  status: Status;
+  successMessage?: string;
+  errorMessage?: string;
+  pendingMessage?: string;
+  isIconOnly?: boolean;
+  classNames?: {
+    container: string;
+    icon: string;
+    label: string;
+  };
+};
+```
+
+### Props
+
+| Prop | Type | Default | Required |
+|------|------|---------|----------|
+| `status` | `'idle' \| 'pending' \| 'error' \| 'success'` | - | Yes |
+| `successMessage` | `string` | `'Saved'` | No |
+| `errorMessage` | `string` | `'Error'` | No |
+| `pendingMessage` | `string` | `'Saving...'` | No |
+| `isIconOnly` | `boolean` | `false` | No |
+| `classNames` | `{ container: string; icon: string; label: string }` | - | No |
+
+#### `status`
+
+Selects the icon and message:
+- `idle` - Renders nothing
+- `pending` - Indeterminate circular [ProgressBar](./progress-bar.mdx) with `pendingMessage`
+- `success` - Check icon in the success color with `successMessage`
+- `error` - Warning icon in the critical color with `errorMessage`
+
+#### Messages
+
+`successMessage`, `errorMessage`, and `pendingMessage` replace the built-in text for their status. Only `null` and `undefined` fall back to the built-in text, so an empty string renders an empty label.
+
+#### `isIconOnly`
+
+Hides the message text and renders the icon alone. The label element stays in the DOM but is empty.
+
+### ClassNames
+
+| Key | Applies to |
+|-----|------------|
+| `container` | Root element |
+| `label` | Message text element |
+| `icon` | Not applied. The type accepts it, but the component does not read it. |
+
+> **Good to know:** When you pass `classNames`, the type requires all three keys (`container`, `icon`, and `label`), even though `icon` has no effect.
+
+### Inherited Props
+
+SaveIndicator does not extend React Aria props and does not forward `className`, `ref`, or ARIA attributes. Style it through `classNames`.
+
+## Examples
+
+### Example: Reporting a save operation
+
+```tsx
+import { Button, SaveIndicator } from '@accelint/design-toolkit';
+import { useState } from 'react';
+import type { Status } from '@accelint/design-toolkit';
+
+export function SaveButton({ save }: { save: () => Promise<void> }) {
+  const [status, setStatus] = useState<Status>('idle');
+
+  const handlePress = async () => {
+    setStatus('pending');
+
+    try {
+      await save();
+      setStatus('success');
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  return (
+    <>
+      <Button onPress={handlePress}>Save</Button>
+      <SaveIndicator status={status} />
+    </>
+  );
+}
+```
+
+### Example: Custom messages
+
+```tsx
+import { SaveIndicator } from '@accelint/design-toolkit';
+
+<SaveIndicator
+  status="success"
+  pendingMessage="Saving draft..."
+  successMessage="Draft saved"
+  errorMessage="Could not save draft"
+/>
+```
+
+### Example: Icon only
+
+```tsx
+import { SaveIndicator } from '@accelint/design-toolkit';
+
+<SaveIndicator status="error" isIconOnly />
+```
+
+> **Good to know:** Icon-only mode removes the message text, so the status is conveyed by the icon alone. Use it where the surrounding layout already explains what is being saved.
+
+## Accessibility
+
+- The `pending` state renders a React Aria `ProgressBar`, which exposes `role="progressbar"`.
+- The `success` and `error` icons carry `title` attributes of `success` and `error`. In icon-only mode these are the only text for those states.
+- The component does not add a live region, so status changes are not announced on their own. Render the indicator inside your own live region (for example `role="status"`) when users need the change announced.
+
+## Related
+
+- [ProgressBar](./progress-bar.mdx) - Renders the pending state
+- [Icon](./icon.mdx) - Wraps the status icon
+- [Button](./button.mdx) - Often paired with SaveIndicator to trigger the save

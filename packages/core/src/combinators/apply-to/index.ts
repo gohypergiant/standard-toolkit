@@ -37,5 +37,5 @@
  */
 export const applyTo =
   <A>(a: A) =>
-  <B>(b: (x: A) => B) =>
+  <B>(b: (x: A) => B): B =>
     b(a);

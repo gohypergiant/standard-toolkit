@@ -32,6 +32,14 @@ export const ListContext = createContext<
  * Used internally by ListItemTitle and ListItemDescription for sizing.
  *
  * @returns The current list item variant from context, or 'cozy' as the default.
+ *
+ * @example
+ * ```tsx
+ * // Inside a component rendered within <List>
+ * const variant = useListItemVariant();
+ *
+ * return <div className={styles[variant]}>{children}</div>;
+ * ```
  */
 export const useListItemVariant = () => {
   const context = useContext(ListContext);

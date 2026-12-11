@@ -14,6 +14,20 @@
 import { useEffect, useState } from 'react';
 import { useGanttContext } from '../../context';
 
+/**
+ * Measures the height of the content container's horizontal scrollbar.
+ *
+ * Re-measures when the container resizes, so virtualized height accounts for
+ * the scrollbar. Must be used inside a `Gantt`.
+ *
+ * @returns Scrollbar height in pixels, or 0 before the content element is mounted.
+ *
+ * @example
+ * ```tsx
+ * const horizontalScrollbarHeight = useScrollbarHeight();
+ * const totalHeight = rowCount * rowHeightPx + horizontalScrollbarHeight;
+ * ```
+ */
 export function useScrollbarHeight() {
   const { ganttContentElement } = useGanttContext();
   const [scrollbarHeight, setScrollbarHeight] = useState<number>(0);

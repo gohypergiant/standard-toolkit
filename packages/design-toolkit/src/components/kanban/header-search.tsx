@@ -21,6 +21,16 @@ import type { KanbanSearchProps } from './types';
  * @param props - {@link KanbanSearchProps}
  * @param props.classNames - CSS class names for the search field.
  * @returns The rendered KanbanHeaderSearch component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanHeaderActions>
+ *   <KanbanHeaderSearch
+ *     onInput={(e) => setSearchTerm(e.currentTarget.value)}
+ *     inputProps={{ placeholder: 'Search' }}
+ *   />
+ * </KanbanHeaderActions>
+ * ```
  */
 export function KanbanHeaderSearch({ classNames, ...rest }: KanbanSearchProps) {
   return (

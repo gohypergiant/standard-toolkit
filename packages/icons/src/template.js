@@ -23,10 +23,11 @@ export default (
   return tpl`
 ${disclaimer}
 ${imports};
+import type { JSX } from 'react';
 
 ${interfaces};
 
-const ${componentName} = (${props}) => (
+const ${componentName} = (${props}): JSX.Element => (
   ${jsx}
 );
 

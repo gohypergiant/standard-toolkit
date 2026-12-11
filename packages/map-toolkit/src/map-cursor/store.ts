@@ -359,9 +359,18 @@ export function getCursor(mapId: UniqueId): CSSCursorType {
  * - Better ergonomics for consumers
  *
  * This hook exists for internal composition (used by useMapCursor).
+ * The component re-renders whenever the effective cursor changes.
  *
  * @param mapId - Unique identifier for the map instance
  * @returns The effective cursor to display
+ *
+ * @example
+ * ```typescript
+ * import { useCursor } from './store';
+ *
+ * const cursor = useCursor(mapId);
+ * // 'default', 'pointer', 'crosshair', etc.
+ * ```
  */
 export function useCursor(mapId: UniqueId): CSSCursorType {
   return cursorStore.useSelector(mapId, (state) =>

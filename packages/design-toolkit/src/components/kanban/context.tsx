@@ -120,6 +120,14 @@ export type MoveCardValidationResult =
  * @param over - The drop target from dnd-kit
  * @param active - The active dragged item from dnd-kit
  * @returns 'top' if the dragged item's center is above the midpoint, 'bottom' otherwise
+ *
+ * @example
+ * ```tsx
+ * const handleDragEnd = (event: DragEndEvent) => {
+ *   const edge = calculateClosestEdge(event.over, event.active);
+ *   // 'top' inserts before the hovered card, 'bottom' inserts after it
+ * };
+ * ```
  */
 export function calculateClosestEdge(
   over: DragEndEvent['over'],
@@ -145,6 +153,23 @@ export function calculateClosestEdge(
  * Parses a drag event to determine where a card should be dropped
  * @param event - The drag end event from dnd-kit
  * @returns Normalized drop target information or null if invalid drop
+ *
+ * @example
+ * ```tsx
+ * const handleDragEnd = (event: DragEndEvent) => {
+ *   const dropTarget = parseDropTarget(event);
+ *   if (!dropTarget) {
+ *     return;
+ *   }
+ *
+ *   moveCard(
+ *     event.active.id as string,
+ *     dropTarget.columnId,
+ *     dropTarget.position,
+ *     dropTarget.edge,
+ *   );
+ * };
+ * ```
  */
 export function parseDropTarget(event: DragEndEvent): DropTargetInfo | null {
   const { active, over } = event;
@@ -188,6 +213,13 @@ const updatePositions = (column: KanbanColumnData) => {
  * @param targetPosition - The target position index.
  * @param closestEdge - The edge to drop relative to.
  * @returns The calculated insert index.
+ *
+ * @example
+ * ```tsx
+ * getInsertIndex(2); // 2
+ * getInsertIndex(2, 'top'); // 2 (before the card at index 2)
+ * getInsertIndex(2, 'bottom'); // 3 (after the card at index 2)
+ * ```
  */
 export const getInsertIndex = (
   targetPosition: number,
@@ -207,6 +239,21 @@ export const getInsertIndex = (
  * Validates all parameters for a card move operation
  * @param params - Validation parameters
  * @returns Validation result with success flag, adjusted values, and errors
+ *
+ * @example
+ * ```tsx
+ * const result = validateMoveCard({
+ *   cardId: 'card-1',
+ *   targetColumnId: 'done',
+ *   targetPosition: 0,
+ *   columns,
+ *   cardMap,
+ * });
+ *
+ * if (!result.success) {
+ *   result.errors.forEach((error) => console.error(error));
+ * }
+ * ```
  */
 export function validateMoveCard({
   cardId,
@@ -429,6 +476,20 @@ export const KanbanProvider = ({
  * Hook to access Kanban context values.
  * Must be used within a KanbanProvider.
  * @returns The Kanban context data.
+ *
+ * @example
+ * ```tsx
+ * // Render inside <KanbanProvider columns={columns} updateColumnState={setColumns}>
+ * function BoardSummary() {
+ *   const { columns } = useKanban();
+ *   const totalCards = columns.reduce(
+ *     (total, column) => total + column.cards.length,
+ *     0,
+ *   );
+ *
+ *   return <span>{totalCards} cards</span>;
+ * }
+ * ```
  */
 export const useKanban = () => {
   const context = useContext(KanbanContext);

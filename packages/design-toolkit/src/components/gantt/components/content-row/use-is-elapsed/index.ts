@@ -17,6 +17,22 @@ type UseIsElapsedProps = {
   timeMs: number | undefined;
 };
 
+/**
+ * Reports whether a timestamp is at or before the Gantt's current time.
+ *
+ * Used by point elements to apply elapsed styling. Must be used inside a `Gantt`.
+ *
+ * @param props - Hook inputs.
+ * @param props.timeMs - Timestamp in epoch milliseconds; `undefined` is never elapsed.
+ * @returns `true` when `timeMs` is defined and `<= currentTimeMs`.
+ *
+ * @example
+ * ```tsx
+ * const isElapsed = useIsElapsed({ timeMs });
+ *
+ * return <Point timeMs={timeMs} data-elapsed={isElapsed || undefined} />;
+ * ```
+ */
 export function useIsElapsed({ timeMs }: UseIsElapsedProps): boolean {
   const { currentTimeMs } = useTemporalDataContext();
 

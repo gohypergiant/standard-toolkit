@@ -32,6 +32,14 @@ export const SearchFieldContext =
  *
  * @param props - Provider props including children and default SearchFieldProps.
  * @returns The provider component wrapping children with context.
+ *
+ * @example
+ * ```tsx
+ * <SearchFieldProvider variant="outline">
+ *   <SearchField placeholder="Search tracks..." />
+ *   <SearchField placeholder="Search layers..." />
+ * </SearchFieldProvider>
+ * ```
  */
 export function SearchFieldProvider({
   children,

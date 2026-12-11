@@ -31,7 +31,15 @@ export type StreamFrame<T = unknown> =
 /** Per-stream frame decoder, injected like queryFn — no wire protocol assumed. */
 export type DecodeFn<T = unknown> = (raw: string) => StreamFrame<T>;
 
-/** Default: every frame is JSON data. */
+/**
+ * Default `DecodeFn`: parses every raw frame as JSON and treats it as data.
+ * Throws on malformed JSON; supply a custom `decode` for keepalives or
+ * error frames.
+ *
+ * @example
+ * defaultDecodeFn<{ count: number }>('{"count":1}');
+ * // { kind: 'data', data: { count: 1 } }
+ */
 export function defaultDecodeFn<T>(raw: string): StreamFrame<T> {
   return { kind: 'data', data: JSON.parse(raw) as T };
 }

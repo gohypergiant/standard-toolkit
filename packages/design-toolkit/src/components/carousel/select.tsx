@@ -34,6 +34,14 @@ import type { CarouselSelectProps } from './types';
  * @param props.classNames.field - Class names passed to the SelectField.
  * @param props.classNames.optionItem - Class names passed to each OptionsItem.
  * @returns The carousel select component.
+ *
+ * @example
+ * ```tsx
+ * <Carousel items={items} currentPosition={position} setCurrentPosition={setPosition}>
+ *   <CarouselSelect />
+ *   <CarouselViewer />
+ * </Carousel>
+ * ```
  */
 export function CarouselSelect({ classNames, ...rest }: CarouselSelectProps) {
   const { items, currentPosition, setCurrentPosition } =

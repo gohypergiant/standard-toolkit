@@ -34,7 +34,7 @@ import { isFiniteNumber } from '../is-number';
  * isBbox(null);                   // false
  * ```
  */
-export function isBbox(bbox: unknown) {
+export function isBbox(bbox: unknown): boolean {
   if (!bbox) {
     return false;
   }

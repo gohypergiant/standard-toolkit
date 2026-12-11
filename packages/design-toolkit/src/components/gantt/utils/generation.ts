@@ -16,6 +16,13 @@ import { getMsRepresentedInViewableRegion } from './conversions';
 import { roundMsToInterval } from './dates';
 import type { GanttTimelineChunkObject } from '../types';
 
+/**
+ * Generates the timeline chunks covering the viewable region plus a buffer on each side.
+ *
+ * Chunks are spaced one interval apart and centered on the interval nearest
+ * the middle of the viewable region; the count is always odd. Returns an
+ * empty array when the viewable width is 0.
+ */
 export function generateTimelineChunks(
   currentPositionMs: number,
   viewableRegionWidth: number,

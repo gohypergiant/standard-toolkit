@@ -14,6 +14,17 @@
 import styles from '../styles.module.css';
 import type { PropsWithChildren } from 'react';
 
+/**
+ * Styled wrapper that lays out the Gantt panel and content containers side by side.
+ *
+ * @example
+ * ```tsx
+ * <LayoutContainer>
+ *   <GanttPanelContainer>{panelRows}</GanttPanelContainer>
+ *   <GanttContentContainer>{contentRows}</GanttContentContainer>
+ * </LayoutContainer>
+ * ```
+ */
 export function LayoutContainer({ children }: PropsWithChildren) {
   return <div className={styles.layout}>{children}</div>;
 }

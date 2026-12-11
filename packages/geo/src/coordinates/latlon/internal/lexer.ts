@@ -114,7 +114,7 @@ function fixLeadingAndTrailing(t: string) {
  * lexer(` + 89  ° 59   59.999 " N, 179° 59 59.999"  `) === ['89', '59', '59.999', 'N', '/', '179', '59', '59.999', 'E']
  * ```
  */
-export function lexer(input: string) {
+export function lexer(input: string): string[] {
   const tokens =
     input
       .trim()

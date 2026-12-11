@@ -30,6 +30,17 @@ import type { KanbanColContentProps } from './types';
  * @param props.className - Optional CSS class name.
  * @param props.column - Column data for sortable context.
  * @returns The rendered KanbanColumnContent component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanColumnContent column={column}>
+ *   {column.cards.map((card) => (
+ *     <KanbanCard key={card.id} card={card}>
+ *       ...
+ *     </KanbanCard>
+ *   ))}
+ * </KanbanColumnContent>
+ * ```
  */
 export function KanbanColumnContent({
   children,

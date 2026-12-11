@@ -14,6 +14,7 @@
 
 import { BEARINGS, type Format, SYMBOLS } from '.';
 import { getHemisphere } from './ordinal';
+import type { Formatter } from './formatter';
 
 /**
  * Display options for the `format*` coordinate formatters: text wrapped around
@@ -49,6 +50,15 @@ export type FormatOptions = {
  * @returns The joined round-trip string, e.g. `"37 46.494 N / 122 25.164 W"`.
  *
  * @remarks pure function
+ *
+ * @example
+ * ```typescript
+ * formatCoordinateSystem('LATLON', [37.7749, -122.4194], String);
+ * // '37.7749 N / 122.4194 W'
+ *
+ * formatCoordinateSystem('LONLAT', [-122.4194, 37.7749], String);
+ * // '122.4194 W / 37.7749 N'
+ * ```
  */
 export const formatCoordinateSystem = (
   format: Format,
@@ -86,7 +96,7 @@ export const formatCoordinateSystem = (
  * ```
  */
 export const createFormatter =
-  (fn: (coord: number, withOrdinal?: boolean) => string) =>
+  (fn: (coord: number, withOrdinal?: boolean) => string): Formatter =>
   (coordinates: [number, number], config?: FormatOptions): string => {
     const [latitude, longitude] = coordinates;
     const latOrdinal = config?.withOrdinal

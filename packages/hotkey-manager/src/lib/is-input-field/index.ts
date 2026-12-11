@@ -30,7 +30,7 @@
  * });
  * ```
  */
-export function isInputField(event: KeyboardEvent) {
+export function isInputField(event: KeyboardEvent): boolean {
   const target = event.target;
 
   if (!target) {

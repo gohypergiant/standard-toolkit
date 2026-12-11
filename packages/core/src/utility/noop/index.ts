@@ -28,4 +28,4 @@
  * ```
  */
 // biome-ignore lint/suspicious/noEmptyBlockStatements: It is intentional
-export const noop = (_x?: unknown) => {};
+export const noop = (_x?: unknown): void => {};

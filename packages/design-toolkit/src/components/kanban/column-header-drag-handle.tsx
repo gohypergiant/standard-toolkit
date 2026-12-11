@@ -19,6 +19,14 @@ import { Icon } from '../icon';
  * KanbanColumnHeaderDragHandle - Visual indicator for column dragging
  *
  * @returns The rendered KanbanColumnHeaderDragHandle component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanColumnHeader>
+ *   <KanbanColumnHeaderDragHandle />
+ *   <KanbanColumnHeaderTitle>{column.title}</KanbanColumnHeaderTitle>
+ * </KanbanColumnHeader>
+ * ```
  */
 export function KanbanColumnHeaderDragHandle() {
   return (

@@ -14,7 +14,22 @@ import { useGanttContext } from '../../context';
 import styles from './styles.module.css';
 import type { PropsWithChildren } from 'react';
 
-/** Row wrapper for content-side elements (blocks, markers, spacers, brackets). Paired 1:1 with `GanttPanelRow`. */
+/**
+ * Row wrapper for content-side elements (blocks, markers, spacers, brackets). Paired 1:1 with `GanttPanelRow`.
+ *
+ * Height comes from the Gantt's `rowHeightPx`. Render as a direct child of
+ * `GanttContentContainer` so the virtualizer can position it.
+ *
+ * @example
+ * ```tsx
+ * <GanttContentContainer>
+ *   <GanttContentRow key={row.id}>
+ *     <GanttBlock startTimeMs={row.startMs} endTimeMs={row.endMs} />
+ *     <GanttMarker timeMs={row.milestoneMs} />
+ *   </GanttContentRow>
+ * </GanttContentContainer>
+ * ```
+ */
 export function GanttContentRow({ children, ...rest }: PropsWithChildren) {
   const { rowHeightPx } = useGanttContext();
 

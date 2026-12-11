@@ -30,7 +30,7 @@
  */
 export const tap =
   <T, R>(fn: (v: T) => R) =>
-  (val: T) => {
+  (val: T): T => {
     fn(val);
 
     return val;

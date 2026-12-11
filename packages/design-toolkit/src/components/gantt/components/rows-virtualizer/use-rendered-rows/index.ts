@@ -52,6 +52,26 @@ type UseRenderedRowsProps = {
   heightPx: number;
 };
 
+/**
+ * Selects the slice of row children to render for the current vertical scroll position.
+ *
+ * Each rendered row is absolutely positioned at its true offset. The total
+ * virtualized height (all rows plus the horizontal scrollbar) is returned and
+ * also written to the store for overflow management. Must be used inside a `Gantt`.
+ *
+ * @param props - Hook inputs.
+ * @param props.children - All row elements; each must accept a `style` prop.
+ * @param props.heightPx - Height of the visible row area in pixels.
+ * @returns The total virtualized `height` in pixels and the positioned `renderedRows`.
+ *
+ * @example
+ * ```tsx
+ * const { height, renderedRows } = useRenderedRows({
+ *   children,
+ *   heightPx: rootElementHeight - GANTT_HEADER_HEIGHT_PX,
+ * });
+ * ```
+ */
 export function useRenderedRows({
   children,
   heightPx,

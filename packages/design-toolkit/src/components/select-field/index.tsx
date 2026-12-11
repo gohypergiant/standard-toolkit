@@ -52,8 +52,8 @@ import type { SelectFieldProps } from './types';
  * @example
  * ```tsx
  * <SelectField label="Country" onSelectionChange={setCountry}>
- *   <Option id="us">United States</Option>
- *   <Option id="ca">Canada</Option>
+ *   <OptionsItem id="us" textValue="United States">United States</OptionsItem>
+ *   <OptionsItem id="ca" textValue="Canada">Canada</OptionsItem>
  * </SelectField>
  * ```
  */
@@ -92,70 +92,62 @@ export function SelectField({ ref, ...props }: SelectFieldProps) {
       data-size={size}
       data-readonly={isReadOnly}
     >
-      {composeRenderProps(
-        children,
-        (children, { isRequired, isDisabled, isInvalid }) => (
-          <>
-            {showLabel && (
-              <Label
-                className={clsx(styles.label, classNames?.label)}
-                isRequired={isRequired}
-                isDisabled={isDisabled}
-              >
-                {labelProp}
-              </Label>
-            )}
-            {isReadOnly ? (
-              // Using the native RAC disabled button component because we don't want the DTK button styles
-              <AriaButton isDisabled className={styles.readonly}>
-                <SelectValue
-                  className={clsx(styles.value, classNames?.value)}
-                />
-              </AriaButton>
-            ) : (
-              <Button
-                className={composeRenderProps(
-                  classNames?.trigger,
-                  (className) => clsx(styles.trigger, className),
-                )}
-                size={size}
-                variant='outline'
-              >
-                <SelectValue
-                  className={clsx(styles.value, classNames?.value)}
-                />
-                <Icon>
-                  <ChevronDown className={styles.chevron} />
-                </Icon>
-              </Button>
-            )}
-            {shouldShowDescription && (
-              <Text
-                slot='description'
-                className={clsx(styles.description, classNames?.description)}
-              >
-                {descriptionProp}
-              </Text>
-            )}
-            <FieldError
-              className={composeRenderProps(classNames?.error, (className) =>
-                clsx(styles.error, className),
-              )}
+      {composeRenderProps(children, (children, { isRequired, isDisabled }) => (
+        <>
+          {showLabel && (
+            <Label
+              className={clsx(styles.label, classNames?.label)}
+              isRequired={isRequired}
+              isDisabled={isDisabled}
             >
-              {errorMessage}
-            </FieldError>
-            <Popover
-              className={composeRenderProps(classNames?.popover, (className) =>
-                clsx(styles.popover, className),
+              {labelProp}
+            </Label>
+          )}
+          {isReadOnly ? (
+            // Using the native RAC disabled button component because we don't want the DTK button styles
+            <AriaButton isDisabled className={styles.readonly}>
+              <SelectValue className={clsx(styles.value, classNames?.value)} />
+            </AriaButton>
+          ) : (
+            <Button
+              className={composeRenderProps(classNames?.trigger, (className) =>
+                clsx(styles.trigger, className),
               )}
+              size={size}
+              variant='outline'
             >
-              <Virtualizer layout={ListLayout} layoutOptions={layoutOptions}>
-                <Options>{children}</Options>
-              </Virtualizer>
-            </Popover>
-          </>
-        ),
-      )}
+              <SelectValue className={clsx(styles.value, classNames?.value)} />
+              <Icon>
+                <ChevronDown className={styles.chevron} />
+              </Icon>
+            </Button>
+          )}
+          {shouldShowDescription && (
+            <Text
+              slot='description'
+              className={clsx(styles.description, classNames?.description)}
+            >
+              {descriptionProp}
+            </Text>
+          )}
+          <FieldError
+            className={composeRenderProps(classNames?.error, (className) =>
+              clsx(styles.error, className),
+            )}
+          >
+            {errorMessage}
+          </FieldError>
+          <Popover
+            className={composeRenderProps(classNames?.popover, (className) =>
+              clsx(styles.popover, className),
+            )}
+          >
+            <Virtualizer layout={ListLayout} layoutOptions={layoutOptions}>
+              <Options>{children}</Options>
+            </Virtualizer>
+          </Popover>
+        </>
+      ))}
     </AriaSelect>
   );
 }

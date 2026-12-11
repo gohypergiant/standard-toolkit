@@ -48,6 +48,26 @@ type Events = Record<string, MessageDataResult>;
 // TODO: allow for transferables to be nullable?
 export type Action<T> = [T, Transferable[]];
 
+/**
+ * Main-thread handle returned by {@link create} for calling worker actions.
+ *
+ * @template Functions - Map of action names to the functions the worker exposes.
+ */
+export type WorkerClient<Functions extends Actions> = {
+  /** Calls a worker action by name and resolves with its result. */
+  run: <
+    FunctionName extends keyof Functions,
+    FunctionCall extends Functions[FunctionName],
+  >(
+    functionName: FunctionName,
+    ...args: Parameters<FunctionCall>
+  ) => Promise<ReturnType<FunctionCall>>;
+  /** Removes the message listener and terminates a dedicated worker. */
+  destroy: () => void;
+  /** The underlying Worker or SharedWorker. */
+  instance: Worker | SharedWorker;
+};
+
 function isSharedWorker(w: Worker | SharedWorker) {
   return w instanceof SharedWorker;
 }
@@ -108,7 +128,7 @@ function isSharedWorker(w: Worker | SharedWorker) {
  */
 export function create<Functions extends Actions>(
   createFn: () => Worker | SharedWorker,
-) {
+): WorkerClient<Functions> {
   const emitter: Emitter<Events> = mitt<Events>();
 
   // Re-assigning type since we set to undefined during terminate call
@@ -165,7 +185,7 @@ export function create<Functions extends Actions>(
     return result;
   }
 
-  function destroy() {
+  function destroy(): void {
     if (worker) {
       // @ts-expect-error FIXME:
       worker.removeEventListener('message', handleMessage);
@@ -243,7 +263,7 @@ export function create<Functions extends Actions>(
  * }, true); // Note: second parameter is true for SharedWorker
  * ```
  */
-export function expose(actions: Actions, shared = false) {
+export function expose(actions: Actions, shared = false): void {
   let endpoint: (Window & typeof globalThis) | MessagePort = self;
 
   function onConnect(e: MessageEvent) {

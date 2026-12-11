@@ -54,6 +54,23 @@ function PointInner({
   );
 }
 
+/**
+ * Base building block for point-in-time Gantt elements such as markers and brackets.
+ *
+ * Positions itself on the timeline at `timeMs` and renders nothing when that
+ * timestamp falls outside the currently rendered region, so off-screen points
+ * cost no DOM. Must be rendered inside a `Gantt` content row.
+ *
+ * @param props - Point props; `children` render inside the positioned element.
+ * @returns The positioned point element, or `null` when `timeMs` is outside the rendered region.
+ *
+ * @example
+ * ```tsx
+ * <Point timeMs={eventMs} color='serious' className={styles['marker-container']}>
+ *   <div className={styles['marker-point']} />
+ * </Point>
+ * ```
+ */
 export function Point(props: PropsWithChildren<PointProps>) {
   const { renderedRegionBounds } = useTemporalDataContext();
 

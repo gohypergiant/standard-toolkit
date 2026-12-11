@@ -283,7 +283,7 @@ async function main() {
       'index.ts',
       `import type { ThemeTokens } from './types';
 
-export const designTokens = ${JSON.stringify({ ...colorTokens, ...otherTokens }, null, 2)} satisfies ThemeTokens;`,
+export const designTokens: ThemeTokens = ${JSON.stringify({ ...colorTokens, ...otherTokens }, null, 2)};`,
     );
 
     // Generate semantic tokens and theme

@@ -14,6 +14,11 @@
 import { ROW_VIRTUALIZATION_OVERSCAN } from '../constants';
 import type { GanttTimeBounds, GanttTimelineChunkObject } from '../types';
 
+/**
+ * Computes the timeline's horizontal offset in pixels so the first chunk lines up with the current position.
+ *
+ * Returns 0 when there are no chunks.
+ */
 export function deriveTranslateXValue(
   msPerPx: number,
   timelineChunks: GanttTimelineChunkObject[],
@@ -45,6 +50,9 @@ function deriveElementTranslateX(
   return distanceFromTimelineStart + offsetPx;
 }
 
+/**
+ * Computes the current-time indicator's horizontal offset in pixels from the current scroll position.
+ */
 export function deriveCurrentTimeTranslateX(
   currentTimeMs: number,
   msPerPx: number,
@@ -53,6 +61,9 @@ export function deriveCurrentTimeTranslateX(
   return (currentTimeMs - currentPositionMs) / msPerPx;
 }
 
+/**
+ * Computes a range element's horizontal offset and width in pixels, clipped to the rendered region.
+ */
 export function deriveRangeElementLayout(
   renderedRegionBounds: GanttTimeBounds,
   rangeElementBounds: GanttTimeBounds,
@@ -80,6 +91,9 @@ export function deriveRangeElementLayout(
   return { translateX, widthPx };
 }
 
+/**
+ * Computes a point element's horizontal offset in pixels from the start of the timeline.
+ */
 export function derivePointElementLayout(
   renderedRegionBounds: GanttTimeBounds,
   pointElementMs: number,
@@ -96,6 +110,11 @@ export function derivePointElementLayout(
   return { translateX };
 }
 
+/**
+ * Computes the start and end (exclusive) row indexes to render for a vertical scroll offset.
+ *
+ * Includes overscan and always yields an odd number of rows.
+ */
 export function deriveRenderedSlice(
   scrollPx: number,
   rowHeightPx: number,
@@ -119,6 +138,9 @@ export function deriveRenderedSlice(
   };
 }
 
+/**
+ * Converts a timestamp to the horizontal scroll offset in pixels from the start of the timeline.
+ */
 export function deriveHorizontalScrollPosition(
   timestampMs: number,
   msPerPx: number,

@@ -13,37 +13,36 @@
 // __private-exports
 
 import type { HotkeyExtra } from '@/types/hotkey-extra';
+import type { KeyCombination } from '@/types/key-combination';
 
 /**
  * Special symbol marking a force bound hotkey.
  *
  * @internal
  */
-export const FORCE_BOUND = Symbol('FORCE_BOUND');
+export const FORCE_BOUND: unique symbol = Symbol('FORCE_BOUND');
 
 /**
  * Defaults for the hotkey extras.
  *
  * @internal
  */
-export const HOTKEY_EXTRA_DEFAULTS = {
+export const HOTKEY_EXTRA_DEFAULTS: Omit<HotkeyExtra, 'id'> = {
   heldThresholdMs: 1_000,
   alwaysTriggerKeyUp: false,
   ignoreConflicts: false,
   allowInputFields: false,
-} satisfies Omit<HotkeyExtra, 'id'>;
-
-import type { KeyCombination } from '@/types/key-combination';
+};
 
 /**
  * Default values for key combinations.
  *
  * @internal
  */
-export const KEY_COMBINATION_DEFAULTS = {
+export const KEY_COMBINATION_DEFAULTS: Omit<KeyCombination, 'code' | 'id'> = {
   alt: false,
   ctrl: false,
   meta: false,
   shift: false,
   autoMacStyle: false,
-} satisfies Omit<KeyCombination, 'code' | 'id'>;
+};

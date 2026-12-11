@@ -29,6 +29,29 @@ const storeSelector = (timescale: GanttTimescale) => (state: GanttState) => [
   selectors.roundedCurrentRowScrollPx(state),
 ];
 
+/**
+ * Keeps a range element's width and horizontal position in sync with the timeline.
+ *
+ * Sets the element's inline `width` and `transform` (clipped to the rendered
+ * region) whenever the rounded horizontal position or row scroll changes,
+ * bypassing React renders. Must be used inside a `Gantt`.
+ *
+ * @param props - Layout inputs.
+ * @param props.element - Element to size and position; no-op while `null`.
+ * @param props.timeBounds - Start and end of the range in epoch milliseconds.
+ *
+ * @example
+ * ```tsx
+ * const [element, setElement] = useState<HTMLDivElement | null>(null);
+ *
+ * useRangeElementLayout({
+ *   element,
+ *   timeBounds: { startMs: startTimeMs, endMs: endTimeMs },
+ * });
+ *
+ * return <div ref={setElement} />;
+ * ```
+ */
 export function useRangeElementLayout(props: UseRangeElementLayoutProps) {
   const { timeBounds, element } = props;
   const { startMs, endMs } = timeBounds;

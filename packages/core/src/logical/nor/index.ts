@@ -35,7 +35,7 @@ import { or, orFn } from '../or';
  */
 export const nor =
   <A>(a: A) =>
-  <B>(b: B) =>
+  <B>(b: B): boolean =>
     not(or(a)(b));
 
 /**
@@ -63,5 +63,5 @@ export const nor =
 export const norFn =
   <T, A>(a: (x: T) => A) =>
   <B>(b: (y: T) => B) =>
-  (c: T) =>
+  (c: T): boolean =>
     not(orFn(a)(b)(c));

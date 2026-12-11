@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-12-10T16:08:06.000Z",
+  "generated": "2026-12-10T20:47:38.000Z",
   "entries": [
     {
       "source": "packages/bus/src/broadcast/index.ts",
@@ -557,6 +557,14 @@
       "source_sha": "351d73988afeba95d5f88cebf4976119a7460e7b",
       "doc_sha": "bea909848879894f0839fedcd06e49af9038b5de",
       "updated": "2026-12-10T16:08:06.000Z"
+    },
+    {
+      "source": "packages/design-toolkit/src/components/save-indicator/index.tsx",
+      "doc": "apps/docs/content/docs/toolkits/design-toolkit/components/save-indicator.mdx",
+      "entities": ["SaveIndicator"],
+      "source_sha": "6c0a051c86d8140a53f14add0e3cdca5c00b04dc",
+      "doc_sha": "8ad513b8d82261442e63a6f9907dfbfd80e345ec",
+      "updated": "2026-12-10T20:47:38.000Z"
     },
     {
       "source": "packages/formatters/src/bearing/index.ts",

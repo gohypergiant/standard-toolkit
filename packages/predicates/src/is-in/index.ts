@@ -42,5 +42,5 @@
  */
 export const isIn =
   <T>(array: T[]) =>
-  (value: T) =>
+  (value: T): boolean =>
     array.includes(value);

@@ -30,22 +30,22 @@ export class MockEventSource {
     }, 0);
   }
 
-  close() {
+  close(): void {
     this.readyState = MockEventSource.CLOSED;
   }
 
-  simulateMessage(data: unknown) {
+  simulateMessage(data: unknown): void {
     const event = new MessageEvent('message', {
       data: JSON.stringify(data),
     });
     this.onmessage?.(event);
   }
 
-  simulateError() {
+  simulateError(): void {
     this.onerror?.(new Event('error'));
   }
 
-  simulateOpen() {
+  simulateOpen(): void {
     this.readyState = MockEventSource.OPEN;
     this.onopen?.(new Event('open'));
   }
@@ -75,18 +75,18 @@ export class MockWebSocket {
     }, 0);
   }
 
-  close() {
+  close(): void {
     this.readyState = MockWebSocket.CLOSED;
   }
 
-  simulateMessage(data: unknown) {
+  simulateMessage(data: unknown): void {
     this.onmessage?.(
       new MessageEvent('message', { data: JSON.stringify(data) }),
     );
   }
 
   /** Server-side drop. */
-  simulateServerClose() {
+  simulateServerClose(): void {
     this.readyState = MockWebSocket.CLOSED;
     this.onclose?.(new Event('close'));
   }

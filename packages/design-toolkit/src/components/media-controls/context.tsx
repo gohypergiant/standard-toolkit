@@ -33,7 +33,18 @@ export const MediaControlsContext = createContext<MediaControlsContextValue>({
 /**
  * Validates that media-chrome's MediaProvider is present.
  *
+ * Call it at the top of a component that reads the media store so a missing
+ * provider fails fast with a clear message instead of rendering inert controls.
+ *
  * @throws {Error} Throws if called outside a MediaProvider context.
+ *
+ * @example
+ * ```tsx
+ * function MediaControls(props: MediaControlsProps) {
+ *   useMediaProviderGuard();
+ *   // ...render controls
+ * }
+ * ```
  */
 export function useMediaProviderGuard(): void {
   const store = useMediaStore();
@@ -52,6 +63,15 @@ export function useMediaProviderGuard(): void {
  *
  * @param propIsDisabled - The disabled prop value.
  * @returns The resolved disabled state.
+ *
+ * @example
+ * ```tsx
+ * // Inside a control rendered within <MediaControls>
+ * function SeekButton({ isDisabled: isDisabledProp }: SeekButtonProps) {
+ *   const isDisabled = useMediaControlsDisabled(isDisabledProp);
+ *   // ...
+ * }
+ * ```
  */
 export function useMediaControlsDisabled(propIsDisabled?: boolean): boolean {
   const context = useContext(MediaControlsContext);

@@ -34,6 +34,15 @@ import type { CarouselViewerProps } from './types';
  * @param props.classNames.container - Class name for the viewer container.
  * @param props.classNames.media - Class name for the displayed media element (img, video, or audio).
  * @returns The carousel viewer component.
+ *
+ * @example
+ * ```tsx
+ * <Carousel items={items} currentPosition={position} setCurrentPosition={setPosition}>
+ *   <CarouselViewer>
+ *     <CarouselPosition />
+ *   </CarouselViewer>
+ * </Carousel>
+ * ```
  */
 export function CarouselViewer({
   children,

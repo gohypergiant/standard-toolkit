@@ -23,6 +23,13 @@ import type { KanbanComponentProps } from './types';
  * @param props.className - Optional CSS class name.
  * @param props.children - Title text content.
  * @returns The rendered KanbanCardHeaderTitle component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanCardHeader>
+ *   <KanbanCardHeaderTitle>{card.title}</KanbanCardHeaderTitle>
+ * </KanbanCardHeader>
+ * ```
  */
 export function KanbanCardHeaderTitle({
   className,

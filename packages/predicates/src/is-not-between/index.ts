@@ -37,5 +37,6 @@ import { isBetween } from '../is-between';
  * const outliers = scores.filter(isNotBetween([0, 100])); // [105]
  * ```
  */
-export const isNotBetween = (bounds: [number, number]) =>
-  compose(not, isBetween(bounds));
+export const isNotBetween = (
+  bounds: [number, number],
+): ((c: number) => boolean) => compose(not, isBetween(bounds));

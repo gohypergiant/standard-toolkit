@@ -19,7 +19,7 @@
  * @remarks
  * pure function
  *
- * @playground
+ * @example
  * ```ts
  * import { booleanToNumber } from '@accelint/converters';
  *
@@ -30,6 +30,6 @@
  * // 0
  * ```
  */
-export function booleanToNumber(val: boolean) {
+export function booleanToNumber(val: boolean): number {
   return (val as unknown as number) | 0;
 }

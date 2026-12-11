@@ -50,7 +50,7 @@ let logInstance: LogLayer | undefined;
  * logger.withMetadata({ userId: 123 }).info('User logged in');
  * ```
  */
-export function getLogger(opts: LoggerOptions) {
+export function getLogger(opts: LoggerOptions): LogLayer {
   if (!logInstance) {
     logInstance = bootstrap(opts);
   }

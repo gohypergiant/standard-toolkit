@@ -18,6 +18,21 @@ import styles from './styles.module.css';
 import { VirtualizedContentHeightContainer } from './virtualized-content-height-container';
 import type { PropsWithChildren } from 'react';
 
+/**
+ * Outermost Gantt element and vertical scroll container.
+ *
+ * Registers itself as the Gantt root element and forwards vertical scroll to
+ * the store and to the panel and content containers so rows stay aligned.
+ * Rendered by `GanttProvider`; requires the Gantt and store contexts.
+ *
+ * @example
+ * ```tsx
+ * <RootContainer>
+ *   <GanttPanelContainer>{panelRows}</GanttPanelContainer>
+ *   <GanttContentContainer>{contentRows}</GanttContentContainer>
+ * </RootContainer>
+ * ```
+ */
 export function RootContainer({ children }: PropsWithChildren) {
   const { assignRootElementRef } = useGanttContext();
   const { onScroll } = useVerticalScrollUpdate();

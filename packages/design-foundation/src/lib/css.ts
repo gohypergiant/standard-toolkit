@@ -45,7 +45,10 @@ import stringHash from 'string-hash';
  *
  * @deprecated Use @accelint/postcss-tailwind-css-modules with postcss instead
  */
-export function generateScopedClassName(className: string, fileName: string) {
+export function generateScopedClassName(
+  className: string,
+  fileName: string,
+): string {
   return className.startsWith('group\\/')
     ? className
     : `_${className}_${stringHash(fileName).toString(36).substring(0, 5)}`;

@@ -28,7 +28,7 @@ import { hotkeyStore } from '@/stores/hotkey-store';
  * window.addEventListener('keyup', handleOnKeyUp);
  * ```
  */
-export function handleOnKeyUp(event: KeyboardEvent) {
+export function handleOnKeyUp(event: KeyboardEvent): void {
   const keyId = eventToId(event);
 
   const configs = hotkeyStore.getState().getHotkeysForKeyCombination(keyId);

@@ -32,7 +32,7 @@ const MAX_ABSOLUTE_VALUE = 180;
  * isLongitude(NaN);  // false
  * ```
  */
-export function isLongitude(val: unknown) {
+export function isLongitude(val: unknown): boolean {
   if (!isFiniteNumber(val)) {
     return false;
   }

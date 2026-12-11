@@ -21,6 +21,21 @@ type UseVerticalScrollUpdateValue = {
   onScroll: (event: UIEvent<HTMLDivElement>) => void;
 };
 
+/**
+ * Provides a scroll handler that records vertical scroll in the store and syncs the panel and content containers.
+ *
+ * Keeps panel labels and content rows aligned while the root scrolls. Must be
+ * used inside a `Gantt`.
+ *
+ * @returns An `onScroll` handler to attach to the vertically scrolling root element.
+ *
+ * @example
+ * ```tsx
+ * const { onScroll } = useVerticalScrollUpdate();
+ *
+ * return <div onScroll={onScroll}>{children}</div>;
+ * ```
+ */
 export function useVerticalScrollUpdate(): UseVerticalScrollUpdateValue {
   const { ganttContentElement, ganttPanelElement } = useGanttContext();
   const setCurrentRowScrollPx = useGanttStore(selectors.setCurrentRowScrollPx);

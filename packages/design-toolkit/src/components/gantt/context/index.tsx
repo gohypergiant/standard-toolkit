@@ -60,6 +60,34 @@ export type GanttProviderProps = {
   rowHeightPx?: number;
 };
 
+/**
+ * Root provider for the Gantt chart, exposed publicly as `Gantt`.
+ *
+ * Holds refs to the chart's key DOM elements, creates the scroll store
+ * (starting at the midpoint of the timeline), derives temporal data, and
+ * renders the root scroll container around `children`.
+ *
+ * @param props - Provider props.
+ * @param props.startTimeMs - Start of the total timeline range in epoch milliseconds.
+ * @param props.endTimeMs - End of the total timeline range in epoch milliseconds.
+ * @param props.timescale - Interval duration controlling timeline tick spacing.
+ * @param props.currentTimeMs - Current time in epoch milliseconds for elapsed styling.
+ * @param props.thresholdProps - Optional edge-of-data threshold configuration.
+ * @param props.rowHeightPx - Height of each row in pixels (default: 40).
+ *
+ * @example
+ * ```tsx
+ * <GanttProvider
+ *   startTimeMs={startMs}
+ *   endTimeMs={endMs}
+ *   timescale='1h'
+ *   currentTimeMs={Date.now()}
+ * >
+ *   <GanttPanelContainer>{panelRows}</GanttPanelContainer>
+ *   <GanttContentContainer>{contentRows}</GanttContentContainer>
+ * </GanttProvider>
+ * ```
+ */
 export function GanttProvider({
   children,
   startTimeMs,
@@ -131,7 +159,17 @@ export function GanttProvider({
   );
 }
 
-/** @throws {Error} If called outside of a GanttProvider. */
+/**
+ * Reads the Gantt context: registered DOM elements, their ref setters, and the row height.
+ *
+ * @returns The current `GanttContextValue`.
+ * @throws {Error} If called outside of a GanttProvider.
+ *
+ * @example
+ * ```tsx
+ * const { rowHeightPx, assignGanttPanelElementRef } = useGanttContext();
+ * ```
+ */
 export function useGanttContext() {
   const ctx = useContext(GanttContext);
 

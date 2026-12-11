@@ -17,4 +17,4 @@ import { clsx as classNames } from 'clsx';
  * usage point for consumers. This helps to guarantee a standard interface and approach
  * while providing an entrypoint if we ever need to customize the internal behavior
  */
-export const clsx = classNames;
+export const clsx: typeof classNames = classNames;

@@ -134,6 +134,14 @@ function resolveTransport(
  * state flushed, so a fresh panel renders current state synchronously.
  *
  * @param client - injected at creation; this lib never resolves one itself.
+ * @returns The store to pass as `store` to the panel; call `dispose()` to
+ * detach it from the cache.
+ *
+ * @example
+ * const store = createStreamDevtoolsStore(streamClient);
+ * const core = new StreamDevtoolsCore();
+ * core.mount(element, { store, theme: 'dark', devtoolsOpen: true });
+ * // later: core.unmount(); store.dispose();
  */
 export function createStreamDevtoolsStore(
   client: StreamClient,

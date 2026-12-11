@@ -56,6 +56,16 @@ export const FloatingCardRegistryContext =
  *
  * @returns The provider's registration callbacks.
  * @throws {Error} If used outside of a FloatingCardProvider.
+ *
+ * @example
+ * ```tsx
+ * // Inside FloatingCard, rendered within a FloatingCardProvider
+ * const { openCard } = useFloatingCardRegistry();
+ *
+ * useEffect(() => {
+ *   openCard(id, title, { x, y }, { width, height });
+ * }, [id, title, openCard]);
+ * ```
  */
 export function useFloatingCardRegistry(): FloatingCardRegistryValue {
   const context = useContext(FloatingCardRegistryContext);

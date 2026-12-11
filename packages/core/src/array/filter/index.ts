@@ -33,7 +33,7 @@ import type { Predicate } from '@/types';
  */
 export const filter =
   <T>(predicate: Predicate<T>) =>
-  (arr: T[]) => {
+  (arr: T[]): T[] => {
     const len = arr.length;
     const res: T[] = [];
 

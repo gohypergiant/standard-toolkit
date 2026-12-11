@@ -28,7 +28,7 @@
  * // [5, 4, 3, 2, 1]
  * ```
  */
-export const reverse = <T>(arr: T[]) => {
+export const reverse = <T>(arr: T[]): T[] => {
   const len = arr.length;
   const res = new Array<T>(len);
 

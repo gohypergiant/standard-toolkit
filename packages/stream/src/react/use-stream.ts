@@ -36,6 +36,13 @@ export type UseStreamOptions<T, TData = T> = Omit<
  * Shared core of `useSSEStream`/`useWebSocketStream` — the hooks only pick
  * the transport. Same streamKey shares one connection; observers differ by
  * `select` (QueryObserver semantics — see StreamObserverOptions).
+ *
+ * @example
+ * const { data, status } = useStream({
+ *   streamKey: ['cortex-stats', cortexUri],
+ *   uri: `${cortexUri}/stream/health`,
+ *   transport: 'sse',
+ * });
  */
 export function useStream<T = unknown, TData = T>(
   options: UseStreamOptions<T, TData>,

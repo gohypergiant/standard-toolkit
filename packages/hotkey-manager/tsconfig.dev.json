@@ -4,6 +4,7 @@
   "include": ["./src"],
   "exclude": ["node_modules"],
   "compilerOptions": {
-    "noEmit": true
+    "noEmit": true,
+    "isolatedDeclarations": false
   }
 }

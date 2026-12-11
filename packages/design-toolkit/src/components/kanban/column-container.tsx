@@ -23,6 +23,17 @@ import type { KanbanComponentProps } from './types';
  * @param props.children - Column elements.
  * @param props.className - Optional CSS class name.
  * @returns The rendered KanbanColumnContainer component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanColumnContainer>
+ *   {columns.map((column) => (
+ *     <KanbanColumn key={column.id} column={column}>
+ *       ...
+ *     </KanbanColumn>
+ *   ))}
+ * </KanbanColumnContainer>
+ * ```
  */
 export function KanbanColumnContainer({
   children,

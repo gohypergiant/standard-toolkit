@@ -52,7 +52,7 @@ const test = (list: string[], val: unknown) =>
  * isAnyFalsy('yes');     // false
  * ```
  */
-export const isAnyFalsy = (val: unknown) =>
+export const isAnyFalsy = (val: unknown): boolean =>
   isFalse(val) || isNo(val) || isOff(val);
 
 /**
@@ -81,7 +81,7 @@ export const isAnyFalsy = (val: unknown) =>
  * isAnyTruthy('yes');     // true
  * ```
  */
-export const isAnyTruthy = (val: unknown) =>
+export const isAnyTruthy = (val: unknown): boolean =>
   isTrue(val) || isYes(val) || isOn(val);
 
 /**
@@ -109,7 +109,7 @@ export const isAnyTruthy = (val: unknown) =>
  * isFalse(true);      // false
  * ```
  */
-export const isFalse = (val: unknown) => test(listFalse, val);
+export const isFalse = (val: unknown): boolean => test(listFalse, val);
 
 /**
  * Returns true if the given value is found in a case-insensitive list of
@@ -139,7 +139,7 @@ export const isFalse = (val: unknown) => test(listFalse, val);
  * isNo('yes');     // false
  * ```
  */
-export const isNo = (val: unknown) => test(listNo, val);
+export const isNo = (val: unknown): boolean => test(listNo, val);
 
 /**
  * Returns true if the given value is found in a case-insensitive list of
@@ -169,7 +169,7 @@ export const isNo = (val: unknown) => test(listNo, val);
  * isOff('on');      // false
  * ```
  */
-export const isOff = (val: unknown) => test(listOff, val);
+export const isOff = (val: unknown): boolean => test(listOff, val);
 
 /**
  * Returns true if the given value is found in a case-insensitive list of
@@ -199,7 +199,7 @@ export const isOff = (val: unknown) => test(listOff, val);
  * isOn('on');      // true
  * ```
  */
-export const isOn = (val: unknown) => test(listOn, val);
+export const isOn = (val: unknown): boolean => test(listOn, val);
 
 /**
  * Returns true if the given value is found in a case-insensitive list of
@@ -228,7 +228,7 @@ export const isOn = (val: unknown) => test(listOn, val);
  * isTrue('yes');     // true
  * ```
  */
-export const isTrue = (val: unknown) => test(listTrue, val);
+export const isTrue = (val: unknown): boolean => test(listTrue, val);
 
 /**
  * Returns true if the given value is found in a case-insensitive list of
@@ -257,4 +257,4 @@ export const isTrue = (val: unknown) => test(listTrue, val);
  * isYes('yes');     // true
  * ```
  */
-export const isYes = (val: unknown) => test(listYes, val);
+export const isYes = (val: unknown): boolean => test(listYes, val);

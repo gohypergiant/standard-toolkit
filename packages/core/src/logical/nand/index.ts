@@ -35,7 +35,7 @@ import { not } from '../not';
  */
 export const nand =
   <A>(a: A) =>
-  <B>(b: B) =>
+  <B>(b: B): boolean =>
     not(and(a)(b));
 
 /**
@@ -63,5 +63,5 @@ export const nand =
 export const nandFn =
   <T, A>(a: (x: T) => A) =>
   <B>(b: (y: T) => B) =>
-  (c: T) =>
+  (c: T): boolean =>
     not(andFn(a)(b)(c));

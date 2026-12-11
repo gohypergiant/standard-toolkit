@@ -50,6 +50,9 @@ export function copyJsonToClipboard(value: unknown): void {
  * Direct store calls (see types.ts). Simulate/Inject disabled without a
  * live transport; inject validates JSON in-panel so invalid JSON never
  * leaves the panel.
+ *
+ * @example
+ * <ActionRow actions={store.actions} stream={selectedStream} />
  */
 export function ActionRow(props: {
   stream: StreamDevtoolsStreamEntry;

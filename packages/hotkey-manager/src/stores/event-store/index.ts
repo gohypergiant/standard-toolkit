@@ -12,7 +12,7 @@
 
 import { enableMapSet } from 'immer';
 import { immer } from 'zustand/middleware/immer';
-import { createStore } from 'zustand/vanilla';
+import { createStore, type Mutate, type StoreApi } from 'zustand/vanilla';
 import type { HeldId } from '@/types/held-id';
 
 enableMapSet();
@@ -62,7 +62,10 @@ type EventActions = {
  * }
  * ```
  */
-export const eventStore = createStore<EventState & EventActions>()(
+export const eventStore: Mutate<
+  StoreApi<EventState & EventActions>,
+  [['zustand/immer', never]]
+> = createStore<EventState & EventActions>()(
   immer((set, get) => ({
     bound: false,
     setBound: (bound) => set({ bound }),

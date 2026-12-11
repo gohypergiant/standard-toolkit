@@ -38,7 +38,19 @@ export type ClearButtonProps = Readonly<
 >;
 
 /**
+ * Renders a small cancel icon button that input components place inside
+ * their field to clear the current value. It is excluded from the tab order
+ * and opts out of parent slot context (`slot={null}`), so the parent input
+ * must supply `onPress` to perform the clear.
+ *
  * @internal
+ * @param props - React Aria button props, minus `children`, `size`, and `variant`.
+ * @returns The clear button.
+ *
+ * @example
+ * ```tsx
+ * {isClearable && <ClearButton isDisabled={isDisabled} onPress={handleClear} />}
+ * ```
  */
 export function ClearButton({ className, ...rest }: ClearButtonProps) {
   return (

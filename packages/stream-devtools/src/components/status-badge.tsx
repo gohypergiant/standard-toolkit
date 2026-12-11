@@ -31,6 +31,9 @@ const STATUS_TAG_COLORS: Record<
  * Color-coded stream status badge — devtools-ui `Tag` with the
  * query-devtools hue mapping. Detail-pane only; the header renders the
  * faithful query-devtools `StatusChip` pill (panel.tsx) instead.
+ *
+ * @example
+ * <StatusBadge status={stream.status} />
  */
 export function StatusBadge(props: { status: StreamStatus }) {
   return <Tag color={STATUS_TAG_COLORS[props.status]} label={props.status} />;

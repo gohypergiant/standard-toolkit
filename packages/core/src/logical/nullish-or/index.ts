@@ -30,7 +30,7 @@
  */
 export const nullishOr =
   <A>(a: A) =>
-  <B>(b: B) =>
+  <B>(b: B): B | NonNullable<A> =>
     a ?? b;
 
 /**
@@ -56,7 +56,7 @@ export const nullishOr =
 export const nullishOrFn =
   <T, A>(a: (x: T) => A) =>
   <B>(b: (y: T) => B) =>
-  (c: T) =>
+  (c: T): B | NonNullable<A> =>
     a(c) ?? b(c);
 
 /**
@@ -79,7 +79,7 @@ export const nullishOrFn =
  */
 export const swappedNullishOr =
   <A>(a: A) =>
-  <B>(b: B) =>
+  <B>(b: B): A | NonNullable<B> =>
     b ?? a;
 
 /**
@@ -105,5 +105,5 @@ export const swappedNullishOr =
 export const swappedNullishOrFn =
   <T, A>(a: (x: T) => A) =>
   <B>(b: (y: T) => B) =>
-  (c: T) =>
+  (c: T): A | NonNullable<B> =>
     b(c) ?? a(c);

@@ -39,5 +39,5 @@ import { compose, equality, not } from '@accelint/core';
  * const nonNull = values.filter(isNotEqual(null)); // [1, 2, 3]
  * ```
  */
-export const isNotEqual = (reference: unknown) =>
+export const isNotEqual = (reference: unknown): ((b: unknown) => boolean) =>
   compose(not, equality(reference));

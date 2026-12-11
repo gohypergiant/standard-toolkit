@@ -36,7 +36,7 @@ import type { Accumulator } from '@/types';
 export const reduceRight =
   <T, R>(fn: Accumulator<T, R>) =>
   (initVal: R) =>
-  (arr: T[]) => {
+  (arr: T[]): R => {
     const len = arr.length;
     let acc = initVal;
 

@@ -78,6 +78,14 @@ export const CoordinateFieldStateContext =
  * @param props - The provider props.
  * @param props.children - Child components that will receive the coordinate field context.
  * @returns The coordinate field context provider wrapping children.
+ *
+ * @example
+ * ```tsx
+ * <CoordinateFieldProvider format="mgrs" size="small">
+ *   <CoordinateField label="Origin" />
+ *   <CoordinateField label="Destination" />
+ * </CoordinateFieldProvider>
+ * ```
  */
 export function CoordinateFieldProvider({
   children,
@@ -98,6 +106,14 @@ export function CoordinateFieldProvider({
  * @param props.children - Child components that will receive the state context.
  * @param props.value - The coordinate field state to provide.
  * @returns The coordinate field state context provider wrapping children.
+ *
+ * @example
+ * ```tsx
+ * // CoordinateField provides this itself; use directly in tests or custom compositions
+ * <CoordinateFieldStateProvider value={coordinateFieldState}>
+ *   <SegmentStatus />
+ * </CoordinateFieldStateProvider>
+ * ```
  */
 export function CoordinateFieldStateProvider({
   children,
@@ -118,6 +134,16 @@ export function CoordinateFieldStateProvider({
  * Must be used within a CoordinateField component
  * @throws {Error} If used outside of CoordinateField
  * @returns {CoordinateFieldState} The coordinate field state
+ *
+ * @example
+ * ```tsx
+ * // Render inside a CoordinateField (or CoordinateFieldStateProvider)
+ * function SegmentStatus() {
+ *   const { segmentValues, isDisabled } = useCoordinateFieldStateContext();
+ *
+ *   return <span>{isDisabled ? 'Disabled' : segmentValues.join(' ')}</span>;
+ * }
+ * ```
  */
 export const useCoordinateFieldStateContext = () => {
   const context = useContext(CoordinateFieldStateContext);

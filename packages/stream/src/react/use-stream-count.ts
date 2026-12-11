@@ -25,6 +25,10 @@ function selectStreamHash(stream: Stream): string {
  * `streamHash` keeps the result membership-stable: re-renders on count
  * change, never on message traffic. Domain sugar belongs in app code:
  * `useStreamCount({ status: 'error' }) > 0`.
+ *
+ * @example
+ * const erroredCount = useStreamCount({ status: 'error' });
+ * const activationsCount = useStreamCount({ streamKey: ['activations'] });
  */
 export function useStreamCount(
   filters?: StreamFilters,

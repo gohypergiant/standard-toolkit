@@ -20,7 +20,7 @@ import {
   SYMBOLS,
 } from '../internal';
 import { inRange } from '../internal/in-range';
-import { createParser } from '../internal/parse-format';
+import { createParser, type Parser } from '../internal/parse-format';
 import type { ParseResults } from '../internal/parse';
 
 type DegreesDecimalMinutes = {
@@ -79,7 +79,7 @@ const formats = {
  * ```
  */
 function identifyErrors(format: Format) {
-  return (arg: DegreesDecimalMinutes | undefined, i: number) => {
+  return (arg: DegreesDecimalMinutes | undefined, i: number): ParseResults => {
     if (!arg) {
       return [[], ['Invalid coordinate value.']] as ParseResults;
     }
@@ -131,7 +131,13 @@ function identifyErrors(format: Format) {
  * // { bear: 'W', deg: '122', min: '25.164' }
  * ```
  */
-function identifyPieces(half: string[]) {
+function identifyPieces(half: string[]):
+  | {
+      bear: string;
+      deg: string;
+      min: string;
+    }
+  | undefined {
   if (half.length < 1 || half.length > 3) {
     return;
   }
@@ -187,10 +193,11 @@ function identifyPieces(half: string[]) {
  * // [[45.508333, -122.255], []]
  * ```
  */
-export const parseDegreesDecimalMinutes = createParser<DegreesDecimalMinutes>({
-  formats,
-  identifyErrors,
-  identifyPieces,
-});
+export const parseDegreesDecimalMinutes: Parser =
+  createParser<DegreesDecimalMinutes>({
+    formats,
+    identifyErrors,
+    identifyPieces,
+  });
 
 export { identifyErrors as _identifyErrors, identifyPieces as _identifyPieces };

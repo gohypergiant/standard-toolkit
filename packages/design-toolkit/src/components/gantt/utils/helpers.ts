@@ -15,6 +15,9 @@ import { TIMELINE_CHUNK_WIDTH_PX } from '../constants';
 import type { UIEvent } from 'react';
 import type { GanttTimeBounds, GanttTimelineChunkObject } from '../types';
 
+/**
+ * Returns an element's client width, or 0 when the element is not mounted.
+ */
 export function getViewableRegionWidth(element: HTMLElement | null) {
   if (!element) {
     return 0;
@@ -23,18 +26,30 @@ export function getViewableRegionWidth(element: HTMLElement | null) {
   return element.clientWidth;
 }
 
+/**
+ * Returns the horizontal scroll offset of a scroll event's target element.
+ */
 export function getHorizontalScrolledPixels(event: UIEvent<HTMLDivElement>) {
   const { currentTarget } = event;
 
   return currentTarget.scrollLeft;
 }
 
+/**
+ * Returns the vertical scroll offset of a scroll event's target element.
+ */
 export function getVerticalScrolledPixels(event: UIEvent<HTMLDivElement>) {
   const { currentTarget } = event;
 
   return currentTarget.scrollTop;
 }
 
+/**
+ * Computes the time range covered by the rendered timeline chunks.
+ *
+ * Spans from the first chunk's timestamp to the end of the last chunk;
+ * returns `{ startMs: 0, endMs: 0 }` when there are no chunks.
+ */
 export function getRenderedRegionBoundsMs(
   timeMarkers: GanttTimelineChunkObject[],
   msPerPx: number,
@@ -54,6 +69,9 @@ export function getRenderedRegionBoundsMs(
   };
 }
 
+/**
+ * Reports whether a range element overlaps the rendered region and should be mounted.
+ */
 export function shouldRenderRangeElement(
   renderedRegionBoundary: GanttTimeBounds,
   rangeElementTimeBounds: GanttTimeBounds,
@@ -70,6 +88,9 @@ export function shouldRenderRangeElement(
   );
 }
 
+/**
+ * Reports whether a timestamp falls within the given bounds, inclusive of both ends.
+ */
 export function timestampWithinBounds(
   timestampMs: number,
   bounds: GanttTimeBounds,
@@ -77,6 +98,9 @@ export function timestampWithinBounds(
   return timestampMs >= bounds.startMs && timestampMs <= bounds.endMs;
 }
 
+/**
+ * Reports whether the current-time indicator falls within the rendered region and should be shown.
+ */
 export function shouldRenderCurrentTime(
   currentTimeMs: number,
   renderedRegionBounds: GanttTimeBounds,
