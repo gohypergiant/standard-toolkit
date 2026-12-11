@@ -40,14 +40,20 @@ import type { SaveIndicatorProps, Status } from './types';
  * @returns The rendered SaveIndicator component.
  */
 
-const getIcon = (status: Status) => {
+const getIcon = (status: Status, pendingMessage: string) => {
   switch (status) {
     case 'success':
       return <Check title='success' />;
     case 'error':
       return <Warning title='error' />;
     default:
-      return <ProgressBar variant='circular' isIndeterminate />;
+      return (
+        <ProgressBar
+          variant='circular'
+          isIndeterminate
+          label={pendingMessage}
+        />
+      );
   }
 };
 
@@ -95,15 +101,23 @@ export function SaveIndicator({
     error: errorMessage,
     idle: undefined,
   };
-  const StatusIcon = getIcon(status);
+  const StatusIcon = getIcon(status, pendingMessage);
   const message = getMessage(status, defaultMessages);
 
   return (
-    <div className={clsx(styles.saveIndicator, classNames?.container)}>
+    <output
+      aria-live='polite'
+      className={clsx(
+        styles.saveIndicator,
+        classNames?.container,
+        status === 'success' && styles.fade,
+      )}
+    >
       <Icon
         size='small'
         className={clsx(
           styles.icon,
+          classNames?.icon,
           status === 'error' && styles.error,
           status === 'success' && styles.success,
         )}
@@ -113,6 +127,6 @@ export function SaveIndicator({
       <p className={clsx(styles.label, classNames?.label)}>
         {!isIconOnly && message}
       </p>
-    </div>
+    </output>
   );
 }
