@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .menu {
-    @apply rounded-medium bg-surface-overlay shadow-elevation-overlay outline-static overflow-x-clip overflow-y-auto p-px outline select-none;
+    @apply overflow-x-clip overflow-y-auto rounded-medium bg-surface-overlay p-px shadow-elevation-overlay outline outline-static select-none;
   }
 
   .item {
-    @apply gap-x-s px-s text-body-s fg-primary-bold relative grid cursor-pointer items-center outline outline-transparent;
+    @apply relative grid cursor-pointer items-center gap-x-s px-s text-body-s fg-primary-bold outline outline-transparent;
     grid-template-columns: auto auto 1fr auto;
     grid-template-areas: 'icon label space action' 'icon description space action';
 
@@ -103,22 +103,22 @@
       }
 
       @variant pressed {
-        @apply fg-accent-primary-bold bg-accent-primary-pressed;
+        @apply bg-accent-primary-pressed fg-accent-primary-bold;
       }
 
       @variant selected {
         @apply bg-accent-primary-muted;
 
         @variant hover {
-          @apply fg-a11y-on-accent bg-accent-primary-bold;
+          @apply bg-accent-primary-bold fg-a11y-on-accent;
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-accent bg-accent-primary-bold;
+          @apply bg-accent-primary-bold fg-a11y-on-accent;
         }
 
         @variant pressed {
-          @apply fg-accent-primary-bold bg-accent-primary-pressed;
+          @apply bg-accent-primary-pressed fg-accent-primary-bold;
         }
       }
     }
@@ -127,11 +127,11 @@
       @apply fg-serious-bold;
 
       @variant focus-visible {
-        @apply fg-primary-bold bg-serious-muted;
+        @apply bg-serious-muted fg-primary-bold;
       }
 
       @variant hover {
-        @apply fg-primary-bold bg-serious-muted;
+        @apply bg-serious-muted fg-primary-bold;
       }
 
       @variant open {
@@ -139,22 +139,22 @@
       }
 
       @variant pressed {
-        @apply fg-serious-bold bg-serious-pressed;
+        @apply bg-serious-pressed fg-serious-bold;
       }
 
       @variant selected {
-        @apply fg-primary-bold bg-serious-muted;
+        @apply bg-serious-muted fg-primary-bold;
 
         @variant hover {
-          @apply fg-a11y-on-accent bg-serious-bold;
+          @apply bg-serious-bold fg-a11y-on-accent;
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-accent bg-serious-bold;
+          @apply bg-serious-bold fg-a11y-on-accent;
         }
 
         @variant pressed {
-          @apply fg-serious-bold bg-serious-pressed;
+          @apply bg-serious-pressed fg-serious-bold;
         }
       }
     }
@@ -163,11 +163,11 @@
       @apply fg-critical-bold;
 
       @variant focus-visible {
-        @apply fg-primary-bold bg-critical-muted;
+        @apply bg-critical-muted fg-primary-bold;
       }
 
       @variant hover {
-        @apply fg-primary-bold bg-critical-muted;
+        @apply bg-critical-muted fg-primary-bold;
       }
 
       @variant open {
@@ -175,28 +175,28 @@
       }
 
       @variant pressed {
-        @apply fg-critical-bold bg-critical-pressed;
+        @apply bg-critical-pressed fg-critical-bold;
       }
 
       @variant selected {
-        @apply fg-primary-bold bg-critical-muted;
+        @apply bg-critical-muted fg-primary-bold;
 
         @variant hover {
           @apply bg-critical-bold fg-a11y-on-accent;
         }
 
         @variant focus-visible {
-          @apply fg-a11y-on-accent bg-critical-bold;
+          @apply bg-critical-bold fg-a11y-on-accent;
         }
 
         @variant pressed {
-          @apply fg-critical-bold bg-critical-pressed;
+          @apply bg-critical-pressed fg-critical-bold;
         }
       }
     }
 
     @variant disabled {
-      @apply fg-disabled cursor-not-allowed bg-transparent;
+      @apply cursor-not-allowed bg-transparent fg-disabled;
 
       @variant selected {
         @apply bg-interactive-disabled;
@@ -218,7 +218,7 @@
   }
 
   .description {
-    @apply fg-primary-muted text-body-xs truncate;
+    @apply truncate text-body-xs fg-primary-muted;
     grid-area: description;
 
     @variant group-hover/menu-item {
@@ -317,7 +317,7 @@
   }
 
   .header {
-    @apply fg-primary-muted px-xs py-s text-header-xs;
+    @apply px-xs py-s text-header-xs fg-primary-muted;
   }
 
   .separator {

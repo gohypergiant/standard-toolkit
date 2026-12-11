@@ -17,7 +17,7 @@
     --offset: var(--spacing-xs);
     --offset-neg: calc(var(--spacing-xs) * -1);
 
-    @apply rounded-medium bg-surface-raised p-s outline-static outline;
+    @apply rounded-medium bg-surface-raised p-s outline outline-static;
     max-width: 280px;
     transition:
       transform var(--animation-duration-normal),
@@ -53,15 +53,15 @@
   }
 
   .title {
-    @apply fg-primary-bold mb-s text-header-m;
+    @apply mb-s text-header-m fg-primary-bold;
   }
 
   .content {
-    @apply fg-primary-muted text-body-s;
+    @apply text-body-s fg-primary-muted;
   }
 
   .footer {
-    @apply mt-s gap-s flex justify-end;
+    @apply mt-s flex justify-end gap-s;
   }
 
   .dialog {

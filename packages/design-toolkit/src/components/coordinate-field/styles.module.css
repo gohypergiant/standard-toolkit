@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .field {
-    @apply gap-xs flex flex-col;
+    @apply flex flex-col gap-xs;
   }
 
   .control {
-    @apply fg-primary-bold gap-m rounded-medium pl-s pr-xs py-xs font-display outline-interactive flex w-full items-center outline;
+    @apply flex w-full items-center gap-m rounded-medium py-xs pr-xs pl-s font-display fg-primary-bold outline outline-interactive;
 
     min-width: var(--min-width, unset);
 
@@ -60,7 +60,7 @@
   }
 
   .literal {
-    @apply fg-primary-muted pr-xs;
+    @apply pr-xs fg-primary-muted;
   }
 
   .segment {
@@ -71,11 +71,11 @@
     }
 
     @variant focus-visible {
-      @apply fg-a11y-on-accent bg-accent-primary-bold;
+      @apply bg-accent-primary-bold fg-a11y-on-accent;
     }
 
     @variant selection {
-      @apply fg-a11y-on-accent bg-accent-primary-bold;
+      @apply bg-accent-primary-bold fg-a11y-on-accent;
     }
 
     @variant read-only {
@@ -98,7 +98,7 @@
   }
 
   .description {
-    @apply fg-primary-muted text-body-xs;
+    @apply text-body-xs fg-primary-muted;
 
     @variant group-disabled/coordinate-field {
       @apply fg-disabled;
@@ -106,11 +106,11 @@
   }
 
   .error {
-    @apply fg-serious-bold text-body-xs;
+    @apply text-body-xs fg-serious-bold;
   }
 
   .formatRow {
-    @apply gap-s px-xs py-s flex items-start justify-between;
+    @apply flex items-start justify-between gap-s px-xs py-s;
   }
 
   .formatLabels {
@@ -118,27 +118,27 @@
   }
 
   .formatLabel {
-    @apply fg-primary-bold text-body-s;
+    @apply text-body-s fg-primary-bold;
   }
 
   .formatValue {
-    @apply fg-primary-muted font-display text-body-s truncate;
+    @apply truncate font-display text-body-s fg-primary-muted;
   }
 
   .formatOptionContent {
-    @apply gap-xs flex flex-1 flex-col;
+    @apply flex flex-1 flex-col gap-xs;
   }
 
   .formatOptionLabel {
-    @apply fg-primary-bold text-body-s font-bold;
+    @apply text-body-s font-bold fg-primary-bold;
   }
 
   .formatOptionValue {
-    @apply fg-primary-muted font-display text-body-xs break-all;
+    @apply font-display text-body-xs break-all fg-primary-muted;
   }
 
   .modalDescription {
-    @apply fg-primary-muted mb-m text-body-s;
+    @apply mb-m text-body-s fg-primary-muted;
   }
 }
 
@@ -148,15 +148,15 @@
   }
 
   .formatOptions {
-    @apply mb-m gap-xs flex flex-col;
+    @apply mb-m flex flex-col gap-xs;
   }
 
   .modalTitle {
-    @apply fg-primary-bold mb-s text-header-s font-bold;
+    @apply mb-s text-header-s font-bold fg-primary-bold;
   }
 
   .modalActions {
-    @apply gap-s flex justify-end;
+    @apply flex justify-end gap-s;
   }
 
   .popover {
@@ -164,7 +164,7 @@
   }
 
   .popoverTitle {
-    @apply fg-primary-muted text-header-s;
+    @apply text-header-s fg-primary-muted;
   }
 
   .hiddenTrigger {

@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .field {
-    @apply fg-primary-bold gap-s rounded-round p-s flex h-fit items-center outline;
+    @apply flex h-fit items-center gap-s rounded-round p-s fg-primary-bold outline;
 
     &.filled {
       @apply bg-surface-raised outline-static;
@@ -32,7 +32,7 @@
       }
 
       @variant disabled {
-        @apply fg-disabled outline-interactive-disabled cursor-not-allowed;
+        @apply cursor-not-allowed fg-disabled outline-interactive-disabled;
       }
     }
 
@@ -52,7 +52,7 @@
       }
 
       @variant disabled {
-        @apply fg-disabled outline-interactive-disabled cursor-not-allowed;
+        @apply cursor-not-allowed fg-disabled outline-interactive-disabled;
       }
     }
   }
@@ -60,7 +60,7 @@
 
 @layer components.l2 {
   .input {
-    @apply font-display text-body-s block w-full outline-none;
+    @apply block w-full font-display text-body-s outline-none;
 
     &::-webkit-search-cancel-button {
       @apply hidden;
@@ -71,12 +71,12 @@
     }
 
     @variant disabled {
-      @apply fg-disabled cursor-not-allowed;
+      @apply cursor-not-allowed fg-disabled;
     }
   }
 
   .clear {
-    @apply fg-info-bold cursor-pointer;
+    @apply cursor-pointer fg-info-bold;
 
     @variant hover {
       @apply fg-info-hover;

@@ -23,7 +23,9 @@ packages/stream-devtools/
 ├── CHANGELOG.md                # Release history
 ├── catalog-info.yaml           # Constellation/Backstage ownership metadata
 ├── package.json                # Published package metadata and dev/prod/react entrypoints
-├── tsconfig.json               # TypeScript library configuration
+├── tsconfig.json               # Solution-style TypeScript config
+├── tsconfig.dist.json          # Shipped-source TypeScript config (tsdown build)
+├── tsconfig.dev.json           # Typecheck config for `pnpm typecheck` (source, tests, helpers)
 ├── tsdown.config.ts            # ESM build configuration
 ├── vitest.config.js            # Mixed Solid/React test configuration
 └── ARCHITECTURE.md             # This document

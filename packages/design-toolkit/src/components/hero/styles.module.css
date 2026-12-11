@@ -26,20 +26,20 @@
   }
 
   .title {
-    @apply fg-primary-bold mb-xs font-display text-header-l -order-2;
+    @apply -order-2 mb-xs font-display text-header-l fg-primary-bold;
   }
 
   .subtitle {
-    @apply fg-primary-muted font-display text-body-s -order-1 block;
+    @apply -order-1 block font-display text-body-s fg-primary-muted;
   }
 }
 
 @layer components.l2 {
   .icon {
-    @apply fg-primary-muted -order-3;
+    @apply -order-3 fg-primary-muted;
 
     @variant group-layout-grid/hero {
-      @apply top-xxs left-xs absolute;
+      @apply absolute top-xxs left-xs;
     }
 
     @variant group-layout-stack/hero {

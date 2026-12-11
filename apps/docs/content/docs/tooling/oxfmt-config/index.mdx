@@ -1,0 +1,34 @@
+---
+title: "@accelint/oxfmt-config"
+description: Shared Oxfmt configuration for Accelint projects.
+source: tooling/oxfmt-config/config.js
+source_sha: 2f6f98eef9d757a33ca087711de925af1c13a1ae
+doc_sha: 32d24c4e9bfc9f7173389682772845774391ae7d
+deprecated: false
+updated: 2026-12-09
+---
+
+## Usage
+
+Import the shared configuration from the package's `./config` export and spread it into an Oxfmt config file.
+
+```ts
+import { oxfmtConfig } from '@accelint/oxfmt-config/config';
+
+export default {
+  ...oxfmtConfig,
+};
+```
+
+## Included settings
+
+`oxfmtConfig` sets these formatting options:
+
+- `printWidth: 80`
+- `singleQuote: true`
+- `sortPackageJson: false`
+- `sortTailwindcss: {}`
+
+## Package export
+
+The package exposes its shared configuration at `@accelint/oxfmt-config/config`.

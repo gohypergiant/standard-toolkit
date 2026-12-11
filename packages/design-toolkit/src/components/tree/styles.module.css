@@ -18,7 +18,7 @@
   }
 
   .item {
-    @apply fg-primary-bold px-s rounded-medium;
+    @apply rounded-medium px-s fg-primary-bold;
 
     @variant not-visible {
       @apply fg-primary-muted;
@@ -41,12 +41,12 @@
     }
 
     @variant drop-target {
-      @apply outline-accent-primary-bold outline;
+      @apply outline outline-accent-primary-bold;
       background-color: --alpha(var(--bg-accent-primary-muted) / 20%);
     }
 
     @variant disabled {
-      @apply fg-disabled cursor-not-allowed border-none;
+      @apply cursor-not-allowed border-none fg-disabled;
 
       @variant hover {
         @apply bg-transparent;
@@ -75,7 +75,7 @@
   }
 
   .content {
-    @apply px-xs flex w-full items-center justify-items-start overflow-x-auto outline-hidden;
+    @apply flex w-full items-center justify-items-start overflow-x-auto px-xs outline-hidden;
 
     &.cozy {
       @apply text-header-m;
@@ -131,7 +131,7 @@
   }
 
   .description {
-    @apply fg-primary-muted text-body-s;
+    @apply text-body-s fg-primary-muted;
     grid-area: description;
   }
 
@@ -190,7 +190,7 @@
   }
 
   .dropIndicatorBetween {
-    @apply h-xs my-xs rounded-full bg-(--outline-accent-primary-hover);
+    @apply my-xs h-xs rounded-full bg-(--outline-accent-primary-hover);
   }
 }
 

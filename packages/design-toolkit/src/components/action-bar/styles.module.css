@@ -14,7 +14,7 @@
 
 @layer components.l1 {
   .bar {
-    @apply rounded-medium bg-surface-default flex w-fit;
+    @apply flex w-fit rounded-medium bg-surface-default;
 
     @variant elevation-overlay {
       @apply shadow-elevation-overlay;

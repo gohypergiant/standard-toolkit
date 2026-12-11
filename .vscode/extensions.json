@@ -4,11 +4,11 @@
     "bradlc.vscode-tailwindcss",
     "clinyong.vscode-css-modules",
     "editorconfig.editorconfig",
-    "esbenp.prettier-vscode",
     "github.vscode-pull-request-github",
     "kamikillerto.vscode-colorize",
     "mhutchie.git-graph",
     "natqe.reload",
+    "oxc.oxc-vscode",
     "redhat.vscode-yaml",
     "streetsidesoftware.code-spell-checker"
   ]

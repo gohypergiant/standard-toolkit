@@ -23,7 +23,9 @@ packages/hotkey-manager/
 ├── README.md                 # Package overview and lifecycle examples
 ├── CHANGELOG.md              # Release history
 ├── package.json              # Published package metadata and export surface
-├── tsconfig.json             # TypeScript library configuration
+├── tsconfig.json             # Solution-style TypeScript config
+├── tsconfig.dist.json        # Shipped source config for tsdown
+├── tsconfig.dev.json         # Program `pnpm typecheck` runs (source, tests, helpers)
 ├── tsdown.config.ts          # ESM build configuration
 ├── vitest.config.js          # happy-dom based test configuration
 └── ARCHITECTURE.md           # This document

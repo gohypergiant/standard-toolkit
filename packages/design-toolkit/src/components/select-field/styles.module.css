@@ -14,11 +14,11 @@
 
 @layer components.l1 {
   .field {
-    @apply gap-xs flex flex-col;
+    @apply flex flex-col gap-xs;
   }
 
   .value {
-    @apply font-display flex grow items-center;
+    @apply flex grow items-center font-display;
 
     @variant group-size-small/select-field {
       @apply gap-xs text-body-xs;
@@ -30,7 +30,7 @@
   }
 
   .description {
-    @apply fg-primary-muted text-body-xs;
+    @apply text-body-xs fg-primary-muted;
 
     @variant group-disabled/select-field {
       @apply fg-disabled;
@@ -38,11 +38,11 @@
   }
 
   .error {
-    @apply fg-serious-bold text-body-xs;
+    @apply text-body-xs fg-serious-bold;
   }
 
   .readonly {
-    @apply py-xs block;
+    @apply block py-xs;
   }
 
   .chevron {
@@ -64,7 +64,7 @@
     }
 
     @variant size-small {
-      @apply py-xxs w-fit;
+      @apply w-fit py-xxs;
     }
 
     @variant hover {
@@ -76,7 +76,7 @@
     }
 
     @variant pressed {
-      @apply outline-accent-primary-bold bg-transparent outline-1;
+      @apply bg-transparent outline-1 outline-accent-primary-bold;
     }
 
     @variant group-focus-visible/select-field {

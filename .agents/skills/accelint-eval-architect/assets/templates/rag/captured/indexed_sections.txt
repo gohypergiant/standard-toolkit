@@ -1,5 +1,0 @@
-intro
-specs
-payload
-altitude
-appendix
