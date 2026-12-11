@@ -60,6 +60,23 @@ function RangeInner({
   );
 }
 
+/**
+ * Base building block for time-range Gantt elements such as blocks and spacers.
+ *
+ * Sizes and positions itself between `startTimeMs` and `endTimeMs`, clipped to
+ * the currently rendered region, and renders nothing when the range does not
+ * overlap that region. Must be rendered inside a `Gantt` content row.
+ *
+ * @param props - Range props; `children` render inside the sized element.
+ * @returns The positioned range element, or `null` when the range is outside the rendered region.
+ *
+ * @example
+ * ```tsx
+ * <Range startTimeMs={task.startMs} endTimeMs={task.endMs} className={styles['row-block']}>
+ *   {task.name}
+ * </Range>
+ * ```
+ */
 export function Range(props: PropsWithChildren<RangeProps>) {
   const { renderedRegionBounds } = useTemporalDataContext();
   const { startTimeMs, endTimeMs } = props;

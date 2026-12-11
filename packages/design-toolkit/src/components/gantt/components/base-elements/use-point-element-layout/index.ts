@@ -23,6 +23,26 @@ type UsePointElementLayoutProps = {
   timeMs: number;
 };
 
+/**
+ * Keeps a point element's horizontal position in sync with the timeline.
+ *
+ * Writes the element's offset to the `--translate-x` CSS custom property
+ * whenever the rounded scroll position changes, bypassing React renders so
+ * scrolling stays smooth. Must be used inside a `Gantt`.
+ *
+ * @param props - Layout inputs.
+ * @param props.element - Element to position; no-op while `null`.
+ * @param props.timeMs - Timestamp in epoch milliseconds the element represents.
+ *
+ * @example
+ * ```tsx
+ * const [element, setElement] = useState<HTMLDivElement | null>(null);
+ *
+ * usePointElementLayout({ element, timeMs });
+ *
+ * return <div ref={setElement} />;
+ * ```
+ */
 export function usePointElementLayout({
   element,
   timeMs,

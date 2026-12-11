@@ -22,7 +22,15 @@ import type { NoticeContent, NoticeDequeueEvent } from './types';
  *
  * @param payload - Object with key-value pairs to match against.
  * @param metadata - Metadata object from a notice to check.
- * @returns True if all payload entries match corresponding metadata entries.
+ * @returns True if all payload entries match corresponding metadata entries
+ *   (compared with deep equality); false when the notice has no metadata.
+ *
+ * @example
+ * ```ts
+ * matchesMetadata({ jobId: 42 }, { jobId: 42, source: 'upload' }); // true
+ * matchesMetadata({ jobId: 7 }, { jobId: 42 }); // false
+ * matchesMetadata({ jobId: 42 }, undefined); // false
+ * ```
  */
 export function matchesMetadata(
   payload: Record<string, unknown>,
@@ -43,7 +51,21 @@ export function matchesMetadata(
  *
  * @param dequeuePayload - Dequeue event payload with optional id, color, target, metadata.
  * @param noticeContent - Notice content to match against.
- * @returns True if all provided criteria match.
+ * @returns True if all provided criteria match. Omitted criteria are ignored,
+ *   so an empty payload matches every notice.
+ *
+ * @example
+ * ```ts
+ * const notice = {
+ *   id: noticeId,
+ *   message: 'Upload failed',
+ *   color: 'critical',
+ *   metadata: { jobId: 42 },
+ * };
+ *
+ * matchesDequeueFilter({ color: 'critical' }, notice); // true
+ * matchesDequeueFilter({ metadata: { jobId: 7 } }, notice); // false
+ * ```
  */
 export function matchesDequeueFilter(
   dequeuePayload: NoticeDequeueEvent['payload'],

@@ -10,7 +10,6 @@
     "@accelint/smeegl": "workspace:*",
     "@accelint/turbo-filter": "workspace:*",
     "@accelint/typescript-config": "workspace:*",
-    "@babel/parser": "^7.28.5",
     "@biomejs/biome": "^2.5.13",
     "@changesets/cli": "^3.0.2",
     "@ls-lint/ls-lint": "^2.3.1",

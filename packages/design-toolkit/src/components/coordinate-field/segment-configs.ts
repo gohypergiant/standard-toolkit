@@ -414,6 +414,14 @@ export const utmSegmentConfigs: SegmentConfig[] = [
  *
  * @param format - The coordinate system format
  * @returns Array of segment configurations for the specified format
+ *
+ * @example
+ * ```typescript
+ * const editableSegments = getSegmentConfigs('utm').filter(
+ *   (config) => config.type !== 'literal',
+ * );
+ * // editableSegments.length === 4 (zone, hemisphere, easting, northing)
+ * ```
  */
 export function getSegmentConfigs(format: CoordinateSystem): SegmentConfig[] {
   switch (format) {
@@ -441,6 +449,12 @@ export function getSegmentConfigs(format: CoordinateSystem): SegmentConfig[] {
  *
  * @param format - The coordinate system format
  * @returns Description string with format example
+ *
+ * @example
+ * ```typescript
+ * getFormatDescription('mgrs');
+ * // Returns: 'Example: 18T WL 80654 06346 (New York City)'
+ * ```
  */
 export function getFormatDescription(format: CoordinateSystem): string {
   switch (format) {
@@ -467,6 +481,12 @@ export function getFormatDescription(format: CoordinateSystem): string {
  *
  * @param format - The coordinate system format
  * @returns Number of editable segments
+ *
+ * @example
+ * ```typescript
+ * getEditableSegmentCount('dd'); // 2
+ * getEditableSegmentCount('dms'); // 8
+ * ```
  */
 export function getEditableSegmentCount(format: CoordinateSystem): number {
   const configs = getSegmentConfigs(format);
@@ -500,6 +520,13 @@ export const EXPECTED_SEGMENT_COUNTS: Record<CoordinateSystem, number> = {
  * @param format - The coordinate system format
  * @param editableIndex - The index of the editable segment (0-based, excluding literals)
  * @returns Semantic label string for the segment
+ *
+ * @example
+ * ```typescript
+ * getSegmentLabel('dd', 1); // 'Longitude'
+ * getSegmentLabel('ddm', 2); // 'Latitude direction'
+ * getSegmentLabel('mgrs', 0); // 'MGRS zone'
+ * ```
  */
 export function getSegmentLabel(
   format: CoordinateSystem,

@@ -197,9 +197,6 @@ importers:
       '@accelint/typescript-config':
         specifier: workspace:*
         version: link:tooling/typescript-config
-      '@babel/parser':
-        specifier: ^7.28.5
-        version: 7.28.5
       '@biomejs/biome':
         specifier: ^2.5.13
         version: 2.5.13

@@ -20,7 +20,14 @@ export const StreamClientContext = React.createContext<
   StreamClient | undefined
 >(undefined);
 
-/** Context StreamClient (or override). Throws outside provider. */
+/**
+ * Returns the StreamClient from the nearest `StreamClientProvider`, or the
+ * `client` override when one is passed. Throws when neither is available.
+ *
+ * @example
+ * const client = useStreamClient();
+ * const cache = client.getStreamCache();
+ */
 export const useStreamClient = (client?: StreamClient): StreamClient => {
   const contextClient = React.useContext(StreamClientContext);
 
@@ -40,7 +47,17 @@ export type StreamClientProviderProps = {
   children?: React.ReactNode;
 };
 
-/** QueryClientProvider analog. */
+/**
+ * `QueryClientProvider` analog: makes `client` available to the stream hooks
+ * below it and mounts/unmounts the client with the provider's lifecycle.
+ *
+ * @example
+ * const client = new StreamClient();
+ *
+ * <StreamClientProvider client={client}>
+ *   <App />
+ * </StreamClientProvider>
+ */
 export const StreamClientProvider = ({
   client,
   children,

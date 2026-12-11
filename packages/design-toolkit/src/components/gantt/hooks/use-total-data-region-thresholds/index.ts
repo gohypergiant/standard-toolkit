@@ -80,6 +80,20 @@ type UseTotalDataRegionThresholdsProps = {
  *
  * This allows the consumer to perform actions when the rendered region reaches
  * certain thresholds (like fetching additional data to provide to the Gantt component).
+ * `onThresholdMet` fires only for thresholds newly entered since the last check.
+ * No-op unless `thresholdProps` was passed to the `Gantt`.
+ *
+ * @param props - Hook inputs.
+ * @param props.totalRowsCount - Total number of rows in the data set.
+ * @param props.verticalScrollElement - Element whose height bounds the visible rows.
+ *
+ * @example
+ * ```tsx
+ * useTotalDataRegionThresholds({
+ *   totalRowsCount: Children.count(children),
+ *   verticalScrollElement: ganttContentElement,
+ * });
+ * ```
  */
 export function useTotalDataRegionThresholds({
   totalRowsCount,

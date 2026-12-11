@@ -23,6 +23,24 @@ type UseTimelineTransformProps = {
   timelineChunks: GanttTimelineChunkObject[];
 };
 
+/**
+ * Translates the timeline element so its chunks line up with the current horizontal position.
+ *
+ * Subscribes to the store's position and sets the element's `transform`
+ * imperatively to avoid re-rendering on every scroll. Must be used inside a `Gantt`.
+ *
+ * @param props - Hook inputs.
+ * @param props.timelineElementRef - Ref to the element containing the timeline chunks.
+ * @param props.msPerPx - Milliseconds represented by one pixel at the current timescale.
+ * @param props.timelineChunks - Chunks currently rendered; the first one anchors the offset.
+ *
+ * @example
+ * ```tsx
+ * const timelineElementRef = useRef<HTMLDivElement | null>(null);
+ *
+ * useTimelineTransform({ timelineElementRef, msPerPx, timelineChunks });
+ * ```
+ */
 export function useTimelineTransform({
   timelineElementRef,
   msPerPx,

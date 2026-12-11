@@ -57,9 +57,23 @@ function useDisplayCurrentTime(currentTimeMs: number) {
 }
 
 /**
- * Needed because parent component does not have access to
- * Gantt context. Need renderedRegionBounds for conditional
- * rendering calculation.
+ * Current-time indicator (label plus dashed line) shown in the timeline header.
+ *
+ * Renders only when `currentTimeMs` falls within the rendered region. It is a
+ * separate component because its parent cannot read the temporal data context
+ * needed for that check. Must be rendered inside a `Gantt`.
+ *
+ * @param props - Component props.
+ * @param props.currentTimeMs - Current time in epoch milliseconds.
+ * @returns The indicator, or `null` when the current time is outside the rendered region.
+ *
+ * @example
+ * ```tsx
+ * <ContentHeader>
+ *   {currentTimeMs && <CurrentTime currentTimeMs={currentTimeMs} />}
+ *   <Timeline />
+ * </ContentHeader>
+ * ```
  */
 export function CurrentTime({ currentTimeMs }: { currentTimeMs: number }) {
   const shouldDisplayCurrentTime = useDisplayCurrentTime(currentTimeMs);

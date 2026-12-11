@@ -34,12 +34,37 @@ function BracketBase({ direction, ...rest }: BracketBaseProps) {
   );
 }
 
-/** Opening bracket marker at a specific timestamp, indicating the start of a grouped range. */
+/**
+ * Opening bracket marker at a specific timestamp, indicating the start of a grouped range.
+ *
+ * Pair with `GanttBracketClose`. Render inside a `GanttContentRow`.
+ *
+ * @example
+ * ```tsx
+ * <GanttContentRow>
+ *   <GanttBracketOpen timeMs={group.startMs} />
+ *   <GanttBlock startTimeMs={group.startMs} endTimeMs={group.endMs} />
+ *   <GanttBracketClose timeMs={group.endMs} />
+ * </GanttContentRow>
+ * ```
+ */
 export function GanttBracketOpen(props: PointProps) {
   return <BracketBase direction='open' {...props} />;
 }
 
-/** Closing bracket marker at a specific timestamp, indicating the end of a grouped range. */
+/**
+ * Closing bracket marker at a specific timestamp, indicating the end of a grouped range.
+ *
+ * Pair with `GanttBracketOpen`. Render inside a `GanttContentRow`.
+ *
+ * @example
+ * ```tsx
+ * <GanttContentRow>
+ *   <GanttBracketOpen timeMs={group.startMs} />
+ *   <GanttBracketClose timeMs={group.endMs} color='critical' />
+ * </GanttContentRow>
+ * ```
+ */
 export function GanttBracketClose(props: PointProps) {
   return <BracketBase direction='close' {...props} />;
 }

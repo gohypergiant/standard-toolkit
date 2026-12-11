@@ -27,6 +27,14 @@ import type { KanbanMenuProps } from './types';
  * @param props.cardCount - Number of cards to display in badge.
  * @param props.children - Additional action elements.
  * @returns The rendered KanbanColumnHeaderActions component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanColumnHeader>
+ *   <KanbanColumnHeaderTitle>{column.title}</KanbanColumnHeaderTitle>
+ *   <KanbanColumnHeaderActions cardCount={column.cards.length} />
+ * </KanbanColumnHeader>
+ * ```
  */
 export function KanbanColumnHeaderActions({
   className,

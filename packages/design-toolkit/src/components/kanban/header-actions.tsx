@@ -23,6 +23,16 @@ import type { KanbanComponentProps } from './types';
  * @param props.children - Action button elements.
  * @param props.className - Optional CSS class name.
  * @returns The rendered KanbanHeaderActions component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanHeader>
+ *   <KanbanHeaderTitle>Project Board</KanbanHeaderTitle>
+ *   <KanbanHeaderActions>
+ *     <Button onPress={handleAddColumn}>Add Column</Button>
+ *   </KanbanHeaderActions>
+ * </KanbanHeader>
+ * ```
  */
 export function KanbanHeaderActions({
   children,

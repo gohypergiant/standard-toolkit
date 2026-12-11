@@ -72,6 +72,23 @@ export type FloatingCardPanelProps = {
  * @remarks
  * Presentational only -- all geometry is owned by the provider and passed in,
  * so this component stays a pure function of its props.
+ *
+ * @example
+ * ```tsx
+ * <FloatingCardPanel
+ *   id={id}
+ *   layout={layout}
+ *   isPinned={false}
+ *   header={<CardHeaderStart title={title} />}
+ *   actions={null}
+ *   label={title ?? 'Floating card'}
+ *   getBounds={getBounds}
+ *   contentRef={contentRef}
+ *   onFocus={() => onFocus(id)}
+ *   onMove={(position) => onMove(id, position)}
+ *   onResize={(dimensions, position) => onResize(id, dimensions, position)}
+ * />
+ * ```
  */
 export function FloatingCardPanel({
   id,

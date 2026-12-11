@@ -415,7 +415,15 @@ export type Styles = ReturnType<typeof stylesFactory>;
 
 /**
  * Theme-reactive styles, form-devtools pattern: reads the devtools-ui
- * theme context and rebuilds the class set when it flips.
+ * theme context and rebuilds the class set when it flips. Call it inside a
+ * component rendered under the devtools-ui theme context.
+ *
+ * @returns A signal accessor for the current theme's class set.
+ *
+ * @example
+ * const styles = useStyles();
+ *
+ * return <div class={styles().actionRow}>{props.children}</div>;
  */
 export function useStyles() {
   const { theme } = createTheme();

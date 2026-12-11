@@ -44,6 +44,13 @@ const VISIBLE_ITEMS_BEFORE_SELECTED = 2;
  * @param props.classNames.container - Class name for the gallery container.
  * @param props.classNames.item - Class name for individual gallery items.
  * @returns The carousel gallery component.
+ *
+ * @example
+ * ```tsx
+ * <Carousel items={items} currentPosition={position} setCurrentPosition={setPosition}>
+ *   <CarouselViewer />
+ *   <CarouselGallery />
+ * </Carousel>
  * ```
  */
 export function CarouselGallery({ classNames, ...rest }: CarouselGalleryProps) {
