@@ -77,6 +77,19 @@ export const IconOnly: StoryObj<typeof meta> = {
   },
 };
 
+export const LabelOnly: StoryObj<typeof meta> = {
+  args: {
+    options: [
+      { value: 'zoom-in', label: 'Zoom in' },
+      { value: 'zoom-out', label: 'Zoom out' },
+      { value: 'zoom-to', label: 'Zoom to' },
+    ],
+  },
+  render: ({ ...args }) => {
+    return <ToggleButtonGroup {...args} />;
+  },
+};
+
 export const Vertical: StoryObj<typeof meta> = {
   args: {
     orientation: 'vertical',
