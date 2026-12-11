@@ -1,5 +1,30 @@
 # @accelint/design-toolkit
 
+## 12.2.0
+
+### Minor Changes
+
+- 65c7b8e: Adds a new loading indicator component, ProgressBar with circular and linear variants
+- 5eb45dd: Adds a new SaveIndicator component for an active status indicator on an in progress save or action
+
+### Patch Changes
+
+- a35ad24: Reorder Tailwind classes inside `@apply` in the shipped CSS so custom design-foundation tokens such as `fg-*`, `bg-*` and spacing sort with the built-in utilities. This changes the order of the source text only; the compiled CSS output is unchanged.
+- Updated dependencies [bdbedfe]
+- Updated dependencies [aebc239]
+- Updated dependencies [a35ad24]
+- Updated dependencies [f4771f9]
+  - @accelint/geo@0.8.1
+  - @accelint/bus@4.0.1
+  - @accelint/converters@1.0.4
+  - @accelint/core@0.6.1
+  - @accelint/design-foundation@3.2.3
+  - @accelint/icons@3.2.1
+  - @accelint/logger@1.1.1
+  - @accelint/math@0.2.1
+  - @accelint/predicates@0.5.4
+  - @accelint/temporal@0.1.6
+
 ## 12.1.0
 
 ### Minor Changes

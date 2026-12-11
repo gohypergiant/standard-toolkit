@@ -1,5 +1,13 @@
 # @accelint/formatters
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies [aebc239]
+  - @accelint/constants@0.4.1
+  - @accelint/math@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes

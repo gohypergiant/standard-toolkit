@@ -8,7 +8,7 @@ metadata:
     A library to simplify working with websockets.
 
     Dependencies:
-    accelint_typescript-config@0.1.4, accelint_vitest-config@0.1.6
+    accelint_typescript-config@0.2.0, accelint_vitest-config@0.1.6
   annotations:
     backstage.io/edit-url: https://github.com/gohypergiant/standard-toolkit/blob/main/packages/websocket/catalog-info.yaml
     backstage.io/techdocs-ref: dir:.

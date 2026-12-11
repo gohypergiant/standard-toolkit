@@ -1,5 +1,22 @@
 # @accelint/predicates
 
+## 0.5.4
+
+### Patch Changes
+
+- aebc239: Enable `isolatedDeclarations` for published builds and add explicit types to exported declarations. Runtime behavior is unchanged.
+
+  Most emitted `.d.ts` types are unchanged. These changed:
+
+  - `@accelint/constants`: `DEFAULT_COORDINATE` is typed `[number, number]` instead of `number[]`. `METERS_PER_UNIT` is typed `Readonly<Record<DistanceUnit, number>>`, so its values are `number` instead of literal numbers. It is still readonly.
+  - `@accelint/hotkey-manager`: `HOTKEY_EXTRA_DEFAULTS` and `KEY_COMBINATION_DEFAULTS` flags are typed `boolean` instead of the literal `false`.
+  - `@accelint/geo`: `EXHAUSTIVE_ERRORS` is typed `Record<'DD' | 'DDM' | 'DMS', Record<Format, string[]>>` instead of an index signature of `any`.
+  - `@accelint/bus`: the private `Broadcast._connected` field is now `readonly`.
+  - `@accelint/icons`, `@accelint/ntds` and `@accelint/smeegl`: generated React components declare a `JSX.Element` return type.
+
+- Updated dependencies [aebc239]
+  - @accelint/core@0.6.1
+
 ## 0.5.3
 
 No changes in this release.
@@ -53,10 +70,7 @@ No changes in this release.
   import { hexToColor, colorToHex } from "@accelint/converters/color";
 
   // After - Option 1: Import from specific submodule
-  import {
-    hexToRgba255Tuple,
-    rgba255TupleToHex,
-  } from "@accelint/converters/hex";
+  import { hexToRgba255Tuple, rgba255TupleToHex } from "@accelint/converters/hex";
 
   // After - Option 2: Import from main package
   import { hexToRgba255Tuple, rgba255TupleToHex } from "@accelint/converters";

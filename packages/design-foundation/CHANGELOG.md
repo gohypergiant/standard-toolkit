@@ -1,5 +1,25 @@
 # @accelint/design-toolkit
 
+## 3.2.3
+
+### Patch Changes
+
+- aebc239: Enable `isolatedDeclarations` for published builds and add explicit types to exported declarations. Runtime behavior is unchanged.
+  
+  Most emitted `.d.ts` types are unchanged. These changed:
+  
+  - `@accelint/constants`: `DEFAULT_COORDINATE` is typed `[number, number]` instead of `number[]`. `METERS_PER_UNIT` is typed `Readonly<Record<DistanceUnit, number>>`, so its values are `number` instead of literal numbers. It is still readonly.
+  - `@accelint/hotkey-manager`: `HOTKEY_EXTRA_DEFAULTS` and `KEY_COMBINATION_DEFAULTS` flags are typed `boolean` instead of the literal `false`.
+  - `@accelint/geo`: `EXHAUSTIVE_ERRORS` is typed `Record<'DD' | 'DDM' | 'DMS', Record<Format, string[]>>` instead of an index signature of `any`.
+  - `@accelint/bus`: the private `Broadcast._connected` field is now `readonly`.
+  - `@accelint/icons`, `@accelint/ntds` and `@accelint/smeegl`: generated React components declare a `JSX.Element` return type.
+- a35ad24: Reorder Tailwind classes inside `@apply` in the shipped CSS so custom design-foundation tokens such as `fg-*`, `bg-*` and spacing sort with the built-in utilities. This changes the order of the source text only; the compiled CSS output is unchanged.
+- f4771f9: Keep the shipped stylesheet entry point aligned with the split Tailwind theme source.
+- Updated dependencies [aebc239]
+  - @accelint/constants@0.4.1
+  - @accelint/converters@1.0.4
+  - @accelint/predicates@0.5.4
+
 ## 3.2.2
 
 ### Patch Changes
