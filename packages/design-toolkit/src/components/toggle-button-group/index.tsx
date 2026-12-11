@@ -61,6 +61,7 @@ export function ToggleButtonGroup({
       orientation={orientation}
       className={clsx(styles.container, classNames?.container)}
       onSelectionChange={onSelectionChange}
+      selectionMode={selectionMode}
       {...rest}
     >
       {options.map(({ value, label, icon }) => (
