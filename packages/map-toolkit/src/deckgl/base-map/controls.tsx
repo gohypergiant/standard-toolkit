@@ -59,6 +59,15 @@ type MapControlsProps = {
  * @param props.rbzRef - Optional reference to the RBZ handler instance.
  * @param props.boxZoom - Whether MapLibre's native box zoom is configured on; `enableZoom` only restores it when true. BaseMap passes its derived value; defaults to `true` when rendering `MapControls` directly.
  * @returns null (headless component).
+ *
+ * @example
+ * ```tsx
+ * import { MapControls } from '@accelint/map-toolkit/deckgl/base-map/controls';
+ *
+ * // Rendered alongside the map; responds to enable/disable pan and zoom
+ * // events whose payload `id` matches this map.
+ * <MapControls id={mapId} mapRef={mapRef} rbzRef={rbzRef} />
+ * ```
  */
 export function MapControls({
   id,

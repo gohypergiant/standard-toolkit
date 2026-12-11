@@ -16,7 +16,21 @@ import { useGanttContext } from '@/components/gantt/context';
 import styles from '../styles.module.css';
 import type { PropsWithChildren } from 'react';
 
-/** Fixed-width side panel of the Gantt chart for row labels, paired alongside `GanttContentContainer`. */
+/**
+ * Fixed-width side panel of the Gantt chart for row labels, paired alongside `GanttContentContainer`.
+ *
+ * Render one `GanttPanelRow` per row, in the same order as the
+ * `GanttContentRow`s in `GanttContentContainer`.
+ *
+ * @example
+ * ```tsx
+ * <GanttPanelContainer>
+ *   {rows.map((row) => (
+ *     <GanttPanelRow key={row.id}>{row.name}</GanttPanelRow>
+ *   ))}
+ * </GanttPanelContainer>
+ * ```
+ */
 export function GanttPanelContainer({ children }: PropsWithChildren) {
   const { assignGanttPanelElementRef } = useGanttContext();
 

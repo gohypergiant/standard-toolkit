@@ -65,6 +65,13 @@ type ThemeProviderProps = PropsWithChildren & {
  * @param props.onChange - Callback when theme mode changes.
  * @param props.overrides - Partial overrides for theme tokens.
  * @returns The theme provider wrapping children.
+ *
+ * @example
+ * ```tsx
+ * <ThemeProvider defaultMode="light" onChange={(mode) => savePreference(mode)}>
+ *   <App />
+ * </ThemeProvider>
+ * ```
  */
 export function ThemeProvider({
   children,
@@ -108,7 +115,19 @@ export function ThemeProvider({
 /**
  * Access the current theme context
  *
+ * Outside a ThemeProvider it returns dark-mode defaults with a no-op
+ * `toggleMode`, so it never throws.
+ *
  * @returns Theme context with mode, tokens, and toggleMode function.
+ *
+ * @example
+ * ```tsx
+ * const { mode, tokens, toggleMode } = useTheme();
+ *
+ * <Button onPress={() => toggleMode(mode === 'dark' ? 'light' : 'dark')}>
+ *   Toggle theme
+ * </Button>
+ * ```
  */
 export function useTheme() {
   return useContext(ThemeContext);

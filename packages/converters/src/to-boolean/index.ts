@@ -27,7 +27,7 @@
  * @remarks
  * pure function
  *
- * @playground
+ * @example
  * ```ts
  * import { toBoolean } from '@accelint/converters';
  *

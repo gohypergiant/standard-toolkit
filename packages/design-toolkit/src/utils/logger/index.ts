@@ -24,6 +24,26 @@ const logger = bootstrap({
   pretty: true,
 });
 
+/**
+ * Creates a child of the design-toolkit logger scoped to one component or
+ * module, so its messages carry an extra prefix after `[Design Toolkit]`.
+ * The base logger is independent of the `@accelint/logger` singleton, and its
+ * shared transport only prints `'error'` and above. Every child inherits that
+ * transport, so `level` can only make a child quieter: `'fatal'` hides errors,
+ * while a lower level such as `'debug'` or `'warn'` still prints errors only.
+ *
+ * @param prefix - Label appended to the base prefix, e.g. `'[Video]'`.
+ * @param level - Optional minimum log level for this child. Only levels above
+ *   `'error'` (i.e. `'fatal'`) change what is printed.
+ * @returns A prefixed child logger.
+ *
+ * @example
+ * ```ts
+ * const logger = createLoggerDomain('[Video]');
+ *
+ * logger.error('Failed to load media source');
+ * ```
+ */
 export function createLoggerDomain(prefix: string, level?: LogLevel) {
   const child = logger.withPrefix(prefix);
 

@@ -32,12 +32,33 @@ function Header({ children, ref }: PropsWithChildren<HeaderProps>) {
   );
 }
 
+/**
+ * Header for the content side of the Gantt, hosting the timeline and current-time indicator.
+ *
+ * Registers itself as the Gantt header element, whose width determines how
+ * many timeline chunks are generated. Must be rendered inside a `Gantt`.
+ *
+ * @example
+ * ```tsx
+ * <ContentHeader>
+ *   <Timeline />
+ * </ContentHeader>
+ * ```
+ */
 export function ContentHeader({ children }: PropsWithChildren) {
   const { assignHeaderElementRef } = useGanttContext();
 
   return <Header ref={assignHeaderElementRef}>{children}</Header>;
 }
 
+/**
+ * Header for the panel side of the Gantt, matching the content header's height.
+ *
+ * @example
+ * ```tsx
+ * <PanelHeader />
+ * ```
+ */
 export function PanelHeader({ children }: PropsWithChildren) {
   return <Header>{children}</Header>;
 }

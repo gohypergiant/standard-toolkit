@@ -40,6 +40,25 @@ function getResizeElementsToObserve(
   return [expansionThresholdElement, contractionThresholdElement];
 }
 
+/**
+ * Forces a re-render when the timeline container grows or shrinks past its buffered chunks.
+ *
+ * Observes the last chunk (expansion) and the third-from-last chunk
+ * (contraction); a re-render lets the caller regenerate chunks for the new
+ * width. Does nothing until there are at least three chunks.
+ *
+ * @param props - Hook inputs.
+ * @param props.timelineContainerElement - Element whose viewport the chunks are observed against.
+ * @param props.timelineChunks - Currently rendered chunks, matched by `data-timestamp`.
+ *
+ * @example
+ * ```tsx
+ * useResizeIntersectionEffect({
+ *   timelineContainerElement: headerElement,
+ *   timelineChunks,
+ * });
+ * ```
+ */
 export function useResizeIntersectionEffect({
   timelineContainerElement,
   timelineChunks,

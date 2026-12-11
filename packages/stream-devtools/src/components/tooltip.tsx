@@ -20,6 +20,11 @@ import type { JSX } from 'solid-js';
  * Bordered bubble below the anchor. Inline-flex wrapper drops into flex
  * rows without changing layout. The wrapper only mirrors hover/focus of its
  * interactive CHILD (bubbled events); it is not itself operable.
+ *
+ * @example
+ * <Tooltip label='client.clear() — removes every stream'>
+ *   <Button onClick={() => actions.clearAll()}>Clear All</Button>
+ * </Tooltip>
  */
 export function Tooltip(props: { label: string; children: JSX.Element }) {
   const styles = useStyles();

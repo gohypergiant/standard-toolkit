@@ -19,12 +19,30 @@ import type { UniqueId } from '@accelint/core';
  */
 let activeMapId: UniqueId | null = null;
 
+/**
+ * Marks a map instance as the active one, replacing any previously active map.
+ *
+ * Call when the pointer enters or moves over a map so map-scoped keyboard
+ * shortcuts target that instance.
+ *
+ * @param id - Unique identifier of the map instance to activate.
+ */
 export function setActiveMap(id: UniqueId): void {
   if (activeMapId !== id) {
     activeMapId = id;
   }
 }
 
+/**
+ * Reports whether a map instance is the currently active (last hovered) map.
+ *
+ * Use as a guard before handling map-scoped keyboard shortcuts so only one
+ * map responds in multi-instance layouts.
+ *
+ * @param id - Unique identifier of the map instance to check.
+ * @returns `true` if `id` is the active map, otherwise `false` (including
+ *   before any map has been activated).
+ */
 export function isActiveMap(id: UniqueId): boolean {
   return activeMapId === id;
 }

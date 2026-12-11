@@ -24,6 +24,22 @@ const logger = bootstrap({
   pretty: true,
 });
 
+/**
+ * Creates a child of the map-toolkit logger whose messages carry a
+ * feature-specific prefix, so log output can be traced to the module that
+ * emitted it.
+ *
+ * @param prefix - Prefix included with every message, e.g. `'[MapMode]'`.
+ * @param level - Optional minimum log level for this child; when omitted the
+ *   child keeps the toolkit logger's level (`'error'`).
+ * @returns A child logger scoped to the given prefix.
+ *
+ * @example
+ * ```typescript
+ * const logger = createLoggerDomain('[SavedViewports]');
+ * logger.error('Failed to read saved viewports');
+ * ```
+ */
 export function createLoggerDomain(prefix: string, level?: LogLevel) {
   const child = logger.withPrefix(prefix);
 

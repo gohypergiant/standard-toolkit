@@ -24,6 +24,16 @@ import type { Dimensions, FloatingCardLayout, Position } from '../types';
  * @remarks
  * State is per-provider rather than module-level so two providers on a page
  * keep independent stacking orders.
+ *
+ * @example
+ * ```tsx
+ * // Inside FloatingCardProvider
+ * const { layouts, registerCard, moveCard, bringToFront } = useCardLayout();
+ *
+ * registerCard(id, 'Details', { x: 20, y: 20 }, { width: 320, height: 240 });
+ * moveCard(id, { x: 100, y: 80 });
+ * bringToFront(id);
+ * ```
  */
 export function useCardLayout() {
   const [layouts, setLayouts] = useState<Record<UniqueId, FloatingCardLayout>>(

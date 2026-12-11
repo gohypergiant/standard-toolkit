@@ -25,6 +25,17 @@ import type { KanbanComponentProps } from './types';
  * @param props.children - Header content (title, actions, drag handle).
  * @param props.className - Optional CSS class name.
  * @returns The rendered KanbanColumnHeader component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanColumn column={column}>
+ *   <KanbanColumnHeader>
+ *     <KanbanColumnHeaderTitle>{column.title}</KanbanColumnHeaderTitle>
+ *     <KanbanColumnHeaderActions cardCount={column.cards.length} />
+ *   </KanbanColumnHeader>
+ *   <KanbanColumnContent column={column}>...</KanbanColumnContent>
+ * </KanbanColumn>
+ * ```
  */
 export function KanbanColumnHeader({
   children,

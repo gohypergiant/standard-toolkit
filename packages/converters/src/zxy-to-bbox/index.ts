@@ -34,19 +34,21 @@ function tileToLat(y: number, z: number) {
 }
 
 /**
- * Converts a Tile (z, x, y) to a Bounding Box (west, south, east, north).
+ * Converts a Slippy Map (Web Mercator) tile to its Bounding Box (west, south, east, north).
  *
- * @param tile - A tuple containing a [z, x, y] value.
- * @returns A bounding box tuple [west, south, east, north].
+ * @param tile - A tile tuple; elements are read in [x, y, z] order (column, row, zoom),
+ *   matching the example below.
+ * @returns A bounding box tuple [west, south, east, north] in decimal degrees.
  *
  * @remarks
  * pure function
  *
- * @playground
+ * @example
  * ```ts
  * import { zxyToBbox } from '@accelint/converters';
  *
  * console.log(zxyToBbox([71, 96, 8]));
+ * // [-80.15625, 39.909736234537185, -78.75, 40.97989806962013]
  * ```
  */
 export const zxyToBbox = (tile: ZxyTuple): BoundingBoxTuple => {

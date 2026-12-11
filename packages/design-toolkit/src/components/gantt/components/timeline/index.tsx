@@ -18,6 +18,19 @@ import { useTemporalDataContext } from '@/components/gantt/context/temporal-data
 import styles from '../styles.module.css';
 import { useTimelineTransform } from './use-timeline-transform';
 
+/**
+ * Scrolling timeline of interval labels rendered in the content header.
+ *
+ * Renders the current set of timeline chunks and translates them as the
+ * horizontal position changes. Must be rendered inside a `Gantt`.
+ *
+ * @example
+ * ```tsx
+ * <ContentHeader>
+ *   <Timeline />
+ * </ContentHeader>
+ * ```
+ */
 export function Timeline() {
   const { assignTimelineContainerElementRef } = useGanttContext();
   const { msPerPx, timelineChunks } = useTemporalDataContext();

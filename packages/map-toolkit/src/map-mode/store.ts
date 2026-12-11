@@ -511,9 +511,18 @@ export function getMode(mapId: UniqueId): string {
  *
  * **Internal use only** - not exported from the public API.
  * Use `useMapMode` instead for better ergonomics and MapContext integration.
+ * The component re-renders whenever the map's mode changes.
  *
  * @param mapId - Unique identifier for the map instance
  * @returns The current active mode string
+ *
+ * @example
+ * ```typescript
+ * import { useMode } from './store';
+ *
+ * const mode = useMode(mapId);
+ * // 'default', 'drawing', etc.
+ * ```
  */
 export function useMode(mapId: UniqueId): string {
   return modeStore.useSelector(mapId, (state) => state.mode);
@@ -522,9 +531,20 @@ export function useMode(mapId: UniqueId): string {
 /**
  * Get the owner of the current mode for a given map instance.
  *
+ * Lets other per-map stores (e.g. cursor, measurement) give the active mode's
+ * owner priority without subscribing to mode changes.
+ *
  * @internal - For internal map-toolkit use only
  * @param instanceId - Unique identifier for the map instance
  * @returns The owner ID of the current mode, or undefined if unowned
+ *
+ * @example
+ * ```typescript
+ * import { getCurrentModeOwner } from '@accelint/map-toolkit/map-mode';
+ *
+ * const owner = getCurrentModeOwner(mapId);
+ * // the owner id that requested the active mode, or undefined if no owner holds it
+ * ```
  */
 export function getCurrentModeOwner(instanceId: UniqueId): string | undefined {
   const state = modeStore.get(instanceId);

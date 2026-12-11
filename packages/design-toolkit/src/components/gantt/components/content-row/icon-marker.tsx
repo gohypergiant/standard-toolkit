@@ -18,7 +18,22 @@ import type { PropsWithChildren } from 'react';
 
 type GanttIconMarkerProps = PropsWithChildren<PointProps>;
 
-/** Point marker that displays a custom icon at a specific timestamp. Pass an icon element as `children`. */
+/**
+ * Point marker that displays a custom icon at a specific timestamp. Pass an icon element as `children`.
+ *
+ * Render inside a `GanttContentRow`.
+ *
+ * @example
+ * ```tsx
+ * <GanttContentRow>
+ *   <GanttIconMarker timeMs={event.timeMs} color='critical'>
+ *     <Icon>
+ *       <Warning />
+ *     </Icon>
+ *   </GanttIconMarker>
+ * </GanttContentRow>
+ * ```
+ */
 export function GanttIconMarker({
   children,
   color = 'accent',

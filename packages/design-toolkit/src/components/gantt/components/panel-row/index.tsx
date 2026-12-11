@@ -14,7 +14,21 @@ import { useGanttContext } from '../../context';
 import styles from './styles.module.css';
 import type { PropsWithChildren } from 'react';
 
-/** Row wrapper for the panel side, typically containing a row label. Paired 1:1 with `GanttContentRow`. */
+/**
+ * Row wrapper for the panel side, typically containing a row label. Paired 1:1 with `GanttContentRow`.
+ *
+ * Renders as a list item with the Gantt's `rowHeightPx`. Render as a direct
+ * child of `GanttPanelContainer` so the virtualizer can position it.
+ *
+ * @example
+ * ```tsx
+ * <GanttPanelContainer>
+ *   {rows.map((row) => (
+ *     <GanttPanelRow key={row.id}>{row.name}</GanttPanelRow>
+ *   ))}
+ * </GanttPanelContainer>
+ * ```
+ */
 export function GanttPanelRow({ children, ...rest }: PropsWithChildren) {
   const { rowHeightPx } = useGanttContext();
 

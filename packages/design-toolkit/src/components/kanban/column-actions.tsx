@@ -26,6 +26,15 @@ import type { KanbanColContentActionProps } from './types';
  * @param props.className - Optional CSS class name.
  * @param props.onAddCard - Callback when add card button is pressed.
  * @returns The rendered KanbanColumnActions component.
+ *
+ * @example
+ * ```tsx
+ * <KanbanColumn column={column}>
+ *   <KanbanColumnHeader>...</KanbanColumnHeader>
+ *   <KanbanColumnContent column={column}>...</KanbanColumnContent>
+ *   <KanbanColumnActions onAddCard={() => handleAddCard(column.id)} />
+ * </KanbanColumn>
+ * ```
  */
 export function KanbanColumnActions({
   className,

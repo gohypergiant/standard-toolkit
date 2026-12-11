@@ -57,6 +57,30 @@ function calculateIndicatorHeight(
     : totalIndicatorHeight;
 }
 
+/**
+ * Positions the current-time indicator and sizes its line as the timeline scrolls.
+ *
+ * Subscribes to the horizontal position in the store and imperatively sets the
+ * element's `--translate-x` and the indicator's height, shortening the line so
+ * it does not overlap the vertical scrollbar. Must be used inside a `Gantt`.
+ *
+ * @param props - Layout inputs.
+ * @param props.currentTimeElement - Element to translate; no-op while `null`.
+ * @param props.currentTimeMs - Current time in epoch milliseconds.
+ * @param props.indicatorElement - Dashed line element whose height is set; skipped while `null`.
+ * @returns A `labelElementRef` to attach to the label so its height can be measured.
+ *
+ * @example
+ * ```tsx
+ * const { labelElementRef } = useCurrentTimeLayout({
+ *   currentTimeElement: element,
+ *   currentTimeMs,
+ *   indicatorElement: indicatorElementRef.current,
+ * });
+ *
+ * return <div ref={labelElementRef}>{label}</div>;
+ * ```
+ */
 export function useCurrentTimeLayout({
   currentTimeElement,
   currentTimeMs,

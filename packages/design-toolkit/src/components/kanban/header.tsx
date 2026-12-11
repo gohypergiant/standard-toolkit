@@ -25,6 +25,17 @@ import type { KanbanComponentProps } from './types';
  * @param props.children - Header content (title, search, actions).
  * @param props.className - Optional CSS class name.
  * @returns The rendered KanbanHeader component.
+ *
+ * @example
+ * ```tsx
+ * <Kanban>
+ *   <KanbanHeader>
+ *     <KanbanHeaderTitle>Project Board</KanbanHeaderTitle>
+ *     <KanbanHeaderActions>...</KanbanHeaderActions>
+ *   </KanbanHeader>
+ *   <KanbanColumnContainer>...</KanbanColumnContainer>
+ * </Kanban>
+ * ```
  */
 export function KanbanHeader({
   children,
