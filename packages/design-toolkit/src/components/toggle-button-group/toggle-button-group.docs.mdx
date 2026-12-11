@@ -1,0 +1,89 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as ToggleButtonGroupStories from './toggle-button-group.stories';
+
+<Meta of={ToggleButtonGroupStories} />
+
+# Toggle Button Group
+
+A component that indicates the active state of an ongoing or recent save. It features two variants, one with icon and label and one icon only.
+
+## Default
+
+```tsx
+ <ToggleButtonGroup 
+    options={[ 
+      { label: 'Zoom in', value: 'zoom-in', icon: <ZoomIn /> }, 
+      { label: 'Zoom out', value: 'zoom-out', icon: <ZoomOut />},
+      { label: 'Zoom to', value: 'zoom-to', icon: <ZoomTo />},
+    ]} 
+  />
+```
+
+<Canvas of={ToggleButtonGroupStories.Default} />
+
+
+## Icon Only
+
+```tsx
+ <ToggleButtonGroup 
+    isIconOnly
+    options={[ 
+      { label: 'Zoom in', value: 'zoom-in', icon: <ZoomIn /> }, 
+      { label: 'Zoom out', value: 'zoom-out', icon: <ZoomOut />},
+      { label: 'Zoom to', value: 'zoom-to', icon: <ZoomTo />},
+    ]} 
+  />
+```
+
+<Canvas of={ToggleButtonGroupStories.IconOnly} />
+
+
+## Vertical
+
+```tsx
+ <ToggleButtonGroup 
+    orientation='vertical'
+    options={[ 
+      { label: 'Zoom in', value: 'zoom-in', icon: <ZoomIn /> }, 
+      { label: 'Zoom out', value: 'zoom-out', icon: <ZoomOut />},
+      { label: 'Zoom to', value: 'zoom-to', icon: <ZoomTo />},
+    ]} 
+  />
+```
+
+<Canvas of={ToggleButtonGroupStories.Vertical} />
+
+
+
+
+## Props
+
+### Toggle Button Group
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `classNames` | `object` | - | Custom class names defined below |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | - | Status depicted in the component |
+| `size` | `'horizontal' \| 'vertical'` | - | The direction the component should flow |
+| `selectionMode` | `single` \| `multiple` | - | Whether a user should be able to select one or more buttons in the group |
+| `onSelectionChange` | `(selected: Set<string\|number>) => void` | - | Action to take when the user has changed the selected state of the button |
+| `isIconOnly` | `boolean` | false | Whether the icon should be icon only or include both icon and label |
+
+### ClassNames
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `container` | `string` | the base component |
+| `button` | `string` | the button component |
+| `icon` | `string` | the icon component |
+
+## Accessibility
+
+- Respects `prefers-reduced-motion` for animations
+
+## Related
+
+- [React Aria ToggleButton](https://react-aria.adobe.com/ToggleButton)
+- [React Aria ToggleButtonGroup](https://react-aria.adobe.com/ToggleButtonGroup)
+- [GitHub Source](https://github.com/gohypergiant/standard-toolkit/tree/main/packages/design-toolkit/src/components/toggle-button-group)

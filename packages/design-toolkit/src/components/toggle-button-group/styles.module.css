@@ -14,20 +14,64 @@
 
 @layer components.l1 {
   .container {
-    @apply flex w-fit rounded-medium;
-    @apply border divide-x divide-(--outline-static) border-(--outline-static);
+    @apply flex w-fit rounded-medium h-fit;
+    @apply border border-(--outline-static);
 
-    @variant size-xsmall {
-      @apply h-20;
+    @variant orientation-horizontal {
+      @apply flex-row divide-x divide-(--outline-static) border-(--outline-static);
+
+      @variant size-xsmall {
+        @apply h-20;
+      }
+      @variant size-small {
+        @apply h-24;
+      }
+      @variant size-medium {
+        @apply h-28;
+      }
+      @variant size-large {
+        @apply h-40;
+      }
+
+      .button {
+        @variant size-large {
+          @apply min-w-96 max-w-fit;
+        }
+
+        @variant size-medium {
+          @apply min-w-68 max-w-fit;
+        }
+
+        @variant size-small {
+          @apply  min-w-54 max-w-fit;
+        }
+
+        @variant size-xsmall {
+          @apply min-w-41 max-w-fit;
+        }
+      }
     }
-    @variant size-small {
-      @apply h-24;
-    }
-    @variant size-medium {
-      @apply h-28;
-    }
-    @variant size-large {
-      @apply h-40;
+
+    @variant orientation-vertical {
+      @apply flex-col divide-y divide-(--outline-static) border-(--outline-static);
+    
+      .button {
+        @variant size-large {
+          @apply w-full max-w-full;
+        }
+
+        @variant size-medium {
+          @apply w-full max-w-full;
+        }
+
+        @variant size-small {
+          @apply  w-full max-w-full;
+        }
+
+        @variant size-xsmall {
+          @apply w-full max-w-full;
+        }
+      }
     }
 
     transition:
@@ -37,23 +81,23 @@
 
 
   .button {
-    @apply fg-primary-muted flex-1 cursor-pointer font-bold  flex justify-center;
+    @apply fg-primary-muted flex-1 cursor-pointer font-bold  flex justify-center max-w-fit;
     @apply data-selected:fg-accent-primary-bold data-selected:bg-accent-primary-muted;
 
     @variant size-large {
-      @apply gap-xs px-l py-s text-button-l min-w-96 max-w-fit;
+      @apply gap-xs px-l py-s text-button-l;
     }
 
     @variant size-medium {
-      @apply gap-xs px-m py-xs text-button-m min-w-68 max-w-fit;
+      @apply gap-xs px-m py-xs text-button-m ;
     }
 
     @variant size-small {
-      @apply gap-xxs px-s py-xs text-button-s min-w-54 max-w-fit;
+      @apply gap-xxs px-s py-xs text-button-s;
     }
 
     @variant size-xsmall {
-      @apply gap-xxs p-xs text-button-xs min-w-41 max-w-fit;
+      @apply gap-xxs p-xs text-button-xs;
     }
     
     .icon {

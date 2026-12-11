@@ -58,6 +58,7 @@ export function ToggleButtonGroup({
       aria-label='button-group'
       data-orientation={orientation}
       data-size={size}
+      orientation={orientation}
       className={clsx(styles.container, classNames?.container)}
       onSelectionChange={onSelectionChange}
       {...rest}
