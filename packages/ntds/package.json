@@ -6,6 +6,7 @@
   "$schema": "https://json.schemastore.org/package",
   "devDependencies": {
     "@accelint/biome-config": "workspace:*",
+    "@accelint/smeegl": "workspace:*",
     "@accelint/typescript-config": "workspace:*",
     "@types/node": "^24",
     "@types/react": "^19",
@@ -104,14 +105,15 @@
     "url": "https://github.com/gohypergiant/standard-toolkit"
   },
   "scripts": {
-    "build": "pnpm run build:icons:color && pnpm run build:icons:masked && pnpm run license && pnpm run format && pnpm tsdown",
-    "build:icons:color": "pnpm exec smeegl --in ./icons/core --out ./src/core --target REACT",
-    "build:icons:masked": "pnpm exec smeegl --in ./icons/masked --out ./src/spritesheets/masked --crc DEC --target SPRITESHEET",
+    "build": "pnpm tsdown",
     "check": "pnpm biome check --write .",
     "constellation-tracker": "pnpm exec constellation-tracker",
     "dev": "tsdown --watch --no-clean",
     "format": "pnpm biome format . --write --verbose",
     "format:check": "pnpm biome format . --verbose",
+    "generate": "pnpm run generate:core && pnpm run license && pnpm run check --linter-enabled=false",
+    "generate:core": "pnpm exec smeegl --in ./icons/core --out ./src/core --target REACT",
+    "generate:masked": "pnpm exec smeegl --in ./icons/masked --out ./src/spritesheets/masked --crc DEC --target SPRITESHEET && pnpm run license && pnpm run check --linter-enabled=false",
     "index": "pnpm zx ../../scripts/build-index.ts packages/ntds",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",

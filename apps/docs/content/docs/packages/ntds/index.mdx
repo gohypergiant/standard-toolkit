@@ -301,11 +301,22 @@ function SelectableEntity({ entity, onSelect }) {
 
 ## Contributing
 
-This package is generated from NTDS-compliant SVG source files using the `smeegl` tool. To add new symbols:
+This package is generated from NTDS-compliant SVG source files using the `smeegl` tool.
 
-1. Add SVG files to `packages/ntds/icons/core/` or `packages/ntds/icons/masked/`
-2. Run `pnpm build` to regenerate components and spritesheet
-3. Run `pnpm index` to update package exports
+### Add a core React SVG symbol
+
+1. Add the SVG file to `packages/ntds/icons/core/`.
+2. Run `pnpm build`.
+
+The build runs NTDS core generation, updates generated barrel exports, and packages the result.
+
+### Add a masked spritesheet symbol
+
+1. Add the SVG file to `packages/ntds/icons/masked/`.
+2. Install `spreet`; masked spritesheet generation requires its binary.
+3. Run `pnpm --filter @accelint/ntds run generate:masked`.
+
+Masked spritesheet generation is manual and does not run during `pnpm build`.
 
 ## License
 

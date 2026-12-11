@@ -184,16 +184,22 @@ For more information about the Icon component and its size variants, see the [Ic
 
 3. **Generate React Components**:
 ```bash
-pnpm generate:icons
+pnpm generate
 ```
 
-This runs SVGR to convert SVGs to React components in `src/icons/`.
+This runs `pnpm generate:icons`, then `pnpm run license`, then
+`pnpm run check --linter-enabled=false` to convert SVGs to React components
+in `src/icons/` and leave generated files in their committed form.
 
 4. **Build and Test**:
 ```bash
 pnpm build
 pnpm test  # If tests exist
 ```
+
+When run from the repository root, `pnpm build` runs the package `generate`
+task before the package build. The package `build` script runs `pnpm tsdown`
+to bundle the generated components.
 
 ### SVGR Configuration
 
@@ -208,10 +214,11 @@ Icon generation is configured in [svgr.config.mjs](./svgr.config.mjs):
 
 The build process follows these steps:
 
-1. `pnpm generate:icons` - Converts SVG files to React components using SVGR
-2. `pnpm tsdown` - Bundles TypeScript to JavaScript with type definitions
-3. `pnpm run license` - Adds license headers to generated files
-4. `pnpm run format` - Formats output files with Biome
+1. `pnpm generate` runs:
+   - `pnpm generate:icons` - Converts SVG files to React components using SVGR
+   - `pnpm run license` - Adds license headers to generated files
+   - `pnpm run check --linter-enabled=false` - Applies Biome checks and formatting without linting
+2. `pnpm build` runs `pnpm tsdown` - Bundles TypeScript to JavaScript with type definitions
 
 ## License
 

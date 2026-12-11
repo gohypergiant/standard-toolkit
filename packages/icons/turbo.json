@@ -1,0 +1,18 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "generate": {
+      "inputs": [
+        "src/svg/**",
+        "src/template.js",
+        "svgr.config.mjs",
+        "biome.json",
+        "$TURBO_ROOT$/biome.json",
+        "$TURBO_ROOT$/tooling/biome-config/*.json",
+        "$TURBO_ROOT$/scripts/license.js",
+        "$TURBO_ROOT$/scripts/license.mjs"
+      ],
+      "outputs": ["src/icons/**"]
+    }
+  }
+}

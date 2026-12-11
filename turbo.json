@@ -10,8 +10,9 @@
     "pre-build": {
       "outputs": ["dist/**", "build/**"]
     },
+    "generate": {},
     "build": {
-      "dependsOn": ["index", "^index", "^build"],
+      "dependsOn": ["generate", "index", "^index", "^build"],
       "outputs": ["dist/**", "build/**", ".next/**", "!.next/cache/**"]
     },
     "check": {

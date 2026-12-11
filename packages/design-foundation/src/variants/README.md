@@ -8,7 +8,7 @@ The custom variants system ensures selectors :
 
 1. **Single Source of Truth**: All custom variants are defined in `variants.json`
 2. **Automatic Generation**: Variants are consistenty handled in the case of changes to selectors or implementation
-3. **Build Integration**: Variant generation is part of the build process
+3. **Build Integration**: Turbo runs the `generate` task ahead of `build`, so variant generation completes before the package build.
 
 ## File Structure
 
@@ -42,7 +42,13 @@ The order is from **lowest to highest priority**, meaning that a variant further
 
 ### 2. Generating Variants
 
-Run the variant generation:
+Turbo runs generation before `build`. To regenerate variants directly from the repository root, run:
+
+```bash
+pnpm --filter @accelint/design-foundation run generate
+```
+
+To regenerate only variants from this package directory, run:
 
 ```bash
 pnpm gen:variants
@@ -50,7 +56,7 @@ pnpm gen:variants
 
 This will create:
 
-- `src/tokens/variants.css` - Tailwind custom variants
+- `src/variants/variants.css` - Tailwind custom variants
 
 Notes:
 - For `@variant read-only`, we are not including `:read-only` because it's too broad of a definition. See https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:read-only
