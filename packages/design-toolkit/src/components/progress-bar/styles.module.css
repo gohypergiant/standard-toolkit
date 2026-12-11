@@ -55,11 +55,11 @@
   }
 
   .linear {
-    @apply gap-y-xs flex w-200 max-w-full flex-col;
+    @apply flex w-200 max-w-full flex-col gap-y-xs;
   }
 
   .linearFillContainer {
-    @apply h-xs bg-interactive-muted relative max-w-full overflow-hidden rounded-full;
+    @apply relative h-xs max-w-full overflow-hidden rounded-full bg-interactive-muted;
   }
 
   .label {
@@ -67,7 +67,7 @@
   }
 
   .valueLabel {
-    @apply text-body-s ml-auto font-bold;
+    @apply ml-auto text-body-s font-bold;
   }
 
   .fill {
