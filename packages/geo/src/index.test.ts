@@ -395,6 +395,17 @@ describe('raw coordinate parsing', () => {
       );
       expect(tokens).toStrictEqual([]);
     });
+
+    it('rejects a long run of digits without catastrophic backtracking', () => {
+      const input = `30U WB ${'9'.repeat(50_000)}x`;
+
+      const start = performance.now();
+      const [tokens] = parseMGRS('LATLON', input);
+      const elapsed = performance.now() - start;
+
+      expect(tokens).toStrictEqual([]);
+      expect(elapsed).toBeLessThan(500);
+    });
   });
 
   describe('Universal Transverse Mercator', () => {
@@ -426,6 +437,17 @@ describe('raw coordinate parsing', () => {
           : [],
       );
       expect(tokens).toStrictEqual([]);
+    });
+
+    it('rejects a long run of digits without catastrophic backtracking', () => {
+      const input = `30 N ${'9'.repeat(50_000)}x`;
+
+      const start = performance.now();
+      const [tokens] = parseUTM('LATLON', input);
+      const elapsed = performance.now() - start;
+
+      expect(tokens).toStrictEqual([]);
+      expect(elapsed).toBeLessThan(500);
     });
   });
 });

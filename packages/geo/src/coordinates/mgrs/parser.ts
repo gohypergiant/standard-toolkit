@@ -16,8 +16,11 @@ import { violation } from '../latlon/internal/violation';
 
 type Match = [string, string, string, string, string];
 
+// Matched against whitespace-normalized input, so separators are a single
+// optional space. Northing requires a separating space after easting; two
+// adjacent optional digit groups backtrack quadratically on long digit runs.
 const PATTERN_PARTS =
-  /^((?:..?)?)(\w?)\s*((?:\w{2})?)\s*(?:(\d+(?:\.\d*)?)?)\s*(?:(\d+(?:\.\d*)?)?)$/i;
+  /^((?:..?)?)(\w?) ?((?:\w{2})?) ?(?:(\d+(?:\.\d*)?)(?: (\d+(?:\.\d*)?))?)?$/i;
 
 /**
  * Creates a parse error result with a formatted error message.
