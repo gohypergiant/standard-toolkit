@@ -16,7 +16,7 @@ import { useVerticalScrollUpdate } from '@/components/gantt/hooks/use-vertical-s
 import { LayoutContainer } from './layout-container';
 import styles from './styles.module.css';
 import { VirtualizedContentHeightContainer } from './virtualized-content-height-container';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Outermost Gantt element and vertical scroll container.
@@ -33,7 +33,7 @@ import type { PropsWithChildren } from 'react';
  * </RootContainer>
  * ```
  */
-export function RootContainer({ children }: PropsWithChildren) {
+export function RootContainer({ children }: PropsWithChildren): ReactElement {
   const { assignRootElementRef } = useGanttContext();
   const { onScroll } = useVerticalScrollUpdate();
 

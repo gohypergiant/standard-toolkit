@@ -18,7 +18,14 @@ import {
   registerHotkey,
   unregisterHotkey,
 } from '@accelint/hotkey-manager';
-import { useCallback, useContext, useEffect, useMemo, useRef } from 'react';
+import {
+  type ReactElement,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+} from 'react';
 import { MapContext } from '../../base-map/provider';
 import { DASH_EXTENSION } from '../display-shape-layer/constants';
 import {
@@ -389,7 +396,7 @@ export function EditShapeLayer({
   unit,
   hotkeyConfig = DEFAULT_HOTKEY_CONFIG,
   style,
-}: EditShapeLayerProps) {
+}: EditShapeLayerProps): ReactElement | null {
   // Resolve style defaults once per `style` prop reference. deck.gl
   // sub-layer prop diffs are reference-equality based, so a fresh
   // resolved object on every render would defeat the memoized accessor

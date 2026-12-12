@@ -11,7 +11,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { useRef } from 'react';
+import { type ReactElement, useRef } from 'react';
 import { TimelineChunk } from '@/components/gantt/components/timeline-chunk';
 import { useGanttContext } from '@/components/gantt/context';
 import { useTemporalDataContext } from '@/components/gantt/context/temporal-data';
@@ -31,7 +31,7 @@ import { useTimelineTransform } from './use-timeline-transform';
  * </ContentHeader>
  * ```
  */
-export function Timeline() {
+export function Timeline(): ReactElement {
   const { assignTimelineContainerElementRef } = useGanttContext();
   const { msPerPx, timelineChunks } = useTemporalDataContext();
   const timelineElementRef = useRef<HTMLDivElement | null>(null);

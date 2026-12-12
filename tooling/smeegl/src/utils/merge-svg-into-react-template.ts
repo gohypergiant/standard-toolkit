@@ -42,7 +42,7 @@ export const __REPLACE_WITH_COMPONENT_NAME__ = ({
 export const mergeSvgIntoReactTemplate = (
   componentName: string,
   rawSvgContent: string,
-) => {
+): string => {
   const content = fileTemplate
     .replace(/__REPLACE_WITH_COMPONENT_NAME__/g, componentName)
     .replace(/__REPLACE_WITH_SVG_CONTENT__/g, rawSvgContent)

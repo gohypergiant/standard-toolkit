@@ -21,7 +21,7 @@ import {
   useMediaRef,
   useMediaSelector,
 } from 'media-chrome/react/media-store';
-import { useCallback, useEffect, useState } from 'react';
+import { type ReactElement, useCallback, useEffect, useState } from 'react';
 import { createLoggerDomain } from '@/utils/logger';
 import { Icon } from '../icon';
 import { MediaControlsProvider } from '../media-controls/context';
@@ -282,7 +282,7 @@ export function Video({
   noMutedPref,
   lang,
   ...rest
-}: VideoProps) {
+}: VideoProps): ReactElement {
   return (
     <MediaProvider>
       <MediaController

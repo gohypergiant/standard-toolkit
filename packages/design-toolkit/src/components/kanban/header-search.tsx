@@ -13,6 +13,7 @@
 import 'client-only';
 
 import { SearchField } from '../search-field';
+import type { ReactElement } from 'react';
 import type { KanbanSearchProps } from './types';
 
 /**
@@ -32,7 +33,10 @@ import type { KanbanSearchProps } from './types';
  * </KanbanHeaderActions>
  * ```
  */
-export function KanbanHeaderSearch({ classNames, ...rest }: KanbanSearchProps) {
+export function KanbanHeaderSearch({
+  classNames,
+  ...rest
+}: KanbanSearchProps): ReactElement {
   return (
     <SearchField
       {...rest}

@@ -19,6 +19,7 @@ import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Link } from 'react-aria-components/Link';
 import { Icon } from '../icon';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { BreadcrumbItemProps } from './types';
 
 /**
@@ -48,7 +49,7 @@ export function BreadcrumbItem({
   classNames,
   linkProps,
   ...rest
-}: BreadcrumbItemProps) {
+}: BreadcrumbItemProps): ReactElement {
   return (
     <Breadcrumb
       {...rest}

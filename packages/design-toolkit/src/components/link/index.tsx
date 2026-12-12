@@ -17,6 +17,7 @@ import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Link as AriaLink, LinkContext } from 'react-aria-components/Link';
 import { useContextProps } from 'react-aria-components/slots';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { LinkProps } from './types';
 
 /**
@@ -37,7 +38,7 @@ import type { LinkProps } from './types';
  * <Link href="/dashboard">Go to Dashboard</Link>
  * ```
  */
-export function Link({ ref, ...props }: LinkProps) {
+export function Link({ ref, ...props }: LinkProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, LinkContext);
 
   const {

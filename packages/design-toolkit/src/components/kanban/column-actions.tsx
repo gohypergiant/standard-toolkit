@@ -17,6 +17,7 @@ import Add from '@accelint/icons/add';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { KanbanColContentActionProps } from './types';
 
 /**
@@ -40,7 +41,7 @@ export function KanbanColumnActions({
   className,
   onAddCard,
   ...rest
-}: KanbanColContentActionProps) {
+}: KanbanColContentActionProps): ReactElement {
   return (
     <div {...rest} className={clsx(styles.columnHeader, className)}>
       <Button variant='flat' onPress={onAddCard} {...rest}>

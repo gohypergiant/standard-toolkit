@@ -49,7 +49,7 @@ export function PopoverTrigger({
   ref,
   children,
   ...rest
-}: PopoverTriggerProps) {
+}: PopoverTriggerProps): ReactElement {
   const [trigger, popover] = Children.toArray(children) as [
     ReactElement<DOMAttributes<FocusableElement>, string>,
     ReactNode,

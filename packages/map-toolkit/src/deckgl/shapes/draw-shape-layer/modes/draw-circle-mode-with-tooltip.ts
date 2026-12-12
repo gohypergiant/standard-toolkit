@@ -63,7 +63,7 @@ export class DrawCircleModeWithTooltip extends DrawCircleFromCenterMode {
   override handlePointerMove(
     event: PointerMoveEvent,
     props: ModeProps<FeatureCollection>,
-  ) {
+  ): void {
     super.handlePointerMove(event, props);
 
     const clickSequence = this.getClickSequence();

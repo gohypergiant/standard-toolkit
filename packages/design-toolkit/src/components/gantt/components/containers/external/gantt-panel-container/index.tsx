@@ -14,7 +14,7 @@ import { PanelHeader } from '@/components/gantt/components/header';
 import { PanelRowsVirtualizer } from '@/components/gantt/components/rows-virtualizer';
 import { useGanttContext } from '@/components/gantt/context';
 import styles from '../styles.module.css';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Fixed-width side panel of the Gantt chart for row labels, paired alongside `GanttContentContainer`.
@@ -31,7 +31,9 @@ import type { PropsWithChildren } from 'react';
  * </GanttPanelContainer>
  * ```
  */
-export function GanttPanelContainer({ children }: PropsWithChildren) {
+export function GanttPanelContainer({
+  children,
+}: PropsWithChildren): ReactElement {
   const { assignGanttPanelElementRef } = useGanttContext();
 
   return (

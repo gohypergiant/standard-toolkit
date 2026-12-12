@@ -19,6 +19,7 @@ import {
   type BreadcrumbsProps,
 } from 'react-aria-components/Breadcrumbs';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * Breadcrumbs - Accessible breadcrumb navigation
@@ -42,7 +43,7 @@ import styles from './styles.module.css';
 export function Breadcrumbs({
   children,
   className,
-}: BreadcrumbsProps<BreadcrumbProps>) {
+}: BreadcrumbsProps<BreadcrumbProps>): ReactElement {
   return (
     <AriaBreadcrumbs className={clsx(styles.list, className)}>
       {children}

@@ -27,6 +27,7 @@ import { Icon } from '../icon';
 import { Label } from '../label';
 import styles from './styles.module.css';
 import type { DateValue } from '@internationalized/date';
+import type { ReactElement } from 'react';
 import type { DateFieldProps } from './types';
 
 const months = [
@@ -127,7 +128,7 @@ export function DateField<T extends DateValue>({
   isRequired,
   isReadOnly = false,
   ...rest
-}: DateFieldProps<T>) {
+}: DateFieldProps<T>): ReactElement {
   const errorMessage = errorMessageProp || null; // Protect against empty string
   const isSmall = size === 'small';
 

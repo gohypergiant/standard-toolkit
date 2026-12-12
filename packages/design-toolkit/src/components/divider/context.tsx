@@ -14,15 +14,16 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { DividerProps } from './types';
 
 /**
  * Context for sharing Divider props across component tree.
  */
-export const DividerContext =
-  createContext<ContextValue<DividerProps, HTMLHRElement>>(null);
+export const DividerContext: Context<
+  ContextValue<DividerProps, HTMLHRElement>
+> = createContext<ContextValue<DividerProps, HTMLHRElement>>(null);
 
 /**
  * DividerProvider - Context provider for setting default Divider props.
@@ -44,7 +45,7 @@ export const DividerContext =
 export function DividerProvider({
   children,
   ...props
-}: ProviderProps<DividerProps>) {
+}: ProviderProps<DividerProps>): ReactElement {
   return (
     <DividerContext.Provider value={props}>{children}</DividerContext.Provider>
   );

@@ -32,7 +32,15 @@ export { DrawRectangleModeWithTooltip } from './draw-rectangle-mode-with-tooltip
  * deck.gl assertion failures. Creating new mode instances on each render
  * causes the EditableGeoJsonLayer to fail with assertion errors.
  */
-const MODE_INSTANCES = {
+const MODE_INSTANCES: {
+  [ShapeFeatureType.Point]: DrawPointMode;
+  [ShapeFeatureType.LineString]: DrawLineStringModeWithTooltip;
+  [ShapeFeatureType.Polygon]: DrawPolygonModeWithTooltip;
+  [ShapeFeatureType.Rectangle]: DrawRectangleModeWithTooltip;
+  [ShapeFeatureType.Circle]: DrawCircleModeWithTooltip;
+  [ShapeFeatureType.Ellipse]: DrawEllipseModeWithTooltip;
+  view: ViewMode;
+} = {
   [ShapeFeatureType.Point]: new DrawPointMode(),
   [ShapeFeatureType.LineString]: new DrawLineStringModeWithTooltip(),
   [ShapeFeatureType.Polygon]: new DrawPolygonModeWithTooltip(),

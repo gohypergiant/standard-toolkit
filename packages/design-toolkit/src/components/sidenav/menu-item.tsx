@@ -13,6 +13,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { ToggleButton } from 'react-aria-components/ToggleButton';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { SidenavMenuItemProps } from './types';
 
 /**
@@ -37,7 +38,7 @@ export function SidenavMenuItem({
   className,
   children,
   ...rest
-}: SidenavMenuItemProps) {
+}: SidenavMenuItemProps): ReactElement {
   return (
     <ToggleButton
       {...rest}

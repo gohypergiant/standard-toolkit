@@ -15,6 +15,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { useListItemVariant } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ListItemTitleProps } from './types';
 
 /**
@@ -37,7 +38,7 @@ export function ListItemTitle({
   children,
   className,
   ...rest
-}: ListItemTitleProps) {
+}: ListItemTitleProps): ReactElement {
   const variant = useListItemVariant();
 
   return (

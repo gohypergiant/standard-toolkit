@@ -18,7 +18,7 @@ import {
   useMediaDispatch,
   useMediaSelector,
 } from 'media-chrome/react/media-store';
-import { useCallback } from 'react';
+import { type ReactElement, useCallback } from 'react';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { useMediaControlsDisabled } from './context';
@@ -61,7 +61,7 @@ export function FullscreenButton({
   isDisabled: isDisabledProp,
   ref,
   ...rest
-}: FullscreenButtonProps) {
+}: FullscreenButtonProps): ReactElement {
   const dispatch = useMediaDispatch();
   const mediaIsFullscreen = useMediaSelector(selectIsFullscreen);
   const isDisabled = useMediaControlsDisabled(isDisabledProp);

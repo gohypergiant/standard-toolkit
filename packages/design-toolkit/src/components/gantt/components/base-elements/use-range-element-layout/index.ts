@@ -52,7 +52,7 @@ const storeSelector = (timescale: GanttTimescale) => (state: GanttState) => [
  * return <div ref={setElement} />;
  * ```
  */
-export function useRangeElementLayout(props: UseRangeElementLayoutProps) {
+export function useRangeElementLayout(props: UseRangeElementLayoutProps): void {
   const { timeBounds, element } = props;
   const { startMs, endMs } = timeBounds;
 

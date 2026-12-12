@@ -12,22 +12,24 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import type { TreeContextValue, TreeItemContextValue } from './types';
 
 /** Context for sharing state across Tree components */
-export const TreeContext = createContext<TreeContextValue>({
-  visibilityComputedKeys: new Set(),
-  showRuleLines: true,
-  showVisibility: false,
-  variant: 'cozy',
-  isStatic: true,
-  onVisibilityChange: () => undefined,
-});
+export const TreeContext: Context<TreeContextValue> =
+  createContext<TreeContextValue>({
+    visibilityComputedKeys: new Set(),
+    showRuleLines: true,
+    showVisibility: false,
+    variant: 'cozy',
+    isStatic: true,
+    onVisibilityChange: () => undefined,
+  });
 
 /** Context for sharing state within a TreeItem */
-export const TreeItemContext = createContext<TreeItemContextValue>({
-  isVisible: true,
-  isViewable: true,
-  ancestors: [],
-});
+export const TreeItemContext: Context<TreeItemContextValue> =
+  createContext<TreeItemContextValue>({
+    isVisible: true,
+    isViewable: true,
+    ancestors: [],
+  });

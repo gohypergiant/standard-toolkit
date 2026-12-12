@@ -45,6 +45,7 @@ import {
   type ProgressBarRenderProps,
 } from 'react-aria-components/ProgressBar';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { CircularProps, LinearProps, ProgressBarProps } from './types';
 
 // SVG strokes are centered, so subtract half the stroke width from the radius to create an inner stroke.
@@ -146,7 +147,7 @@ export function ProgressBar({
   disableAnimations = false,
   unit,
   ...rest
-}: ProgressBarProps) {
+}: ProgressBarProps): ReactElement {
   return (
     <AriaProgressBar
       className={clsx(styles.progressBar, classNames?.progressBar)}

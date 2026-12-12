@@ -15,7 +15,7 @@
 import ChevronRight from '@accelint/icons/chevron-right';
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { KeyboardContext } from 'react-aria-components/Keyboard';
 import { MenuItem as AriaMenuItem } from 'react-aria-components/Menu';
@@ -53,7 +53,7 @@ export function MenuItem({
   classNames,
   color = 'info',
   ...rest
-}: MenuItemProps) {
+}: MenuItemProps): ReactElement {
   const context = useContext(MenuContext);
   const variant =
     (isSlottedContextValue(context) ? undefined : context?.variant) ?? 'cozy';

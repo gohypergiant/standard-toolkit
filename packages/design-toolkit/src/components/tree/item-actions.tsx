@@ -11,7 +11,7 @@
  */
 
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { type PropsWithChildren, useContext } from 'react';
+import { type PropsWithChildren, type ReactElement, useContext } from 'react';
 import { TreeContext } from './context';
 import styles from './styles.module.css';
 
@@ -37,7 +37,7 @@ import styles from './styles.module.css';
 export function TreeItemActions({
   children,
   className,
-}: PropsWithChildren & { className?: string }) {
+}: PropsWithChildren & { className?: string }): ReactElement {
   const { variant } = useContext(TreeContext);
   return (
     <div className={clsx(styles.actions, styles[variant], className)}>

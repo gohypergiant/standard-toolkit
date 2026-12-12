@@ -13,7 +13,12 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { type ComponentPropsWithRef, useContext, useEffect } from 'react';
+import {
+  type ComponentPropsWithRef,
+  type ReactElement,
+  useContext,
+  useEffect,
+} from 'react';
 import { ViewStackView } from '../view-stack/view';
 import { DrawerContext } from './context';
 import styles from './styles.module.css';
@@ -46,7 +51,7 @@ export function DrawerView({
   children,
   className,
   ...rest
-}: ViewStackViewProps & ComponentPropsWithRef<'div'>) {
+}: ViewStackViewProps & ComponentPropsWithRef<'div'>): ReactElement {
   const { register, unregister } = useContext(DrawerContext);
 
   useEffect(() => {

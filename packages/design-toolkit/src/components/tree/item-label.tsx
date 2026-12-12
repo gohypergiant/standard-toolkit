@@ -13,6 +13,7 @@
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Text, type TextProps } from 'react-aria-components/Text';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * TreeItemLabel - Primary text label for a tree item
@@ -30,6 +31,9 @@ import styles from './styles.module.css';
  * @param props.className - CSS class for the label.
  * @returns The rendered TreeItemLabel component.
  */
-export function TreeItemLabel({ children, className }: TextProps) {
+export function TreeItemLabel({
+  children,
+  className,
+}: TextProps): ReactElement {
   return <Text className={clsx(styles.label, className)}>{children}</Text>;
 }

@@ -13,6 +13,7 @@
 
 import 'client-only';
 import { LinkContext } from 'react-aria-components/Link';
+import type { ReactElement } from 'react';
 import type { ProviderProps } from '@/lib/types';
 import type { LinkProps } from './types';
 
@@ -34,6 +35,9 @@ import type { LinkProps } from './types';
  * </LinkProvider>
  * ```
  */
-export function LinkProvider({ children, ...props }: ProviderProps<LinkProps>) {
+export function LinkProvider({
+  children,
+  ...props
+}: ProviderProps<LinkProps>): ReactElement {
   return <LinkContext.Provider value={props}>{children}</LinkContext.Provider>;
 }

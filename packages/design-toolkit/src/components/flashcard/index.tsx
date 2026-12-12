@@ -13,7 +13,12 @@
 'use client';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import 'client-only';
-import { createContext, useContext } from 'react';
+import {
+  type Context,
+  createContext,
+  type ReactElement,
+  useContext,
+} from 'react';
 import { Heading } from 'react-aria-components/Heading';
 import { Text } from 'react-aria-components/Text';
 import { DetailsList } from '../details-list';
@@ -30,11 +35,12 @@ import type {
 /**
  * Context for sharing Flashcard state across child components.
  */
-export const FlashcardContext = createContext<FlashcardProps>({
-  isLoading: false,
-  header: '',
-  subheader: '',
-});
+export const FlashcardContext: Context<FlashcardProps> =
+  createContext<FlashcardProps>({
+    isLoading: false,
+    header: '',
+    subheader: '',
+  });
 
 /**
  * Flashcard - A quick visual identifier for map entity data.
@@ -62,7 +68,7 @@ export const FlashcardContext = createContext<FlashcardProps>({
  * </Flashcard>
  * ```
  */
-export function Flashcard(props: FlashcardProps) {
+export function Flashcard(props: FlashcardProps): ReactElement {
   const { isLoading, header, subheader, children, className, ...rest } = props;
 
   return (
@@ -73,7 +79,6 @@ export function Flashcard(props: FlashcardProps) {
     </FlashcardContext.Provider>
   );
 }
-Flashcard.displayName = 'Flashcard';
 
 /**
  * FlashcardHero - Upper section displaying header and subheader.
@@ -93,7 +98,7 @@ Flashcard.displayName = 'Flashcard';
  * </Flashcard>
  * ```
  */
-export function FlashcardHero(props: FlashcardComponentProps) {
+export function FlashcardHero(props: FlashcardComponentProps): ReactElement {
   const { children, className, ...rest } = props;
   const { isLoading, header, subheader } = useContext(FlashcardContext);
 
@@ -115,7 +120,6 @@ export function FlashcardHero(props: FlashcardComponentProps) {
     </div>
   );
 }
-FlashcardHero.displayName = 'FlashcardHero';
 
 const FlashcardHeader = Heading;
 const FlashcardSubheader = Text;
@@ -140,7 +144,9 @@ const FlashcardSubheader = Text;
  * </Flashcard>
  * ```
  */
-export function FlashcardAdditionalData(props: FlashcardComponentProps) {
+export function FlashcardAdditionalData(
+  props: FlashcardComponentProps,
+): ReactElement | null {
   const { children, className, ...rest } = props;
   const { isLoading } = useContext(FlashcardContext);
 
@@ -155,7 +161,6 @@ export function FlashcardAdditionalData(props: FlashcardComponentProps) {
     </div>
   );
 }
-FlashcardAdditionalData.displayName = 'FlashcardAdditionalData';
 
 /**
  * FlashcardDetailsList - Wrapper for key-value detail pairs.
@@ -180,7 +185,9 @@ FlashcardAdditionalData.displayName = 'FlashcardAdditionalData';
  * </Flashcard>
  * ```
  */
-export function FlashcardDetailsList(props: FlashcardDetailsListProps) {
+export function FlashcardDetailsList(
+  props: FlashcardDetailsListProps,
+): ReactElement {
   const { children, className, ...rest } = props;
   return (
     <DetailsList
@@ -192,7 +199,6 @@ export function FlashcardDetailsList(props: FlashcardDetailsListProps) {
     </DetailsList>
   );
 }
-FlashcardDetailsList.displayName = 'FlashcardDetailsList';
 
 /**
  * FlashcardDetailsLabel - Label for detail items.
@@ -212,7 +218,9 @@ FlashcardDetailsList.displayName = 'FlashcardDetailsList';
  * </FlashcardDetailsList>
  * ```
  */
-export function FlashcardDetailsLabel(props: FlashcardComponentProps) {
+export function FlashcardDetailsLabel(
+  props: FlashcardComponentProps,
+): ReactElement {
   const { isLoading } = useContext(FlashcardContext);
   const { className, children, ...rest } = props;
   return (
@@ -228,7 +236,6 @@ export function FlashcardDetailsLabel(props: FlashcardComponentProps) {
     </DetailsListLabel>
   );
 }
-FlashcardDetailsLabel.displayName = 'FlashcardDetailsLabel';
 
 /**
  * FlashcardDetailsValue - Value for detail items.
@@ -248,7 +255,9 @@ FlashcardDetailsLabel.displayName = 'FlashcardDetailsLabel';
  * </FlashcardDetailsList>
  * ```
  */
-export function FlashcardDetailsValue(props: FlashcardComponentProps) {
+export function FlashcardDetailsValue(
+  props: FlashcardComponentProps,
+): ReactElement {
   const { isLoading } = useContext(FlashcardContext);
   const { className, children, ...rest } = props;
   return (
@@ -264,4 +273,3 @@ export function FlashcardDetailsValue(props: FlashcardComponentProps) {
     </DetailsListValue>
   );
 }
-FlashcardDetailsValue.displayName = 'FlashcardDetailsValue';

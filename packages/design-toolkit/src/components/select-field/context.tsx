@@ -13,13 +13,14 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { SelectFieldProps } from './types';
 
 /** Context for SelectField component */
-export const SelectFieldContext =
-  createContext<ContextValue<SelectFieldProps, HTMLDivElement>>(null);
+export const SelectFieldContext: Context<
+  ContextValue<SelectFieldProps, HTMLDivElement>
+> = createContext<ContextValue<SelectFieldProps, HTMLDivElement>>(null);
 
 /**
  * Provider for setting default props across multiple SelectField components
@@ -44,7 +45,7 @@ export const SelectFieldContext =
 export function SelectFieldProvider({
   children,
   ...props
-}: ProviderProps<SelectFieldProps>) {
+}: ProviderProps<SelectFieldProps>): ReactElement {
   return (
     <SelectFieldContext.Provider value={props}>
       {children}

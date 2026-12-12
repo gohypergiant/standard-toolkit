@@ -16,6 +16,33 @@ import { BASE_Z_INDEX } from '../constants';
 import type { UniqueId } from '@accelint/core/utility/uuid';
 import type { Dimensions, FloatingCardLayout, Position } from '../types';
 
+type CardLayouts = Record<UniqueId, FloatingCardLayout>;
+
+type CardLayoutApi = {
+  layouts: CardLayouts;
+  registerCard: (
+    id: UniqueId,
+    title: string | undefined,
+    position: Position,
+    dimensions: Dimensions,
+  ) => void;
+  unregisterCard: (id: UniqueId) => void;
+  moveCard: (id: UniqueId, position: Position) => void;
+  resizeCard: (
+    id: UniqueId,
+    dimensions: Dimensions,
+    position: Position,
+  ) => void;
+  bringToFront: (id: UniqueId) => void;
+};
+
+function getHighestZIndex(layouts: CardLayouts): number {
+  return Object.values(layouts).reduce(
+    (max, layout) => Math.max(max, layout.zIndex),
+    BASE_Z_INDEX - 1,
+  );
+}
+
 /**
  * Tracks position, size, and stacking order for the cards in one provider.
  *
@@ -35,10 +62,8 @@ import type { Dimensions, FloatingCardLayout, Position } from '../types';
  * bringToFront(id);
  * ```
  */
-export function useCardLayout() {
-  const [layouts, setLayouts] = useState<Record<UniqueId, FloatingCardLayout>>(
-    {},
-  );
+export function useCardLayout(): CardLayoutApi {
+  const [layouts, setLayouts] = useState<CardLayouts>({});
 
   const registerCard = useCallback(
     (
@@ -58,14 +83,14 @@ export function useCardLayout() {
             : { ...current, [id]: { ...existing, title } };
         }
 
-        const highest = Object.values(current).reduce(
-          (max, layout) => Math.max(max, layout.zIndex),
-          BASE_Z_INDEX - 1,
-        );
-
         return {
           ...current,
-          [id]: { title, position, dimensions, zIndex: highest + 1 },
+          [id]: {
+            title,
+            position,
+            dimensions,
+            zIndex: getHighestZIndex(current) + 1,
+          },
         };
       });
     },
@@ -112,28 +137,25 @@ export function useCardLayout() {
         return current;
       }
 
-      const highest = Object.values(current).reduce(
-        (max, layout) => Math.max(max, layout.zIndex),
-        BASE_Z_INDEX - 1,
-      );
-
       // Already on top -- skip the update so focusing a card repeatedly does
       // not re-render every sibling.
-      if (target.zIndex === highest) {
+      if (target.zIndex === getHighestZIndex(current)) {
         return current;
       }
 
       // Renumber from the bottom rather than incrementing past the previous
       // top. Alternating focus between two cards would otherwise climb without
       // limit and eventually paint over application chrome.
-      const ordered = Object.entries(current)
+      const ordered = (
+        Object.entries(current) as [UniqueId, FloatingCardLayout][]
+      )
         .filter(([cardId]) => cardId !== id)
         .sort(([, a], [, b]) => a.zIndex - b.zIndex);
 
       const next = { ...current };
 
       ordered.forEach(([cardId, layout], index) => {
-        next[cardId as UniqueId] = { ...layout, zIndex: BASE_Z_INDEX + index };
+        next[cardId] = { ...layout, zIndex: BASE_Z_INDEX + index };
       });
 
       next[id] = { ...target, zIndex: BASE_Z_INDEX + ordered.length };

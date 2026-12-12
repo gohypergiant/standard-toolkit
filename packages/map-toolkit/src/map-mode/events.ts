@@ -36,7 +36,12 @@ export const MapModeEventsNamespace = 'map-mode';
  * emitDecision({ authId, approved: true, owner: 'my-id', id });
  * ```
  */
-export const MapModeEvents = {
+export const MapModeEvents: Readonly<{
+  changed: `${typeof MapModeEventsNamespace}:changed`;
+  changeRequest: `${typeof MapModeEventsNamespace}:change:request`;
+  changeAuthorization: `${typeof MapModeEventsNamespace}:change:authorization`;
+  changeDecision: `${typeof MapModeEventsNamespace}:change:decision`;
+}> = {
   /** Emitted when the map mode has successfully changed */
   changed: `${MapModeEventsNamespace}:changed`,
   /** Emitted when a component requests a mode change */

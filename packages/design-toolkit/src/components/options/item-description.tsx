@@ -13,6 +13,7 @@
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Text, type TextProps } from 'react-aria-components/Text';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * OptionsItemDescription - Secondary text description for an options item
@@ -26,7 +27,10 @@ import styles from './styles.module.css';
  * @param props.className - Optional CSS class name.
  * @returns The rendered OptionsItemDescription component.
  */
-export function OptionsItemDescription({ className, ...rest }: TextProps) {
+export function OptionsItemDescription({
+  className,
+  ...rest
+}: TextProps): ReactElement {
   return (
     <Text
       {...rest}

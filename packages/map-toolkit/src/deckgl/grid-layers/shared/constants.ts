@@ -30,7 +30,19 @@ export const DEFAULT_LABEL_PADDING: [number, number] = [4, 4];
 
 export const DEFAULT_FONT_FAMILY = 'system-ui, sans-serif';
 
-export const DEFAULT_STYLES = {
+export const DEFAULT_STYLES: {
+  alignmentBaseline: 'center';
+  backgroundColor: readonly [number, number, number, number];
+  backgroundPadding: [number, number];
+  lineColor: readonly [number, number, number, number];
+  labelColor: readonly [number, number, number, number];
+  labelSize: number;
+  textAnchor: 'middle';
+  fontFamily: string;
+  fontWeight: string;
+  hoverColor: readonly [0, 0, 0, 0];
+  selectedColor: readonly [0, 0, 0, 0];
+} = {
   alignmentBaseline: 'center' as const,
   backgroundColor: DEFAULT_LABEL_BACKGROUND_COLOR,
   backgroundPadding: DEFAULT_LABEL_PADDING,

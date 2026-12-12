@@ -13,7 +13,7 @@
 'use client';
 
 import 'client-only';
-import { createContext, useContext } from 'react';
+import { type Context, createContext, useContext } from 'react';
 import type { StepperState } from './use-stepper-state';
 
 /**
@@ -27,7 +27,8 @@ import type { StepperState } from './use-stepper-state';
  * const { currentStep, completedSteps, next, previous } = useStepperContext();
  * ```
  */
-export const StepperContext = createContext<StepperState | null>(null);
+export const StepperContext: Context<StepperState | null> =
+  createContext<StepperState | null>(null);
 
 /**
  * Returns the nearest stepper state from context.

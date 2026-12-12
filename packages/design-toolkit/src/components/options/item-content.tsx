@@ -11,6 +11,7 @@
  */
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { TextProps } from 'react-aria-components/Text';
 
 /**
@@ -32,6 +33,9 @@ import type { TextProps } from 'react-aria-components/Text';
  * @param props.className - Optional CSS class name.
  * @returns The rendered OptionsItemContent component.
  */
-export function OptionsItemContent({ className, ...rest }: TextProps) {
+export function OptionsItemContent({
+  className,
+  ...rest
+}: TextProps): ReactElement {
   return <div {...rest} className={clsx(styles.content, className)} />;
 }

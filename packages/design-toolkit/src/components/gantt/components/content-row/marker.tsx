@@ -14,6 +14,7 @@ import { GANTT_ROW_ELEMENT_HEIGHT_PX } from '../../constants';
 import { Point, type PointProps } from '../base-elements/point';
 import styles from './styles.module.css';
 import { useIsElapsed } from './use-is-elapsed';
+import type { ReactElement } from 'react';
 
 /**
  * Point marker rendered as a vertical line with a dot at a specific timestamp on the timeline.
@@ -27,7 +28,7 @@ import { useIsElapsed } from './use-is-elapsed';
  * </GanttContentRow>
  * ```
  */
-export function GanttMarker(props: PointProps) {
+export function GanttMarker(props: PointProps): ReactElement {
   const isElapsed = useIsElapsed({ timeMs: props.timeMs });
 
   return (

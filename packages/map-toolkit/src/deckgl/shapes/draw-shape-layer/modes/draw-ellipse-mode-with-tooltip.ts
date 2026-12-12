@@ -72,7 +72,7 @@ export class DrawEllipseModeWithTooltip extends DrawEllipseUsingThreePointsMode 
   override handlePointerMove(
     event: PointerMoveEvent,
     props: ModeProps<FeatureCollection>,
-  ) {
+  ): void {
     super.handlePointerMove(event, props);
 
     const clickSequence = this.getClickSequence();

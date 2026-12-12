@@ -13,16 +13,17 @@
 'use client';
 
 import 'client-only';
-import { createContext, useMemo } from 'react';
+import { type Context, createContext, type ReactElement, useMemo } from 'react';
 import type { ProviderProps } from '@/lib/types';
 import type { CarouselProps } from './types';
 
 /** React context providing carousel state to sub-components. */
-export const CarouselContext = createContext<CarouselProps>({
-  currentPosition: 0,
-  items: [],
-  setCurrentPosition: () => undefined,
-});
+export const CarouselContext: Context<CarouselProps> =
+  createContext<CarouselProps>({
+    currentPosition: 0,
+    items: [],
+    setCurrentPosition: () => undefined,
+  });
 
 /**
  * Provides carousel state to child components via CarouselContext.
@@ -48,7 +49,7 @@ export function CarouselProvider({
   items,
   currentPosition,
   setCurrentPosition,
-}: ProviderProps<CarouselProps>) {
+}: ProviderProps<CarouselProps>): ReactElement {
   const value = useMemo(
     () => ({ currentPosition, items, setCurrentPosition }),
     [currentPosition, items, setCurrentPosition],

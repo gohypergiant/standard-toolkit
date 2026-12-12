@@ -96,7 +96,7 @@ export class RotateModeWithSnap extends RotateMode {
   override handleDragging(
     event: DraggingEvent,
     props: ModeProps<SimpleFeatureCollection>,
-  ) {
+  ): void {
     // biome-ignore lint/suspicious/noExplicitAny: Accessing private properties from parent class
     const self = this as any;
 
@@ -128,7 +128,7 @@ export class RotateModeWithSnap extends RotateMode {
   override handleStopDragging(
     event: StopDraggingEvent,
     props: ModeProps<SimpleFeatureCollection>,
-  ) {
+  ): void {
     // biome-ignore lint/suspicious/noExplicitAny: Accessing private properties from parent class
     const self = this as any;
 

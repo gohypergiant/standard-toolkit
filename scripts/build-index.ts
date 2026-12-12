@@ -101,6 +101,9 @@ async function getNamedExports(
     throw new Error(`Failed to parse ${filePath} with oxc-parser. ${details}`);
   }
 
+  // TODO: support `export ... from` syntax. Only `ExportNamedDeclaration` nodes
+  // are collected, so `export * from './foo'` and `export * as ns from './foo'`
+  // (`ExportAllDeclaration`) are silently dropped from the generated barrel.
   return program.body.filter(
     (node): node is ExportNamedDeclaration =>
       node.type === 'ExportNamedDeclaration',

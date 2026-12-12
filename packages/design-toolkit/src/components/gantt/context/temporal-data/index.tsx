@@ -12,8 +12,10 @@
  */
 
 import {
+  type Context,
   createContext,
   type PropsWithChildren,
+  type ReactElement,
   useContext,
   useMemo,
   useRef,
@@ -48,9 +50,9 @@ export type TemporalDataContextValue = {
   onThresholdMet?: (metThresholds: GanttMetThresholdData[]) => void;
 };
 
-export const TemporalDataContext = createContext<
+export const TemporalDataContext: Context<
   TemporalDataContextValue | undefined
->(undefined);
+> = createContext<TemporalDataContextValue | undefined>(undefined);
 
 export type TemporalDataProviderProps = {
   timescale: GanttTimescale;
@@ -93,7 +95,7 @@ export function TemporalDataProvider({
   threshold,
   currentTimeMs,
   onThresholdMet,
-}: PropsWithChildren<TemporalDataProviderProps>) {
+}: PropsWithChildren<TemporalDataProviderProps>): ReactElement {
   const { headerElement } = useGanttContext();
   const msPerPx = getMsPerPx(timescale);
   const selectedTimeIntervalMs = TIMESCALE_MAPPING[timescale];
@@ -180,7 +182,7 @@ export function TemporalDataProvider({
  * const { msPerPx, renderedRegionBounds } = useTemporalDataContext();
  * ```
  */
-export function useTemporalDataContext() {
+export function useTemporalDataContext(): TemporalDataContextValue {
   const ctx = useContext(TemporalDataContext);
 
   if (!ctx) {

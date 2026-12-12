@@ -100,7 +100,7 @@ export interface TextLayerProps<TData = unknown>
  * ```
  */
 export class TextLayer<TData = unknown> extends DglTextLayer<TData> {
-  static CHARACTER_SETS = CHARACTER_SETS;
+  static CHARACTER_SETS: typeof CHARACTER_SETS = CHARACTER_SETS;
 
   static override layerName = 'textLayer';
 

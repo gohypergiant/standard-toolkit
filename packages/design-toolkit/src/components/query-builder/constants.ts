@@ -12,7 +12,7 @@
  */
 
 /** Operators that require multiple input values (e.g., between, during). */
-export const multiValueOperators = [
+export const multiValueOperators: string[] = [
   'between',
   'notBetween',
   'during',

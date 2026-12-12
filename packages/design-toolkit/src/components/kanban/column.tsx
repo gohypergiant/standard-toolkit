@@ -15,6 +15,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { useColumnInteractions } from '../../hooks/kanban';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { KanbanColProps } from './types';
 
 /**
@@ -41,7 +42,7 @@ export function KanbanColumn({
   className,
   column,
   ...rest
-}: KanbanColProps) {
+}: KanbanColProps): ReactElement {
   const { ref, isActive, isHighlighted } = useColumnInteractions(column);
 
   return (

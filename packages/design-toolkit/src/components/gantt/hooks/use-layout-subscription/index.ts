@@ -46,7 +46,7 @@ type UseLayoutSubscriptionProps<T> = {
 export function useLayoutSubscription<T>({
   callback,
   selector,
-}: UseLayoutSubscriptionProps<T>) {
+}: UseLayoutSubscriptionProps<T>): void {
   const store = useGanttStoreApi();
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export function useLayoutSubscription<T>({
 
     const unsubscribe = store.subscribe(
       (state) => selector(state),
-      (value) => {
+      (value: T) => {
         cancelAnimationFrame(animationFrameId);
         animationFrameId = requestAnimationFrame(() => {
           callback(value);

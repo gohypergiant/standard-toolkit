@@ -34,7 +34,7 @@
 import { Broadcast } from '@accelint/bus';
 import { clamp } from '@accelint/math';
 import { fitBounds } from '@math.gl/web-mercator';
-import { createMapStore } from '../shared/create-map-store';
+import { createMapStore, type MapStore } from '../shared/create-map-store';
 import { CameraEventTypes } from './events';
 import type { UniqueId } from '@accelint/core';
 import type {
@@ -269,7 +269,10 @@ const DEFAULT_CAMERA_STATE: CameraState = {
 /**
  * Camera store instance
  */
-export const cameraStore = createMapStore<CameraState, CameraActions>({
+export const cameraStore: MapStore<CameraState, CameraActions> = createMapStore<
+  CameraState,
+  CameraActions
+>({
   defaultState: DEFAULT_CAMERA_STATE,
 
   actions: (_mapId, { get, replace }) => ({

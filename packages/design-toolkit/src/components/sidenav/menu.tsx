@@ -14,7 +14,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ChevronDown from '@accelint/icons/chevron-down';
-import { useContext, useRef } from 'react';
+import { type ReactElement, useContext, useRef } from 'react';
 import { Button } from 'react-aria-components/Button';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { DialogTrigger } from 'react-aria-components/Dialog';
@@ -55,7 +55,7 @@ export function SidenavMenu({
   classNames,
   children,
   ...rest
-}: SidenavMenuProps) {
+}: SidenavMenuProps): ReactElement {
   const { isOpen } = useContext(SidenavContext);
   const ref = useRef(null);
 

@@ -17,6 +17,7 @@ import { MediaDurationDisplay, MediaTimeDisplay } from 'media-chrome/react';
 import { useMediaSelector } from 'media-chrome/react/media-store';
 import { useMediaControlsDisabled } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { TimeDisplayProps } from './types';
 
 /**
@@ -66,7 +67,7 @@ export function TimeDisplay({
   isDisabled: isDisabledProp,
   mode = 'current',
   ref,
-}: TimeDisplayProps) {
+}: TimeDisplayProps): ReactElement {
   const mediaDuration = useMediaSelector((state) => state.mediaDuration);
   const isDisabled = useMediaControlsDisabled(isDisabledProp);
   const isLoaded = mediaDuration != null && mediaDuration > 0;

@@ -19,7 +19,7 @@ import {
   useMediaSelector,
   VolumeLevels,
 } from 'media-chrome/react/media-store';
-import { useCallback } from 'react';
+import { type ReactElement, useCallback } from 'react';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { useMediaControlsDisabled } from './context';
@@ -50,7 +50,7 @@ export function MuteButton({
   isDisabled: isDisabledProp,
   ref,
   ...rest
-}: MuteButtonProps) {
+}: MuteButtonProps): ReactElement {
   const dispatch = useMediaDispatch();
   const mediaMuted = useMediaSelector((state) => state.mediaMuted);
   const mediaVolumeLevel = useMediaSelector((state) => state.mediaVolumeLevel);

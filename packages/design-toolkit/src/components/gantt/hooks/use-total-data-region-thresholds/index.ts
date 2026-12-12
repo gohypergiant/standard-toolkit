@@ -98,7 +98,7 @@ type UseTotalDataRegionThresholdsProps = {
 export function useTotalDataRegionThresholds({
   totalRowsCount,
   verticalScrollElement,
-}: UseTotalDataRegionThresholdsProps) {
+}: UseTotalDataRegionThresholdsProps): void {
   const projectionRef = useRef<ReturnType<
     typeof createThresholdProjection
   > | null>(null);

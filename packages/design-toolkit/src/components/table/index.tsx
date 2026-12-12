@@ -27,7 +27,13 @@ import {
   type SortingState,
   useTable,
 } from '@tanstack/react-table';
-import { useCallback, useContext, useMemo, useState } from 'react';
+import {
+  type ReactElement,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from 'react';
 import { useControlledState } from 'react-stately/useControlledState';
 import { Button } from '../button';
 import { Checkbox } from '../checkbox';
@@ -222,7 +228,7 @@ export function Table<T extends { id: Key }>({
   onPageChange,
   classNames,
   ...rest
-}: TableProps<T>) {
+}: TableProps<T>): ReactElement {
   // Only the manual row order is state (owned by the table's
   // rowOrderingFeature, mirrored here); row content stays owned by the data
   // prop so external updates (polling, refetch) flow through without remount.

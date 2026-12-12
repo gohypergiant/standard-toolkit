@@ -13,15 +13,16 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { AvatarProps } from './types';
 
 /**
  * React context for sharing avatar configuration across components.
  */
-export const AvatarContext =
-  createContext<ContextValue<AvatarProps, HTMLSpanElement>>(null);
+export const AvatarContext: Context<
+  ContextValue<AvatarProps, HTMLSpanElement>
+> = createContext<ContextValue<AvatarProps, HTMLSpanElement>>(null);
 
 /**
  * Context provider for setting default props across multiple Avatar components.
@@ -41,7 +42,7 @@ export const AvatarContext =
 export function AvatarProvider({
   children,
   ...props
-}: ProviderProps<AvatarProps>) {
+}: ProviderProps<AvatarProps>): ReactElement {
   return (
     <AvatarContext.Provider value={props}>{children}</AvatarContext.Provider>
   );

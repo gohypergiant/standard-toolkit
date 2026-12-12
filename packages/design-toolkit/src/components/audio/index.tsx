@@ -16,7 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { formatError } from 'media-chrome/dist/labels/labels.js';
 import { MediaController } from 'media-chrome/react';
 import { MediaProvider, useMediaRef } from 'media-chrome/react/media-store';
-import { useEffect, useState } from 'react';
+import { type ReactElement, useEffect, useState } from 'react';
 import { createLoggerDomain } from '@/utils/logger';
 import { MediaControlsProvider } from '../media-controls/context';
 import { MuteButton } from '../media-controls/mute-button';
@@ -259,7 +259,7 @@ export function Audio({
   noMutedPref,
   lang,
   ...rest
-}: AudioProps) {
+}: AudioProps): ReactElement {
   return (
     <MediaProvider>
       <MediaController

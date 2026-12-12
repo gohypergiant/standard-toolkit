@@ -18,7 +18,7 @@ import {
   useMediaDispatch,
   useMediaSelector,
 } from 'media-chrome/react/media-store';
-import { useCallback } from 'react';
+import { type ReactElement, useCallback } from 'react';
 import { createLoggerDomain } from '@/utils/logger';
 import { Button } from '../button';
 import { useMediaControlsDisabled } from './context';
@@ -75,7 +75,7 @@ export function PlaybackRateButton({
   isDisabled: isDisabledProp,
   ref,
   ...rest
-}: PlaybackRateButtonProps) {
+}: PlaybackRateButtonProps): ReactElement {
   const dispatch = useMediaDispatch();
   const mediaPlaybackRate = useMediaSelector(
     (state) => state.mediaPlaybackRate ?? 1,

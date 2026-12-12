@@ -42,4 +42,4 @@ import { GanttProvider } from './context';
  * </Gantt>
  * ```
  */
-export const Gantt = GanttProvider;
+export const Gantt: typeof GanttProvider = GanttProvider;

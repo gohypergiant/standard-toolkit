@@ -31,4 +31,4 @@ import { DialogTrigger as AriaDialogTrigger } from 'react-aria-components/Dialog
  * </DialogTrigger>
  * ```
  */
-export const DialogTrigger = AriaDialogTrigger;
+export const DialogTrigger: typeof AriaDialogTrigger = AriaDialogTrigger;

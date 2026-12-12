@@ -12,7 +12,7 @@
 
 'use client';
 
-import { useContext, useEffect } from 'react';
+import { type ReactElement, useContext, useEffect } from 'react';
 import { MapContext } from '../../base-map/provider';
 import {
   DEFAULT_TENTATIVE_COLORS,
@@ -70,7 +70,7 @@ export function DrawShapeLayer({
   id = DRAW_SHAPE_LAYER_ID,
   mapId,
   unit,
-}: DrawShapeLayerProps) {
+}: DrawShapeLayerProps): ReactElement | null {
   // Get mapId from context if not provided
   const contextId = useContext(MapContext);
   const actualMapId = mapId ?? contextId;

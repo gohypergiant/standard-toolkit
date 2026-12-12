@@ -47,7 +47,18 @@ export const MapEventsNamespace = 'map';
  * bus.emit(MapEvents.enableZoom, { id: mapId });
  * ```
  */
-export const MapEvents = {
+export const MapEvents: Readonly<{
+  click: `${typeof MapEventsNamespace}:click`;
+  hover: `${typeof MapEventsNamespace}:hover`;
+  viewport: `${typeof MapEventsNamespace}:viewport`;
+  dragStart: `${typeof MapEventsNamespace}:dragStart`;
+  drag: `${typeof MapEventsNamespace}:drag`;
+  dragEnd: `${typeof MapEventsNamespace}:dragEnd`;
+  enablePan: `${typeof MapEventsNamespace}:enablePan`;
+  disablePan: `${typeof MapEventsNamespace}:disablePan`;
+  enableZoom: `${typeof MapEventsNamespace}:enableZoom`;
+  disableZoom: `${typeof MapEventsNamespace}:disableZoom`;
+}> = {
   click: `${MapEventsNamespace}:click`,
   hover: `${MapEventsNamespace}:hover`,
   viewport: `${MapEventsNamespace}:viewport`,

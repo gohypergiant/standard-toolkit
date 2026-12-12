@@ -11,6 +11,7 @@
  */
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { DrawerMenuProps } from './types';
 
 /**
@@ -37,7 +38,7 @@ export function DrawerMenu({
   position = 'center',
   children,
   ...rest
-}: DrawerMenuProps) {
+}: DrawerMenuProps): ReactElement {
   return (
     <nav {...rest} className={clsx(styles.menu, styles[position], className)}>
       {children}

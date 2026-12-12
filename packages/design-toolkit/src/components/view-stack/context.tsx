@@ -15,27 +15,31 @@ import { Broadcast } from '@accelint/bus';
 import { useEmit } from '@accelint/bus/react';
 import type { UniqueId } from '@accelint/core';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import { ViewStackEventTypes } from './events';
 import type { ViewStackContextValue, ViewStackEvent } from './types';
 
 const bus = Broadcast.getInstance<ViewStackEvent>();
 
 /** Context for sharing state across ViewStack components */
-export const ViewStackContext = createContext<ViewStackContextValue>({
-  parent: null,
-  stack: [],
-  view: null,
-  register: () => undefined,
-  unregister: () => undefined,
-});
+export const ViewStackContext: Context<ViewStackContextValue> =
+  createContext<ViewStackContextValue>({
+    parent: null,
+    stack: [],
+    view: null,
+    register: () => undefined,
+    unregister: () => undefined,
+  });
 
 /** Event handlers for ViewStack events */
 export const ViewStackEventHandlers = {
-  back: (stack: UniqueId) => bus.emit(ViewStackEventTypes.back, { stack }),
-  clear: (stack: UniqueId) => bus.emit(ViewStackEventTypes.clear, { stack }),
-  push: (view: UniqueId) => bus.emit(ViewStackEventTypes.push, { view }),
-  reset: (stack: UniqueId) => bus.emit(ViewStackEventTypes.reset, { stack }),
+  back: (stack: UniqueId): void =>
+    bus.emit(ViewStackEventTypes.back, { stack }),
+  clear: (stack: UniqueId): void =>
+    bus.emit(ViewStackEventTypes.clear, { stack }),
+  push: (view: UniqueId): void => bus.emit(ViewStackEventTypes.push, { view }),
+  reset: (stack: UniqueId): void =>
+    bus.emit(ViewStackEventTypes.reset, { stack }),
 } as const;
 
 /**
@@ -56,7 +60,7 @@ export const ViewStackEventHandlers = {
  *
  * @returns Object with emit functions for back, clear, push, and reset actions.
  */
-export function useViewStackEmit() {
+export function useViewStackEmit(): typeof ViewStackEventHandlers {
   const emitBack = useEmit<ViewStackEvent>(ViewStackEventTypes.back);
   const emitClear = useEmit<ViewStackEvent>(ViewStackEventTypes.clear);
   const emitPush = useEmit<ViewStackEvent>(ViewStackEventTypes.push);

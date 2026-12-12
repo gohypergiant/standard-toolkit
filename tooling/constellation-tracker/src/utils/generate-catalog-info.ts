@@ -12,7 +12,7 @@
 
 import fs from 'node:fs';
 import { trim } from 'radash';
-import { template } from './catalog-info-template.js';
+import { type CatalogInfo, template } from './catalog-info-template.js';
 
 function generateUrls(repository: { url: string }, subPath: string) {
   const projectSlug = trim(new URL(repository?.url).pathname, '/');
@@ -28,7 +28,7 @@ function generateUrls(repository: { url: string }, subPath: string) {
   };
 }
 
-export function generateCatalogInfo(packagePath: string) {
+export function generateCatalogInfo(packagePath: string): CatalogInfo {
   const packageJsonContent = fs.readFileSync(packagePath, 'utf-8');
   const packageJson = JSON.parse(packageJsonContent);
 

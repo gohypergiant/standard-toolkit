@@ -14,11 +14,12 @@
 
 import { uuid } from '@accelint/core';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import type { SidenavContextValue } from './types';
 
 /** Context for sidenav state and identification */
-export const SidenavContext = createContext<SidenavContextValue>({
-  id: uuid(),
-  isOpen: false,
-});
+export const SidenavContext: Context<SidenavContextValue> =
+  createContext<SidenavContextValue>({
+    id: uuid(),
+    isOpen: false,
+  });

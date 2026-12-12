@@ -23,7 +23,7 @@ export function deriveTranslateXValue(
   msPerPx: number,
   timelineChunks: GanttTimelineChunkObject[],
   currentPositionMs: number,
-) {
+): number {
   const firstTimelineChunk = timelineChunks[0];
 
   if (!firstTimelineChunk) {
@@ -57,7 +57,7 @@ export function deriveCurrentTimeTranslateX(
   currentTimeMs: number,
   msPerPx: number,
   currentPositionMs: number,
-) {
+): number {
   return (currentTimeMs - currentPositionMs) / msPerPx;
 }
 
@@ -69,7 +69,10 @@ export function deriveRangeElementLayout(
   rangeElementBounds: GanttTimeBounds,
   totalBounds: GanttTimeBounds,
   msPerPx: number,
-) {
+): {
+  translateX: number;
+  widthPx: number;
+} {
   const renderedStartMs = Math.max(
     renderedRegionBounds.startMs,
     rangeElementBounds.startMs,
@@ -99,7 +102,9 @@ export function derivePointElementLayout(
   pointElementMs: number,
   totalBounds: GanttTimeBounds,
   msPerPx: number,
-) {
+): {
+  translateX: number;
+} {
   const translateX = deriveElementTranslateX(
     renderedRegionBounds,
     pointElementMs,
@@ -119,7 +124,10 @@ export function deriveRenderedSlice(
   scrollPx: number,
   rowHeightPx: number,
   viewableRegionHeightPx: number,
-) {
+): {
+  start: number;
+  end: number;
+} {
   const startIndex = Math.floor(scrollPx / rowHeightPx);
 
   const viewableItems = Math.ceil(viewableRegionHeightPx / rowHeightPx);

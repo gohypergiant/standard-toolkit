@@ -10,7 +10,12 @@
  * governing permissions and limitations under the License.
  */
 
-import type { DetailedHTMLProps, HTMLAttributes, ReactNode } from 'react';
+import type {
+  DetailedHTMLProps,
+  HTMLAttributes,
+  ReactElement,
+  ReactNode,
+} from 'react';
 
 /**
  * Props for {@link HtmlOverlayItem}.
@@ -67,7 +72,7 @@ export function HtmlOverlayItem({
   children,
   className,
   ...props
-}: Readonly<HtmlOverlayItemProps>) {
+}: Readonly<HtmlOverlayItemProps>): ReactElement {
   return (
     // Using transform translate to position overlay items will result in a smooth zooming
     // effect, whereas using the top/left css properties will cause overlay items to

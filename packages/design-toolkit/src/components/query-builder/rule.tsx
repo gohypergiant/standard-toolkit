@@ -13,7 +13,7 @@
 'use client';
 
 import 'client-only';
-import { memo, useContext } from 'react';
+import { memo, type ReactElement, useContext } from 'react';
 import {
   type Path,
   type RuleProps,
@@ -65,7 +65,7 @@ const QueryBuilderLines = memo(function QueryBuilderLines({
  * @param props - RuleProps from react-querybuilder.
  * @returns The rendered Rule component with all selectors and actions.
  */
-export function Rule(props: RuleProps) {
+export function Rule(props: RuleProps): ReactElement {
   const rule = useRule(props);
   const context: QueryBuilderContextType = useContext(props.context);
 

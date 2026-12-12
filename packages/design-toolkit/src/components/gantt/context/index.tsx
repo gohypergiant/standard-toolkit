@@ -12,8 +12,10 @@
  */
 
 import {
+  type Context,
   createContext,
   type PropsWithChildren,
+  type ReactElement,
   useContext,
   useMemo,
   useState,
@@ -41,9 +43,8 @@ export type GanttContextValue = {
   assignGanttPanelElementRef: (node: HTMLDivElement | null) => void;
 };
 
-export const GanttContext = createContext<GanttContextValue | undefined>(
-  undefined,
-);
+export const GanttContext: Context<GanttContextValue | undefined> =
+  createContext<GanttContextValue | undefined>(undefined);
 
 export type GanttProviderProps = {
   /** Start of the total timeline range in epoch milliseconds. */
@@ -96,7 +97,7 @@ export function GanttProvider({
   thresholdProps,
   currentTimeMs,
   rowHeightPx = GANTT_ROW_HEIGHT_PX,
-}: PropsWithChildren<GanttProviderProps>) {
+}: PropsWithChildren<GanttProviderProps>): ReactElement {
   const [timelineContainerElement, setTimelineContainerElement] =
     useState<HTMLDivElement | null>(null);
   const [headerElement, setHeaderElement] = useState<HTMLDivElement | null>(
@@ -170,7 +171,7 @@ export function GanttProvider({
  * const { rowHeightPx, assignGanttPanelElementRef } = useGanttContext();
  * ```
  */
-export function useGanttContext() {
+export function useGanttContext(): GanttContextValue {
   const ctx = useContext(GanttContext);
 
   if (!ctx) {

@@ -43,7 +43,7 @@
  */
 
 import { Broadcast } from '@accelint/bus';
-import { createMapStore } from '@/shared/create-map-store';
+import { createMapStore, type MapStore } from '@/shared/create-map-store';
 import { MapEvents } from '../../base-map/events';
 import { ShapeEvents } from '../shared/events';
 import type { UniqueId } from '@accelint/core';
@@ -74,10 +74,10 @@ const mapBus = Broadcast.getInstance<MapEventType>();
 /**
  * Shape selection store
  */
-export const shapeSelectionStore = createMapStore<
+export const shapeSelectionStore: MapStore<
   ShapeSelectionState,
   ShapeSelectionActions
->({
+> = createMapStore<ShapeSelectionState, ShapeSelectionActions>({
   defaultState: { selectedId: undefined },
 
   actions: (mapId, { get }) => ({
@@ -151,7 +151,10 @@ export const shapeSelectionStore = createMapStore<
  * const { state, setSelectedId, clearSelection } = useSelectShape(mapId);
  * ```
  */
-export const useSelectShape = shapeSelectionStore.use;
+export const useSelectShape: MapStore<
+  ShapeSelectionState,
+  ShapeSelectionActions
+>['use'] = shapeSelectionStore.use;
 
 /**
  * Hook to get just the selected ID

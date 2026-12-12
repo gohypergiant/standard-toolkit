@@ -20,6 +20,7 @@ import { Tabs as AriaTabs } from 'react-aria-components/Tabs';
 import { TabStyleDefaults } from './constants';
 import { TabProvider, TabsContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { TabsProps } from './types';
 
 /**
@@ -47,7 +48,7 @@ import type { TabsProps } from './types';
  * </Tabs>
  * ```
  */
-export function Tabs({ ref, ...props }: TabsProps) {
+export function Tabs({ ref, ...props }: TabsProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, TabsContext);
 
   const { children, className, align, flex, ...rest } = {

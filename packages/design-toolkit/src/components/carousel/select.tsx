@@ -13,7 +13,7 @@
 'use client';
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { OptionsItem } from '../options/item';
 import { SelectField } from '../select-field';
 import { CarouselContext } from './context';
@@ -43,7 +43,10 @@ import type { CarouselSelectProps } from './types';
  * </Carousel>
  * ```
  */
-export function CarouselSelect({ classNames, ...rest }: CarouselSelectProps) {
+export function CarouselSelect({
+  classNames,
+  ...rest
+}: CarouselSelectProps): ReactElement {
   const { items, currentPosition, setCurrentPosition } =
     useContext(CarouselContext);
 

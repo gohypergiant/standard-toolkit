@@ -18,7 +18,7 @@ import {
   useMediaDispatch,
   useMediaSelector,
 } from 'media-chrome/react/media-store';
-import { useCallback } from 'react';
+import { type ReactElement, useCallback } from 'react';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { useMediaControlsDisabled } from './context';
@@ -49,7 +49,7 @@ export function PlayButton({
   isDisabled: isDisabledProp,
   ref,
   ...rest
-}: PlayButtonProps) {
+}: PlayButtonProps): ReactElement {
   const dispatch = useMediaDispatch();
   const mediaPaused = useMediaSelector((state) => state.mediaPaused);
   const isDisabled = useMediaControlsDisabled(isDisabledProp);

@@ -19,6 +19,7 @@ import { useContextProps } from 'react-aria-components/slots';
 import { Label } from '../label';
 import { RadioContext, RadioGroupContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { RadioGroupProps } from './types';
 
 /**
@@ -43,7 +44,7 @@ import type { RadioGroupProps } from './types';
  * @param props.children - Radio components to render inside the group.
  * @returns The rendered RadioGroup component.
  */
-export function RadioGroup({ ref, ...props }: RadioGroupProps) {
+export function RadioGroup({ ref, ...props }: RadioGroupProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, RadioGroupContext);
 
   const { children, classNames, label, labelPosition, ...rest } = props;

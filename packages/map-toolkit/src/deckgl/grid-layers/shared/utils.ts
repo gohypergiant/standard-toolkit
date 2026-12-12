@@ -12,4 +12,5 @@
 
 import { createLoggerDomain } from '@/shared/logger';
 
-export const logger = createLoggerDomain('[CoordinateGrids]');
+export const logger: ReturnType<typeof createLoggerDomain> =
+  createLoggerDomain('[CoordinateGrids]');

@@ -35,7 +35,7 @@ import type { NoticeContent, NoticeDequeueEvent } from './types';
 export function matchesMetadata(
   payload: Record<string, unknown>,
   metadata?: Record<string, unknown>,
-) {
+): boolean {
   if (!metadata) {
     return false;
   }
@@ -70,7 +70,7 @@ export function matchesMetadata(
 export function matchesDequeueFilter(
   dequeuePayload: NoticeDequeueEvent['payload'],
   noticeContent: NoticeContent,
-) {
+): boolean {
   // Match top-level id
   if (dequeuePayload.id && dequeuePayload.id !== noticeContent.id) {
     return false;

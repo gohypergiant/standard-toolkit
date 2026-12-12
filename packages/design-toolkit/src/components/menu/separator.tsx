@@ -19,6 +19,7 @@ import {
   type SeparatorProps,
 } from 'react-aria-components/Separator';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * MenuSeparator - Visual divider between menu items or sections
@@ -34,6 +35,9 @@ import styles from './styles.module.css';
  * @param props.className - Optional CSS class name.
  * @returns The rendered MenuSeparator component.
  */
-export function MenuSeparator({ className, ...rest }: SeparatorProps) {
+export function MenuSeparator({
+  className,
+  ...rest
+}: SeparatorProps): ReactElement {
   return <Separator {...rest} className={clsx(styles.separator, className)} />;
 }

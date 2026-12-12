@@ -13,6 +13,7 @@
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Icon } from '../icon';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { IconProps } from '../icon/types';
 
 /**
@@ -31,6 +32,9 @@ import type { IconProps } from '../icon/types';
  * @param props.className - CSS class for the icon container.
  * @returns The rendered TreeItemPrefixIcon component.
  */
-export function TreeItemPrefixIcon({ children, className }: IconProps) {
+export function TreeItemPrefixIcon({
+  children,
+  className,
+}: IconProps): ReactElement {
   return <Icon className={clsx(styles.icon, className)}>{children}</Icon>;
 }

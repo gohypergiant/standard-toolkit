@@ -16,6 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { MediaVolumeRange } from 'media-chrome/react';
 import { useMediaControlsDisabled } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { VolumeSliderProps } from './types';
 
 /**
@@ -50,7 +51,7 @@ export function VolumeSlider({
   showLabel = false,
   isDisabled: isDisabledProp,
   ref,
-}: VolumeSliderProps) {
+}: VolumeSliderProps): ReactElement {
   const isDisabled = useMediaControlsDisabled(isDisabledProp);
 
   return (

@@ -13,7 +13,10 @@
 import fs from 'node:fs';
 import ansis from 'ansis';
 
-export function validateInput(nodeModulesPath: string, packagePath: string) {
+export function validateInput(
+  nodeModulesPath: string,
+  packagePath: string,
+): boolean {
   if (!fs.existsSync(packagePath)) {
     console.error(
       ansis.red('Error: The specified package.json does not exist'),

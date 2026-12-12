@@ -17,7 +17,7 @@ import type { GanttTimescale } from '../types';
 /**
  * Returns how many milliseconds one pixel represents for a timescale, given the fixed chunk width.
  */
-export function getMsPerPx(timescale: GanttTimescale) {
+export function getMsPerPx(timescale: GanttTimescale): number {
   return TIMESCALE_MAPPING[timescale] / TIMELINE_CHUNK_WIDTH_PX;
 }
 
@@ -26,7 +26,10 @@ export function getMsPerPx(timescale: GanttTimescale) {
  *
  * @throws {RangeError} If endTimeMs < startTimeMs.
  */
-export function getTotalTimelineMs(startTimeMs: number, endTimeMs: number) {
+export function getTotalTimelineMs(
+  startTimeMs: number,
+  endTimeMs: number,
+): number {
   if (endTimeMs < startTimeMs) {
     throw new RangeError(
       `endTimeMs (${endTimeMs}) must be >= startTimeMs (${startTimeMs})`,
@@ -42,7 +45,7 @@ export function getTotalTimelineMs(startTimeMs: number, endTimeMs: number) {
 export function getTotalTimelineWidth(
   totalTimelineMs: number,
   msPerPx: number,
-) {
+): number {
   return totalTimelineMs / msPerPx;
 }
 
@@ -52,6 +55,6 @@ export function getTotalTimelineWidth(
 export function getMsRepresentedInViewableRegion(
   viewableRegionWidth: number,
   msPerPx: number,
-) {
+): number {
   return viewableRegionWidth * msPerPx;
 }

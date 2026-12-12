@@ -87,7 +87,15 @@ const EMPTY_ARRAY: ReactElement[] = [];
 export class HtmlOverlayWidget<
   PropsT extends HtmlOverlayWidgetProps = HtmlOverlayWidgetProps,
 > extends Widget<PropsT> {
-  static override readonly defaultProps = {
+  static override readonly defaultProps: {
+    id: string;
+    viewId: null;
+    _container: null;
+    overflowMargin: number;
+    zIndex: number;
+    style: Record<string, never>;
+    className: string;
+  } = {
     id: 'html-overlay',
     viewId: null,
     // biome-ignore lint/style/useNamingConvention: Follows DeckGL format.

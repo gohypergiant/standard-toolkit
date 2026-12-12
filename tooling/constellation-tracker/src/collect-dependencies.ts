@@ -21,7 +21,7 @@ export function collectDependencies(
   packagePath: string,
   nodeModulesPath: string,
   spinner: Ora,
-) {
+): [string, string][] {
   try {
     const packageJsonContent = fs.readFileSync(packagePath, 'utf-8');
     const packageJson = JSON.parse(packageJsonContent);

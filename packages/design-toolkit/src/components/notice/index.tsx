@@ -23,6 +23,7 @@ import { Button } from '../button';
 import { Icon } from '../icon';
 import { NoticeIcon } from './notice-icon';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ButtonProps } from '../button/types';
 import type { NoticeColor, NoticeProps } from './types';
 
@@ -80,7 +81,7 @@ export function Notice({
   onPrimaryAction,
   onSecondaryAction,
   onClose,
-}: NoticeProps) {
+}: NoticeProps): ReactElement {
   return (
     <Toast
       className={clsx('group/notice', styles.notice, classNames?.notice)}

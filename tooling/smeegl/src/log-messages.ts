@@ -12,7 +12,7 @@
 
 import type { Ora } from 'ora';
 
-export const logMsg = (msg: string, spinner: Ora | null | undefined) => {
+export const logMsg = (msg: string, spinner: Ora | null | undefined): void => {
   if (spinner) {
     spinner.start();
     spinner.succeed(msg);
@@ -20,7 +20,10 @@ export const logMsg = (msg: string, spinner: Ora | null | undefined) => {
     console.log(`✅ ${msg}`);
   }
 };
-export const logWarning = (msg: string, spinner: Ora | null | undefined) => {
+export const logWarning = (
+  msg: string,
+  spinner: Ora | null | undefined,
+): void => {
   if (spinner) {
     spinner.start();
     spinner.warn(msg);

@@ -15,7 +15,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, ReactElement } from 'react';
 
 /**
  * PopoverContent - Main content area for the popover body
@@ -37,6 +37,6 @@ import type { ComponentPropsWithRef } from 'react';
 export function PopoverContent({
   className,
   ...rest
-}: ComponentPropsWithRef<'div'>) {
+}: ComponentPropsWithRef<'div'>): ReactElement {
   return <div {...rest} className={clsx(styles.content, className)} />;
 }

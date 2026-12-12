@@ -15,7 +15,7 @@ import { useOn } from '@accelint/bus/react';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import type { UniqueId } from '@accelint/core';
 import 'client-only';
-import { useCallback, useRef, useState } from 'react';
+import { type ReactElement, useCallback, useRef, useState } from 'react';
 import { ViewStack } from '../view-stack';
 import { useViewStackEmit } from '../view-stack/context';
 import { DrawerContext } from './context';
@@ -75,7 +75,7 @@ export function Drawer({
   size = 'medium',
   onChange,
   ...rest
-}: DrawerProps) {
+}: DrawerProps): ReactElement {
   const views = useRef(new Set<UniqueId>());
   const [activeView, setActiveView] = useState<UniqueId | null>(
     defaultView || null,

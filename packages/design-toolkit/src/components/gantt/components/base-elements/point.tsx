@@ -14,6 +14,7 @@
 import {
   type HTMLAttributes,
   type PropsWithChildren,
+  type ReactElement,
   useCallback,
   useState,
 } from 'react';
@@ -71,7 +72,9 @@ function PointInner({
  * </Point>
  * ```
  */
-export function Point(props: PropsWithChildren<PointProps>) {
+export function Point(
+  props: PropsWithChildren<PointProps>,
+): ReactElement | null {
   const { renderedRegionBounds } = useTemporalDataContext();
 
   if (!timestampWithinBounds(props.timeMs, renderedRegionBounds)) {

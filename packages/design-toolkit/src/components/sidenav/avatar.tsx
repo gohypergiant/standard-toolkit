@@ -19,6 +19,7 @@ import { TextContext } from 'react-aria-components/Text';
 import { AvatarContext } from '../avatar/context';
 import { IconContext } from '../icon/context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { SidenavAvatarProps } from './types';
 
 /**
@@ -46,7 +47,7 @@ export function SidenavAvatar({
   children,
   className,
   ...rest
-}: SidenavAvatarProps) {
+}: SidenavAvatarProps): ReactElement {
   return (
     <Provider
       values={[

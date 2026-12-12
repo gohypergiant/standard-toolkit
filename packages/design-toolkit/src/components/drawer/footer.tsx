@@ -11,7 +11,7 @@
  */
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, ReactElement } from 'react';
 
 /**
  * DrawerFooter - Footer region within a DrawerView.
@@ -37,6 +37,6 @@ import type { ComponentPropsWithRef } from 'react';
 export function DrawerFooter({
   className,
   ...rest
-}: ComponentPropsWithRef<'footer'>) {
+}: ComponentPropsWithRef<'footer'>): ReactElement {
   return <footer {...rest} className={clsx(styles.footer, className)} />;
 }

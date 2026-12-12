@@ -16,7 +16,7 @@ import type { Key, Selection } from '@react-types/shared';
 import 'client-only';
 import { noop } from '@accelint/core';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useCallback, useMemo } from 'react';
+import { type ReactElement, useCallback, useMemo } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Tree as AriaTree, type DropTarget } from 'react-aria-components/Tree';
 import {
@@ -140,7 +140,7 @@ export function Tree<T>({
   onVisibilityChange,
   onSelectionChange,
   ...rest
-}: TreeProps<T>) {
+}: TreeProps<T>): ReactElement {
   /**
    * A static collection is hard-coded. Dynamic is data-driven from an external source.
    * https://react-spectrum.adobe.com/react-aria/Tree.html#content

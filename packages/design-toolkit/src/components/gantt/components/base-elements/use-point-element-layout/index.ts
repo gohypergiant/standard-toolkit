@@ -46,7 +46,7 @@ type UsePointElementLayoutProps = {
 export function usePointElementLayout({
   element,
   timeMs,
-}: UsePointElementLayoutProps) {
+}: UsePointElementLayoutProps): void {
   const { renderedRegionBounds, msPerPx, timescale, totalBounds } =
     useTemporalDataContext();
 

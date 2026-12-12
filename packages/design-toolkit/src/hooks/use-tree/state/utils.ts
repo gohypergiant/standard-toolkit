@@ -26,7 +26,7 @@ import type { DropItem, TextDropItem } from '@react-types/shared';
 export async function processDroppedItems(
   items: DropItem[],
   acceptedDragTypes: string[],
-) {
+): Promise<any[]> {
   return await Promise.all(
     items
       .filter(isTextDropItem)
@@ -45,7 +45,7 @@ export async function processDroppedItems(
 export async function processDroppedItem(
   item: TextDropItem,
   acceptedDragTypes: string[],
-) {
+): Promise<any> {
   const payload = await getDroppedItemPayload(item, acceptedDragTypes);
 
   return payload
@@ -67,7 +67,7 @@ export async function processDroppedItem(
 export async function getDroppedItemPayload(
   item: TextDropItem,
   acceptedDragTypes: string[],
-) {
+): Promise<string> {
   return await Promise.any(
     acceptedDragTypes.map(
       async (type) =>

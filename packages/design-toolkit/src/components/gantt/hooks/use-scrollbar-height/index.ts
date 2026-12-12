@@ -28,7 +28,7 @@ import { useGanttContext } from '../../context';
  * const totalHeight = rowCount * rowHeightPx + horizontalScrollbarHeight;
  * ```
  */
-export function useScrollbarHeight() {
+export function useScrollbarHeight(): number {
   const { ganttContentElement } = useGanttContext();
   const [scrollbarHeight, setScrollbarHeight] = useState<number>(0);
 

@@ -33,7 +33,7 @@
 
 import { Broadcast } from '@accelint/bus';
 import { MapEvents } from '../deckgl/base-map/events';
-import { createMapStore } from '../shared/create-map-store';
+import { createMapStore, type MapStore } from '../shared/create-map-store';
 import type { UniqueId } from '@accelint/core';
 import type {
   MapEventType,
@@ -78,32 +78,33 @@ function createDefaultState(mapId: UniqueId): ViewportState {
  * Note: The defaultState uses a placeholder id that gets replaced
  * when instances are created. The actual id comes from the bus event payload.
  */
-export const viewportStore = createMapStore<ViewportState, ViewportActions>({
-  // Placeholder default state - actual instances get proper id from bus events
-  defaultState: {
-    id: '' as UniqueId,
-    bounds: undefined,
-    latitude: Number.NaN,
-    longitude: Number.NaN,
-    zoom: Number.NaN,
-    width: 0,
-    height: 0,
-  },
+export const viewportStore: MapStore<MapViewportPayload, ViewportActions> =
+  createMapStore<ViewportState, ViewportActions>({
+    // Placeholder default state - actual instances get proper id from bus events
+    defaultState: {
+      id: '' as UniqueId,
+      bounds: undefined,
+      latitude: Number.NaN,
+      longitude: Number.NaN,
+      zoom: Number.NaN,
+      width: 0,
+      height: 0,
+    },
 
-  // No actions - state is read-only from bus events
-  actions: () => ({}) as ViewportActions,
+    // No actions - state is read-only from bus events
+    actions: () => ({}) as ViewportActions,
 
-  bus: (mapId, { replace }) => {
-    const unsub = bus.on(MapEvents.viewport, ({ payload }) => {
-      if (payload.id === mapId) {
-        // Replace entire state with the new payload
-        replace(payload);
-      }
-    });
+    bus: (mapId, { replace }) => {
+      const unsub = bus.on(MapEvents.viewport, ({ payload }) => {
+        if (payload.id === mapId) {
+          // Replace entire state with the new payload
+          replace(payload);
+        }
+      });
 
-    return unsub;
-  },
-});
+      return unsub;
+    },
+  });
 
 // =============================================================================
 // Convenience exports

@@ -18,6 +18,7 @@ import { useContextProps } from 'react-aria-components/slots';
 import { Tag as AriaTag } from 'react-aria-components/TagGroup';
 import { ChipContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { SelectableChipProps } from './types';
 
 /**
@@ -51,7 +52,10 @@ import type { SelectableChipProps } from './types';
  * </ChipList>
  * ```
  */
-export function SelectableChip({ ref, ...props }: SelectableChipProps) {
+export function SelectableChip({
+  ref,
+  ...props
+}: SelectableChipProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, ChipContext);
 
   const { className, color, size = 'medium', ...rest } = props;

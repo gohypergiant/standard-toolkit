@@ -11,7 +11,7 @@
  */
 
 import { type IControl, Map as MapLibre, type MapOptions } from 'maplibre-gl';
-import { useEffect, useRef } from 'react';
+import { type RefObject, useEffect, useRef } from 'react';
 
 /**
  * Hook to integrate a MapLibre GL map with a Deck.gl instance.
@@ -51,7 +51,7 @@ export function useMapLibre(
   deck: IControl | null,
   styleUrl: string,
   options: MapOptions,
-) {
+): RefObject<MapLibre | null> {
   const mapRef = useRef<MapLibre | null>(null);
   // Using a ref for options to avoid re-creating the map when options object reference changes
   // The map is only created once on mount, options changes after that are ignored

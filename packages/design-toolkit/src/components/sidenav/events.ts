@@ -14,7 +14,11 @@
 export const SidenavEventNamespace = 'Sidenav';
 
 /** Event types for sidenav toggle, open, and close actions. */
-export const SidenavEventTypes = {
+export const SidenavEventTypes: {
+  readonly toggle: 'Sidenav:toggle';
+  readonly open: 'Sidenav:open';
+  readonly close: 'Sidenav:close';
+} = {
   toggle: `${SidenavEventNamespace}:toggle`,
   open: `${SidenavEventNamespace}:open`,
   close: `${SidenavEventNamespace}:close`,

@@ -15,6 +15,7 @@
 import 'client-only';
 import { StepperContext } from './context';
 import { useStepperState } from './use-stepper-state';
+import type { ReactElement } from 'react';
 import type { StepperProps } from './types';
 
 /**
@@ -125,7 +126,7 @@ import type { StepperProps } from './types';
  * </Stepper>
  * ```
  */
-export function Stepper(props: StepperProps) {
+export function Stepper(props: StepperProps): ReactElement {
   const {
     children,
     className,

@@ -12,6 +12,7 @@
 
 import {
   createContext,
+  type ReactElement,
   type ReactNode,
   useCallback,
   useContext,
@@ -224,7 +225,7 @@ const updatePositions = (column: KanbanColumnData) => {
 export const getInsertIndex = (
   targetPosition: number,
   closestEdge?: 'top' | 'bottom',
-) => {
+): number => {
   // If no edge is specified, use the target position as-is
   if (!closestEdge) {
     return targetPosition;
@@ -365,7 +366,7 @@ export const KanbanProvider = ({
   children,
   columns,
   updateColumnState,
-}: KanbanProviderProps) => {
+}: KanbanProviderProps): ReactElement => {
   // Create a lookup map for O(1) card access
   const cardMap = useMemo(() => {
     const map = new Map<
@@ -491,7 +492,7 @@ export const KanbanProvider = ({
  * }
  * ```
  */
-export const useKanban = () => {
+export const useKanban = (): KanbanContextData => {
   const context = useContext(KanbanContext);
   if (!context) {
     throw new Error('useKanban must be used within KanbanProvider');
