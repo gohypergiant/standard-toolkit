@@ -53,7 +53,7 @@ function _parseParameters({
 
 const DESCRIPTION_REGEX = /\n\s*Dependencies:[\s\S]*/;
 
-export function handleAction(options: CmdOptions) {
+export function handleAction(options: CmdOptions): void {
   const {
     catalogInfo,
     nodeModules,

@@ -12,5 +12,5 @@
 
 import { camel } from 'radashi';
 
-export const pascalCase = (str: string) =>
+export const pascalCase = (str: string): string =>
   camel(str).replace(/^\w/, (c) => c.toUpperCase());

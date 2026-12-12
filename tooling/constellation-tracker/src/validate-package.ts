@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import ansis from 'ansis';
 
-export function validatePackage(packagePath: string) {
+export function validatePackage(packagePath: string): void {
   const packageJsonContent = fs.readFileSync(packagePath, 'utf-8');
   const packageJson = JSON.parse(packageJsonContent);
 

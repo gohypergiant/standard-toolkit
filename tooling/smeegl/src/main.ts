@@ -20,7 +20,7 @@ import { buildSpritesheet } from './build-spritesheet.js';
 import { findSprites } from './utils/find-sprites.js';
 import { makeTempDirectory } from './utils/make-temp-directory.js';
 import { validateInput } from './validate-input.js';
-import type { CrcType, TargetType } from './utils/types.js';
+import type { CrcType, FindSpritesResult, TargetType } from './utils/types.js';
 
 const program = new Command();
 
@@ -38,7 +38,7 @@ export async function find(
   inputPath: string,
   rootPath: string,
   tmpDir: string,
-) {
+): Promise<FindSpritesResult> {
   const spinner = ora('Finding sprites');
   spinner.start();
 
@@ -100,7 +100,7 @@ export async function handleAction(
   globArg: string,
   outputArg: string | undefined,
   options: CmdOptions,
-) {
+): Promise<void> {
   const cwd = process.cwd();
   const crcMode = options.crc ?? null;
   const inOpt = options.in ?? '';

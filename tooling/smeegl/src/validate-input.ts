@@ -13,7 +13,10 @@
 import fs from 'node:fs';
 import ansis from 'ansis';
 
-export function validateInput(glob: string | null, inputPath: string | null) {
+export function validateInput(
+  glob: string | null,
+  inputPath: string | null,
+): void {
   if (glob && inputPath) {
     console.error(
       ansis.red(
