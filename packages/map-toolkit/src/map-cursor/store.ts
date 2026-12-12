@@ -36,7 +36,12 @@
 
 import { Broadcast } from '@accelint/bus';
 import { MapModeEvents } from '../map-mode/events';
-import { createMapStore, mapDelete, mapSet } from '../shared/create-map-store';
+import {
+  createMapStore,
+  type MapStore,
+  mapDelete,
+  mapSet,
+} from '../shared/create-map-store';
 import { MapCursorEvents } from './events';
 import type { UniqueId } from '@accelint/core';
 import type { ModeChangedEvent } from '../map-mode/types';
@@ -156,7 +161,10 @@ function getEffectiveCursor(
 /**
  * Cursor store
  */
-export const cursorStore = createMapStore<CursorState, CursorActions>({
+export const cursorStore: MapStore<CursorState, CursorActions> = createMapStore<
+  CursorState,
+  CursorActions
+>({
   defaultState: {
     cursorOwners: new Map(),
     currentCursor: null,

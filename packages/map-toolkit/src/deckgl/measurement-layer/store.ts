@@ -29,7 +29,7 @@ import type {
   MapDragStartEvent,
   MapEventType,
 } from '@/deckgl/base-map/types';
-import type { StoreHelpers } from '@/shared/create-map-store';
+import type { MapStore, StoreHelpers } from '@/shared/create-map-store';
 import type { MeasurementEventType } from './events';
 import type { RequiresModifier } from './types';
 
@@ -228,87 +228,85 @@ function completeMeasurement(
  * requests, so a mode requested during a drag is granted when the measurement
  * ends.
  */
-export const measurementStore = createMapStore<
-  MeasurementState,
-  MeasurementActions
->({
-  defaultState: DEFAULT_STATE,
+export const measurementStore: MapStore<MeasurementState, MeasurementActions> =
+  createMapStore<MeasurementState, MeasurementActions>({
+    defaultState: DEFAULT_STATE,
 
-  actions: (mapId, helpers) => ({
-    start: (pointA) => {
-      startMeasurement(mapId, helpers, pointA);
-    },
+    actions: (mapId, helpers) => ({
+      start: (pointA) => {
+        startMeasurement(mapId, helpers, pointA);
+      },
 
-    updateEnd: (pointB) => {
-      updateMeasurement(mapId, helpers, pointB);
-    },
+      updateEnd: (pointB) => {
+        updateMeasurement(mapId, helpers, pointB);
+      },
 
-    complete: () => {
-      completeMeasurement(mapId, helpers);
-    },
+      complete: () => {
+        completeMeasurement(mapId, helpers);
+      },
 
-    clear: () => {
-      clearMeasurement(mapId, helpers);
-    },
+      clear: () => {
+        clearMeasurement(mapId, helpers);
+      },
 
-    setRequiresModifier: (value) => {
-      helpers.set({ requiresModifier: value });
-    },
-  }),
+      setRequiresModifier: (value) => {
+        helpers.set({ requiresModifier: value });
+      },
+    }),
 
-  bus: (mapId, helpers) => {
-    const { get } = helpers;
-    const offDragStart = mapBus.on(
-      MapEvents.dragStart,
-      (event: MapDragStartEvent) => {
+    bus: (mapId, helpers) => {
+      const { get } = helpers;
+      const offDragStart = mapBus.on(
+        MapEvents.dragStart,
+        (event: MapDragStartEvent) => {
+          const { id, coordinate } = event.payload;
+
+          if (id !== mapId) {
+            return;
+          }
+
+          if (!hasRequiredModifier(get().requiresModifier, event.payload)) {
+            return;
+          }
+
+          startMeasurement(mapId, helpers, coordinate);
+        },
+      );
+
+      const offDrag = mapBus.on(MapEvents.drag, (event: MapDragEvent) => {
         const { id, coordinate } = event.payload;
 
-        if (id !== mapId) {
+        if (id !== mapId || !get().isMeasuring) {
           return;
         }
 
+        // Releasing the modifier mid-drag ends the measurement at the last point.
         if (!hasRequiredModifier(get().requiresModifier, event.payload)) {
+          completeMeasurement(mapId, helpers);
+
           return;
         }
 
-        startMeasurement(mapId, helpers, coordinate);
-      },
-    );
+        updateMeasurement(mapId, helpers, coordinate);
+      });
 
-    const offDrag = mapBus.on(MapEvents.drag, (event: MapDragEvent) => {
-      const { id, coordinate } = event.payload;
+      const offDragEnd = mapBus.on(
+        MapEvents.dragEnd,
+        (event: MapDragEndEvent) => {
+          if (event.payload.id !== mapId) {
+            return;
+          }
 
-      if (id !== mapId || !get().isMeasuring) {
-        return;
-      }
+          completeMeasurement(mapId, helpers);
+        },
+      );
 
-      // Releasing the modifier mid-drag ends the measurement at the last point.
-      if (!hasRequiredModifier(get().requiresModifier, event.payload)) {
+      return () => {
+        offDragStart();
+        offDrag();
+        offDragEnd();
+        // Finish an in-flight measurement so pan is not left disabled.
         completeMeasurement(mapId, helpers);
-
-        return;
-      }
-
-      updateMeasurement(mapId, helpers, coordinate);
-    });
-
-    const offDragEnd = mapBus.on(
-      MapEvents.dragEnd,
-      (event: MapDragEndEvent) => {
-        if (event.payload.id !== mapId) {
-          return;
-        }
-
-        completeMeasurement(mapId, helpers);
-      },
-    );
-
-    return () => {
-      offDragStart();
-      offDrag();
-      offDragEnd();
-      // Finish an in-flight measurement so pan is not left disabled.
-      completeMeasurement(mapId, helpers);
-    };
-  },
-});
+      };
+    },
+  });

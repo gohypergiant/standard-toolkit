@@ -35,7 +35,12 @@ export const MeasurementEventsNamespace = 'measurement';
  * });
  * ```
  */
-export const MeasurementEvents = {
+export const MeasurementEvents: Readonly<{
+  start: `${typeof MeasurementEventsNamespace}:start`;
+  update: `${typeof MeasurementEventsNamespace}:update`;
+  complete: `${typeof MeasurementEventsNamespace}:complete`;
+  clear: `${typeof MeasurementEventsNamespace}:clear`;
+}> = {
   /** Emitted when measurement begins (dragStart with pointA set) */
   start: `${MeasurementEventsNamespace}:start`,
   /** Emitted on each drag update with the current pointB */

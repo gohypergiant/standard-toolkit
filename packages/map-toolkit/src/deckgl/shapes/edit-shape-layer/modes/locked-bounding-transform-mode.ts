@@ -176,7 +176,7 @@ export class LockedBoundingTransformMode extends BaseTransformMode {
   override handleDragging(
     event: DraggingEvent,
     props: ModeProps<FeatureCollection>,
-  ) {
+  ): void {
     if (this.activeDragMode === this.scaleMode) {
       const sourceEvent = event.sourceEvent as KeyboardEvent | undefined;
       this.isShiftHeld = sourceEvent?.shiftKey ?? false;
@@ -196,7 +196,7 @@ export class LockedBoundingTransformMode extends BaseTransformMode {
   override handleStopDragging(
     event: StopDraggingEvent,
     props: ModeProps<FeatureCollection>,
-  ) {
+  ): void {
     if (this.activeDragMode === this.scaleMode) {
       this.activeDragMode.handleStopDragging(
         event,

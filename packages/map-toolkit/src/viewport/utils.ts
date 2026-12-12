@@ -60,7 +60,7 @@ export function getViewportSize({
   height: pixelHeight,
   unit = 'NM',
   formatter = numberFormatter,
-}: GetViewportSizeArgs) {
+}: GetViewportSizeArgs): string {
   const defaultValue = `-- x -- ${unit}`;
   const unitKey = DISTANCE_UNIT_BY_SYMBOL[unit];
 

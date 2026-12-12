@@ -80,7 +80,7 @@ export const persist = (
   id: string,
   obj: MapViewState,
   uniqueIdentifier?: string,
-) => {
+): void => {
   const containerKey = getContainerKey(uniqueIdentifier);
   const container = getContainer(containerKey);
   container[id] = obj;
@@ -109,7 +109,8 @@ export const persist = (
  * const mainMapViewport = retrieve('Digit1', 'main-map');
  * ```
  */
-export const retrieve = (id: string, uniqueIdentifier?: string) => {
+// biome-ignore lint/suspicious/noExplicitAny: preserves the existing public return type (the stored JSON is untyped)
+export const retrieve = (id: string, uniqueIdentifier?: string): any => {
   const containerKey = getContainerKey(uniqueIdentifier);
   const container = getContainer(containerKey);
   const obj = container[id];

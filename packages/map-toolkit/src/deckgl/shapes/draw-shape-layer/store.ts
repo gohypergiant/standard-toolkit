@@ -37,7 +37,7 @@
 
 import { Broadcast } from '@accelint/bus';
 import { MapModeEvents } from '@/map-mode/events';
-import { createMapStore } from '@/shared/create-map-store';
+import { createMapStore, type MapStore } from '@/shared/create-map-store';
 import {
   releaseModeAndCursor,
   requestModeAndCursor,
@@ -214,63 +214,64 @@ function cancelDrawingInternal(
 /**
  * Draw shape store
  */
-export const drawStore = createMapStore<DrawingState, DrawShapeActions>({
-  defaultState: { ...DEFAULT_DRAWING_STATE },
+export const drawStore: MapStore<DrawingState, DrawShapeActions> =
+  createMapStore<DrawingState, DrawShapeActions>({
+    defaultState: { ...DEFAULT_DRAWING_STATE },
 
-  actions: (mapId, { get, set, notify }) => ({
-    draw: (shapeType: DrawableShapeType, options?: DrawShapeOptions) => {
-      startDrawing(mapId, get(), shapeType, options, notify, set);
-    },
-
-    cancel: () => {
-      cancelDrawingInternal(mapId, get(), notify, set);
-    },
-  }),
-
-  bus: (mapId, { get }) => {
-    // Listen for mode authorization requests - REJECT when drawing (protected mode)
-    const unsubAuth = mapModeBus.on(
-      MapModeEvents.changeAuthorization,
-      (event) => {
-        const { authId, id } = event.payload;
-
-        // Filter: only handle if targeted at this map
-        if (id !== mapId) {
-          return;
-        }
-
-        // If we're actively drawing, reject the mode change request
-        if (get().activeShapeType) {
-          mapModeBus.emit(MapModeEvents.changeDecision, {
-            authId,
-            approved: false,
-            owner: DRAW_SHAPE_LAYER_ID,
-            reason: 'Drawing in progress - cancel drawing first',
-            id: mapId,
-          });
-        }
+    actions: (mapId, { get, set, notify }) => ({
+      draw: (shapeType: DrawableShapeType, options?: DrawShapeOptions) => {
+        startDrawing(mapId, get(), shapeType, options, notify, set);
       },
-    );
 
-    return () => {
-      unsubAuth();
-    };
-  },
+      cancel: () => {
+        cancelDrawingInternal(mapId, get(), notify, set);
+      },
+    }),
 
-  onCleanup: (mapId, state) => {
-    // Cancel any active drawing before cleanup
-    if (state.activeShapeType) {
-      // Release mode and cursor using shared utilities
-      releaseModeAndCursor(mapId, DRAW_SHAPE_LAYER_ID);
+    bus: (mapId, { get }) => {
+      // Listen for mode authorization requests - REJECT when drawing (protected mode)
+      const unsubAuth = mapModeBus.on(
+        MapModeEvents.changeAuthorization,
+        (event) => {
+          const { authId, id } = event.payload;
 
-      // Emit canceled event
-      drawShapeBus.emit(DrawShapeEvents.canceled, {
-        shapeType: state.activeShapeType,
-        mapId,
-      });
-    }
-  },
-});
+          // Filter: only handle if targeted at this map
+          if (id !== mapId) {
+            return;
+          }
+
+          // If we're actively drawing, reject the mode change request
+          if (get().activeShapeType) {
+            mapModeBus.emit(MapModeEvents.changeDecision, {
+              authId,
+              approved: false,
+              owner: DRAW_SHAPE_LAYER_ID,
+              reason: 'Drawing in progress - cancel drawing first',
+              id: mapId,
+            });
+          }
+        },
+      );
+
+      return () => {
+        unsubAuth();
+      };
+    },
+
+    onCleanup: (mapId, state) => {
+      // Cancel any active drawing before cleanup
+      if (state.activeShapeType) {
+        // Release mode and cursor using shared utilities
+        releaseModeAndCursor(mapId, DRAW_SHAPE_LAYER_ID);
+
+        // Emit canceled event
+        drawShapeBus.emit(DrawShapeEvents.canceled, {
+          shapeType: state.activeShapeType,
+          mapId,
+        });
+      }
+    },
+  });
 
 // =============================================================================
 // Convenience exports

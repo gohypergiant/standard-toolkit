@@ -109,7 +109,7 @@ export class DrawLineStringModeWithTooltip extends DrawLineStringMode {
   override handlePointerMove(
     event: PointerMoveEvent,
     props: ModeProps<FeatureCollection>,
-  ) {
+  ): void {
     super.handlePointerMove(event, props);
 
     const clickSequence = this.getClickSequence();

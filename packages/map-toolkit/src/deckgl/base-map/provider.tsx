@@ -13,7 +13,13 @@
 'use client';
 
 import 'client-only';
-import { createContext, type ReactNode, useEffect } from 'react';
+import {
+  type Context,
+  createContext,
+  type ReactElement,
+  type ReactNode,
+  useEffect,
+} from 'react';
 import { clearAllMapStores } from '../../shared/cleanup';
 import type { UniqueId } from '@accelint/core';
 
@@ -21,7 +27,8 @@ import type { UniqueId } from '@accelint/core';
  * React context for map ID.
  * Use the `useMapMode` hook to access the map mode state.
  */
-export const MapContext = createContext<UniqueId | null>(null);
+export const MapContext: Context<UniqueId | null> =
+  createContext<UniqueId | null>(null);
 
 /**
  * Props for the MapProvider component.
@@ -140,7 +147,7 @@ export type MapProviderProps = {
  * });
  * ```
  */
-export function MapProvider({ children, id }: MapProviderProps) {
+export function MapProvider({ children, id }: MapProviderProps): ReactElement {
   // Cleanup when component unmounts
   // State is created automatically on first subscription in useMapMode/useMapCursor/useMapCamera
   useEffect(() => {

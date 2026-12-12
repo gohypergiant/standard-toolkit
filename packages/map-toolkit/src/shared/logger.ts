@@ -40,7 +40,10 @@ const logger = bootstrap({
  * logger.error('Failed to read saved viewports');
  * ```
  */
-export function createLoggerDomain(prefix: string, level?: LogLevel) {
+export function createLoggerDomain(
+  prefix: string,
+  level?: LogLevel,
+): ReturnType<typeof bootstrap> {
   const child = logger.withPrefix(prefix);
 
   if (level) {

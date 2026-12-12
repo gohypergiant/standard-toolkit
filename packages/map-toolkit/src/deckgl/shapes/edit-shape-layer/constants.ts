@@ -52,7 +52,9 @@ export const EDIT_CURSOR_MAP: Record<EditMode, CSSCursorType> = {
 /**
  * Defaults for EditShapeLayer hotkeys.
  */
-export const DEFAULT_HOTKEY_CONFIG = {
+export const DEFAULT_HOTKEY_CONFIG: {
+  panning: { code: typeof Keycode.Space };
+} = {
   panning: { code: Keycode.Space },
 };
 

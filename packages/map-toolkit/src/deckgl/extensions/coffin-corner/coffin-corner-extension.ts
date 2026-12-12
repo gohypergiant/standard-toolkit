@@ -560,7 +560,24 @@ function syncEntitySet(
 export class CoffinCornerExtension extends LayerExtension<CoffinCornerExtensionOptions> {
   static override componentName = 'CoffinCornerExtension';
 
-  static override defaultProps = {
+  static override defaultProps: {
+    selectedEntityIds: {
+      type: string;
+      value: undefined;
+    };
+    hoveredEntityIds: {
+      type: string;
+      value: undefined;
+    };
+    selectedCoffinCornerColor: {
+      type: string;
+      value: Rgba255Tuple;
+    };
+    getEntityId: {
+      type: string;
+      value: (item: { id: EntityId }) => EntityId;
+    };
+  } = {
     selectedEntityIds: { type: 'value', value: undefined },
     hoveredEntityIds: { type: 'value', value: undefined },
     selectedCoffinCornerColor: {

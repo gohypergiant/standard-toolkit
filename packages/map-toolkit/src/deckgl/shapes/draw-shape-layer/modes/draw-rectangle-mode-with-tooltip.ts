@@ -32,7 +32,7 @@ import {
 } from '@turf/turf';
 import { DEFAULT_DISTANCE_UNITS } from '@/shared/units';
 import { formatRectangleTooltip } from '../../shared/constants';
-import type { Position } from 'geojson';
+import type { Feature, Polygon, Position } from 'geojson';
 
 /**
  * Extends DrawRectangleMode to display dimensions and area tooltip.
@@ -81,7 +81,7 @@ export class DrawRectangleModeWithTooltip extends DrawRectangleMode {
     coord1: Position,
     coord2: Position,
     modeConfig: ModeProps<FeatureCollection>['modeConfig'],
-  ) {
+  ): Feature<Polygon> {
     let finalCoord2 = coord2;
 
     // If Shift is pressed, constrain to a square using real distances
@@ -152,7 +152,7 @@ export class DrawRectangleModeWithTooltip extends DrawRectangleMode {
   override handlePointerMove(
     event: PointerMoveEvent,
     props: ModeProps<FeatureCollection>,
-  ) {
+  ): void {
     // Track shift key state from the source event
     const sourceEvent = event.sourceEvent as KeyboardEvent | undefined;
     this.isShiftPressed = sourceEvent?.shiftKey ?? false;

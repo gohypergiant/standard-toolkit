@@ -14,7 +14,7 @@ import { useMapViewport } from './store';
 import { getViewportSize } from './utils';
 import type { DistanceUnitSymbol } from '@accelint/constants/units';
 import type { UniqueId } from '@accelint/core';
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, ReactElement } from 'react';
 
 /** Props for {@link ViewportSize}. */
 export type ViewportSizeProps = ComponentPropsWithRef<'span'> & {
@@ -50,7 +50,7 @@ export function ViewportSize({
   instanceId,
   unit = 'NM',
   ...rest
-}: ViewportSizeProps) {
+}: ViewportSizeProps): ReactElement {
   const { bounds, zoom, width, height } = useMapViewport(instanceId);
 
   return (

@@ -17,6 +17,7 @@ import { Deckgl, useDeckgl } from '@deckgl-fiber-renderer/dom';
 import type { PickingInfo, ViewStateChangeParameters } from '@deck.gl/core';
 import 'client-only';
 import {
+  type ReactElement,
   useCallback,
   useEffect,
   useId,
@@ -341,7 +342,7 @@ export function BaseMap({
   boxZoom: boxZoomProp,
   mapLibreOptions,
   ...rest
-}: BaseMapProps) {
+}: BaseMapProps): ReactElement {
   const mapGeneration = getMapGeneration(id);
   const deckglInstance = useDeckgl();
   const container = useId();

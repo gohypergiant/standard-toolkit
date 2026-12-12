@@ -36,7 +36,7 @@
  */
 
 import { Broadcast } from '@accelint/bus';
-import { createMapStore } from '@/shared/create-map-store';
+import { createMapStore, type MapStore } from '@/shared/create-map-store';
 import { createLoggerDomain } from '@/shared/logger';
 import { MapEvents } from '../../base-map/events';
 import {
@@ -318,44 +318,45 @@ function cancelEditingInternal(
 /**
  * Edit shape store
  */
-export const editStore = createMapStore<EditingState, EditShapeActions>({
-  defaultState: { ...DEFAULT_EDITING_STATE },
+export const editStore: MapStore<EditingState, EditShapeActions> =
+  createMapStore<EditingState, EditShapeActions>({
+    defaultState: { ...DEFAULT_EDITING_STATE },
 
-  actions: (mapId, { get, set, notify }) => ({
-    edit: (shape: Shape, options?: EditShapeOptions) => {
-      startEditing(mapId, get(), shape, options, notify, set);
+    actions: (mapId, { get, set, notify }) => ({
+      edit: (shape: Shape, options?: EditShapeOptions) => {
+        startEditing(mapId, get(), shape, options, notify, set);
+      },
+
+      save: () => {
+        saveEditingInternal(mapId, get(), notify, set);
+      },
+
+      cancel: () => {
+        cancelEditingInternal(mapId, get(), notify, set);
+      },
+    }),
+
+    // Note: EditShapeLayer is "neutral" regarding mode change authorization.
+    // It doesn't auto-cancel or reject mode changes - those decisions are
+    // left to UI components that can prompt the user.
+
+    onCleanup: (mapId, state) => {
+      // Cancel any active editing before cleanup
+      if (state.editingShape) {
+        // Return to default mode and cursor
+        releaseModeAndCursor(mapId, EDIT_SHAPE_LAYER_ID);
+
+        // Re-enable map panning
+        mapEventBus.emit(MapEvents.enablePan, { id: mapId });
+
+        // Emit canceled event
+        editShapeBus.emit(EditShapeEvents.canceled, {
+          shape: state.originalShape,
+          mapId,
+        } as unknown as ShapeEditCanceledEvent['payload']);
+      }
     },
-
-    save: () => {
-      saveEditingInternal(mapId, get(), notify, set);
-    },
-
-    cancel: () => {
-      cancelEditingInternal(mapId, get(), notify, set);
-    },
-  }),
-
-  // Note: EditShapeLayer is "neutral" regarding mode change authorization.
-  // It doesn't auto-cancel or reject mode changes - those decisions are
-  // left to UI components that can prompt the user.
-
-  onCleanup: (mapId, state) => {
-    // Cancel any active editing before cleanup
-    if (state.editingShape) {
-      // Return to default mode and cursor
-      releaseModeAndCursor(mapId, EDIT_SHAPE_LAYER_ID);
-
-      // Re-enable map panning
-      mapEventBus.emit(MapEvents.enablePan, { id: mapId });
-
-      // Emit canceled event
-      editShapeBus.emit(EditShapeEvents.canceled, {
-        shape: state.originalShape,
-        mapId,
-      } as unknown as ShapeEditCanceledEvent['payload']);
-    }
-  },
-});
+  });
 
 // =============================================================================
 // Convenience exports

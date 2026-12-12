@@ -66,7 +66,14 @@ export const DEFAULT_FONT_WEIGHT = 500;
  *
  * Includes: fontSettings, fontWeight, getSize, getColor, outlineWidth, outlineColor
  */
-export const DEFAULT_TEXT_STYLE = {
+export const DEFAULT_TEXT_STYLE: {
+  fontSettings: NonNullable<TextLayerProps['fontSettings']>;
+  fontWeight: number;
+  getSize: number;
+  getColor: readonly [number, number, number, number];
+  outlineWidth: number;
+  outlineColor: readonly [number, number, number, number];
+} = {
   fontSettings: { ...SDF_FONT_SETTINGS },
   fontWeight: DEFAULT_FONT_WEIGHT,
   getSize: DEFAULT_TEXT_SIZE,
