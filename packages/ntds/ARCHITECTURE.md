@@ -25,6 +25,7 @@ packages/ntds/
 ├── package.json               # Published package metadata and asset/component exports
 ├── tsconfig.json              # TypeScript library configuration
 ├── tsdown.config.ts           # ESM build configuration
+├── turbo.json                 # NTDS generation and index task ordering
 └── ARCHITECTURE.md            # This document
 ```
 
@@ -111,7 +112,7 @@ This package has no server, database, or hosted runtime. It is a published tacti
 | Service                            | Purpose                                             | Integration Method       |
 | ---------------------------------- | --------------------------------------------------- | ------------------------ |
 | React                              | Runtime rendering of symbol components              | Peer dependency          |
-| `smeegl`                           | Spritesheet generation during build workflows       | Build tooling            |
+| `smeegl`                           | Core React-symbol generation and manual spritesheet generation | Build tooling |
 | deck.gl icon-layer style consumers | Primary downstream use case for spritesheet outputs | Static asset integration |
 
 ## 6. Deployment & Infrastructure
@@ -120,7 +121,7 @@ This package has no server, database, or hosted runtime. It is a published tacti
 
 **Key Services Used:** npm registry for package distribution; GitHub Actions for CI/release automation; Constellation/Backstage metadata via `catalog-info.yaml`
 
-**CI/CD Pipeline:** GitHub Actions runs repo-wide build, lint, and release automation. Package build flows include icon/spritesheet generation plus `tsdown` packaging.
+**CI/CD Pipeline:** GitHub Actions runs repo-wide build, lint, and release automation. Turbo runs the cached `generate` task before the package `index` and `build` tasks. `generate` produces core React symbols; `build` runs `tsdown`. Masked spritesheet generation is manual through `pnpm run generate:masked` and requires `spreet`.
 
 **Monitoring & Logging:** Not applicable. The package has no hosted runtime.
 
@@ -138,7 +139,7 @@ This package has no server, database, or hosted runtime. It is a published tacti
 
 > Testing patterns and standards are defined in [../../openspec/config.yaml](../../openspec/config.yaml); this section covers local setup and commands.
 
-**Local Setup:** Develop on Node.js 24+ (`.nvmrc`); published packages support Node 22+. Use pnpm 10+. Install from the repo root, then use package or repo build flows to regenerate and package symbol outputs.
+**Local Setup:** Develop on Node.js 24+ (`.nvmrc`); published packages support Node 22+. Use pnpm 10+. Install from the repo root, then run `pnpm build` to generate core symbols, update barrels, and package outputs. To regenerate masked spritesheets, install `spreet` and run `pnpm --filter @accelint/ntds run generate:masked`; this manual command is outside the normal build graph.
 
 **Testing Frameworks:** This package does not expose a notable package-local runtime test suite. Validation is primarily through generation, build, and downstream consumption.
 

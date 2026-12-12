@@ -16,8 +16,11 @@ context: |
   Monorepo: pnpm workspaces (apps/*, packages/*, tooling/*) — 2 apps
   (apps/next demo + test harness, apps/docs Fumadocs API reference),
   22 packages, 8 tooling packages.
-  Build orchestration: Turbo (turbo.json; build dependsOn index, ^index,
-  ^build).
+  Build orchestration: Turbo (root `generate` task; `build` depends on
+  `generate`, `index`, `^index`, and `^build`). Packages with generators
+  define generation inputs, outputs, and dependency edges in package-level
+  `turbo.json`; NTDS `index` depends on `generate`, and `license` depends on
+  `index`.
   Package manager: pnpm 10.25; develop on Node >=24 (.nvmrc), published
   packages support Node >=22; public npm registry.
 
@@ -56,15 +59,23 @@ context: |
   - Linting/Formatting: Biome 2 (shared @accelint/biome-config); Oxfmt for
                         CSS in design-toolkit and design-foundation;
                         @accelint/prettier-config remains unchanged; ls-lint
-                        (kebab-case
-                        files enforced); syncpack (dep consistency); publint
-                        (package.json correctness); lefthook pre-commit runs
-                        `check` (Biome + license headers + barrel index) and
-                        `format:deps`
+                        (kebab-case files enforced); syncpack (dep
+                        consistency); publint (package.json correctness).
+                        Lefthook pre-commit runs the piped `index`, license,
+                        and Biome-check job for staged files alongside
+                        `format:deps`, staging fixes. Pre-push runs a
+                        non-blocking JSDoc audit plus typecheck,
+                        typecheck:scripts, lint:deps, lint:package, and
+                        lint:fs.
   - Build Tools:        tsdown (ESM-only, dts, unbundle, treeshake) for
                         libraries; next build for apps/next and apps/docs;
-                        generated barrel index.ts via `pnpm index` (turbo
-                        `index` task → scripts/build-index.ts on oxc-parser)
+                        cached Turbo `generate` tasks produce tracked source
+                        outputs before package indexing and builds; generated
+                        barrel index.ts files use `pnpm index` (Turbo `index`
+                        task → scripts/build-index.ts on oxc-parser).
+                        NTDS masked spritesheets are regenerated manually
+                        with `pnpm --filter @accelint/ntds run
+                        generate:masked`, which requires `spreet`.
   - CI/CD:              GitHub Actions — ci.yml (build/format/lint/test),
                         release.yml (changesets action → npm), release-beta,
                         publish-experimental (snapshot builds),

@@ -1,0 +1,14 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "format": {
+      "dependsOn": ["$TURBO_EXTENDS$", "^generate"]
+    },
+    "format:check": {
+      "dependsOn": ["$TURBO_EXTENDS$", "^generate"]
+    },
+    "check": {
+      "dependsOn": ["$TURBO_EXTENDS$", "^generate"]
+    }
+  }
+}
