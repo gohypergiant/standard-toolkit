@@ -14,7 +14,7 @@
  * THIS IS A GENERATED FILE. DO NOT ALTER DIRECTLY.
  */
 
-import type { SVGProps } from 'react';
+import type { JSX, SVGProps } from 'react';
 
 interface SVGRProps {
   title?: string;
@@ -24,7 +24,7 @@ const SvgBoltNotVisible = ({
   title,
   titleId,
   ...props
-}: SVGProps<SVGSVGElement> & SVGRProps) => (
+}: SVGProps<SVGSVGElement> & SVGRProps): JSX.Element => (
   <svg
     xmlns='http://www.w3.org/2000/svg'
     fill='none'

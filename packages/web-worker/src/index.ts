@@ -15,4 +15,4 @@
  */
 
 export { create, expose } from './worker';
-export type { Action } from './worker';
+export type { Action, WorkerClient } from './worker';

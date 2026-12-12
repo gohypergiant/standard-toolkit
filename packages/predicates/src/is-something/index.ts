@@ -34,4 +34,4 @@ import { isNothing } from '../is-nothing';
  * isSomething(undefined); // false
  * ```
  */
-export const isSomething = compose(not, isNothing);
+export const isSomething: (val: unknown) => boolean = compose(not, isNothing);

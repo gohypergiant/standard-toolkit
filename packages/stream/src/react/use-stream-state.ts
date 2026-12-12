@@ -43,6 +43,12 @@ function getStreamStateResult<TResult = StreamState>(
  * `useMutationState`/`useIsFetching`: a `useSyncExternalStore` read over the
  * cache itself, no separate app store to drift. Every change (transport
  * death, error, gc, devtools Close, reconnect) flows through the cache here.
+ *
+ * @example
+ * const statuses = useStreamState({
+ *   filters: { streamKey: ['activations'] },
+ *   select: (stream) => stream.state.status,
+ * });
  */
 export function useStreamState<TResult = StreamState>(
   options: UseStreamStateOptions<TResult> = {},

@@ -13,33 +13,9 @@
 import type { SafeEnum } from '@accelint/core';
 
 /**
- * Common keycodes for the {@link KeyboardEvent}.
- *
- * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_code_values | Keyboard event code values}
- *
- * @example
- * ```typescript
- * import { Keycode, registerHotkey } from '@accelint/hotkey-manager';
- *
- * // Register a hotkey for Cmd+S
- * const saveHotkey = registerHotkey({
- *   key: {
- *     code: Keycode.KeyS,
- *     meta: true,
- *   },
- *   onKeyUp: () => console.log('Save triggered'),
- * });
- *
- * // Register a hotkey for Escape
- * const cancelHotkey = registerHotkey({
- *   key: {
- *     code: Keycode.Escape,
- *   },
- *   onKeyUp: () => console.log('Cancel triggered'),
- * });
- * ```
+ * Keycode values backing the frozen {@link Keycode} object.
  */
-export const Keycode = Object.freeze({
+const KEYCODE_VALUES = {
   KeyA: 'KeyA',
   KeyB: 'KeyB',
   KeyC: 'KeyC',
@@ -145,7 +121,37 @@ export const Keycode = Object.freeze({
   ArrowRight: 'ArrowRight',
   ArrowDown: 'ArrowDown',
   ArrowUp: 'ArrowUp',
-} as const);
+} as const;
+
+/**
+ * Common keycodes for the {@link KeyboardEvent}.
+ *
+ * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_code_values | Keyboard event code values}
+ *
+ * @example
+ * ```typescript
+ * import { Keycode, registerHotkey } from '@accelint/hotkey-manager';
+ *
+ * // Register a hotkey for Cmd+S
+ * const saveHotkey = registerHotkey({
+ *   key: {
+ *     code: Keycode.KeyS,
+ *     meta: true,
+ *   },
+ *   onKeyUp: () => console.log('Save triggered'),
+ * });
+ *
+ * // Register a hotkey for Escape
+ * const cancelHotkey = registerHotkey({
+ *   key: {
+ *     code: Keycode.Escape,
+ *   },
+ *   onKeyUp: () => console.log('Cancel triggered'),
+ * });
+ * ```
+ */
+export const Keycode: Readonly<typeof KEYCODE_VALUES> =
+  Object.freeze(KEYCODE_VALUES);
 
 /**
  * A [KeyboardEvent](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent) code.

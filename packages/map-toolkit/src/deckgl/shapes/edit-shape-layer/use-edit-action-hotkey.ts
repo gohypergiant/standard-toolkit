@@ -48,6 +48,24 @@ export type EditActionHotkeyOptions = {
  * `useEffectEvent` keeps the keyUp handler referentially stable so the effect
  * only re-subscribes when the hotkey identity changes (`mapId`/`id`/`keyCode`),
  * while still calling the latest closure over `editingState` at key-press time.
+ *
+ * @param options - Hotkey configuration; see {@link EditActionHotkeyOptions}.
+ *
+ * @example
+ * ```typescript
+ * import { Keycode } from '@accelint/hotkey-manager';
+ * import { useEditActionHotkey } from '@accelint/map-toolkit/deckgl/shapes/edit-shape-layer/use-edit-action-hotkey';
+ *
+ * // Save the current edit when Enter is released (hotkey id `saveEditHotkey-${mapId}`)
+ * useEditActionHotkey({
+ *   mapId,
+ *   id: 'saveEditHotkey',
+ *   keyCode: Keycode.Enter,
+ *   action: saveEditingFromLayer,
+ *   cancelPendingUpdate,
+ *   editingState,
+ * });
+ * ```
  */
 export function useEditActionHotkey({
   mapId,

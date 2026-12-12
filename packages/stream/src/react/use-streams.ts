@@ -51,6 +51,15 @@ export type UseStreamsOptions<
  * The returned value reflects this render's config-array shape immediately
  * (optimistic reconcile, `useQueries` wiring); changes WITHIN a surviving
  * config commit in an effect, like the singular hook.
+ *
+ * @example
+ * const results = useStreams(
+ *   datasets.map((dataset) => ({
+ *     streamKey: ['activations', dataset.id],
+ *     uri: `${baseUri}/datasets/${dataset.id}/stream`,
+ *     transport: 'sse',
+ *   })),
+ * );
  */
 export function useStreams<
   T = unknown,

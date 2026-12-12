@@ -28,7 +28,7 @@ import { hotkeyStore } from '@/stores/hotkey-store';
  * window.addEventListener('keydown', handleOnKeyDown);
  * ```
  */
-export function handleOnKeyDown(event: KeyboardEvent) {
+export function handleOnKeyDown(event: KeyboardEvent): void {
   const keyId = eventToId(event);
 
   const configs = hotkeyStore.getState().getHotkeysForKeyCombination(keyId);

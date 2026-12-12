@@ -21,6 +21,28 @@ type UseLayoutSubscriptionProps<T> = {
   selector: (state: GanttState) => T;
 };
 
+/**
+ * Runs a layout callback on the next animation frame whenever a selected store value changes.
+ *
+ * Lets elements update their DOM layout imperatively, outside React renders.
+ * The callback also fires once on subscribe, and pending frames are cancelled
+ * on change and on unmount. Memoize `callback` and `selector` to avoid
+ * resubscribing every render. Must be used inside a `GanttStoreProvider`.
+ *
+ * @template T - Type of the selected value.
+ * @param props - Hook inputs.
+ * @param props.callback - Receives the selected value; apply layout here.
+ * @param props.selector - Picks the value to watch (compared shallowly).
+ *
+ * @example
+ * ```tsx
+ * const applyLayout = useCallback((positionMs: number) => {
+ *   element.style.transform = `translateX(${positionMs / msPerPx}px)`;
+ * }, [element, msPerPx]);
+ *
+ * useLayoutSubscription({ callback: applyLayout, selector: selectors.currentPositionMs });
+ * ```
+ */
 export function useLayoutSubscription<T>({
   callback,
   selector,

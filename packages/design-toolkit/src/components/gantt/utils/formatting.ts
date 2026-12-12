@@ -25,6 +25,11 @@ const options: Intl.DateTimeFormatOptions = {
 const formatter = new Intl.DateTimeFormat(DEFAULT_LOCALE, options);
 const labelCache = new Map<number, string>();
 
+/**
+ * Formats a timestamp as a timeline label in UTC: `DD MON` at midnight, otherwise `HH:mm`.
+ *
+ * Results are memoized in a bounded cache because labels are recomputed often while scrolling.
+ */
 export function formatTimestampLabel(timestampMs: number): string {
   const cached = labelCache.get(timestampMs);
 

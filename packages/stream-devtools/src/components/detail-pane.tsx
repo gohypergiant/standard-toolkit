@@ -139,6 +139,18 @@ function MessageLogEntry(props: {
  * query-devtools details column: details band, actions, timeline, message
  * log, JSON explorer of the latest payload. Mounted keyed by streamHash
  * (panel `<Show keyed>`), so all pane-local UI state resets per stream.
+ *
+ * @example
+ * <Show keyed when={selectedStream()?.streamHash}>
+ *   {(streamHash) => (
+ *     <DetailPane
+ *       actions={store.actions}
+ *       messageLog={state().messageLogs[streamHash] ?? []}
+ *       stream={selectedStream() as StreamDevtoolsStreamEntry}
+ *       timeline={state().timelines[streamHash] ?? []}
+ *     />
+ *   )}
+ * </Show>
  */
 export function DetailPane(props: {
   stream: StreamDevtoolsStreamEntry;

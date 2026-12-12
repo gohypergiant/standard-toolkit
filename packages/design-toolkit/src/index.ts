@@ -306,6 +306,7 @@ export { CombinatorSelector } from './components/query-builder/combinator-select
 export { Radio } from './components/radio';
 export { RadioContext, RadioGroupContext } from './components/radio/context';
 export { RadioGroup } from './components/radio/group';
+export { SaveIndicator } from './components/save-indicator';
 export { SearchField } from './components/search-field';
 export {
   SearchFieldContext,
@@ -631,6 +632,10 @@ export type {
   RuleGroupType,
 } from './components/query-builder/types';
 export type { RadioGroupProps, RadioProps } from './components/radio/types';
+export type {
+  SaveIndicatorProps,
+  Status,
+} from './components/save-indicator/types';
 export type { SearchFieldProps } from './components/search-field/types';
 export type { SelectFieldProps } from './components/select-field/types';
 export type {

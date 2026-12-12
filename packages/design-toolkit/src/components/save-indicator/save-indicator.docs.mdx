@@ -1,0 +1,49 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+
+import * as SaveIndicatorStories from './save-indicator.stories';
+
+<Meta of={SaveIndicatorStories} />
+
+# Save Indicator
+
+A component that indicates the active state of an ongoing or recent save. It features two variants, one with icon and label and one icon only.
+
+## Linear
+
+```tsx
+ <SaveIndicator status='pending' />
+```
+
+<Canvas of={SaveIndicatorStories.Default} />
+
+
+
+## Props
+
+### Save Indicator
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `classNames` | `object` | - | Custom class names defined below |
+| `status` | `'idle' \| 'pending' \| 'success' \| 'error'` | - | Status depicted in the component |
+| `successMessage` | `string` | - | Override for success message |
+| `pendingMessage` | `string` | - | Override for pending message |
+| `errorMessage` | `string` | - | Override for error message |
+| `isIconOnly` | `boolean` | false | Whether the icon should be icon only or include both icon and label |
+
+### ClassNames
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `container` | `string` | the base component |
+| `icon` | `string` | the icon component |
+| `label` | `string` | the label component |
+
+## Accessibility
+
+- Respects `prefers-reduced-motion` for animations
+
+## Related
+
+- [React Aria Progress Bar](https://react-aria.adobe.com/ProgressBar)
+- [GitHub Source](https://github.com/gohypergiant/standard-toolkit/tree/main/packages/design-toolkit/src/components/save-indicator)

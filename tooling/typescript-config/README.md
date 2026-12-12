@@ -33,12 +33,14 @@ For projects using `tsc` directly:
 
 - `@accelint/typescript-config/tsc/dom/app` - Web applications
 - `@accelint/typescript-config/tsc/dom/library` - Standalone libraries
+- `@accelint/typescript-config/tsc/dom/library-isolated` - Standalone libraries with `isolatedDeclarations` enabled (and `allowJs` disabled, which `isolatedDeclarations` requires)
 - `@accelint/typescript-config/tsc/dom/library-monorepo` - Libraries in monorepos
 
 #### No-DOM Environments (Node.js, etc.)
 
 - `@accelint/typescript-config/tsc/no-dom/app` - Node.js applications
 - `@accelint/typescript-config/tsc/no-dom/library` - Node.js libraries
+- `@accelint/typescript-config/tsc/no-dom/library-isolated` - Node.js libraries with `isolatedDeclarations` enabled (and `allowJs` disabled, which `isolatedDeclarations` requires)
 - `@accelint/typescript-config/tsc/no-dom/library-monorepo` - Node.js libraries in monorepos
 
 ### Bundler (Vite, Webpack, etc.)

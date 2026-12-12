@@ -38,7 +38,11 @@
  * // 'Seconds value (-5) must be positive.'
  * ```
  */
-export const inRange = (label: string, value: string, limit: number) => {
+export const inRange = (
+  label: string,
+  value: string,
+  limit: number,
+): string | undefined => {
   const num = Number.parseFloat(value);
 
   if (value !== '' && Number.isNaN(num)) {

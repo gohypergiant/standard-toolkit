@@ -58,7 +58,10 @@ interface ProcessedRule extends Rule {
  * // Output: :global(.peer/checked) { }
  * ```
  */
-const tailwindCssModulesPlugin = (): Plugin => {
+const tailwindCssModulesPlugin: {
+  (): Plugin;
+  postcss: true;
+} = (): Plugin => {
   const transform = parser((selectors: Root) => {
     selectors.walkClasses((currentClassNode: ClassName) => {
       if (

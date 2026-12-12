@@ -42,5 +42,5 @@ export const fork =
   <A, B, C>(a: (x: A) => (y: B) => C) =>
   <D>(b: (x: D) => A) =>
   (c: (x: D) => B) =>
-  (d: D) =>
+  (d: D): C =>
     a(b(d))(c(d));

@@ -221,6 +221,15 @@ function formatUTMSegments(segments: string[]): string | null {
  * @param segments - Array of segment values from user input
  * @param format - The coordinate system format
  * @returns Formatted coordinate string, or null if segments are invalid
+ *
+ * @example
+ * ```typescript
+ * formatSegmentsToCoordinateString(['40', '42.768', 'N', '74', '0.36', 'W'], 'ddm');
+ * // Returns: "40° 42.768' N, 74° 0.36' W"
+ *
+ * formatSegmentsToCoordinateString(['18', 'T', 'WM', '', '67890'], 'mgrs');
+ * // Returns: null (empty segment)
+ * ```
  */
 export function formatSegmentsToCoordinateString(
   segments: string[],
@@ -406,6 +415,15 @@ const coordinateStringParsers: Record<
  * @param coordString - Formatted coordinate string
  * @param format - The coordinate system format
  * @returns Array of segment values, or null if parsing fails
+ *
+ * @example
+ * ```typescript
+ * parseCoordinateStringToSegments('18T WM 12345 67890', 'mgrs');
+ * // Returns: ['18', 'T', 'WM', '12345', '67890']
+ *
+ * parseCoordinateStringToSegments('not a coordinate', 'mgrs');
+ * // Returns: null
+ * ```
  */
 export function parseCoordinateStringToSegments(
   coordString: string,
@@ -667,6 +685,12 @@ export function validateCoordinateSegments(
  *
  * @param segments - Array of segment values
  * @returns True if all segments have values, false otherwise
+ *
+ * @example
+ * ```typescript
+ * areAllSegmentsFilled(['40.7128', '-74.0060']); // true
+ * areAllSegmentsFilled(['40.7128', '']); // false
+ * ```
  */
 export function areAllSegmentsFilled(segments: string[]): boolean {
   return segments.every((seg) => seg !== '' && seg !== undefined);
@@ -679,6 +703,12 @@ export function areAllSegmentsFilled(segments: string[]): boolean {
  *
  * @param segments - Array of segment values
  * @returns True if any segment has a value, false if all empty
+ *
+ * @example
+ * ```typescript
+ * hasAnySegmentValue(['', '']); // false
+ * hasAnySegmentValue(['40.7128', '']); // true
+ * ```
  */
 export function hasAnySegmentValue(segments: string[]): boolean {
   return segments.some((seg) => seg !== '' && seg !== undefined);
@@ -1019,6 +1049,15 @@ export function parseCoordinatePaste(
  * @param coord2 - Second coordinate to compare.
  * @param epsilon - Tolerance for comparison (defaults to COORDINATE_EPSILON).
  * @returns True if coordinates are equal within tolerance.
+ *
+ * @example
+ * ```typescript
+ * areCoordinatesEqual({ lat: 40.7128, lon: -74.006 }, { lat: 40.7128001, lon: -74.006 });
+ * // Returns: true (difference is below COORDINATE_EPSILON)
+ *
+ * areCoordinatesEqual({ lat: 40.7128, lon: -74.006 }, { lat: 40.713, lon: -74.006 });
+ * // Returns: false
+ * ```
  */
 export function areCoordinatesEqual(
   coord1: { lat: number; lon: number },
@@ -1036,6 +1075,12 @@ export function areCoordinatesEqual(
  *
  * @param matches - Array of parsed coordinate matches to deduplicate.
  * @returns Array of unique matches based on coordinate location.
+ *
+ * @example
+ * ```typescript
+ * // Several formats can parse the same pasted text to the same point; keep one per location
+ * const matches = deduplicateMatchesByLocation(parseCoordinatePaste(pastedText));
+ * ```
  */
 export function deduplicateMatchesByLocation(
   matches: ParsedCoordinateMatch[],

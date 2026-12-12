@@ -39,5 +39,5 @@
 export const composition =
   <A, B>(f: (z: A) => B) =>
   <C>(g: (y: C) => A) =>
-  (x: C) =>
+  (x: C): B =>
     f(g(x));

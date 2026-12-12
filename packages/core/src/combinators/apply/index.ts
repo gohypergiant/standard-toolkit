@@ -37,5 +37,5 @@
 export const apply =
   // Types renamed to avoid confusion with the combinator
     <T, R>(f: (x: T) => R) =>
-    (x: T) =>
+    (x: T): R =>
       f(x);

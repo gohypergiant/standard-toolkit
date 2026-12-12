@@ -13,26 +13,26 @@
 import { Bounds, Unit } from '@ngageoint/grid-js';
 import type { Viewport } from '@deck.gl/core';
 
+const EMPTY_BOUNDS = Bounds.bounds(0, 0, 0, 0, Unit.DEGREE);
+
 /**
- * Calculates geographic bounds for a given deck.gl viewport.
+ * Calculates the geographic bounds visible in a deck.gl viewport, for sizing
+ * grid generation to the area on screen.
  *
- * Handles antimeridian crossing and wide viewports that span the full globe.
- * Latitude is clamped to the valid MGRS range (-80 to 84 degrees).
+ * Viewports wide enough to show the whole world, or that cross or extend past
+ * the antimeridian, return the full `-180` to `180` longitude range so the grid
+ * is not clipped. Latitude is clamped to the valid MGRS range (`-80` to `84`).
  *
- * @param viewport - The deck.gl viewport to compute bounds for
- * @returns Geographic bounds in degrees, or `undefined` if bounds cannot be computed
- *   (viewport too small, unproject failed, or exception thrown)
+ * @param viewport - The deck.gl viewport to compute bounds for.
+ * @returns Geographic bounds in degrees. Returns an empty `0,0,0,0` bounds when
+ *   the viewport corners cannot be unprojected or an exception is thrown.
  *
  * @example
  * ```typescript
  * const bounds = getViewportBounds(deck.getViewports()[0]);
- * if (bounds) {
- *   renderer.render({ bounds, zoom, gridType });
- * }
+ * renderer.render({ bounds, zoom, gridType });
  * ```
  */
-const EMPTY_BOUNDS = Bounds.bounds(0, 0, 0, 0, Unit.DEGREE);
-
 export function getViewportBounds(viewport: Viewport): Bounds {
   try {
     // When the viewport is wide enough to show the entire globe,

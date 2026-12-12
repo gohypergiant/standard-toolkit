@@ -60,6 +60,15 @@ export type UtmParts = {
  * @returns `true` when `-80 ≤ lat ≤ 84`.
  *
  * @remarks pure function
+ *
+ * @example
+ * ```typescript
+ * isWithinGridBand(84);
+ * // true
+ *
+ * isWithinGridBand(85);
+ * // false
+ * ```
  */
 export const isWithinGridBand = (lat: number): boolean =>
   lat >= GRID_LATITUDE_MIN && lat <= GRID_LATITUDE_MAX;
@@ -76,6 +85,15 @@ export const isWithinGridBand = (lat: number): boolean =>
  * @returns `true` when `lon` is exactly `180`.
  *
  * @remarks pure function
+ *
+ * @example
+ * ```typescript
+ * isOnEasternAntimeridian(180);
+ * // true
+ *
+ * isOnEasternAntimeridian(-180);
+ * // false
+ * ```
  */
 export const isOnEasternAntimeridian = (lon: number): boolean => lon === 180;
 
@@ -92,6 +110,18 @@ export const isOnEasternAntimeridian = (lon: number): boolean => lon === 180;
  * @returns `true` when the coordinate projects to a grid reference.
  *
  * @remarks pure function
+ *
+ * @example
+ * ```typescript
+ * isGridProjectable([38.8977, -77.0365]);
+ * // true
+ *
+ * isGridProjectable([85, 0]);
+ * // false (north of the 84°N grid band)
+ *
+ * isGridProjectable([0, 180]);
+ * // false (eastern antimeridian)
+ * ```
  */
 export const isGridProjectable = ([lat, lon]: [number, number]): boolean =>
   isValidNumericCoordinate(lat, lon) &&

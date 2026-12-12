@@ -26,6 +26,20 @@ export const SelectFieldContext =
  *
  * @param props - Provider props including children and default SelectFieldProps.
  * @returns The provider component wrapping children with context.
+ *
+ * @example
+ * ```tsx
+ * <SelectFieldProvider size="small">
+ *   <SelectField label="Country">
+ *     <OptionsItem id="us">United States</OptionsItem>
+ *     <OptionsItem id="ca">Canada</OptionsItem>
+ *   </SelectField>
+ *   <SelectField label="Region">
+ *     <OptionsItem id="east">East</OptionsItem>
+ *     <OptionsItem id="west">West</OptionsItem>
+ *   </SelectField>
+ * </SelectFieldProvider>
+ * ```
  */
 export function SelectFieldProvider({
   children,

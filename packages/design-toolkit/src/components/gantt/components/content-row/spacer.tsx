@@ -17,7 +17,20 @@ import { useElapsedPercentage } from './use-elapsed-percentage';
 /** Props for the GanttSpacer component. Inherits RangeProps except className. */
 export type GanttSpacerProps = Omit<RangeProps, 'className'>;
 
-/** Time-range connector line between visible elements on the timeline. */
+/**
+ * Time-range connector line between visible elements on the timeline.
+ *
+ * Render inside a `GanttContentRow`, typically between two blocks or markers.
+ *
+ * @example
+ * ```tsx
+ * <GanttContentRow>
+ *   <GanttBlock startTimeMs={firstStartMs} endTimeMs={firstEndMs} />
+ *   <GanttSpacer startTimeMs={firstEndMs} endTimeMs={secondStartMs} />
+ *   <GanttBlock startTimeMs={secondStartMs} endTimeMs={secondEndMs} />
+ * </GanttContentRow>
+ * ```
+ */
 export function GanttSpacer(props: GanttSpacerProps) {
   const elapsedPct = useElapsedPercentage({
     startMs: props.startTimeMs,

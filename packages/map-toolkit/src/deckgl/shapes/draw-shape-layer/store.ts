@@ -277,30 +277,6 @@ export const drawStore = createMapStore<DrawingState, DrawShapeActions>({
 // =============================================================================
 
 /**
- * Get the current drawing state for a map instance.
- *
- * Returns the drawing state (active shape type, style defaults, etc.) for the
- * specified map ID. Returns null if no drawing store instance exists for that map.
- *
- * ## Use Cases
- * - Check if a map is currently in drawing mode
- * - Access drawing state outside of React components
- * - Inspect state for debugging purposes
- *
- * @param mapId - Unique identifier for the map instance
- * @returns The drawing state, or null if no store instance exists
- *
- * @example
- * ```typescript
- * import { getDrawingState } from '@accelint/map-toolkit/deckgl/shapes';
- *
- * const state = getDrawingState('map-1');
- * if (state?.activeShapeType) {
- *   console.log(`Currently drawing: ${state.activeShapeType}`);
- * }
- * ```
- */
-/**
  * Set the distance unit for the draw store.
  *
  * Called by DrawShapeLayer when its `unit` prop changes so that
@@ -318,6 +294,30 @@ export function setDrawDistanceUnit(
   }
 }
 
+/**
+ * Get the current drawing state for a map instance.
+ *
+ * Returns the drawing state (active shape type, style defaults, etc.) for the
+ * specified map ID. Returns null if no drawing store instance exists for that map.
+ *
+ * ## Use Cases
+ * - Check if a map is currently in drawing mode
+ * - Access drawing state outside of React components
+ * - Inspect state for debugging purposes
+ *
+ * @param mapId - Unique identifier for the map instance
+ * @returns The drawing state, or null if no store instance exists
+ *
+ * @example
+ * ```typescript
+ * import { getDrawingState } from './store';
+ *
+ * const state = getDrawingState('map-1');
+ * if (state?.activeShapeType) {
+ *   console.log(`Currently drawing: ${state.activeShapeType}`);
+ * }
+ * ```
+ */
 export function getDrawingState(mapId: UniqueId): DrawingState | null {
   if (!drawStore.exists(mapId)) {
     return null;

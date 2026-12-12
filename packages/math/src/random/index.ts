@@ -28,7 +28,7 @@
  * // RangeError
  * ```
  */
-export function random(min: number, max: number) {
+export function random(min: number, max: number): number {
   if (min > max) {
     throw new RangeError('Min exceeded max');
   }
@@ -54,7 +54,7 @@ export function random(min: number, max: number) {
  * // RangeError
  * ```
  */
-export function randomInt(min: number, max: number) {
+export function randomInt(min: number, max: number): number {
   if (min > max) {
     throw new RangeError('Min exceeded max');
   }

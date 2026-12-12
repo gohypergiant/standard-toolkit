@@ -148,7 +148,7 @@ export class StreamObserver<T = unknown, TData = T>
     }
   }
 
-  setOptions(options: StreamObserverOptions<T, TData>) {
+  setOptions(options: StreamObserverOptions<T, TData>): void {
     const prevEnabled = this.#enabled;
 
     this.options = options;
@@ -222,7 +222,7 @@ export class StreamObserver<T = unknown, TData = T>
    * open a connection the cache doesn't own. A swap to a rebuilt stream
    * already opened a fresh connection = the retry.
    */
-  retry = () => {
+  retry = (): void => {
     if (!this.#enabled) {
       return;
     }
@@ -241,7 +241,7 @@ export class StreamObserver<T = unknown, TData = T>
   };
 
   /** Release the stream (closes if last observer) until resume(). */
-  pause = () => {
+  pause = (): void => {
     if (this.#paused) {
       return;
     }
@@ -250,7 +250,7 @@ export class StreamObserver<T = unknown, TData = T>
     this.#updateResultFromStream();
   };
 
-  resume = () => {
+  resume = (): void => {
     if (!this.#paused) {
       return;
     }

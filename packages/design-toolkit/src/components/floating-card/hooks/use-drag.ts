@@ -92,6 +92,20 @@ export type UseDragProps = {
  * A drag only begins once the pointer moves past {@link DRAG_THRESHOLD}, so a
  * click on the header still reads as a click. Bounds are read once per gesture
  * rather than per move to keep the drag off the layout path.
+ *
+ * @example
+ * ```tsx
+ * const { handleStart } = useDrag({
+ *   disabled: isPinned,
+ *   position,
+ *   dimensions,
+ *   getBounds,
+ *   onPositionChange: onMove,
+ *   onDragStart: onFocus,
+ * });
+ *
+ * <div onPointerDown={(event) => handleStart(event.nativeEvent)}>{title}</div>
+ * ```
  */
 export function useDrag({
   disabled,

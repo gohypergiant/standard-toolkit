@@ -211,6 +211,9 @@ function StreamRow(props: {
  * TanStack's own panels in both themes. Update logic = signal mirroring
  * `store.subscribe`/`store.getSnapshot`. Theme context arrives from the
  * `components/index.tsx` seam.
+ *
+ * @example
+ * <StreamDevtoolsPanel store={createStreamDevtoolsStore(streamClient)} />
  */
 export function StreamDevtoolsPanel(props: { store: StreamDevtoolsStore }) {
   const styles = useStyles();

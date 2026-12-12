@@ -12,7 +12,7 @@
 
 import type { ThemeTokens } from './types';
 
-export const designTokens = {
+export const designTokens: ThemeTokens = {
   dark: {
     bg: {
       surface: {
@@ -636,4 +636,4 @@ export const designTokens = {
       accelerate: 'cubic-bezier(0.4, 0, 1, 1)',
     },
   },
-} satisfies ThemeTokens;
+};

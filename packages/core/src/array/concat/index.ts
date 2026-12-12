@@ -31,5 +31,5 @@
  */
 export const concat =
   <T>(concatable: T[]) =>
-  (newValue: T[]) =>
+  (newValue: T[]): T[] =>
     concatable.concat(newValue);

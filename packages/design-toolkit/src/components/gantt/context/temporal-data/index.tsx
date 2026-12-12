@@ -60,6 +60,32 @@ export type TemporalDataProviderProps = {
   onThresholdMet?: (metThresholds: GanttMetThresholdData[]) => void;
 };
 
+/**
+ * Derives and provides the time-based layout data shared by Gantt elements.
+ *
+ * Computes the ms-per-pixel scale, the timeline chunks for the current
+ * position and header width, and the rendered region bounds, and re-derives
+ * chunks when the header resizes. Must be rendered inside `GanttContext` and
+ * `GanttStoreProvider`.
+ *
+ * @param props - Provider props.
+ * @param props.timescale - Interval duration controlling timeline tick spacing.
+ * @param props.totalBounds - Full timeline range in epoch milliseconds.
+ * @param props.threshold - Optional edge-of-data threshold distances.
+ * @param props.currentTimeMs - Current time in epoch milliseconds.
+ * @param props.onThresholdMet - Optional callback fired when thresholds are met.
+ *
+ * @example
+ * ```tsx
+ * <TemporalDataProvider
+ *   timescale='1h'
+ *   totalBounds={{ startMs, endMs }}
+ *   currentTimeMs={currentTimeMs}
+ * >
+ *   {children}
+ * </TemporalDataProvider>
+ * ```
+ */
 export function TemporalDataProvider({
   children,
   timescale,
@@ -143,6 +169,17 @@ export function TemporalDataProvider({
   );
 }
 
+/**
+ * Reads the Gantt's temporal data: scale, timeline chunks, rendered and total bounds, and current time.
+ *
+ * @returns The current `TemporalDataContextValue`.
+ * @throws {Error} If called outside of a TemporalDataProvider.
+ *
+ * @example
+ * ```tsx
+ * const { msPerPx, renderedRegionBounds } = useTemporalDataContext();
+ * ```
+ */
 export function useTemporalDataContext() {
   const ctx = useContext(TemporalDataContext);
 

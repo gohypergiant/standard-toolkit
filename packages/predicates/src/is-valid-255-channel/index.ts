@@ -14,7 +14,28 @@
  * Check if a number is a valid color channel value (0-255).
  *
  * @param n - The number to check.
- * @returns true if the value is between 0-255, false otherwise.
+ * @returns true if the value is finite and between 0-255 inclusive (decimals
+ *   allowed), false otherwise (including NaN and Infinity).
+ *
+ * @remarks
+ * pure function
+ *
+ * @example
+ * ```ts
+ * import { isValid255Channel } from '@accelint/predicates/is-valid-255-channel';
+ *
+ * console.log(isValid255Channel(128));
+ * // true
+ *
+ * console.log(isValid255Channel(127.5));
+ * // true (decimals are allowed)
+ *
+ * console.log(isValid255Channel(256));
+ * // false (above maximum)
+ *
+ * console.log(isValid255Channel(Number.NaN));
+ * // false
+ * ```
  */
 export function isValid255Channel(n: number): boolean {
   return Number.isFinite(n) && n >= 0 && n <= 255;

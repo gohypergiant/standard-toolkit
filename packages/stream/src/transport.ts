@@ -72,7 +72,14 @@ export class EventSourceTransport implements StreamTransport {
 const WS_RECONNECT_BASE_MS = 1_000;
 const WS_RECONNECT_MAX_MS = 15_000;
 
-/** http(s) → ws(s) so both hooks share one uri config. */
+/**
+ * Converts an http(s) uri to ws(s) so SSE and WebSocket hooks can share one
+ * uri config. Other uris (already ws(s)) are returned unchanged.
+ *
+ * @example
+ * toWebSocketUri('https://api.example.com/ws/health');
+ * // 'wss://api.example.com/ws/health'
+ */
 export function toWebSocketUri(uri: string): string {
   if (uri.startsWith('https://')) {
     return `wss://${uri.slice('https://'.length)}`;
@@ -162,6 +169,18 @@ export class WebSocketTransport implements StreamTransport {
   }
 }
 
+/**
+ * Creates the transport for `kind` — a `WebSocketTransport` for
+ * `'websocket'`, otherwise an `EventSourceTransport` — wired to the stream's
+ * ingest `handlers`.
+ *
+ * @example
+ * const transport = createTransport('websocket', 'wss://api.example.com/ws', {
+ *   onOpen: () => {},
+ *   onMessage: (raw) => console.log(raw),
+ *   onError: () => {},
+ * });
+ */
 export function createTransport(
   kind: TransportKind,
   uri: string,

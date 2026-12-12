@@ -42,5 +42,5 @@
  */
 export const isGreaterEqual =
   <T extends number | string>(threshold: T) =>
-  (value: T) =>
+  (value: T): boolean =>
     value >= threshold;

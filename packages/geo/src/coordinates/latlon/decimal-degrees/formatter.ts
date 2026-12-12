@@ -12,6 +12,7 @@
 
 import { createFormatter } from '../internal/format';
 import { type Axis, getHemisphere, type Hemisphere } from '../internal/ordinal';
+import type { Formatter } from '../internal/formatter';
 
 /** Default number of decimal places for decimal-degrees formatting. */
 export const DECIMAL_DEGREES_PRECISION = 6;
@@ -104,4 +105,5 @@ const toDecimalDegrees = (value: number, withOrdinal?: boolean): string => {
  * // '37.774900° N / 122.419400° W'
  * ```
  */
-export const formatDecimalDegrees = createFormatter(toDecimalDegrees);
+export const formatDecimalDegrees: Formatter =
+  createFormatter(toDecimalDegrees);

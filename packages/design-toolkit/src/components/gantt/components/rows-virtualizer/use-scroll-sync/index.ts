@@ -22,6 +22,24 @@ type UseScrollSyncProps = {
   horizontalScrollElement: HTMLDivElement | null;
 };
 
+/**
+ * Restores scroll positions when the Gantt's data bounds or timescale change.
+ *
+ * Re-applies the stored horizontal position at the new scale, resetting to
+ * the start of the timeline when that position falls outside the new bounds,
+ * and realigns the panel and content containers with the root's vertical
+ * scroll. Must be used inside a `Gantt`.
+ *
+ * @param props - Hook inputs.
+ * @param props.horizontalScrollElement - Element scrolled horizontally; no-op while `null`.
+ *
+ * @example
+ * ```tsx
+ * const { ganttContentElement } = useGanttContext();
+ *
+ * useScrollSync({ horizontalScrollElement: ganttContentElement });
+ * ```
+ */
 export function useScrollSync({ horizontalScrollElement }: UseScrollSyncProps) {
   const { ganttContentElement, ganttPanelElement, rootElement } =
     useGanttContext();

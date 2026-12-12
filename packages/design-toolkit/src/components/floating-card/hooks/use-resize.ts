@@ -52,6 +52,20 @@ export type UseResizeProps = {
  * opposite edge stays put. Every result is clamped to {@link MIN_DIMENSIONS}
  * and to the container, so a card can never be resized outside its bounds or
  * collapsed to nothing.
+ *
+ * @example
+ * ```tsx
+ * const { getHandleProps } = useResize({
+ *   disabled: isPinned,
+ *   position,
+ *   dimensions,
+ *   getBounds,
+ *   onResize,
+ *   onResizeStart: onFocus,
+ * });
+ *
+ * <div data-handle='se' {...getHandleProps('se')} />
+ * ```
  */
 export function useResize({
   disabled,

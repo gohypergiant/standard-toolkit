@@ -26,7 +26,7 @@
  * isWorker({});                  // false
  * ```
  */
-export function isWorker(val: unknown) {
+export function isWorker(val: unknown): val is Worker {
   return val instanceof Worker;
 }
 
@@ -46,6 +46,6 @@ export function isWorker(val: unknown) {
  * isSharedWorker({});            // false
  * ```
  */
-export function isSharedWorker(val: unknown) {
+export function isSharedWorker(val: unknown): val is SharedWorker {
   return val instanceof SharedWorker;
 }
