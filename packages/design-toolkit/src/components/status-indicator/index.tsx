@@ -15,6 +15,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Label } from 'react-aria-components/Label';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { StatusIndicatorProps } from './types';
 
 /**
@@ -42,7 +43,7 @@ export function StatusIndicator({
   status = 'good',
   textValue,
   ...rest
-}: StatusIndicatorProps) {
+}: StatusIndicatorProps): ReactElement {
   const statusIcon = (
     <span
       {...rest}

@@ -14,7 +14,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useContext, useRef } from 'react';
+import { type ReactElement, useContext, useRef } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { ToggleButton } from '../button/toggle';
 import { Icon } from '../icon';
@@ -62,7 +62,7 @@ export function DrawerMenuItem({
   toggle,
   textValue,
   ...rest
-}: DrawerMenuItemProps) {
+}: DrawerMenuItemProps): ReactElement | null {
   const { parent, stack } = useContext(ViewStackContext);
   const { placement } = useContext(DrawerContext);
   const view = stack.at(-1);

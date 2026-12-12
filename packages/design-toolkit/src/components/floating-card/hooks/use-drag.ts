@@ -114,7 +114,9 @@ export function useDrag({
   getBounds,
   onPositionChange,
   onDragStart,
-}: UseDragProps) {
+}: UseDragProps): {
+  handleStart: (event: PointerEvent, payload?: undefined) => void;
+} {
   // Read inside the session so a drag in progress always sees current values.
   const latest = useRef({ position, dimensions, disabled });
   latest.current = { position, dimensions, disabled };

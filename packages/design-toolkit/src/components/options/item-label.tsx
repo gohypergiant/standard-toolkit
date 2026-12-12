@@ -11,11 +11,10 @@
  */
 
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useContext } from 'react';
+import { type ReactElement, type ReactNode, useContext } from 'react';
 import { ComboBoxStateContext } from 'react-aria-components/ComboBox';
 import { Text } from 'react-aria-components/Text';
 import styles from './styles.module.css';
-import type { ReactNode } from 'react';
 import type { TextProps } from 'react-aria-components/Text';
 
 /**
@@ -30,7 +29,11 @@ import type { TextProps } from 'react-aria-components/Text';
  * @param props.className - Optional CSS class name.
  * @returns The rendered OptionsItemLabel component.
  */
-export function OptionsItemLabel({ className, children, ...rest }: TextProps) {
+export function OptionsItemLabel({
+  className,
+  children,
+  ...rest
+}: TextProps): ReactElement {
   const comboBoxState = useContext(ComboBoxStateContext);
   const inputValue = comboBoxState?.inputValue ?? '';
 

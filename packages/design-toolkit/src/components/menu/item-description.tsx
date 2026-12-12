@@ -16,6 +16,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Text, type TextProps } from 'react-aria-components/Text';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * MenuItemDescription - Secondary descriptive text for menu items
@@ -36,7 +37,7 @@ export function MenuItemDescription({
   children,
   className,
   ...rest
-}: TextProps) {
+}: TextProps): ReactElement {
   return (
     <Text
       {...rest}

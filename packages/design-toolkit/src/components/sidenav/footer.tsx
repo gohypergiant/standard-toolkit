@@ -9,6 +9,8 @@
  * OF ANY KIND, either express or implied. See the License for the specific language
  * governing permissions and limitations under the License.
  */
+
+import type { ReactElement } from 'react';
 import type { SidenavFooterProps } from './types';
 
 /**
@@ -29,6 +31,6 @@ import type { SidenavFooterProps } from './types';
  * @param props - {@link SidenavFooterProps}
  * @returns The rendered SidenavFooter component.
  */
-export function SidenavFooter(props: SidenavFooterProps) {
+export function SidenavFooter(props: SidenavFooterProps): ReactElement {
   return <footer {...props} />;
 }

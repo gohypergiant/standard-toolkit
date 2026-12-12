@@ -13,7 +13,7 @@
 'use client';
 
 import 'client-only';
-import { useEffect } from 'react';
+import { type ReactElement, useEffect } from 'react';
 import { useStepperContext } from './context';
 import type { StepperStepProps } from './types';
 
@@ -44,7 +44,7 @@ import type { StepperStepProps } from './types';
  * </StepperStep>
  * ```
  */
-export function StepperStep(props: StepperStepProps) {
+export function StepperStep(props: StepperStepProps): ReactElement {
   const { id, children, className, isDisabled = false, ...restProps } = props;
 
   const {

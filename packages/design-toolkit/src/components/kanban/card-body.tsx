@@ -14,6 +14,7 @@ import 'client-only';
 
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { KanbanComponentProps } from './types';
 
 /**
@@ -38,7 +39,7 @@ export function KanbanCardBody({
   children,
   className,
   ...rest
-}: KanbanComponentProps) {
+}: KanbanComponentProps): ReactElement {
   return (
     <div {...rest} className={clsx(styles.cardBody, className)}>
       {children}

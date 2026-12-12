@@ -11,7 +11,7 @@
  */
 
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { memo, useContext } from 'react';
+import { memo, type NamedExoticComponent, useContext } from 'react';
 import { Lines } from '../lines';
 import { TreeContext } from './context';
 import styles from './styles.module.css';
@@ -25,7 +25,11 @@ import styles from './styles.module.css';
  * @param props.ancestorLastOfSet - Array tracking which ancestors are last of set at each level.
  * @returns An array of Line components representing the tree structure.
  */
-export const TreeLines = memo(function TreeLines({
+export const TreeLines: NamedExoticComponent<{
+  level: number;
+  isLastOfSet: boolean;
+  ancestorLastOfSet: boolean[];
+}> = memo(function TreeLines({
   level,
   isLastOfSet,
   ancestorLastOfSet,

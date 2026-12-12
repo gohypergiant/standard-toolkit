@@ -16,7 +16,7 @@ import { useGanttStore } from '@/components/gantt/context/store';
 import { useRootElementHeight } from '@/components/gantt/hooks/use-root-element-height';
 import { selectors } from '@/components/gantt/store';
 import styles from '../styles.module.css';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Sizes the vertical scroll area to the full virtualized row height plus the header.
@@ -34,7 +34,7 @@ import type { PropsWithChildren } from 'react';
  */
 export function VirtualizedContentHeightContainer({
   children,
-}: PropsWithChildren) {
+}: PropsWithChildren): ReactElement {
   const virtualizedHeightPx = useGanttStore(selectors.virtualizedHeightPx);
   const rootElementHeight = useRootElementHeight();
 

@@ -13,14 +13,14 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { BadgeProps } from './types';
 
 /**
  * React context for sharing badge configuration across components.
  */
-export const BadgeContext =
+export const BadgeContext: Context<ContextValue<BadgeProps, HTMLSpanElement>> =
   createContext<ContextValue<BadgeProps, HTMLSpanElement>>(null);
 
 /**
@@ -41,7 +41,7 @@ export const BadgeContext =
 export function BadgeProvider({
   children,
   ...props
-}: ProviderProps<BadgeProps>) {
+}: ProviderProps<BadgeProps>): ReactElement {
   return (
     <BadgeContext.Provider value={props}>{children}</BadgeContext.Provider>
   );

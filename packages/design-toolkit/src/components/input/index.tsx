@@ -14,7 +14,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { type ChangeEvent, useCallback } from 'react';
+import { type ChangeEvent, type ReactElement, useCallback } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import {
   Input as AriaInput,
@@ -68,7 +68,7 @@ const clearInputEvent = {
  */
 
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: just a little bit over, not worth refactoring
-export function Input({ ref = null, ...props }: InputProps) {
+export function Input({ ref = null, ...props }: InputProps): ReactElement {
   /**
    * It is necessary to pull in the AriaInputContext to capture defaultValue,
    * value & onChange props that may be supplied by a Field component

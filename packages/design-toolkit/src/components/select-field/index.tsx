@@ -31,6 +31,7 @@ import { Label } from '../label';
 import { Options } from '../options';
 import { SelectFieldContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { SelectFieldProps } from './types';
 
 /**
@@ -57,7 +58,7 @@ import type { SelectFieldProps } from './types';
  * </SelectField>
  * ```
  */
-export function SelectField({ ref, ...props }: SelectFieldProps) {
+export function SelectField({ ref, ...props }: SelectFieldProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, SelectFieldContext);
 
   const {

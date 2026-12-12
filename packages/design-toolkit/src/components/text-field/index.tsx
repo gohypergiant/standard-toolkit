@@ -22,6 +22,7 @@ import { Input } from '../input';
 import { Label } from '../label';
 import { TextFieldContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { TextFieldProps } from './types';
 
 /**
@@ -45,7 +46,7 @@ import type { TextFieldProps } from './types';
  * <TextField label="Email" type="email" onChange={setEmail} />
  * ```
  */
-export function TextField({ ref, ...props }: TextFieldProps) {
+export function TextField({ ref, ...props }: TextFieldProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, TextFieldContext);
 
   const {

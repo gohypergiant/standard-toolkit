@@ -14,7 +14,11 @@
 export const DrawerEventNamespace = 'Drawer';
 
 /** Event type constants for drawer actions. */
-export const DrawerEventTypes = {
+export const DrawerEventTypes: Readonly<{
+  close: `${typeof DrawerEventNamespace}:close`;
+  open: `${typeof DrawerEventNamespace}:open`;
+  toggle: `${typeof DrawerEventNamespace}:toggle`;
+}> = {
   close: `${DrawerEventNamespace}:close`,
   open: `${DrawerEventNamespace}:open`,
   toggle: `${DrawerEventNamespace}:toggle`,

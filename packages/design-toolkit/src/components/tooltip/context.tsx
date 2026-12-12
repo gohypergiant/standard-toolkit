@@ -12,10 +12,11 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { TooltipTriggerProps } from './types';
 
 /** Context for sharing props across TooltipTrigger components */
-export const TooltipContext =
-  createContext<ContextValue<TooltipTriggerProps, HTMLDivElement>>(null);
+export const TooltipContext: Context<
+  ContextValue<TooltipTriggerProps, HTMLDivElement>
+> = createContext<ContextValue<TooltipTriggerProps, HTMLDivElement>>(null);

@@ -17,6 +17,7 @@ import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { GridListItem } from 'react-aria-components/GridList';
 import { ListItemTitle } from './item-title';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ListItemProps } from './types';
 
 /**
@@ -49,7 +50,7 @@ export function ListItem<T extends object>({
   classNames,
   textValue = typeof children === 'string' ? children : '',
   ...rest
-}: ListItemProps<T>) {
+}: ListItemProps<T>): ReactElement {
   return (
     <GridListItem
       className={composeRenderProps(classNames?.item, (className) =>

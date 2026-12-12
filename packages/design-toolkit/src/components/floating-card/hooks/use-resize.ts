@@ -74,7 +74,11 @@ export function useResize({
   getBounds,
   onResize,
   onResizeStart,
-}: UseResizeProps) {
+}: UseResizeProps): {
+  getHandleProps: (handle: ResizeHandle) => {
+    onPointerDown: (event: React.PointerEvent) => void;
+  };
+} {
   const latest = useRef({ position, dimensions, disabled });
   latest.current = { position, dimensions, disabled };
 
@@ -143,7 +147,11 @@ export function useResize({
   });
 
   const getHandleProps = useCallback(
-    (handle: ResizeHandle) => ({
+    (
+      handle: ResizeHandle,
+    ): {
+      onPointerDown: (event: React.PointerEvent) => void;
+    } => ({
       onPointerDown: (event: React.PointerEvent) => {
         handleStart(event.nativeEvent, handle);
       },

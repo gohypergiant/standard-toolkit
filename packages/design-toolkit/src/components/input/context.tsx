@@ -13,7 +13,7 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { InputProps } from './types';
 
@@ -21,5 +21,5 @@ import type { InputProps } from './types';
  * Context for sharing Input props across component tree.
  * Used internally by field components to pass props to Input.
  */
-export const InputContext =
+export const InputContext: Context<ContextValue<InputProps, HTMLInputElement>> =
   createContext<ContextValue<InputProps, HTMLInputElement>>(null);

@@ -12,7 +12,7 @@
  */
 
 import styles from '../styles.module.css';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Styled wrapper that lays out the Gantt panel and content containers side by side.
@@ -25,6 +25,6 @@ import type { PropsWithChildren } from 'react';
  * </LayoutContainer>
  * ```
  */
-export function LayoutContainer({ children }: PropsWithChildren) {
+export function LayoutContainer({ children }: PropsWithChildren): ReactElement {
   return <div className={styles.layout}>{children}</div>;
 }

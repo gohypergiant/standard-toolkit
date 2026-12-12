@@ -13,7 +13,7 @@
 'use client';
 
 import 'client-only';
-import { useCallback } from 'react';
+import { type ReactElement, useCallback } from 'react';
 import { useValueEditor, type ValueEditorProps } from 'react-querybuilder';
 import { Checkbox } from '../checkbox';
 import { Radio } from '../radio';
@@ -221,7 +221,7 @@ const valueEditors: QueryBuilderValueEditors = {
  * @param props - ValueEditorProps from react-querybuilder.
  * @returns The rendered value editor, or null for null/notNull operators.
  */
-export function ValueEditor(props: ValueEditorProps) {
+export function ValueEditor(props: ValueEditorProps): ReactElement | null {
   const {
     fieldData: { name, valueEditorType },
     operator,

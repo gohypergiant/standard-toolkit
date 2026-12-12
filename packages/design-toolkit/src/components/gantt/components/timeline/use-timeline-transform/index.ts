@@ -45,7 +45,7 @@ export function useTimelineTransform({
   timelineElementRef,
   msPerPx,
   timelineChunks,
-}: UseTimelineTransformProps) {
+}: UseTimelineTransformProps): void {
   const updateElementTranslateX = useCallback(
     (currentPositionMs: number) => {
       if (!timelineElementRef.current) {

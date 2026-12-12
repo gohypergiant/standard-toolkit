@@ -20,6 +20,7 @@ import { PaginationNext } from './next';
 import { PaginationPages } from './pages';
 import { PaginationPrev } from './prev';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { PaginationProps } from './types';
 
 /**
@@ -52,7 +53,7 @@ export function Pagination({
   isLoading,
   onChange,
   ...rest
-}: PaginationProps) {
+}: PaginationProps): ReactElement {
   const [page, setPage] = useControlledState(value, defaultValue, onChange);
 
   return (

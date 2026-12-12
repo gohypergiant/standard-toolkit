@@ -15,6 +15,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Heading, type HeadingProps } from 'react-aria-components/Heading';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * DialogTitle - Semantic heading element for dialog titles.
@@ -34,7 +35,10 @@ import styles from './styles.module.css';
  * </Dialog>
  * ```
  */
-export function DialogTitle({ children, className }: HeadingProps) {
+export function DialogTitle({
+  children,
+  className,
+}: HeadingProps): ReactElement {
   return (
     <Heading slot='title' className={clsx(styles.title, className)}>
       {children}

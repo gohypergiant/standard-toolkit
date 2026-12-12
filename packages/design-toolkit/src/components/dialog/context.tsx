@@ -12,12 +12,12 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { DialogProps } from './types';
 
 /**
  * Context for sharing Dialog props across component tree.
  */
-export const DialogContext =
+export const DialogContext: Context<ContextValue<DialogProps, HTMLDivElement>> =
   createContext<ContextValue<DialogProps, HTMLDivElement>>(null);

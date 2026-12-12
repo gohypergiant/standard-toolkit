@@ -13,6 +13,7 @@
 import { Range, type RangeProps } from '../base-elements/range';
 import styles from './styles.module.css';
 import { useElapsedPercentage } from './use-elapsed-percentage';
+import type { ReactElement } from 'react';
 
 /** Props for the GanttSpacer component. Inherits RangeProps except className. */
 export type GanttSpacerProps = Omit<RangeProps, 'className'>;
@@ -31,7 +32,7 @@ export type GanttSpacerProps = Omit<RangeProps, 'className'>;
  * </GanttContentRow>
  * ```
  */
-export function GanttSpacer(props: GanttSpacerProps) {
+export function GanttSpacer(props: GanttSpacerProps): ReactElement {
   const elapsedPct = useElapsedPercentage({
     startMs: props.startTimeMs,
     endMs: props.endTimeMs,

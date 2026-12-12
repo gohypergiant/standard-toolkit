@@ -15,7 +15,7 @@
 import Cancel from '@accelint/icons/cancel';
 import type { UniqueId } from '@accelint/core';
 import 'client-only';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { ViewStackContext } from '../view-stack/context';
@@ -40,7 +40,7 @@ import type { DrawerCloseProps, SimpleEvents, TargetedEvents } from './types';
  * </DrawerHeader>
  * ```
  */
-export function DrawerClose(props: DrawerCloseProps) {
+export function DrawerClose(props: DrawerCloseProps): ReactElement {
   const context = useContext(ViewStackContext);
   const id: UniqueId | null = props.for ?? context.parent ?? null;
 
@@ -60,4 +60,3 @@ export function DrawerClose(props: DrawerCloseProps) {
     </DrawerTrigger>
   );
 }
-DrawerClose.displayName = 'DrawerClose';

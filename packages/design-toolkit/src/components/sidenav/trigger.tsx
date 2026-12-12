@@ -16,6 +16,7 @@ import { useEmit } from '@accelint/bus/react';
 import { isUUID, type UniqueId } from '@accelint/core';
 import { Pressable } from 'react-aria-components/Pressable';
 import { SidenavEventTypes } from './events';
+import type { ReactElement } from 'react';
 import type { SidenavEvent, SidenavTriggerProps } from './types';
 
 /**
@@ -41,7 +42,7 @@ export function SidenavTrigger({
   children,
   for: type,
   ...rest
-}: SidenavTriggerProps) {
+}: SidenavTriggerProps): ReactElement {
   const [event, id] = (isUUID(type) ? ['toggle', type] : type.split(':')) as [
     'close' | 'open' | 'toggle',
     UniqueId,

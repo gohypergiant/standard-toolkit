@@ -260,7 +260,7 @@ function renderPickerContent({
  * />
  * ```
  */
-export function ColorPicker(props: ColorPickerProps) {
+export function ColorPicker(props: ColorPickerProps): ReactElement {
   const {
     allowEmptySelection,
     classNames,

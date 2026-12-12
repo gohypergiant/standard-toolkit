@@ -23,6 +23,7 @@ import { useContextProps } from 'react-aria-components/slots';
 import { PortalProvider } from '@/providers/portal';
 import { DialogContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { DialogProps } from './types';
 
 /**
@@ -59,7 +60,7 @@ import type { DialogProps } from './types';
  * </DialogTrigger>
  * ```
  */
-export function Dialog({ ref, ...props }: DialogProps) {
+export function Dialog({ ref, ...props }: DialogProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, DialogContext);
 
   const { children, classNames, parentRef, size = 'small', ...rest } = props;

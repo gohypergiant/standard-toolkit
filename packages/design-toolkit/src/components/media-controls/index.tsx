@@ -15,6 +15,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { MediaControlsProvider, useMediaProviderGuard } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { MediaControlsProps } from './types';
 
 /**
@@ -63,7 +64,7 @@ export function MediaControls({
   children,
   isDisabled = false,
   ...rest
-}: MediaControlsProps) {
+}: MediaControlsProps): ReactElement {
   useMediaProviderGuard();
 
   return (

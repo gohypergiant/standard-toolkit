@@ -11,7 +11,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { createStore } from 'zustand';
+import { createStore, type Mutate, type StoreApi } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
 import { GANTT_ROW_HEIGHT_PX } from './constants';
 import { roundMsToInterval } from './utils/dates';
@@ -29,23 +29,26 @@ export type GanttActions = {
 };
 
 export const selectors = {
-  currentPositionMs: (state: GanttState) => state.currentPositionMs,
+  currentPositionMs: (state: GanttState): number => state.currentPositionMs,
   roundedCurrentPositionMs:
-    (selectedTimeIntervalMs: number) => (state: GanttState) => {
+    (selectedTimeIntervalMs: number) =>
+    (state: GanttState): number => {
       return roundMsToInterval(state.currentPositionMs, selectedTimeIntervalMs);
     },
-  roundedCurrentRowScrollPx: (state: GanttState) => {
+  roundedCurrentRowScrollPx: (state: GanttState): number => {
     const scrollPxValue = state.currentRowScrollPx;
 
     return (
       Math.floor(scrollPxValue / GANTT_ROW_HEIGHT_PX) * GANTT_ROW_HEIGHT_PX
     );
   },
-  virtualizedHeightPx: (state: GanttState) => state.virtualizedHeightPx,
-  setCurrentPositionMs: (state: GanttState & GanttActions) =>
-    state.setCurrentPositionMs,
-  setCurrentRowScrollPx: (state: GanttState & GanttActions) =>
-    state.setCurrentRowScrollPx,
+  virtualizedHeightPx: (state: GanttState): number => state.virtualizedHeightPx,
+  setCurrentPositionMs: (
+    state: GanttState & GanttActions,
+  ): ((ms: number) => void) => state.setCurrentPositionMs,
+  setCurrentRowScrollPx: (
+    state: GanttState & GanttActions,
+  ): ((px: number) => void) => state.setCurrentRowScrollPx,
 };
 
 export type GanttStoreProps = {
@@ -63,7 +66,12 @@ export type GanttStoreProps = {
  * @param props.startTimeMs - Initial horizontal position in epoch milliseconds.
  * @returns A new Gantt store instance.
  */
-export const createGanttStore = ({ startTimeMs }: GanttStoreProps) => {
+export const createGanttStore = ({
+  startTimeMs,
+}: GanttStoreProps): Mutate<
+  StoreApi<GanttState & GanttActions>,
+  [['zustand/subscribeWithSelector', never]]
+> => {
   return createStore<GanttState & GanttActions>()(
     subscribeWithSelector((set) => ({
       currentPositionMs: startTimeMs,

@@ -18,6 +18,7 @@ import { Keyboard } from 'react-aria-components/Keyboard';
 import { useContextProps } from 'react-aria-components/slots';
 import { HotkeyContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { HotkeyProps } from './types';
 
 /**
@@ -66,7 +67,7 @@ import type { HotkeyProps } from './types';
  * </HotkeySet>
  * ```
  */
-export function Hotkey({ ref, children, ...props }: HotkeyProps) {
+export function Hotkey({ ref, children, ...props }: HotkeyProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, HotkeyContext);
 
   const { className, variant = 'outline', ...rest } = props;

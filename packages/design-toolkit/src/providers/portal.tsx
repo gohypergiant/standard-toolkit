@@ -12,6 +12,7 @@
 
 import {
   type PropsWithChildren,
+  type ReactElement,
   type RefObject,
   useEffect,
   useState,
@@ -48,7 +49,7 @@ export function PortalProvider({
 }: PropsWithChildren<{
   parentRef?: RefObject<HTMLElement | null>;
   inject?: HTMLElement | null;
-}>) {
+}>): ReactElement {
   const isSSR = useIsSSR();
   const [portal, setPortal] = useState(isSSR ? null : document.body);
 

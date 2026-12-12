@@ -19,6 +19,7 @@ import { useContextProps } from 'react-aria-components/slots';
 import { usePreventScrollFocus } from '../../hooks/use-prevent-scroll-focus';
 import { SwitchContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { SwitchProps } from './types';
 
 /**
@@ -40,7 +41,7 @@ import type { SwitchProps } from './types';
  * </Switch>
  * ```
  */
-export function Switch({ ref, ...props }: SwitchProps) {
+export function Switch({ ref, ...props }: SwitchProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, SwitchContext);
 
   const { children, classNames, labelPosition = 'end', ...rest } = props;

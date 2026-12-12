@@ -62,7 +62,7 @@ function getResizeElementsToObserve(
 export function useResizeIntersectionEffect({
   timelineContainerElement,
   timelineChunks,
-}: UseResizeEffectProps) {
+}: UseResizeEffectProps): void {
   const [, bumpLayoutTick] = useReducer((prev) => prev + 1, 0);
 
   useEffect(() => {

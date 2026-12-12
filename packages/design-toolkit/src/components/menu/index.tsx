@@ -20,6 +20,7 @@ import { Popover } from 'react-aria-components/Popover';
 import { useContextProps } from 'react-aria-components/slots';
 import { MenuContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { MenuProps } from './types';
 
 /**
@@ -129,7 +130,10 @@ import type { MenuProps } from './types';
  * @param props.variant - Visual density variant for the menu.
  * @returns The rendered Menu component.
  */
-export function Menu<T extends object>({ ref, ...props }: MenuProps<T>) {
+export function Menu<T extends object>({
+  ref,
+  ...props
+}: MenuProps<T>): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, MenuContext);
 
   const {

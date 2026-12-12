@@ -12,14 +12,16 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ProviderProps } from '@/lib/types';
 import type { OptionsDataItem } from '../options/types';
 import type { ComboBoxFieldProps } from './types';
 
 /** React context for sharing ComboBoxField configuration across components. */
-export const ComboBoxFieldContext =
+export const ComboBoxFieldContext: Context<
+  ContextValue<ComboBoxFieldProps<any>, HTMLDivElement>
+> =
   // biome-ignore lint/suspicious/noExplicitAny: Setting a type would restrict it beyond what the component allows to extend to
   createContext<ContextValue<ComboBoxFieldProps<any>, HTMLDivElement>>(null);
 
@@ -41,7 +43,7 @@ export const ComboBoxFieldContext =
 export function ComboBoxFieldProvider<T extends OptionsDataItem>({
   children,
   ...props
-}: ProviderProps<ComboBoxFieldProps<T>>) {
+}: ProviderProps<ComboBoxFieldProps<T>>): ReactElement {
   return (
     <ComboBoxFieldContext.Provider value={props}>
       {children}

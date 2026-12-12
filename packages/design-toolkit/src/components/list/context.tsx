@@ -12,9 +12,9 @@
 'use client';
 
 import 'client-only';
-import { createContext, useContext } from 'react';
+import { type Context, createContext, useContext } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
-import type { ListProps } from './types';
+import type { ListItemVariant, ListProps } from './types';
 
 const ListStylesDefaults = {
   variant: 'cozy',
@@ -23,9 +23,11 @@ const ListStylesDefaults = {
 /**
  * Context for sharing List variant across component tree.
  */
-export const ListContext = createContext<
+export const ListContext: Context<
   ContextValue<ListProps<object>, HTMLDivElement>
->({ variant: ListStylesDefaults.variant });
+> = createContext<ContextValue<ListProps<object>, HTMLDivElement>>({
+  variant: ListStylesDefaults.variant,
+});
 
 /**
  * Hook to get the current list item variant from context.
@@ -41,7 +43,7 @@ export const ListContext = createContext<
  * return <div className={styles[variant]}>{children}</div>;
  * ```
  */
-export const useListItemVariant = () => {
+export const useListItemVariant = (): ListItemVariant => {
   const context = useContext(ListContext);
 
   if (typeof context === 'object' && context !== null) {

@@ -13,7 +13,7 @@
 'use client';
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { Audio } from '../audio';
 import { Video } from '../video';
 import { CarouselContext } from './context';
@@ -48,7 +48,7 @@ export function CarouselViewer({
   children,
   classNames,
   ...rest
-}: CarouselViewerProps) {
+}: CarouselViewerProps): ReactElement {
   const { items, currentPosition } = useContext(CarouselContext);
   const currentItem = items[currentPosition];
 

@@ -13,7 +13,7 @@
 'use client';
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { type HTMLAttributes, useContext } from 'react';
+import { type HTMLAttributes, type ReactElement, useContext } from 'react';
 import { CarouselContext } from './context';
 import styles from './style.module.css';
 
@@ -37,7 +37,7 @@ import styles from './style.module.css';
 export function CarouselPosition({
   className,
   ...rest
-}: HTMLAttributes<HTMLDivElement>) {
+}: HTMLAttributes<HTMLDivElement>): ReactElement {
   const context = useContext(CarouselContext);
   const { currentPosition, items } = context;
   return (

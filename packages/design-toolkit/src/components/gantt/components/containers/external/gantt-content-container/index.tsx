@@ -18,7 +18,7 @@ import { useGanttContext } from '@/components/gantt/context';
 import { useTemporalDataContext } from '@/components/gantt/context/temporal-data';
 import { useHorizontalScrollUpdate } from '@/components/gantt/hooks/use-horizontal-scroll-update';
 import styles from '../styles.module.css';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Scrollable content area of the Gantt chart containing the timeline header and virtualized content rows.
@@ -38,7 +38,9 @@ import type { PropsWithChildren } from 'react';
  * </GanttContentContainer>
  * ```
  */
-export function GanttContentContainer({ children }: PropsWithChildren) {
+export function GanttContentContainer({
+  children,
+}: PropsWithChildren): ReactElement {
   const { assignGanttContentElementRef } = useGanttContext();
   const { currentTimeMs } = useTemporalDataContext();
   const { onScroll } = useHorizontalScrollUpdate();

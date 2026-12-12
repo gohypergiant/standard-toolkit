@@ -15,7 +15,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { TableCell } from './cell';
 import styles from './styles.module.css';
 import type { RowData } from '@tanstack/react-table';
-import type { MouseEvent } from 'react';
+import type { MouseEvent, ReactElement } from 'react';
 import type { TableRowProps } from './types';
 
 /**
@@ -48,7 +48,7 @@ export function TableRow<T extends RowData>({
   row,
   onClick,
   ...rest
-}: TableRowProps<T>) {
+}: TableRowProps<T>): ReactElement {
   const cells = row?.getAllCells();
 
   const handleRowClick = (event: MouseEvent<HTMLTableRowElement>) => {

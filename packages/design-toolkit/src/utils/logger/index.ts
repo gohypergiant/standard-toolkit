@@ -17,7 +17,7 @@ import { bootstrap, type LogLevel } from '@accelint/logger';
 // allow for an independent logging setup that can be controlled
 // explicitly by the consumer. Treat this how you would enable
 // logging with any third party dependency.
-const logger = bootstrap({
+const logger: ReturnType<typeof bootstrap> = bootstrap({
   enabled: true,
   prefix: '[Design Toolkit]',
   level: 'error',
@@ -44,7 +44,10 @@ const logger = bootstrap({
  * logger.error('Failed to load media source');
  * ```
  */
-export function createLoggerDomain(prefix: string, level?: LogLevel) {
+export function createLoggerDomain(
+  prefix: string,
+  level?: LogLevel,
+): typeof logger {
   const child = logger.withPrefix(prefix);
 
   if (level) {

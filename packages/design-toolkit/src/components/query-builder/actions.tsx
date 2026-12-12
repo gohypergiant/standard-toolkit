@@ -18,6 +18,7 @@ import Duplicate from '@accelint/icons/duplicate';
 import LockFill from '@accelint/icons/lock-fill';
 import { Button } from '../button';
 import { Icon } from '../icon';
+import type { ReactElement } from 'react';
 import type { ActionProps } from 'react-querybuilder';
 
 /**
@@ -35,7 +36,7 @@ export function RemoveRuleAction({
   handleOnClick,
   className,
   ...rest
-}: ActionProps) {
+}: ActionProps): ReactElement {
   return (
     <Button
       size='small'
@@ -62,7 +63,11 @@ export function RemoveRuleAction({
  * @param props - ActionProps from react-querybuilder.
  * @returns The rendered LockAction button.
  */
-export function LockAction({ handleOnClick, className, ...rest }: ActionProps) {
+export function LockAction({
+  handleOnClick,
+  className,
+  ...rest
+}: ActionProps): ReactElement {
   return (
     <Button
       size='small'
@@ -93,7 +98,7 @@ export function CloneAction({
   handleOnClick,
   className,
   ...rest
-}: ActionProps) {
+}: ActionProps): ReactElement {
   return (
     <Button
       size='small'

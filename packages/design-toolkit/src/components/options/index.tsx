@@ -18,6 +18,7 @@ import { ListBox } from 'react-aria-components/ListBox';
 import { useContextProps } from 'react-aria-components/slots';
 import { OptionsContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { OptionsDataItem, OptionsProps } from './types';
 
 /**
@@ -77,7 +78,7 @@ import type { OptionsDataItem, OptionsProps } from './types';
 export function Options<T extends OptionsDataItem>({
   ref,
   ...props
-}: OptionsProps<T>) {
+}: OptionsProps<T>): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, OptionsContext);
 
   const { children, className, size, ...rest } = props;

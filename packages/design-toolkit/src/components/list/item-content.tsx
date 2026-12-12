@@ -14,6 +14,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ListItemContentProps } from './types';
 
 /**
@@ -34,6 +35,9 @@ import type { ListItemContentProps } from './types';
  * @param props.className - Optional CSS class name.
  * @returns The rendered ListItemContent component.
  */
-export function ListItemContent({ className, ...rest }: ListItemContentProps) {
+export function ListItemContent({
+  className,
+  ...rest
+}: ListItemContentProps): ReactElement {
   return <div {...rest} className={clsx(styles.content, className)} />;
 }

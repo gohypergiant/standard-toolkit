@@ -13,6 +13,7 @@
 
 import 'client-only';
 import { Text } from 'react-aria-components/Text';
+import type { ReactElement } from 'react';
 import type { DetailsListLabelProps } from './types';
 
 /**
@@ -31,6 +32,6 @@ import type { DetailsListLabelProps } from './types';
  * </DetailsList>
  * ```
  */
-export function DetailsListLabel(props: DetailsListLabelProps) {
+export function DetailsListLabel(props: DetailsListLabelProps): ReactElement {
   return <Text {...props} elementType='dt' slot='label' />;
 }

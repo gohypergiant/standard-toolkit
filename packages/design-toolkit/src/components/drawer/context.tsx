@@ -15,7 +15,7 @@ import { Broadcast } from '@accelint/bus';
 import { useEmit } from '@accelint/bus/react';
 import type { UniqueId } from '@accelint/core';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import {
   useViewStackEmit,
   ViewStackEventHandlers,
@@ -31,11 +31,12 @@ import type { DrawerContextValue, DrawerEvent } from './types';
  * const { register, unregister, placement } = useContext(DrawerContext);
  * ```
  */
-export const DrawerContext = createContext<DrawerContextValue>({
-  register: () => undefined,
-  unregister: () => undefined,
-  placement: 'left',
-});
+export const DrawerContext: Context<DrawerContextValue> =
+  createContext<DrawerContextValue>({
+    register: () => undefined,
+    unregister: () => undefined,
+    placement: 'left',
+  });
 
 /**
  * Event bus instance for drawer-related events.
@@ -46,8 +47,13 @@ export const DrawerContext = createContext<DrawerContextValue>({
  * bus.on('Drawer:open', (event) => console.log(event));
  * ```
  */
-export const bus = Broadcast.getInstance<DrawerEvent>();
+export const bus: Broadcast<DrawerEvent> = Broadcast.getInstance<DrawerEvent>();
 
+const BaseDrawerEventHandlers = {
+  close: (view: UniqueId): void => bus.emit(DrawerEventTypes.close, { view }),
+  open: (view: UniqueId): void => bus.emit(DrawerEventTypes.open, { view }),
+  toggle: (view: UniqueId): void => bus.emit(DrawerEventTypes.toggle, { view }),
+} as const;
 /**
  * Event handlers for controlling drawer state programmatically.
  *
@@ -60,11 +66,10 @@ export const bus = Broadcast.getInstance<DrawerEvent>();
  * DrawerEventHandlers.close(viewId);
  * ```
  */
-export const DrawerEventHandlers = {
+export const DrawerEventHandlers: typeof ViewStackEventHandlers &
+  typeof BaseDrawerEventHandlers = {
   ...ViewStackEventHandlers,
-  close: (view: UniqueId) => bus.emit(DrawerEventTypes.close, { view }),
-  open: (view: UniqueId) => bus.emit(DrawerEventTypes.open, { view }),
-  toggle: (view: UniqueId) => bus.emit(DrawerEventTypes.toggle, { view }),
+  ...BaseDrawerEventHandlers,
 } as const;
 
 /**
@@ -80,7 +85,7 @@ export const DrawerEventHandlers = {
  * emit.close();
  * ```
  */
-export function useDrawerEmit() {
+export function useDrawerEmit(): typeof DrawerEventHandlers {
   const viewStackEmit = useViewStackEmit();
   const emitClose = useEmit<DrawerEvent>(DrawerEventTypes.close);
   const emitOpen = useEmit<DrawerEvent>(DrawerEventTypes.open);

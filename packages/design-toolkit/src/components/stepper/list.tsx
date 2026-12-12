@@ -15,6 +15,7 @@
 import type { Key } from '@react-types/shared';
 import 'client-only';
 import { useStepperContext } from './context';
+import type { ReactElement } from 'react';
 import type { StepperListProps } from './types';
 
 /**
@@ -88,7 +89,7 @@ const getDirectionFromKey = (
  * </StepperList>
  * ```
  */
-export function StepperList(props: StepperListProps) {
+export function StepperList(props: StepperListProps): ReactElement {
   const { children, className, ...restProps } = props;
 
   const { currentStep, orientation, steps, goToStep, isDisabled } =

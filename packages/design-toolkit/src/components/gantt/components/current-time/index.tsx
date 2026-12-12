@@ -11,7 +11,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { useCallback, useRef, useState } from 'react';
+import { type ReactElement, useCallback, useRef, useState } from 'react';
 import { GANTT_CONTAINER_TOP_PX } from '@/components/gantt/constants';
 import { useTemporalDataContext } from '@/components/gantt/context/temporal-data';
 import { formatTimestampLabel } from '@/components/gantt/utils/formatting';
@@ -75,7 +75,11 @@ function useDisplayCurrentTime(currentTimeMs: number) {
  * </ContentHeader>
  * ```
  */
-export function CurrentTime({ currentTimeMs }: { currentTimeMs: number }) {
+export function CurrentTime({
+  currentTimeMs,
+}: {
+  currentTimeMs: number;
+}): ReactElement | null {
   const shouldDisplayCurrentTime = useDisplayCurrentTime(currentTimeMs);
 
   return shouldDisplayCurrentTime ? (

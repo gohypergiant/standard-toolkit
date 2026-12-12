@@ -22,6 +22,7 @@ import { Icon } from '../icon';
 import { IconProvider } from '../icon/context';
 import { AvatarContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { AvatarProps } from './types';
 
 /**
@@ -60,7 +61,7 @@ import type { AvatarProps } from './types';
  * </Avatar>
  * ```
  */
-export function Avatar({ ref, ...props }: AvatarProps) {
+export function Avatar({ ref, ...props }: AvatarProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, AvatarContext);
 
   const {

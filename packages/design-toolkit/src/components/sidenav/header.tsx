@@ -15,7 +15,7 @@ import 'client-only';
 import { useEmit } from '@accelint/bus/react';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ChevronLeft from '@accelint/icons/chevron-left';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { Button } from 'react-aria-components/Button';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Header } from 'react-aria-components/Header';
@@ -51,7 +51,7 @@ export function SidenavHeader({
   children,
   classNames,
   ...rest
-}: SidenavHeaderProps) {
+}: SidenavHeaderProps): ReactElement {
   const emit = useEmit<SidenavToggleEvent>(SidenavEventTypes.toggle);
   const { id } = useContext(SidenavContext);
 

@@ -14,7 +14,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import Kebab from '@accelint/icons/kebab';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { Header } from 'react-aria-components/Header';
 import { Provider } from 'react-aria-components/slots';
 import { isSlottedContextValue } from '../../lib/utils';
@@ -53,7 +53,7 @@ export function AccordionHeader({
   ref,
   children,
   className,
-}: AccordionHeaderProps) {
+}: AccordionHeaderProps): ReactElement {
   const context = useContext(AccordionContext);
   const variant =
     (isSlottedContextValue(context) ? undefined : context?.variant) ?? 'cozy';

@@ -12,7 +12,7 @@
 
 import { useGanttContext } from '../../context';
 import styles from './styles.module.css';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Row wrapper for content-side elements (blocks, markers, spacers, brackets). Paired 1:1 with `GanttPanelRow`.
@@ -30,7 +30,10 @@ import type { PropsWithChildren } from 'react';
  * </GanttContentContainer>
  * ```
  */
-export function GanttContentRow({ children, ...rest }: PropsWithChildren) {
+export function GanttContentRow({
+  children,
+  ...rest
+}: PropsWithChildren): ReactElement {
   const { rowHeightPx } = useGanttContext();
 
   return (

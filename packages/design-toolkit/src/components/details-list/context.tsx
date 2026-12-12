@@ -12,7 +12,7 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ProviderProps } from '@/lib/types';
 import type { DetailsListProps } from './types';
@@ -20,8 +20,9 @@ import type { DetailsListProps } from './types';
 /**
  * Context for sharing DetailsList props across component tree.
  */
-export const DetailsListContext =
-  createContext<ContextValue<DetailsListProps, HTMLDListElement>>(null);
+export const DetailsListContext: Context<
+  ContextValue<DetailsListProps, HTMLDListElement>
+> = createContext<ContextValue<DetailsListProps, HTMLDListElement>>(null);
 
 /**
  * DetailsListProvider - Context provider for setting default DetailsList props.
@@ -44,7 +45,7 @@ export const DetailsListContext =
 export function DetailsListProvider({
   children,
   ...props
-}: ProviderProps<DetailsListProps>) {
+}: ProviderProps<DetailsListProps>): ReactElement {
   return (
     <DetailsListContext.Provider value={props}>
       {children}

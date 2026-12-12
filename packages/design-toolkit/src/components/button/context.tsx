@@ -13,15 +13,16 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ButtonProps, LinkButtonProps, ToggleButtonProps } from './types';
 
 /**
  * React context for sharing Button configuration across components.
  */
-export const ButtonContext =
-  createContext<ContextValue<ButtonProps, HTMLButtonElement>>(null);
+export const ButtonContext: Context<
+  ContextValue<ButtonProps, HTMLButtonElement>
+> = createContext<ContextValue<ButtonProps, HTMLButtonElement>>(null);
 
 /**
  * Context provider for setting default props across multiple Button components.
@@ -41,7 +42,7 @@ export const ButtonContext =
 export function ButtonProvider({
   children,
   ...props
-}: ProviderProps<ButtonProps>) {
+}: ProviderProps<ButtonProps>): ReactElement {
   return (
     <ButtonContext.Provider value={props}>{children}</ButtonContext.Provider>
   );
@@ -50,8 +51,9 @@ export function ButtonProvider({
 /**
  * React context for sharing LinkButton configuration across components.
  */
-export const LinkButtonContext =
-  createContext<ContextValue<LinkButtonProps, HTMLAnchorElement>>(null);
+export const LinkButtonContext: Context<
+  ContextValue<LinkButtonProps, HTMLAnchorElement>
+> = createContext<ContextValue<LinkButtonProps, HTMLAnchorElement>>(null);
 
 /**
  * Context provider for setting default props across multiple LinkButton components.
@@ -71,7 +73,7 @@ export const LinkButtonContext =
 export function LinkButtonProvider({
   children,
   ...props
-}: ProviderProps<LinkButtonProps>) {
+}: ProviderProps<LinkButtonProps>): ReactElement {
   return (
     <LinkButtonContext.Provider value={props}>
       {children}
@@ -82,8 +84,9 @@ export function LinkButtonProvider({
 /**
  * React context for sharing ToggleButton configuration across components.
  */
-export const ToggleButtonContext =
-  createContext<ContextValue<ToggleButtonProps, HTMLButtonElement>>(null);
+export const ToggleButtonContext: Context<
+  ContextValue<ToggleButtonProps, HTMLButtonElement>
+> = createContext<ContextValue<ToggleButtonProps, HTMLButtonElement>>(null);
 
 /**
  * Context provider for setting default props across multiple ToggleButton components.
@@ -103,7 +106,7 @@ export const ToggleButtonContext =
 export function ToggleButtonProvider({
   children,
   ...props
-}: ProviderProps<ToggleButtonProps>) {
+}: ProviderProps<ToggleButtonProps>): ReactElement {
   return (
     <ToggleButtonContext.Provider value={props}>
       {children}

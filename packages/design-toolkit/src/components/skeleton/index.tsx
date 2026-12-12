@@ -12,6 +12,7 @@
 
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { SkeletonProps } from './types';
 
 /**
@@ -34,7 +35,7 @@ export function Skeleton({
   className,
   variant = 'rectangle',
   ...rest
-}: SkeletonProps) {
+}: SkeletonProps): ReactElement {
   return (
     <div
       {...rest}

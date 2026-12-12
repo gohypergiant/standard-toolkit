@@ -17,6 +17,7 @@ import { Label as AriaLabel } from 'react-aria-components/Label';
 import { useContextProps } from 'react-aria-components/slots';
 import { LabelContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { LabelProps } from './types';
 
 /**
@@ -52,7 +53,7 @@ import type { LabelProps } from './types';
  * <Label isDisabled>Inactive Field</Label>
  * ```
  */
-export function Label({ ref, ...props }: LabelProps) {
+export function Label({ ref, ...props }: LabelProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, LabelContext);
 
   const { children, className, isDisabled, isRequired, ...rest } = props;

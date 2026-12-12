@@ -13,7 +13,7 @@
 
 import 'client-only';
 import { isUUID, type UniqueId } from '@accelint/core';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { Pressable } from 'react-aria-components/Pressable';
 import { useViewStackEmit, ViewStackContext } from './context';
 import type { ViewStackTriggerProps } from './types';
@@ -47,7 +47,7 @@ import type { ViewStackTriggerProps } from './types';
 export function ViewStackTrigger({
   children,
   for: types,
-}: ViewStackTriggerProps) {
+}: ViewStackTriggerProps): ReactElement {
   const { parent } = useContext(ViewStackContext);
   const viewStackEmit = useViewStackEmit();
 

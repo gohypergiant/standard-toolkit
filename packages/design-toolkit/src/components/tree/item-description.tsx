@@ -11,7 +11,7 @@
  */
 
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { Text, type TextProps } from 'react-aria-components/Text';
 import { TreeContext } from './context';
 import styles from './styles.module.css';
@@ -32,7 +32,10 @@ import styles from './styles.module.css';
  * @param props.className - CSS class for the description.
  * @returns The rendered TreeItemDescription component, or null if variant is 'crammed'.
  */
-export function TreeItemDescription({ children, className }: TextProps) {
+export function TreeItemDescription({
+  children,
+  className,
+}: TextProps): ReactElement | null {
   const { variant } = useContext(TreeContext);
 
   return variant === 'crammed' ? null : (

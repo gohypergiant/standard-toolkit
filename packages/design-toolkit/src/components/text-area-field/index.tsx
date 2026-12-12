@@ -23,6 +23,7 @@ import { TextField } from 'react-aria-components/TextField';
 import { Label } from '../label';
 import { TextAreaFieldContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { TextAreaFieldProps } from './types';
 
 /**
@@ -50,7 +51,10 @@ import type { TextAreaFieldProps } from './types';
  * />
  * ```
  */
-export function TextAreaField({ ref, ...props }: TextAreaFieldProps) {
+export function TextAreaField({
+  ref,
+  ...props
+}: TextAreaFieldProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, TextAreaFieldContext);
 
   const {

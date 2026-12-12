@@ -15,6 +15,7 @@
 import 'client-only';
 import { Button } from '../button';
 import { useStepperContext } from './context';
+import type { ReactElement } from 'react';
 import type { StepperNextProps } from './types';
 
 /**
@@ -76,7 +77,7 @@ export function StepperNext({
   isDisabled: isDisabledProp,
   className,
   ...rest
-}: StepperNextProps) {
+}: StepperNextProps): ReactElement {
   const { next, isLastStep } = useStepperContext();
 
   // Auto-disable at last step unless explicitly overridden

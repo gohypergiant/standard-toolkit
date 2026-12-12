@@ -11,6 +11,7 @@
  */
 
 import { useFrameDelay } from '../../hooks/use-frame-delay';
+import type { ReactElement } from 'react';
 import type { DeferredCollectionProps } from './types';
 
 /**
@@ -43,7 +44,7 @@ export function DeferredCollection({
   children,
   fallback,
   deferFrames,
-}: DeferredCollectionProps) {
+}: DeferredCollectionProps): ReactElement {
   const { isReady } = useFrameDelay({ frames: deferFrames });
 
   if (isReady) {

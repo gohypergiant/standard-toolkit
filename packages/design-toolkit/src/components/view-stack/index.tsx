@@ -14,7 +14,7 @@
 import { useOn } from '@accelint/bus/react';
 import { isUUID, type UniqueId } from '@accelint/core';
 import 'client-only';
-import { useCallback, useRef, useState } from 'react';
+import { type ReactElement, useCallback, useRef, useState } from 'react';
 import { ViewStackContext } from './context';
 import { ViewStackEventTypes } from './events';
 import type {
@@ -56,7 +56,7 @@ export function ViewStack({
   children,
   defaultView,
   onChange,
-}: ViewStackProps) {
+}: ViewStackProps): ReactElement {
   if (!isUUID(id)) {
     throw new Error(`ViewStack's id must be a UniqueId`);
   }

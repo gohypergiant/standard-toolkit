@@ -17,6 +17,7 @@ import {
   ListBoxSection,
 } from 'react-aria-components/ListBox';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { OptionsDataItem, OptionsSectionProps } from './types';
 
 /**
@@ -42,7 +43,7 @@ export function OptionsSection<T extends OptionsDataItem>({
   classNames,
   header,
   items,
-}: OptionsSectionProps<T>) {
+}: OptionsSectionProps<T>): ReactElement {
   return (
     <ListBoxSection
       id={header}

@@ -17,6 +17,7 @@ import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { DisclosureGroup } from 'react-aria-components/DisclosureGroup';
 import { AccordionContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { AccordionGroupProps } from './types';
 
 /**
@@ -60,7 +61,7 @@ export function AccordionGroup({
   variant = 'cozy',
   isDisabled,
   ...rest
-}: AccordionGroupProps) {
+}: AccordionGroupProps): ReactElement {
   return (
     <AccordionContext.Provider value={{ variant, isDisabled }}>
       <DisclosureGroup

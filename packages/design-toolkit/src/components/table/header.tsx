@@ -13,6 +13,7 @@
 
 import { TableHeaderCell } from './header-cell';
 import type { RowData } from '@tanstack/react-table';
+import type { ReactElement } from 'react';
 import type { TableHeaderProps } from './types';
 
 /**
@@ -42,7 +43,7 @@ export function TableHeader<T extends RowData>({
   columnSelection,
   hiddenKebabMenuIds,
   ...rest
-}: TableHeaderProps<T>) {
+}: TableHeaderProps<T>): ReactElement {
   return (
     <thead {...rest} ref={ref} className={classNames?.header}>
       {children ||

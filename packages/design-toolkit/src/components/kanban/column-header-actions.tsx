@@ -15,6 +15,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Badge } from '../badge';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { KanbanMenuProps } from './types';
 
 /**
@@ -41,7 +42,7 @@ export function KanbanColumnHeaderActions({
   cardCount,
   children,
   ...rest
-}: KanbanMenuProps) {
+}: KanbanMenuProps): ReactElement {
   return (
     <div {...rest} className={clsx(styles.colHeaderActions, className)}>
       <Badge>{cardCount ?? 0}</Badge>

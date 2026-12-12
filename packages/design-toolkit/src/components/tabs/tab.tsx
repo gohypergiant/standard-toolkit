@@ -20,6 +20,7 @@ import { Tab as AriaTab } from 'react-aria-components/Tabs';
 import { TabStyleDefaults } from './constants';
 import { TabContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { TabProps } from './types';
 
 /**
@@ -41,7 +42,7 @@ import type { TabProps } from './types';
  * @param props.flex - Boolean to determine if the Tab should grow in size (up to a max width). (only applicable when orientation is horizontal)
  * @returns The rendered Tab component.
  */
-export function Tab({ ref, ...props }: TabProps) {
+export function Tab({ ref, ...props }: TabProps): ReactElement {
   [props, ref] = useContextProps(props, ref, TabContext);
 
   const { children, className, align, flex, ...rest } = {

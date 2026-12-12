@@ -14,7 +14,12 @@
 export const ViewStackEventNamespace = 'ViewStack';
 
 /** Event type constants for ViewStack navigation actions. */
-export const ViewStackEventTypes = {
+export const ViewStackEventTypes: {
+  readonly back: 'ViewStack:back';
+  readonly clear: 'ViewStack:clear';
+  readonly reset: 'ViewStack:reset';
+  readonly push: 'ViewStack:push';
+} = {
   back: `${ViewStackEventNamespace}:back`,
   clear: `${ViewStackEventNamespace}:clear`,
   reset: `${ViewStackEventNamespace}:reset`,

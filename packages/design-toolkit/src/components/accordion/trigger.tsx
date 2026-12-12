@@ -14,7 +14,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ChevronDown from '@accelint/icons/chevron-down';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Heading } from 'react-aria-components/Heading';
 import { isSlottedContextValue } from '../../lib/utils';
@@ -51,7 +51,7 @@ export function AccordionTrigger({
   ref,
   children,
   classNames,
-}: AccordionTriggerProps) {
+}: AccordionTriggerProps): ReactElement {
   const context = useContext(AccordionContext);
   const variant =
     (isSlottedContextValue(context) ? undefined : context?.variant) ?? 'cozy';

@@ -34,7 +34,7 @@ import type { Ref } from 'react';
  */
 export function usePreventScrollFocus<T extends HTMLElement = HTMLLabelElement>(
   ref: Ref<T> | null | undefined,
-) {
+): (node: T | null) => void {
   const internalRef = useRef<T>(null);
 
   const handleRef = useCallback(

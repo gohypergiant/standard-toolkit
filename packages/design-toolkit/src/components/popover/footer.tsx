@@ -15,7 +15,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, ReactElement } from 'react';
 
 /**
  * PopoverFooter - Footer area for actions or additional content
@@ -39,6 +39,6 @@ import type { ComponentPropsWithRef } from 'react';
 export function PopoverFooter({
   children,
   className,
-}: ComponentPropsWithRef<'footer'>) {
+}: ComponentPropsWithRef<'footer'>): ReactElement {
   return <footer className={clsx(styles.footer, className)}>{children}</footer>;
 }

@@ -14,13 +14,20 @@ import { getSafeEnumValues, type SafeEnum } from '@accelint/core';
 import type { DensityVariant } from '@/lib/types';
 
 /** Sort direction options for table columns. */
-export const SortDirection = Object.freeze({
+export const SortDirection: Readonly<{
+  readonly ASC: 'asc';
+  readonly DESC: 'desc';
+}> = Object.freeze({
   ASC: 'asc',
   DESC: 'desc',
 } as const);
 
 /** Special header column action types. */
-export const HeaderColumnAction = Object.freeze({
+export const HeaderColumnAction: Readonly<{
+  readonly NUMERAL: 'numeral';
+  readonly KEBAB: 'kebab';
+  readonly SELECTION: 'selection';
+}> = Object.freeze({
   NUMERAL: 'numeral',
   KEBAB: 'kebab',
   SELECTION: 'selection',
@@ -30,13 +37,17 @@ export const HeaderColumnAction = Object.freeze({
 export type SortDirectionState = SafeEnum<typeof SortDirection>;
 
 /** Array of valid sort direction values. */
-export const sortDirectionValues = getSafeEnumValues(SortDirection);
+export const sortDirectionValues: ReturnType<
+  typeof getSafeEnumValues<typeof SortDirection>
+> = getSafeEnumValues(SortDirection);
 
 /** Type representing a valid header column action key. */
 export type HeaderColumnActionKey = SafeEnum<typeof HeaderColumnAction>;
 
 /** Array of valid header column action values. */
-export const headerColumnActionValues = getSafeEnumValues(HeaderColumnAction);
+export const headerColumnActionValues: ReturnType<
+  typeof getSafeEnumValues<typeof HeaderColumnAction>
+> = getSafeEnumValues(HeaderColumnAction);
 
 /**
  * Default density for the Table (`'cozy'`, 12px cell padding). Shared by the

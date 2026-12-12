@@ -21,6 +21,7 @@ import { usePreventScrollFocus } from '../../hooks/use-prevent-scroll-focus';
 import { Icon } from '../icon';
 import { CheckboxContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { CheckboxProps } from './types';
 
 /**
@@ -73,7 +74,7 @@ import type { CheckboxProps } from './types';
  * </Checkbox>
  * ```
  */
-export function Checkbox({ ref, ...props }: CheckboxProps) {
+export function Checkbox({ ref, ...props }: CheckboxProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, CheckboxContext);
 
   const { classNames, children, labelPosition = 'end', ...rest } = props;

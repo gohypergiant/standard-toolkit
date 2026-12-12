@@ -14,7 +14,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useMemo } from 'react';
+import { type ReactElement, useMemo } from 'react';
 import {
   type RuleGroupProps,
   TestID,
@@ -39,7 +39,7 @@ import {
  * @param props - RuleGroupProps from react-querybuilder.
  * @returns The rendered RuleGroup component.
  */
-export function RuleGroup(props: RuleGroupProps) {
+export function RuleGroup(props: RuleGroupProps): ReactElement {
   const group = useRuleGroup(props);
 
   const {
@@ -102,7 +102,7 @@ export function RuleGroup(props: RuleGroupProps) {
  */
 export function RuleGroupHeaderComponent(
   ruleGroup: RuleGroupProps & ReturnType<typeof useRuleGroup>,
-) {
+): ReactElement {
   const shouldShowLock = ruleGroup.schema.showLockButtons;
   const isNotRoot = ruleGroup.path.length > 0;
   const shouldShowClone = ruleGroup.schema.showCloneButtons && isNotRoot;
@@ -223,7 +223,7 @@ export function RuleGroupHeaderComponent(
  */
 export function RuleGroupFooterComponent(
   ruleGroup: RuleGroupProps & ReturnType<typeof useRuleGroup>,
-) {
+): ReactElement {
   const {
     schema: {
       controls: {

@@ -17,6 +17,7 @@ import { None } from '@accelint/icons';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { NoColorButtonProps } from './types';
 
 /**
@@ -46,7 +47,7 @@ export function NoColorButton({
   isActive,
   isDisabled,
   onClick,
-}: Readonly<NoColorButtonProps>) {
+}: Readonly<NoColorButtonProps>): ReactElement {
   return (
     <Button
       variant='icon'

@@ -11,7 +11,7 @@
  */
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, ReactElement } from 'react';
 
 /**
  * DrawerContent - Main content area within a DrawerView.
@@ -35,6 +35,6 @@ import type { ComponentPropsWithRef } from 'react';
 export function DrawerContent({
   className,
   ...rest
-}: ComponentPropsWithRef<'div'>) {
+}: ComponentPropsWithRef<'div'>): ReactElement {
   return <div {...rest} className={clsx(styles.content, className)} />;
 }

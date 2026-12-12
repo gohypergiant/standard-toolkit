@@ -19,6 +19,7 @@ import { useContextProps } from 'react-aria-components/slots';
 import { Label } from '../label';
 import { CheckboxContext, CheckboxGroupContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { CheckboxGroupProps } from './types';
 
 /**
@@ -49,7 +50,10 @@ import type { CheckboxGroupProps } from './types';
  * </CheckboxGroup>
  * ```
  */
-export function CheckboxGroup({ ref, ...props }: CheckboxGroupProps) {
+export function CheckboxGroup({
+  ref,
+  ...props
+}: CheckboxGroupProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, CheckboxGroupContext);
 
   const {

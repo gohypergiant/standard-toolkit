@@ -13,7 +13,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { useContextProps } from 'react-aria-components/slots';
 import {
@@ -27,7 +27,7 @@ import type { ChipListProps } from './types';
 /**
  * React context indicating whether chips are being rendered inside a ChipList.
  */
-export const ChipListRenderingContext = createContext(false);
+export const ChipListRenderingContext: Context<boolean> = createContext(false);
 
 /**
  * ChipList - Container component for grouping multiple chips with shared behavior.
@@ -74,7 +74,7 @@ export const ChipListRenderingContext = createContext(false);
 export function ChipList<T extends object>({
   ref,
   ...props
-}: ChipListProps<T>) {
+}: ChipListProps<T>): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, ChipContext);
 
   const {

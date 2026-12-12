@@ -18,6 +18,7 @@ import { Check, Warning } from '@accelint/icons';
 import { Icon } from '../icon';
 import { ProgressBar } from '../progress-bar';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { SaveIndicatorProps, Status } from './types';
 
 /**
@@ -90,7 +91,7 @@ export function SaveIndicator({
   pendingMessage = 'Saving...',
   classNames,
   isIconOnly = false,
-}: Readonly<SaveIndicatorProps>) {
+}: Readonly<SaveIndicatorProps>): ReactElement | null {
   if (status === 'idle') {
     return null;
   }

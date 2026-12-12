@@ -12,18 +12,20 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { CheckboxGroupProps, CheckboxProps } from './types';
 
 /**
  * React context for sharing CheckboxGroup configuration across components.
  */
-export const CheckboxGroupContext =
-  createContext<ContextValue<CheckboxGroupProps, HTMLDivElement>>(null);
+export const CheckboxGroupContext: Context<
+  ContextValue<CheckboxGroupProps, HTMLDivElement>
+> = createContext<ContextValue<CheckboxGroupProps, HTMLDivElement>>(null);
 
 /**
  * React context for sharing Checkbox configuration across components.
  */
-export const CheckboxContext =
-  createContext<ContextValue<CheckboxProps, HTMLLabelElement>>(null);
+export const CheckboxContext: Context<
+  ContextValue<CheckboxProps, HTMLLabelElement>
+> = createContext<ContextValue<CheckboxProps, HTMLLabelElement>>(null);

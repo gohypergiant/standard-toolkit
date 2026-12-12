@@ -13,14 +13,14 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { IconProps } from './types';
 
 /**
  * Context for sharing Icon props across component tree.
  */
-export const IconContext =
+export const IconContext: Context<ContextValue<IconProps, HTMLSpanElement>> =
   createContext<ContextValue<IconProps, HTMLSpanElement>>(null);
 
 /**
@@ -40,6 +40,9 @@ export const IconContext =
  * </IconProvider>
  * ```
  */
-export function IconProvider({ children, ...props }: ProviderProps<IconProps>) {
+export function IconProvider({
+  children,
+  ...props
+}: ProviderProps<IconProps>): ReactElement {
   return <IconContext.Provider value={props}>{children}</IconContext.Provider>;
 }

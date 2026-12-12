@@ -11,8 +11,52 @@
  */
 
 import * as Icon from '@accelint/icons';
+import type { JSX } from 'react/jsx-runtime';
 
-export default {
+const icons: {
+  actions: {
+    description: string;
+    icons: {
+      name: string;
+      icon: JSX.Element;
+    }[];
+  };
+  symbols: {
+    description: string;
+    icons: {
+      name: string;
+      icon: JSX.Element;
+    }[];
+  };
+  'map dynamic': {
+    description: string;
+    icons: {
+      name: string;
+      icon: JSX.Element;
+    }[];
+  };
+  'map static': {
+    description: string;
+    icons: {
+      name: string;
+      icon: JSX.Element;
+    }[];
+  };
+  controls: {
+    description: string;
+    icons: {
+      name: string;
+      icon: JSX.Element;
+    }[];
+  };
+  feedback: {
+    description: string;
+    icons: {
+      name: string;
+      icon: JSX.Element;
+    }[];
+  };
+} = {
   actions: {
     description:
       'These icons mainly represent an act a user can take in the user interface.',
@@ -323,3 +367,4 @@ export default {
     ],
   },
 };
+export default icons;

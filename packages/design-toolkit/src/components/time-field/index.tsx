@@ -26,6 +26,7 @@ import {
 import { Icon } from '../icon';
 import { Label } from '../label';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { TimeFieldProps } from './types';
 
 /**
@@ -69,7 +70,7 @@ export function TimeField<T extends TimeValue>({
   isRequired,
   isReadOnly = false,
   ...rest
-}: TimeFieldProps<T>) {
+}: TimeFieldProps<T>): ReactElement {
   const errorMessage = errorMessageProp || null; // Protect against empty string
   const isSmall = size === 'small';
 

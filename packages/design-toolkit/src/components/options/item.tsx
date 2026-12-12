@@ -18,6 +18,7 @@ import { ListBoxItem } from 'react-aria-components/ListBox';
 import { IconProvider } from '../icon/context';
 import { OptionsItemLabel } from './item-label';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { OptionsDataItem, OptionsItemProps } from './types';
 
 /**
@@ -47,7 +48,7 @@ export function OptionsItem<T extends OptionsDataItem>({
   color = 'info',
   textValue = typeof children === 'string' ? children : '',
   ...rest
-}: OptionsItemProps<T>) {
+}: OptionsItemProps<T>): ReactElement {
   return (
     <ListBoxItem
       {...rest}

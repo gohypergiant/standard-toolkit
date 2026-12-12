@@ -14,7 +14,7 @@ import { GANTT_ROW_ELEMENT_HEIGHT_PX } from '../../constants';
 import { Point, type PointProps } from '../base-elements/point';
 import styles from './styles.module.css';
 import { useIsElapsed } from './use-is-elapsed';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 
 type GanttIconMarkerProps = PropsWithChildren<PointProps>;
 
@@ -38,7 +38,7 @@ export function GanttIconMarker({
   children,
   color = 'accent',
   ...rest
-}: GanttIconMarkerProps) {
+}: GanttIconMarkerProps): ReactElement {
   const isElapsed = useIsElapsed({ timeMs: rest.timeMs });
 
   return (

@@ -10,26 +10,27 @@
  * governing permissions and limitations under the License.
  */
 
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import { DEFAULT_TABLE_VARIANT } from './constants/table';
 import type { TableContextValue } from './types';
 
 /** Context for sharing table configuration across subcomponents */
-export const TableContext = createContext<TableContextValue>({
-  moveColumnLeft: () => undefined,
-  moveColumnRight: () => undefined,
-  setColumnSelection: () => null,
-  columnSelection: null,
-  persistRowKebabMenu: true,
-  persistHeaderKebabMenu: true,
-  persistNumerals: true,
-  displayNumerals: true,
-  enableSorting: true,
-  enableColumnReordering: true,
-  enableRowActions: true,
-  manualSorting: false,
-  handleSortChange: () => undefined,
-  handleColumnReordering: () => undefined,
-  variant: DEFAULT_TABLE_VARIANT,
-  hiddenKebabMenuIds: [],
-});
+export const TableContext: Context<TableContextValue> =
+  createContext<TableContextValue>({
+    moveColumnLeft: () => undefined,
+    moveColumnRight: () => undefined,
+    setColumnSelection: () => null,
+    columnSelection: null,
+    persistRowKebabMenu: true,
+    persistHeaderKebabMenu: true,
+    persistNumerals: true,
+    displayNumerals: true,
+    enableSorting: true,
+    enableColumnReordering: true,
+    enableRowActions: true,
+    manualSorting: false,
+    handleSortChange: () => undefined,
+    handleColumnReordering: () => undefined,
+    variant: DEFAULT_TABLE_VARIANT,
+    hiddenKebabMenuIds: [],
+  });

@@ -16,7 +16,7 @@ import ChevronUp from '@accelint/icons/chevron-up';
 import DragVert from '@accelint/icons/drag-vert';
 import Hide from '@accelint/icons/hide';
 import Show from '@accelint/icons/show';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { TreeItemContent as AriaTreeItemContent } from 'react-aria-components/Tree';
 import { Button } from '../button';
 import { Checkbox } from '../checkbox';
@@ -46,7 +46,9 @@ import type { TreeItemContentProps } from './types';
  * @param props.children - Content to render, or a render function receiving TreeItemContentRenderProps.
  * @returns The rendered TreeItemContent component.
  */
-export function TreeItemContent({ children }: TreeItemContentProps) {
+export function TreeItemContent({
+  children,
+}: TreeItemContentProps): ReactElement {
   const {
     showVisibility,
     variant,

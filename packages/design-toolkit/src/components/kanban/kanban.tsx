@@ -26,17 +26,26 @@ import {
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
-import { createContext, useContext, useState } from 'react';
+import {
+  type Context,
+  createContext,
+  type ReactElement,
+  useContext,
+  useState,
+} from 'react';
 import { parseDropTarget, useKanban } from '@/components/kanban/context';
 import styles from './styles.module.css';
 import type { KanbanProps } from './types';
 
+type DragContextData = {
+  activeId: string | null;
+};
+
 /**
  * Context for sharing active drag state across Kanban components.
  */
-export const DragContext = createContext<{ activeId: string | null } | null>(
-  null,
-);
+export const DragContext: Context<DragContextData | null> =
+  createContext<DragContextData | null>(null);
 
 /**
  * Hook to access the active drag state.
@@ -50,7 +59,7 @@ export const DragContext = createContext<{ activeId: string | null } | null>(
  * const isAnotherCardDragging = activeId !== null && activeId !== card.id;
  * ```
  */
-export const useDragContext = () => {
+export const useDragContext = (): DragContextData => {
   const context = useContext(DragContext);
   if (!context) {
     throw new Error('useDragContext must be used within Kanban component');
@@ -81,7 +90,11 @@ const ACTIVATION_DISTANCE = 8;
  * </KanbanProvider>
  * ```
  */
-export function Kanban({ children, className, ...rest }: KanbanProps) {
+export function Kanban({
+  children,
+  className,
+  ...rest
+}: KanbanProps): ReactElement {
   const { moveCard, cardMap } = useKanban();
   const [activeId, setActiveId] = useState<string | null>(null);
 

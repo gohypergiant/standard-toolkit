@@ -16,6 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import {
   type CSSProperties,
   Fragment,
+  type ReactElement,
   useEffect,
   useMemo,
   useRef,
@@ -262,7 +263,7 @@ export function Slider({
   step: stepProp,
   value: valueProp,
   ...rest
-}: SliderProps) {
+}: SliderProps): ReactElement {
   const normalizedMarkers = useMemo(
     () => normalizeMarkers(markersProp, minValueProp, maxValueProp),
     [markersProp, minValueProp, maxValueProp],

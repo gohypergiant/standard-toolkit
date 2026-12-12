@@ -14,7 +14,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactElement } from 'react';
 
 /**
  * DialogContent - Wrapper for the main dialog content.
@@ -36,6 +36,9 @@ import type { ComponentProps } from 'react';
  * </Dialog>
  * ```
  */
-export function DialogContent({ children, className }: ComponentProps<'div'>) {
+export function DialogContent({
+  children,
+  className,
+}: ComponentProps<'div'>): ReactElement {
   return <div className={clsx(styles.content, className)}>{children}</div>;
 }

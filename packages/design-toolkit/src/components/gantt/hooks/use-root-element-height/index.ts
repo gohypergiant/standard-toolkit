@@ -26,7 +26,7 @@ import { useGanttContext } from '@/components/gantt/context';
  * const rowAreaHeight = rootElementHeight - GANTT_HEADER_HEIGHT_PX;
  * ```
  */
-export function useRootElementHeight() {
+export function useRootElementHeight(): number {
   const { rootElement } = useGanttContext();
 
   const rootElementHeight = rootElement?.clientHeight ?? 0;

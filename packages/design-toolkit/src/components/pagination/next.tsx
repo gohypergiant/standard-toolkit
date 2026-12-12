@@ -15,7 +15,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ChevronRight from '@accelint/icons/chevron-right';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Button } from '../button';
 import { Icon } from '../icon';
@@ -39,7 +39,10 @@ import type { PaginationNextProps } from './types';
  * @param props.onPress - Handler called when the next button is pressed.
  * @returns The rendered PaginationNext component.
  */
-export function PaginationNext({ className, onPress }: PaginationNextProps) {
+export function PaginationNext({
+  className,
+  onPress,
+}: PaginationNextProps): ReactElement {
   const { page, total, setPage } = useContext(PaginationContext);
 
   return (

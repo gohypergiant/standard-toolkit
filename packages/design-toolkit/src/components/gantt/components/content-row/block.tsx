@@ -14,6 +14,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Range, type RangeProps } from '../base-elements/range';
 import styles from './styles.module.css';
 import { useElapsedPercentage } from './use-elapsed-percentage';
+import type { ReactElement } from 'react';
 
 /**
  * Time-range element rendered as a filled bar on the timeline. Supports elapsed-percentage styling and child content.
@@ -36,7 +37,7 @@ export function GanttBlock({
   endTimeMs,
   className,
   ...rest
-}: RangeProps) {
+}: RangeProps): ReactElement {
   const elapsedPct = useElapsedPercentage({
     startMs: startTimeMs,
     endMs: endTimeMs,

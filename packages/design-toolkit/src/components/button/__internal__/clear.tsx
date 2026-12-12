@@ -23,6 +23,7 @@ import {
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Icon } from '../../icon';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * ClearButton - Internal-only button for clearing input values
@@ -52,7 +53,10 @@ export type ClearButtonProps = Readonly<
  * {isClearable && <ClearButton isDisabled={isDisabled} onPress={handleClear} />}
  * ```
  */
-export function ClearButton({ className, ...rest }: ClearButtonProps) {
+export function ClearButton({
+  className,
+  ...rest
+}: ClearButtonProps): ReactElement {
   return (
     <Button
       {...rest}

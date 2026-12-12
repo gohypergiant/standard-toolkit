@@ -86,4 +86,4 @@ export const columnData = [
       },
     ],
   },
-];
+] as const;

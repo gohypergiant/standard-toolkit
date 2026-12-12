@@ -11,7 +11,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { createContext, useContext } from 'react';
+import { type Context, createContext, useContext } from 'react';
 import type { UniqueId } from '@accelint/core/utility/uuid';
 import type { Dimensions, FloatingCardContextValue, Position } from './types';
 
@@ -36,7 +36,7 @@ export type FloatingCardRegistryValue = {
   addRef: (id: UniqueId, ref: HTMLDivElement | null) => void;
 };
 
-export const FloatingCardContext =
+export const FloatingCardContext: Context<FloatingCardContextValue | null> =
   createContext<FloatingCardContextValue | null>(null);
 
 /**
@@ -48,7 +48,7 @@ export const FloatingCardContext =
  * members are stable for the provider's lifetime, so reading it never causes a
  * re-render.
  */
-export const FloatingCardRegistryContext =
+export const FloatingCardRegistryContext: Context<FloatingCardRegistryValue | null> =
   createContext<FloatingCardRegistryValue | null>(null);
 
 /**
