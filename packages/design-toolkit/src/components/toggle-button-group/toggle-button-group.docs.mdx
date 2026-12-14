@@ -68,7 +68,7 @@ A component that indicates the active state of an ongoing or recent save. It fea
   />
 ```
 
-<Canvas of={ToggleButtonGroupStories.IndividualDisabled} />
+<Canvas of={ToggleButtonGroupStories.Disabled} />
 
 ## Disabled Children
 
@@ -84,9 +84,6 @@ A component that indicates the active state of an ongoing or recent save. It fea
 
 <Canvas of={ToggleButtonGroupStories.IndividualDisabled} />
 
-
-
-
 ## Props
 
 ### Toggle Button Group
@@ -94,11 +91,20 @@ A component that indicates the active state of an ongoing or recent save. It fea
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `classNames` | `object` | - | Custom class names defined below |
+| `options` | `Option[]` | [] | - | Button options to display in the group. Detailed blow. |
 | `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | - | Status depicted in the component |
-| `size` | `'horizontal' \| 'vertical'` | - | The direction the component should flow |
+| `orientation` | `'horizontal' \| 'vertical'` | - | The direction the component should flow |
 | `selectionMode` | `single` \| `multiple` | - | Whether a user should be able to select one or more buttons in the group |
 | `onSelectionChange` | `(selected: Set<string\|number>) => void` | - | Action to take when the user has changed the selected state of the button |
 | `isIconOnly` | `boolean` | false | Whether the icon should be icon only or include both icon and label |
+
+### Options
+| Prop | Type | Default | Description |
+|------|------|-------------|
+| `value` | `string \| number` | - | the value of the button |
+| `label` | `string` | - | the label to display on the button |
+| `icon` | `React.ReactNode` | - | the icon to display on the button |
+| `disabled` | `string` | - | whether to disable the individual button |
 
 ### ClassNames
 
@@ -111,6 +117,7 @@ A component that indicates the active state of an ongoing or recent save. It fea
 ## Accessibility
 
 - Respects `prefers-reduced-motion` for animations
+- applies aria-label on all variants, making icon only accessible
 
 ## Related
 
