@@ -34,6 +34,7 @@
       }
 
       .button {
+
         @variant size-large {
           @apply max-w-fit min-w-96;
         }
@@ -82,6 +83,21 @@
   .button {
     @apply flex max-w-fit flex-1 cursor-pointer justify-center font-bold fg-primary-muted;
     @apply data-selected:bg-accent-primary-muted data-selected:fg-accent-primary-bold;
+
+    @variant hover {
+      @apply fg-primary-bold bg-interactive-muted-hover;
+      @apply data-selected:fg-accent-primary-hover;
+    }
+
+    @variant pressed {
+      @apply bg-interactive-muted-pressed;
+      @apply data-selected:bg-accent-primary-pressed;
+    }
+
+    @variant disabled {
+      @apply cursor-not-allowed fg-disabled;
+      @apply data-selected:fg-disabled data-selected:bg-interactive-disabled;
+    }
 
     @variant size-large {
       @apply gap-xs px-l py-s text-button-l;

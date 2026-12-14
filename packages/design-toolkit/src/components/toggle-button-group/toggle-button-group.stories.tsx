@@ -98,3 +98,26 @@ export const Vertical: StoryObj<typeof meta> = {
     return <ToggleButtonGroup {...args} orientation='vertical' />;
   },
 };
+
+export const Disabled: StoryObj<typeof meta> = {
+  args: {
+    orientation: 'vertical',
+  },
+  render: ({ ...args }) => {
+    return <ToggleButtonGroup {...args} isDisabled />;
+  },
+};
+
+export const IndividualDisabled: StoryObj<typeof meta> = {
+  args: {
+    orientation: 'vertical',
+    options: [
+      { value: 'zoom-in', label: 'Zoom in', disabled: true },
+      { value: 'zoom-out', label: 'Zoom out' },
+      { value: 'zoom-to', label: 'Zoom to' },
+    ],
+  },
+  render: ({ ...args }) => {
+    return <ToggleButtonGroup {...args} orientation='vertical' />;
+  },
+};

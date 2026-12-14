@@ -14,7 +14,12 @@ import type React from 'react';
 import type { ToggleButtonGroupProps as BaseToggleButtonGroupProps } from 'react-aria-components';
 
 export type ToggleButtonGroupProps = BaseToggleButtonGroupProps & {
-  options: { value: string | number; label?: string; icon?: React.ReactNode }[];
+  options: {
+    value: string | number;
+    label?: string;
+    icon?: React.ReactNode;
+    disabled?: boolean;
+  }[];
   size?: 'xsmall' | 'small' | 'medium' | 'large';
   orientation?: 'horizontal' | 'vertical';
   selectionMode?: 'single' | 'multiple';

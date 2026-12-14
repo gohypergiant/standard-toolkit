@@ -60,4 +60,23 @@ describe('ToggleButtonGroup', () => {
       expect(screen.queryByText(label)).not.toBeInTheDocument();
     });
   });
+
+  it('should render correctly when the entire group is disabled', () => {
+    render(<ToggleButtonGroup options={mockOptions} isDisabled />);
+    mockOptions.forEach(({ label }) => {
+      expect(screen.getByText(label)).toBeDisabled();
+    });
+  });
+
+  it('should render correctly when individual buttons are disabled', () => {
+    const optionsWithDisabled = [
+      { value: 'zoom-in', label: 'Zoom in', disabled: true },
+      { value: 'zoom-out', label: 'Zoom out' },
+      { value: 'zoom-to', label: 'Zoom to' },
+    ];
+    render(<ToggleButtonGroup options={optionsWithDisabled} />);
+    expect(screen.getByText('Zoom in')).toBeDisabled();
+    expect(screen.getByText('Zoom out')).not.toBeDisabled();
+    expect(screen.getByText('Zoom to')).not.toBeDisabled();
+  });
 });

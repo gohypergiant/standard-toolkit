@@ -64,9 +64,10 @@ export function ToggleButtonGroup({
       selectionMode={selectionMode}
       {...rest}
     >
-      {options.map(({ value, label, icon }) => (
+      {options.map(({ value, label, icon, disabled }) => (
         <BaseToggleButton
           id={value}
+          isDisabled={disabled}
           key={value}
           aria-label={label}
           data-size={size}

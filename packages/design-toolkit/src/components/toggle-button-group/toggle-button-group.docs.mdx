@@ -55,6 +55,36 @@ A component that indicates the active state of an ongoing or recent save. It fea
 <Canvas of={ToggleButtonGroupStories.Vertical} />
 
 
+## Disabled
+
+```tsx
+ <ToggleButtonGroup
+    isDisabled
+    options={[ 
+      { label: 'Zoom in', value: 'zoom-in', icon: <ZoomIn /> }, 
+      { label: 'Zoom out', value: 'zoom-out', icon: <ZoomOut />},
+      { label: 'Zoom to', value: 'zoom-to', icon: <ZoomTo />},
+    ]} 
+  />
+```
+
+<Canvas of={ToggleButtonGroupStories.IndividualDisabled} />
+
+## Disabled Children
+
+```tsx
+ <ToggleButtonGroup 
+    options={[ 
+      { label: 'Zoom in', value: 'zoom-in', icon: <ZoomIn />, disabled: true }, 
+      { label: 'Zoom out', value: 'zoom-out', icon: <ZoomOut />},
+      { label: 'Zoom to', value: 'zoom-to', icon: <ZoomTo />},
+    ]} 
+  />
+```
+
+<Canvas of={ToggleButtonGroupStories.IndividualDisabled} />
+
+
 
 
 ## Props
