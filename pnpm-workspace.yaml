@@ -10,6 +10,19 @@ publicHoistPattern:
   - '*@vitest/coverage-istanbul*'
   - '*prettier-plugin-tailwindcss*'
 overrides:
+  # Biome 2.6 renames nursery.useSortedClasses to useTailwindSortedClasses and
+  # moves its options to a top-level `tailwind` block, which breaks the
+  # design-toolkit, design-foundation and map-toolkit biome.json files. Remove
+  # this pin when migrating (`biome migrate --write`, then set
+  # `tailwind.stylesheet` before applying the class-order fixes).
+  '@biomejs/biome': ~2.5.13
+  # wgsl_reflect >=1.3.0 declares "type": "module" while its `main` entry is
+  # still CommonJS, so Node (and Vitest, which loads it natively) fails with
+  # "does not provide an export named 'WgslReflect'". It arrives through
+  # @luma.gl/shadertools (deck.gl 9). Remove this pin once wgsl_reflect ships a
+  # fixed release or the deck.gl upgrade no longer pulls it in, and confirm by
+  # running the map-toolkit tests without it.
+  wgsl_reflect: ~1.2.3
   '@deck.gl-community/layers': ~9.2.8
   '@internationalized/date': ~3.12.1
 patchedDependencies:
