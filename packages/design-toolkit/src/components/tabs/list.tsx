@@ -20,6 +20,7 @@ import {
   type TabListProps,
 } from 'react-aria-components/Tabs';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * TabList - Container for Tab components.
@@ -45,7 +46,7 @@ export function TabList<T extends object>({
   children,
   className,
   ...rest
-}: TabListProps<T>) {
+}: TabListProps<T>): ReactElement {
   return (
     <AriaTabList<T>
       {...rest}

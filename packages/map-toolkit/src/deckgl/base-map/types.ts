@@ -31,7 +31,23 @@ import type { MapEvents } from './events';
  * `LockedMapLibreOptionKey`. The `satisfies` clause guarantees every entry is
  * a real `MapOptions` key.
  */
-export const LOCKED_MAP_LIBRE_OPTION_KEYS = [
+export const LOCKED_MAP_LIBRE_OPTION_KEYS: readonly [
+  'container',
+  'style',
+  'center',
+  'bounds',
+  'fitBoundsOptions',
+  'zoom',
+  'pitch',
+  'bearing',
+  'maxPitch',
+  'canvasContextAttributes',
+  'doubleClickZoom',
+  'dragRotate',
+  'pitchWithRotate',
+  'rollEnabled',
+  'boxZoom',
+] = [
   'container',
   'style',
   'center',

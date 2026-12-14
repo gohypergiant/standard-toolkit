@@ -16,6 +16,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Popover as AriaPopover, Dialog } from 'react-aria-components/Popover';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { PopoverProps } from './types';
 
 /**
@@ -60,7 +61,7 @@ export function Popover({
   classNames,
   dialogProps,
   ...rest
-}: PopoverProps) {
+}: PopoverProps): ReactElement {
   return (
     <AriaPopover
       {...rest}

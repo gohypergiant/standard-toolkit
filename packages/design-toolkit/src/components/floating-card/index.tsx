@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { type PropsWithChildren, useEffect } from 'react';
+import { type PropsWithChildren, type ReactElement, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { DEFAULT_DIMENSIONS, DEFAULT_POSITION } from './constants';
 import { useFloatingCard, useFloatingCardRegistry } from './context';
@@ -68,7 +68,7 @@ export function FloatingCard({
   isOpen = true,
   initialDimensions,
   initialPosition,
-}: PropsWithChildren<FloatingCardProps>) {
+}: PropsWithChildren<FloatingCardProps>): ReactElement | null {
   const { cards, closeCard } = useFloatingCard();
   const { openCard } = useFloatingCardRegistry();
 

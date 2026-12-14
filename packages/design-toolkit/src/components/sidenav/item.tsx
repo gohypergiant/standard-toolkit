@@ -13,7 +13,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useContext, useRef } from 'react';
+import { type ReactElement, useContext, useRef } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Provider } from 'react-aria-components/slots';
 import { TextContext } from 'react-aria-components/Text';
@@ -49,7 +49,7 @@ export function SidenavItem({
   classNames,
   textValue,
   ...rest
-}: SidenavItemProps) {
+}: SidenavItemProps): ReactElement {
   const { isOpen } = useContext(SidenavContext);
 
   // Implement ref to place tooltip inside Button DOM to enable contextual styling

@@ -27,6 +27,7 @@ import { Icon } from '../icon';
 import { IconProvider } from '../icon/context';
 import { SearchFieldContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { SearchFieldProps } from './types';
 
 /**
@@ -51,7 +52,7 @@ import type { SearchFieldProps } from './types';
  * />
  * ```
  */
-export function SearchField({ ref, ...props }: SearchFieldProps) {
+export function SearchField({ ref, ...props }: SearchFieldProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, SearchFieldContext);
 
   const {

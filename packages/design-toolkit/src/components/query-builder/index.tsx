@@ -13,7 +13,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { createContext, useMemo } from 'react';
+import { createContext, type ReactElement, useMemo } from 'react';
 import { QueryBuilder as RQBBuilder } from 'react-querybuilder';
 import { ActionElement } from './action-element';
 import { CloneAction, LockAction, RemoveRuleAction } from './actions';
@@ -64,7 +64,7 @@ export function QueryBuilder({
   orientation = 'horizontal',
   showRuleLines = true,
   ...rest
-}: QueryBuilderProps) {
+}: QueryBuilderProps): ReactElement {
   /**
    * Represents the list of available controls that the component can use as a custom
    * component override.Passed in as a map of our custom defaults, but can be

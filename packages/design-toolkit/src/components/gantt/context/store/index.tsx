@@ -12,8 +12,10 @@
  */
 
 import {
+  type Context,
   createContext,
   type PropsWithChildren,
+  type ReactElement,
   useContext,
   useState,
 } from 'react';
@@ -26,7 +28,8 @@ import {
   type GanttStoreProps,
 } from '../../store';
 
-export const GanttStoreContext = createContext<GanttStore | null>(null);
+export const GanttStoreContext: Context<GanttStore | null> =
+  createContext<GanttStore | null>(null);
 
 /**
  * Creates a Gantt scroll store once per mount and provides it to descendants.
@@ -42,7 +45,7 @@ export const GanttStoreContext = createContext<GanttStore | null>(null);
 export function GanttStoreProvider({
   children,
   startTimeMs,
-}: PropsWithChildren<GanttStoreProps>) {
+}: PropsWithChildren<GanttStoreProps>): ReactElement {
   const [store] = useState(() => createGanttStore({ startTimeMs }));
 
   return (
@@ -99,6 +102,6 @@ export function useGanttStore<T>(
  * const { currentPositionMs } = store.getState();
  * ```
  */
-export function useGanttStoreApi() {
-  return useGanttStoreBase() satisfies GanttStore;
+export function useGanttStoreApi(): GanttStore {
+  return useGanttStoreBase();
 }

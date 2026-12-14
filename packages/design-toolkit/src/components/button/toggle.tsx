@@ -19,6 +19,7 @@ import { ToggleButton as AriaToggleButton } from 'react-aria-components/ToggleBu
 import { IconProvider } from '../icon/context';
 import { ToggleButtonContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ToggleButtonProps } from './types';
 
 /**
@@ -78,7 +79,10 @@ import type { ToggleButtonProps } from './types';
  * </ToggleButton>
  * ```
  */
-export function ToggleButton({ ref, ...props }: ToggleButtonProps) {
+export function ToggleButton({
+  ref,
+  ...props
+}: ToggleButtonProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, ToggleButtonContext);
 
   const {

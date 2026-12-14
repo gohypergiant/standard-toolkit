@@ -13,7 +13,7 @@
 
 import { setClockInterval } from '@accelint/temporal';
 import 'client-only';
-import { useCallback, useEffect, useState } from 'react';
+import { type ReactElement, useCallback, useEffect, useState } from 'react';
 import type { ClockProps } from './types';
 
 const DEFAULT_FORMATTER = new Intl.DateTimeFormat('en-US', {
@@ -61,7 +61,10 @@ const DEFAULT_FORMATTER = new Intl.DateTimeFormat('en-US', {
  *
  * @see {@link https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat| DateTimeFormat MDN}
  */
-export function Clock({ formatter = DEFAULT_FORMATTER, ...rest }: ClockProps) {
+export function Clock({
+  formatter = DEFAULT_FORMATTER,
+  ...rest
+}: ClockProps): ReactElement {
   const now = useCallback(() => formatter.format(Date.now()), [formatter]);
 
   const [time, setTime] = useState<string>(now());

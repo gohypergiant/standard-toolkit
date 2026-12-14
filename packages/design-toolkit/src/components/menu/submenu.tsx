@@ -31,4 +31,4 @@ import { SubmenuTrigger } from 'react-aria-components/Menu';
  * </MenuSubmenu>
  * ```
  */
-export const MenuSubmenu = SubmenuTrigger;
+export const MenuSubmenu: typeof SubmenuTrigger = SubmenuTrigger;

@@ -34,7 +34,7 @@
 import { Broadcast } from '@accelint/bus';
 import { toLonLat } from '@/shared/coordinates';
 import { MapEvents } from '../deckgl/base-map/events';
-import { createMapStore } from '../shared/create-map-store';
+import { createMapStore, type MapStore } from '../shared/create-map-store';
 import type { UniqueId } from '@accelint/core';
 import type { MapEventType, MapHoverEvent } from '../deckgl/base-map/types';
 import type { CoordinateFormatTypes, CursorCoordinateState } from './types';
@@ -55,10 +55,10 @@ type CursorCoordinateActions = {
  * Stores the current cursor position and display format for each map instance.
  * Automatically subscribes to hover events when first React subscriber mounts.
  */
-export const cursorCoordinateStore = createMapStore<
+export const cursorCoordinateStore: MapStore<
   CursorCoordinateState,
   CursorCoordinateActions
->({
+> = createMapStore<CursorCoordinateState, CursorCoordinateActions>({
   defaultState: {
     coordinate: null,
     format: 'dd',

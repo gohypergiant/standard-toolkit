@@ -13,7 +13,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { type ComponentProps, useContext } from 'react';
+import { type ComponentProps, type ReactElement, useContext } from 'react';
 import { OverlayTriggerStateContext } from 'react-aria-components/Dialog';
 import { isSlottedContextValue } from '../../lib/utils';
 import { ButtonContext } from '../button/context';
@@ -46,7 +46,7 @@ import styles from './styles.module.css';
 export function DialogFooter({
   children,
   className,
-}: ComponentProps<'footer'>) {
+}: ComponentProps<'footer'>): ReactElement {
   const context = useContext(DialogContext);
   const size =
     (isSlottedContextValue(context) ? null : context?.size) ?? 'small';

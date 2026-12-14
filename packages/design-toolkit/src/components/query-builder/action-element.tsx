@@ -13,7 +13,7 @@
 'use client';
 
 import 'client-only';
-import { useMemo } from 'react';
+import { type ReactElement, useMemo } from 'react';
 import { Button } from '../button';
 import type { ActionProps } from 'react-querybuilder';
 
@@ -39,7 +39,7 @@ export function ActionElement({
   disabledTranslation,
   title: titleProp,
   handleOnClick,
-}: ActionProps) {
+}: ActionProps): ReactElement {
   const title = useMemo(
     () =>
       disabledTranslation?.title && disabled

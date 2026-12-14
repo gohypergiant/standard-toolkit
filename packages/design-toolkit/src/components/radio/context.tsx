@@ -12,7 +12,7 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { RadioGroupProps, RadioProps } from './types';
 
@@ -21,8 +21,9 @@ import type { RadioGroupProps, RadioProps } from './types';
  *
  * Provides context for RadioGroup component to share state with Radio components
  */
-export const RadioGroupContext =
-  createContext<ContextValue<RadioGroupProps, HTMLDivElement>>(null);
+export const RadioGroupContext: Context<
+  ContextValue<RadioGroupProps, HTMLDivElement>
+> = createContext<ContextValue<RadioGroupProps, HTMLDivElement>>(null);
 
 /**
  * Context for Radio component
@@ -33,5 +34,6 @@ export const RadioGroupContext =
  * Props are partial because `RadioGroup` provides defaults (e.g. `labelPosition`)
  * without a `value`, which `RadioProps` otherwise requires.
  */
-export const RadioContext =
-  createContext<ContextValue<Partial<RadioProps>, HTMLLabelElement>>(null);
+export const RadioContext: Context<
+  ContextValue<Partial<RadioProps>, HTMLLabelElement>
+> = createContext<ContextValue<Partial<RadioProps>, HTMLLabelElement>>(null);

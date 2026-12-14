@@ -15,7 +15,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ChevronLeft from '@accelint/icons/chevron-left';
 import ChevronRight from '@accelint/icons/chevron-right';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { CarouselContext } from './context';
@@ -45,7 +45,7 @@ export function CarouselPrevious({
   variant = 'flat',
   isDisabled,
   ...rest
-}: ButtonProps) {
+}: ButtonProps): ReactElement {
   const context = useContext(CarouselContext);
   const { currentPosition, setCurrentPosition } = context;
 
@@ -96,7 +96,7 @@ export function CarouselNext({
   variant = 'flat',
   isDisabled,
   ...rest
-}: ButtonProps) {
+}: ButtonProps): ReactElement {
   const context = useContext(CarouselContext);
   const { currentPosition, setCurrentPosition, items } = context;
 

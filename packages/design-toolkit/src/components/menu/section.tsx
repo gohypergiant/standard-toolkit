@@ -20,6 +20,7 @@ import {
   Header,
 } from 'react-aria-components/Menu';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { MenuSectionProps } from './types';
 
 /**
@@ -48,7 +49,7 @@ export function MenuSection<T extends object>({
   items,
   title,
   ...rest
-}: MenuSectionProps<T>) {
+}: MenuSectionProps<T>): ReactElement {
   return (
     <AriaMenuSection {...rest} className={classNames?.section}>
       {title && (

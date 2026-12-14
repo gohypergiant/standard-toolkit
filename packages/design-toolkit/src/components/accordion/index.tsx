@@ -18,6 +18,7 @@ import { Disclosure } from 'react-aria-components/Disclosure';
 import { useContextProps } from 'react-aria-components/slots';
 import { AccordionContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { AccordionProps } from './types';
 
 /**
@@ -76,7 +77,7 @@ import type { AccordionProps } from './types';
  * </AccordionGroup>
  * ```
  */
-export function Accordion({ ref, ...props }: AccordionProps) {
+export function Accordion({ ref, ...props }: AccordionProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, AccordionContext);
 
   const { children, className, variant = 'cozy', isDisabled, ...rest } = props;

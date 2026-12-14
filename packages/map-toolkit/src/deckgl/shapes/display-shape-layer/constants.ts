@@ -15,6 +15,7 @@ import { PathStyleExtension } from '@deck.gl/extensions';
 import { CoffinCornerExtension } from '../../extensions/coffin-corner/coffin-corner-extension';
 import { DEFAULT_COLORS } from '../shared/constants';
 import type { Rgba255Tuple } from '@accelint/predicates';
+import type { Color } from '@deck.gl/core';
 
 /**
  * Map interaction constants.
@@ -35,7 +36,13 @@ export const MAP_INTERACTION = {
  * standard opacity handling, and minimal visual feedback. These can be
  * overridden via layer props.
  */
-export const DEFAULT_DISPLAY_PROPS = {
+export const DEFAULT_DISPLAY_PROPS: {
+  pickable: boolean;
+  showLabels: 'always';
+  showHighlight: boolean;
+  applyBaseOpacity: boolean;
+  highlightColor: Color;
+} = {
   pickable: true,
   showLabels: 'always' as const,
   showHighlight: false,
@@ -81,12 +88,18 @@ export const ACTIVE_FILL_OPACITY = 0.5;
 export const DEFAULT_ELEVATION = 0;
 
 /** Reusable deck.gl PathStyleExtension enabling dash patterns on GeoJsonLayer lines. */
-export const DASH_EXTENSION = new PathStyleExtension({ dash: true });
+export const DASH_EXTENSION: PathStyleExtension = new PathStyleExtension({
+  dash: true,
+});
 
-export const COFFIN_CORNER_EXTENSION = new CoffinCornerExtension();
+export const COFFIN_CORNER_EXTENSION: CoffinCornerExtension =
+  new CoffinCornerExtension();
 
 /** Stable extensions array for GeoJsonLayer — avoids new reference per render triggering getShaders() re-evaluation. */
-export const DISPLAY_EXTENSIONS = [DASH_EXTENSION, COFFIN_CORNER_EXTENSION];
+export const DISPLAY_EXTENSIONS: (
+  | PathStyleExtension
+  | CoffinCornerExtension
+)[] = [DASH_EXTENSION, COFFIN_CORNER_EXTENSION];
 
 /** Readonly [r, g, b, a] tuple of DEFAULT_COLORS.highlight, pre-spread at module load for hot-path usage. */
 export const HIGHLIGHT_COLOR_TUPLE: Rgba255Tuple = [

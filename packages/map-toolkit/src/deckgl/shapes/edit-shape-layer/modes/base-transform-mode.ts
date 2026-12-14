@@ -171,7 +171,7 @@ export abstract class BaseTransformMode extends CompositeMode {
   override handlePointerMove(
     event: PointerMoveEvent,
     props: ModeProps<FeatureCollection>,
-  ) {
+  ): void {
     let updatedCursor: string | null | undefined = null;
 
     super.handlePointerMove(event, {
@@ -191,7 +191,7 @@ export abstract class BaseTransformMode extends CompositeMode {
   override handleStartDragging(
     event: StartDraggingEvent,
     props: ModeProps<FeatureCollection>,
-  ) {
+  ): void {
     if (event.picks.length) {
       event.cancelPan();
     }
@@ -222,7 +222,7 @@ export abstract class BaseTransformMode extends CompositeMode {
   override handleDragging(
     event: DraggingEvent,
     props: ModeProps<FeatureCollection>,
-  ) {
+  ): void {
     if (!this.activeDragMode) {
       return;
     }
@@ -260,7 +260,7 @@ export abstract class BaseTransformMode extends CompositeMode {
   override handleStopDragging(
     event: StopDraggingEvent,
     props: ModeProps<FeatureCollection>,
-  ) {
+  ): void {
     if (!this.activeDragMode) {
       return;
     }

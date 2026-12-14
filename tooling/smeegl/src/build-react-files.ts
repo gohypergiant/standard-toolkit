@@ -21,13 +21,13 @@ import type { FindSpritesResult } from './utils/types.js';
 
 // Paths
 const __filename = fileURLToPath(import.meta.url);
-export const __dirname = path.dirname(__filename);
+export const __dirname: string = path.dirname(__filename);
 
 export function buildReactFiles(
   findSpriteResult: FindSpritesResult,
   inputPath: string,
   outputPath: string,
-) {
+): void {
   const spinner = ora('Building React SVG Component files');
   spinner.start();
 

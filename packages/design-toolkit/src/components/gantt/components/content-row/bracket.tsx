@@ -13,6 +13,7 @@
 import { Point, type PointProps } from '../base-elements/point';
 import styles from './styles.module.css';
 import { useIsElapsed } from './use-is-elapsed';
+import type { ReactElement } from 'react';
 
 type BracketBaseProps = PointProps & {
   direction: 'open' | 'close';
@@ -48,7 +49,7 @@ function BracketBase({ direction, ...rest }: BracketBaseProps) {
  * </GanttContentRow>
  * ```
  */
-export function GanttBracketOpen(props: PointProps) {
+export function GanttBracketOpen(props: PointProps): ReactElement {
   return <BracketBase direction='open' {...props} />;
 }
 
@@ -65,6 +66,6 @@ export function GanttBracketOpen(props: PointProps) {
  * </GanttContentRow>
  * ```
  */
-export function GanttBracketClose(props: PointProps) {
+export function GanttBracketClose(props: PointProps): ReactElement {
   return <BracketBase direction='close' {...props} />;
 }

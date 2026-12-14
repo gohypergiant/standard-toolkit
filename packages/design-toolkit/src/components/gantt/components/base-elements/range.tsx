@@ -14,6 +14,7 @@
 import {
   type HTMLAttributes,
   type PropsWithChildren,
+  type ReactElement,
   useCallback,
   useState,
 } from 'react';
@@ -77,7 +78,9 @@ function RangeInner({
  * </Range>
  * ```
  */
-export function Range(props: PropsWithChildren<RangeProps>) {
+export function Range(
+  props: PropsWithChildren<RangeProps>,
+): ReactElement | null {
   const { renderedRegionBounds } = useTemporalDataContext();
   const { startTimeMs, endTimeMs } = props;
 

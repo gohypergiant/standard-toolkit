@@ -20,6 +20,7 @@ import {
   type TabPanelProps,
 } from 'react-aria-components/Tabs';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * TabPanel - Content panel displayed when its corresponding Tab is selected.
@@ -42,7 +43,11 @@ import styles from './styles.module.css';
  * @param props.className - CSS class for the panel.
  * @returns The rendered TabPanel component.
  */
-export function TabPanel({ children, className, ...rest }: TabPanelProps) {
+export function TabPanel({
+  children,
+  className,
+  ...rest
+}: TabPanelProps): ReactElement {
   return (
     <AriaTabPanel
       {...rest}

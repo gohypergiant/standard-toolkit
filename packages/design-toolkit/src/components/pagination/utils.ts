@@ -30,7 +30,7 @@ const DEFAULT_UPPER_MID = 4;
  * @param end - The ending number of the range (inclusive).
  * @returns An array of sequential numbers from start to end.
  */
-export function range(start: number, end: number) {
+export function range(start: number, end: number): number[] {
   const length = end - start + 1;
   return Array.from({ length }, (_, index) => index + start);
 }
@@ -74,7 +74,13 @@ export function isNavigationDisabled(
  * @param currentPage - current page
  * @returns - Range of 1 to 5 numbers.
  */
-export function getPaginationRange(pageCount: number, currentPage: number) {
+export function getPaginationRange(
+  pageCount: number,
+  currentPage: number,
+): {
+  minRange: number;
+  maxRange: number;
+} {
   if (
     !(pageCount && currentPage) ||
     currentPage > pageCount ||

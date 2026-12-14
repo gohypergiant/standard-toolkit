@@ -17,6 +17,7 @@ import { Deckgl, useDeckgl } from '@deckgl-fiber-renderer/dom';
 import type { PickingInfo, ViewStateChangeParameters } from '@deck.gl/core';
 import 'client-only';
 import {
+  type ReactElement,
   useCallback,
   useEffect,
   useId,
@@ -26,6 +27,7 @@ import {
 } from 'react';
 import {
   Map as MapLibre,
+  type MapProps,
   type MapRef,
   useControl,
   type ViewState,
@@ -341,7 +343,7 @@ export function BaseMap({
   boxZoom: boxZoomProp,
   mapLibreOptions,
   ...rest
-}: BaseMapProps) {
+}: BaseMapProps): ReactElement {
   const mapGeneration = getMapGeneration(id);
   const deckglInstance = useDeckgl();
   const container = useId();
@@ -841,7 +843,12 @@ export function BaseMap({
           onLoad={handleMapLoad}
           mapStyle={styleUrl}
           ref={mapRef}
-          {...mapOptions}
+          // react-map-gl >=8.1.3 types `minZoom`/`maxZoom`/`minPitch`/`maxPitch`
+          // without `null` and `maxBounds` as a tuple, narrower than the
+          // MapLibre `MapOptions` that `mapLibreOptions` accepts. At runtime it
+          // still handles the MapLibre shapes (`null` falls back to the
+          // default), so assert the type.
+          {...(mapOptions as MapProps)}
         >
           <Deckgl
             {...rest}

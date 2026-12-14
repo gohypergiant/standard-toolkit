@@ -13,6 +13,7 @@
   "exclude": ["node_modules"],
   "compilerOptions": {
     "noEmit": true,
+    "isolatedDeclarations": false,
     "types": ["@testing-library/jest-dom/vitest", "css-modules", "node"]
   }
 }

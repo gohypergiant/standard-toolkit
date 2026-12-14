@@ -16,6 +16,7 @@ import { Radio } from '../radio';
 import { RadioGroup } from '../radio/group';
 import { Tooltip } from '../tooltip';
 import { TooltipTrigger } from '../tooltip/trigger';
+import type { ReactElement } from 'react';
 import type { CombinatorSelectorProps } from 'react-querybuilder';
 
 const operatorDescriptions: Record<string, string> = {
@@ -47,7 +48,7 @@ export function CombinatorSelector({
   options,
   value,
   handleOnChange,
-}: CombinatorSelectorProps) {
+}: CombinatorSelectorProps): ReactElement {
   return (
     <RadioGroup
       value={value}

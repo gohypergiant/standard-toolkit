@@ -13,12 +13,14 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ClassificationBannerProps } from './types';
 
 /** React context for sharing ClassificationBanner configuration across components. */
-export const ClassificationBannerContext =
+export const ClassificationBannerContext: Context<
+  ContextValue<ClassificationBannerProps, HTMLDivElement>
+> =
   createContext<ContextValue<ClassificationBannerProps, HTMLDivElement>>(null);
 
 /**
@@ -39,7 +41,7 @@ export const ClassificationBannerContext =
 export function ClassificationBannerProvider({
   children,
   ...props
-}: ProviderProps<ClassificationBannerProps>) {
+}: ProviderProps<ClassificationBannerProps>): ReactElement {
   return (
     <ClassificationBannerContext.Provider value={props}>
       {children}

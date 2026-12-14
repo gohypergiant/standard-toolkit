@@ -12,12 +12,14 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { OptionsDataItem, OptionsProps } from './types';
 
 /** Context for sharing Options props with nested components */
-export const OptionsContext =
+export const OptionsContext: Context<
+  ContextValue<OptionsProps<OptionsDataItem>, HTMLDivElement>
+> =
   createContext<ContextValue<OptionsProps<OptionsDataItem>, HTMLDivElement>>(
     null,
   );

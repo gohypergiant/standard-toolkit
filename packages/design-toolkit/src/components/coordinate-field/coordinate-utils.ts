@@ -1062,7 +1062,7 @@ export function parseCoordinatePaste(
 export function areCoordinatesEqual(
   coord1: { lat: number; lon: number },
   coord2: { lat: number; lon: number },
-  epsilon = COORDINATE_EPSILON,
+  epsilon: number = COORDINATE_EPSILON,
 ): boolean {
   return (
     Math.abs(coord1.lat - coord2.lat) < epsilon &&

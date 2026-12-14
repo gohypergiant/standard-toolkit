@@ -19,6 +19,7 @@ import {
   type HeadingProps,
 } from 'react-aria-components/Heading';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * PopoverTitle - Semantic heading for the popover
@@ -35,7 +36,10 @@ import styles from './styles.module.css';
  * @param props.className - Optional CSS class name.
  * @returns The rendered PopoverTitle component.
  */
-export function PopoverTitle({ className, ...rest }: HeadingProps) {
+export function PopoverTitle({
+  className,
+  ...rest
+}: HeadingProps): ReactElement {
   return (
     <AriaHeading
       {...rest}

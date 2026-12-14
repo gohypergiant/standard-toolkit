@@ -15,6 +15,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Heading } from 'react-aria-components/Heading';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { KanbanComponentProps } from './types';
 
 /**
@@ -36,7 +37,7 @@ export function KanbanHeaderTitle({
   children,
   className,
   ...rest
-}: KanbanComponentProps) {
+}: KanbanComponentProps): ReactElement {
   return (
     <Heading {...rest} className={clsx(styles.headerTitle, className)}>
       {children}

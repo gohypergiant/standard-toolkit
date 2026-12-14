@@ -12,12 +12,12 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { HeroProps } from './types';
 
 /**
  * Context for sharing Hero props across component tree.
  */
-export const HeroContext =
+export const HeroContext: Context<ContextValue<HeroProps, HTMLElement>> =
   createContext<ContextValue<HeroProps, HTMLElement>>(null);

@@ -13,7 +13,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ArrowNortheast from '@accelint/icons/arrow-northeast';
-import { useContext, useRef } from 'react';
+import { type ReactElement, useContext, useRef } from 'react';
 import { useIsSSR } from 'react-aria/SSRProvider';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Link } from 'react-aria-components/Link';
@@ -104,7 +104,7 @@ export function SidenavLink({
   textValue,
   hideArrow = false,
   ...rest
-}: SidenavLinkProps) {
+}: SidenavLinkProps): ReactElement {
   const { isOpen } = useContext(SidenavContext);
   const isSSR = useIsSSR();
   const showArrow = !hideArrow && isExternal(rest.href, rest.target, isSSR);

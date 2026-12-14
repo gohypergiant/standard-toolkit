@@ -74,7 +74,10 @@ function TooltipFocusable({ children, ref, ...props }: TooltipFocusableProps) {
  * @param props.delay - Delay in milliseconds before showing the tooltip.
  * @returns The rendered TooltipTrigger component.
  */
-export function TooltipTrigger({ ref, ...props }: TooltipTriggerProps) {
+export function TooltipTrigger({
+  ref,
+  ...props
+}: TooltipTriggerProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, TooltipContext);
 
   const { children, delay = 250, ...rest } = props;

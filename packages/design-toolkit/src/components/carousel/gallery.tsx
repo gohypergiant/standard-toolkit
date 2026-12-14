@@ -14,6 +14,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import {
+  type ReactElement,
   useCallback,
   useContext,
   useLayoutEffect,
@@ -53,7 +54,10 @@ const VISIBLE_ITEMS_BEFORE_SELECTED = 2;
  * </Carousel>
  * ```
  */
-export function CarouselGallery({ classNames, ...rest }: CarouselGalleryProps) {
+export function CarouselGallery({
+  classNames,
+  ...rest
+}: CarouselGalleryProps): ReactElement {
   const { items, currentPosition, setCurrentPosition } =
     useContext(CarouselContext);
   const [galleryXOffset, setGalleryXOffset] = useState(0);

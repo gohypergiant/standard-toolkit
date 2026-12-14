@@ -18,7 +18,7 @@ import {
   useMediaDispatch,
   useMediaSelector,
 } from 'media-chrome/react/media-store';
-import { useCallback } from 'react';
+import { type ReactElement, useCallback } from 'react';
 import { createLoggerDomain } from '@/utils/logger';
 import { Button } from '../button';
 import { Icon } from '../icon';
@@ -78,7 +78,7 @@ export function SeekButton({
   isDisabled: isDisabledProp,
   ref,
   ...rest
-}: SeekButtonProps) {
+}: SeekButtonProps): ReactElement {
   const dispatch = useMediaDispatch();
   const mediaCurrentTime = useMediaSelector((state) => state.mediaCurrentTime);
   const mediaDuration = useMediaSelector((state) => state.mediaDuration);

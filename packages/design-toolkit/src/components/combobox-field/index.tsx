@@ -13,7 +13,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import ChevronDown from '@accelint/icons/chevron-down';
-import { useCallback, useRef } from 'react';
+import { type ReactElement, useCallback, useRef } from 'react';
 import { Button } from 'react-aria-components/Button';
 import {
   ComboBox,
@@ -62,7 +62,7 @@ import type { ComboBoxFieldProps } from './types';
 export function ComboBoxField<T extends OptionsDataItem>({
   ref,
   ...props
-}: ComboBoxFieldProps<T>) {
+}: ComboBoxFieldProps<T>): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, ComboBoxFieldContext);
 
   const {

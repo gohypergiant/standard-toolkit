@@ -29,4 +29,4 @@ import { Text } from 'react-aria-components/Text';
  * </Hero>
  * ```
  */
-export const HeroSubtitle = Text;
+export const HeroSubtitle: typeof Text = Text;

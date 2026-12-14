@@ -13,7 +13,7 @@
 
 import { isUUID } from '@accelint/core';
 import 'client-only';
-import { Fragment, useContext, useEffect } from 'react';
+import { Fragment, type ReactElement, useContext, useEffect } from 'react';
 import { ViewStackContext } from './context';
 import type { ViewStackViewProps } from './types';
 
@@ -41,7 +41,10 @@ import type { ViewStackViewProps } from './types';
  * @param props.children - View content to render when active.
  * @returns The rendered view content if active, or null.
  */
-export function ViewStackView({ id, children }: ViewStackViewProps) {
+export function ViewStackView({
+  id,
+  children,
+}: ViewStackViewProps): ReactElement | null {
   const { parent, view, register, unregister } = useContext(ViewStackContext);
 
   if (!parent) {

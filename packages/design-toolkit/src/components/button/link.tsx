@@ -19,6 +19,7 @@ import { useContextProps } from 'react-aria-components/slots';
 import { IconProvider } from '../icon/context';
 import { LinkButtonContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { LinkButtonProps } from './types';
 
 /**
@@ -75,7 +76,7 @@ import type { LinkButtonProps } from './types';
  * <LinkButton color="serious" href="/reset">Reset Data</LinkButton>
  * ```
  */
-export function LinkButton({ ref, ...props }: LinkButtonProps) {
+export function LinkButton({ ref, ...props }: LinkButtonProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, LinkButtonContext);
 
   const {

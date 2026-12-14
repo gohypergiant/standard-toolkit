@@ -14,7 +14,7 @@
 import { isUUID, type UniqueId } from '@accelint/core';
 import { Pressable } from 'react-aria/Pressable';
 import 'client-only';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { ViewStackContext } from '../view-stack/context';
 import { useDrawerEmit } from './context';
 import type { DrawerTriggerProps } from './types';
@@ -47,7 +47,10 @@ import type { DrawerTriggerProps } from './types';
  * </DrawerTrigger>
  * ```
  */
-export function DrawerTrigger({ for: events, ...rest }: DrawerTriggerProps) {
+export function DrawerTrigger({
+  for: events,
+  ...rest
+}: DrawerTriggerProps): ReactElement {
   const { parent } = useContext(ViewStackContext);
   const drawerEmit = useDrawerEmit();
 

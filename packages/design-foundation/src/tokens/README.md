@@ -9,7 +9,7 @@ The design tokens system ensures consistency between CSS and JavaScript by:
 1. **Single Source of Truth**: All design tokens are defined in `primitive.json` with semantic mappings in `semantic.json`
 2. **Automatic Generation**: CSS variables and TS constants are generated from the same source
 3. **Type Safety**: TypeScript types are defined for all tokens
-4. **Build Integration**: Token generation is part of the build process
+4. **Build Integration**: Turbo runs the `generate` task ahead of `build`, so token generation completes before the package build.
 
 ## File Structure
 
@@ -71,7 +71,13 @@ Edit `semantic.json` to create meaningful semantic mappings:
 
 ### 3. Generating Tokens
 
-Run the token generation:
+Turbo runs generation before `build`. To regenerate tokens directly from the repository root, run:
+
+```bash
+pnpm --filter @accelint/design-foundation run generate
+```
+
+To regenerate only tokens from this package directory, run:
 
 ```bash
 pnpm gen:tokens

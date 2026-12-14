@@ -16,6 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Provider } from 'react-aria-components/slots';
 import { ButtonContext, ToggleButtonContext } from '../button/context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ActionBarProps } from './types';
 
 /**
@@ -61,7 +62,7 @@ export function ActionBar({
   elevation = 'overlay',
   size = 'medium',
   ...rest
-}: ActionBarProps) {
+}: ActionBarProps): ReactElement {
   return (
     <Provider
       values={[

@@ -12,7 +12,12 @@
 
 'use client';
 
-import { createContext, useContext } from 'react';
+import {
+  type Context,
+  createContext,
+  type ReactElement,
+  useContext,
+} from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ProviderProps } from '@/lib/types';
 import type { CoordinateFieldProps, CoordinateFieldState } from './types';
@@ -48,8 +53,9 @@ import type { CoordinateFieldProps, CoordinateFieldState } from './types';
  *
  * @see CoordinateFieldStateContext for internal runtime state
  */
-export const CoordinateFieldContext =
-  createContext<ContextValue<CoordinateFieldProps, HTMLDivElement>>(null);
+export const CoordinateFieldContext: Context<
+  ContextValue<CoordinateFieldProps, HTMLDivElement>
+> = createContext<ContextValue<CoordinateFieldProps, HTMLDivElement>>(null);
 
 /**
  * State Context for CoordinateField component.
@@ -68,7 +74,7 @@ export const CoordinateFieldContext =
  * const state = useCoordinateFieldStateContext();
  * const { segmentValues, isDisabled, registerTimeout } = state;
  */
-export const CoordinateFieldStateContext =
+export const CoordinateFieldStateContext: Context<CoordinateFieldState | null> =
   createContext<CoordinateFieldState | null>(null);
 
 /**
@@ -90,7 +96,7 @@ export const CoordinateFieldStateContext =
 export function CoordinateFieldProvider({
   children,
   ...props
-}: ProviderProps<CoordinateFieldProps>) {
+}: ProviderProps<CoordinateFieldProps>): ReactElement {
   return (
     <CoordinateFieldContext.Provider value={props}>
       {children}
@@ -121,7 +127,7 @@ export function CoordinateFieldStateProvider({
 }: {
   children: React.ReactNode;
   value: CoordinateFieldState;
-}) {
+}): ReactElement {
   return (
     <CoordinateFieldStateContext.Provider value={value}>
       {children}
@@ -145,7 +151,7 @@ export function CoordinateFieldStateProvider({
  * }
  * ```
  */
-export const useCoordinateFieldStateContext = () => {
+export const useCoordinateFieldStateContext = (): CoordinateFieldState => {
   const context = useContext(CoordinateFieldStateContext);
   if (!context) {
     throw new Error(

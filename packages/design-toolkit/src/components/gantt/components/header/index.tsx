@@ -14,7 +14,7 @@
 import { GANTT_HEADER_HEIGHT_PX } from '../../constants';
 import { useGanttContext } from '../../context';
 import styles from './styles.module.css';
-import type { PropsWithChildren, Ref } from 'react';
+import type { PropsWithChildren, ReactElement, Ref } from 'react';
 
 type HeaderProps = {
   ref?: Ref<HTMLDivElement | null>;
@@ -45,7 +45,7 @@ function Header({ children, ref }: PropsWithChildren<HeaderProps>) {
  * </ContentHeader>
  * ```
  */
-export function ContentHeader({ children }: PropsWithChildren) {
+export function ContentHeader({ children }: PropsWithChildren): ReactElement {
   const { assignHeaderElementRef } = useGanttContext();
 
   return <Header ref={assignHeaderElementRef}>{children}</Header>;
@@ -59,6 +59,6 @@ export function ContentHeader({ children }: PropsWithChildren) {
  * <PanelHeader />
  * ```
  */
-export function PanelHeader({ children }: PropsWithChildren) {
+export function PanelHeader({ children }: PropsWithChildren): ReactElement {
   return <Header>{children}</Header>;
 }

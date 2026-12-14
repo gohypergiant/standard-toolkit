@@ -13,15 +13,16 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ChipContextValue } from './types';
 
 /**
  * React context for sharing Chip configuration across components.
  */
-export const ChipContext =
-  createContext<ContextValue<ChipContextValue, HTMLDivElement>>(null);
+export const ChipContext: Context<
+  ContextValue<ChipContextValue, HTMLDivElement>
+> = createContext<ContextValue<ChipContextValue, HTMLDivElement>>(null);
 
 /**
  * Context provider for setting default props across multiple Chip components.
@@ -41,6 +42,6 @@ export const ChipContext =
 export function ChipProvider({
   children,
   ...props
-}: ProviderProps<ChipContextValue>) {
+}: ProviderProps<ChipContextValue>): ReactElement {
   return <ChipContext.Provider value={props}>{children}</ChipContext.Provider>;
 }

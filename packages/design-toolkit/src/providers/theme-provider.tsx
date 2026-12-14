@@ -18,6 +18,7 @@ import { assign } from 'radashi';
 import {
   createContext,
   type PropsWithChildren,
+  type ReactElement,
   useContext,
   useEffect,
   useMemo,
@@ -78,7 +79,7 @@ export function ThemeProvider({
   defaultMode,
   onChange,
   overrides,
-}: ThemeProviderProps) {
+}: ThemeProviderProps): ReactElement {
   const [mode, setMode] = useState<ThemeMode>(defaultMode ?? 'dark');
 
   useEffect(() => {
@@ -129,6 +130,6 @@ export function ThemeProvider({
  * </Button>
  * ```
  */
-export function useTheme() {
+export function useTheme(): ThemeContextValue {
   return useContext(ThemeContext);
 }

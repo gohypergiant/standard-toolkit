@@ -19,6 +19,7 @@ import { useContextProps } from 'react-aria-components/slots';
 import { IconProvider } from '../icon/context';
 import { ListContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ListProps } from './types';
 
 /**
@@ -49,7 +50,10 @@ import type { ListProps } from './types';
  * @param props.variant - Visual density variant for list items.
  * @returns The rendered List component.
  */
-export function List<T extends object>({ ref, ...props }: ListProps<T>) {
+export function List<T extends object>({
+  ref,
+  ...props
+}: ListProps<T>): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, ListContext);
 
   const { children, className, variant, ...rest } = props;

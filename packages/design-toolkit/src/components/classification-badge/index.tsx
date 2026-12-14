@@ -16,6 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { useContextProps } from 'react-aria-components/slots';
 import { ClassificationBadgeContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ClassificationBadgeProps } from './types';
 
 const fallbackContent = {
@@ -63,7 +64,7 @@ const fallbackContent = {
 export function ClassificationBadge({
   ref,
   ...props
-}: ClassificationBadgeProps) {
+}: ClassificationBadgeProps): ReactElement {
   [props, ref] = useContextProps(
     props,
     ref ?? null,

@@ -10,10 +10,15 @@
  * governing permissions and limitations under the License.
  */
 
-import { useDndContext, useDroppable } from '@dnd-kit/core';
+import {
+  type DraggableAttributes,
+  useDndContext,
+  useDroppable,
+} from '@dnd-kit/core';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { calculateClosestEdge } from '@/components/kanban/context';
+import type { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities';
 import type {
   KanbanCardData,
   KanbanColumnData,
@@ -53,7 +58,11 @@ import type {
  * }
  * ```
  */
-export function useColumnInteractions(column: KanbanColumnData) {
+export function useColumnInteractions(column: KanbanColumnData): {
+  ref: (element: HTMLElement | null) => void;
+  isHighlighted: boolean;
+  isActive: boolean;
+} {
   const { setNodeRef, isOver, active } = useDroppable({
     id: column.id,
     data: column,
@@ -112,7 +121,17 @@ export function useColumnInteractions(column: KanbanColumnData) {
  * }
  * ```
  */
-export function useCardInteractions(card: KanbanCardData) {
+export function useCardInteractions(card: KanbanCardData): {
+  ref: (node: HTMLElement | null) => void;
+  isDragging: boolean;
+  closestEdge: 'top' | 'bottom' | undefined;
+  style: {
+    transform: string | undefined;
+    transition: string | undefined;
+  };
+  attributes: DraggableAttributes;
+  listeners: SyntheticListenerMap | undefined;
+} {
   const {
     attributes,
     listeners,

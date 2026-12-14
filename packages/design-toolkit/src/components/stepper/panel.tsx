@@ -14,6 +14,7 @@
 
 import 'client-only';
 import { useStepperContext } from './context';
+import type { ReactElement } from 'react';
 import type { StepperPanelProps } from './types';
 
 /**
@@ -61,7 +62,7 @@ export function StepperPanel({
   children,
   className,
   ...rest
-}: StepperPanelProps) {
+}: StepperPanelProps): ReactElement | null {
   const { currentStep, getStepIndex } = useStepperContext();
 
   const isCurrent = currentStep === id;

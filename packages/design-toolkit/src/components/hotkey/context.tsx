@@ -14,14 +14,14 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { HotkeyProps } from './types';
 
 /**
  * Context for sharing Hotkey props across component tree.
  */
-export const HotkeyContext =
+export const HotkeyContext: Context<ContextValue<HotkeyProps, HTMLElement>> =
   createContext<ContextValue<HotkeyProps, HTMLElement>>(null);
 
 /**
@@ -44,7 +44,7 @@ export const HotkeyContext =
 export function HotkeyProvider({
   children,
   ...props
-}: ProviderProps<HotkeyProps>) {
+}: ProviderProps<HotkeyProps>): ReactElement {
   return (
     <HotkeyContext.Provider value={props}>{children}</HotkeyContext.Provider>
   );

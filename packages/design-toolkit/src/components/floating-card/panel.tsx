@@ -11,12 +11,17 @@
  * governing permissions and limitations under the License.
  */
 
-import { useCallback, useMemo } from 'react';
+import {
+  type ReactElement,
+  type ReactNode,
+  type RefCallback,
+  useCallback,
+  useMemo,
+} from 'react';
 import { useDrag } from './hooks/use-drag';
 import { useResize } from './hooks/use-resize';
 import styles from './styles.module.css';
 import type { UniqueId } from '@accelint/core/utility/uuid';
-import type { ReactNode, RefCallback } from 'react';
 import type {
   Bounds,
   Dimensions,
@@ -102,7 +107,7 @@ export function FloatingCardPanel({
   onMove,
   onResize,
   label,
-}: FloatingCardPanelProps) {
+}: FloatingCardPanelProps): ReactElement {
   const { position, dimensions, zIndex } = layout;
 
   const { handleStart } = useDrag({

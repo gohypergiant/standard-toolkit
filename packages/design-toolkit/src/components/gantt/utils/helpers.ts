@@ -18,7 +18,7 @@ import type { GanttTimeBounds, GanttTimelineChunkObject } from '../types';
 /**
  * Returns an element's client width, or 0 when the element is not mounted.
  */
-export function getViewableRegionWidth(element: HTMLElement | null) {
+export function getViewableRegionWidth(element: HTMLElement | null): number {
   if (!element) {
     return 0;
   }
@@ -29,7 +29,9 @@ export function getViewableRegionWidth(element: HTMLElement | null) {
 /**
  * Returns the horizontal scroll offset of a scroll event's target element.
  */
-export function getHorizontalScrolledPixels(event: UIEvent<HTMLDivElement>) {
+export function getHorizontalScrolledPixels(
+  event: UIEvent<HTMLDivElement>,
+): number {
   const { currentTarget } = event;
 
   return currentTarget.scrollLeft;
@@ -38,7 +40,9 @@ export function getHorizontalScrolledPixels(event: UIEvent<HTMLDivElement>) {
 /**
  * Returns the vertical scroll offset of a scroll event's target element.
  */
-export function getVerticalScrolledPixels(event: UIEvent<HTMLDivElement>) {
+export function getVerticalScrolledPixels(
+  event: UIEvent<HTMLDivElement>,
+): number {
   const { currentTarget } = event;
 
   return currentTarget.scrollTop;
@@ -75,7 +79,7 @@ export function getRenderedRegionBoundsMs(
 export function shouldRenderRangeElement(
   renderedRegionBoundary: GanttTimeBounds,
   rangeElementTimeBounds: GanttTimeBounds,
-) {
+): boolean {
   const { startMs: rangeStartMs, endMs: rangeEndMs } = rangeElementTimeBounds;
   const { startMs, endMs } = renderedRegionBoundary;
 
@@ -94,7 +98,7 @@ export function shouldRenderRangeElement(
 export function timestampWithinBounds(
   timestampMs: number,
   bounds: GanttTimeBounds,
-) {
+): boolean {
   return timestampMs >= bounds.startMs && timestampMs <= bounds.endMs;
 }
 
@@ -104,6 +108,6 @@ export function timestampWithinBounds(
 export function shouldRenderCurrentTime(
   currentTimeMs: number,
   renderedRegionBounds: GanttTimeBounds,
-) {
+): boolean {
   return timestampWithinBounds(currentTimeMs, renderedRegionBounds);
 }

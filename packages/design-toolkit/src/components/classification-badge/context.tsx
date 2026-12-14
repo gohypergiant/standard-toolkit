@@ -13,12 +13,14 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ClassificationBadgeProps } from './types';
 
 /** React context for sharing ClassificationBadge configuration across components. */
-export const ClassificationBadgeContext =
+export const ClassificationBadgeContext: Context<
+  ContextValue<ClassificationBadgeProps, HTMLSpanElement>
+> =
   createContext<ContextValue<ClassificationBadgeProps, HTMLSpanElement>>(null);
 
 /**
@@ -39,7 +41,7 @@ export const ClassificationBadgeContext =
 export function ClassificationBadgeProvider({
   children,
   ...props
-}: ProviderProps<ClassificationBadgeProps>) {
+}: ProviderProps<ClassificationBadgeProps>): ReactElement {
   return (
     <ClassificationBadgeContext.Provider value={props}>
       {children}

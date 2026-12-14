@@ -57,7 +57,16 @@ export const CameraEventNamespace = 'camera';
  * });
  * ```
  */
-export const CameraEventTypes = {
+export const CameraEventTypes: Readonly<{
+  setView: `${typeof CameraEventNamespace}:setView`;
+  setProjection: `${typeof CameraEventNamespace}:setProjection`;
+  setZoom: `${typeof CameraEventNamespace}:setZoom`;
+  setRotation: `${typeof CameraEventNamespace}:setRotation`;
+  setPitch: `${typeof CameraEventNamespace}:setPitch`;
+  setCenter: `${typeof CameraEventNamespace}:setCenter`;
+  fitBounds: `${typeof CameraEventNamespace}:fitBounds`;
+  reset: `${typeof CameraEventNamespace}:reset`;
+}> = {
   setView: `${CameraEventNamespace}:setView`,
   setProjection: `${CameraEventNamespace}:setProjection`,
   setZoom: `${CameraEventNamespace}:setZoom`,

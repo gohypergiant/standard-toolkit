@@ -21,6 +21,7 @@ import { Button } from '../button';
 import { Icon } from '../icon';
 import { ChipContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { DeletableChipProps } from './types';
 
 /**
@@ -58,7 +59,10 @@ import type { DeletableChipProps } from './types';
  * </ChipList>
  * ```
  */
-export function DeletableChip({ ref, ...props }: DeletableChipProps) {
+export function DeletableChip({
+  ref,
+  ...props
+}: DeletableChipProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, ChipContext);
 
   const {

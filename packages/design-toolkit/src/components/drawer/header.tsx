@@ -14,7 +14,11 @@
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Cancel } from '@accelint/icons';
 import 'client-only';
-import { type ComponentPropsWithRef, useContext } from 'react';
+import {
+  type ComponentPropsWithRef,
+  type ReactElement,
+  useContext,
+} from 'react';
 import { Header } from 'react-aria-components/Header';
 import { Button } from '../button';
 import { Icon } from '../icon';
@@ -60,7 +64,7 @@ export function DrawerHeader({
   title,
   children,
   ...rest
-}: ComponentPropsWithRef<'header'>) {
+}: ComponentPropsWithRef<'header'>): ReactElement {
   const { stack } = useContext(ViewStackContext);
   const level = stack.length > 1 ? 4 : 2;
 

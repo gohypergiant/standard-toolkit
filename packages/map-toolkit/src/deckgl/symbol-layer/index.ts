@@ -133,7 +133,7 @@ export class SymbolLayer<
   // biome-ignore lint/complexity/noBannedTypes: Follows DeckGL format.
   TExtraProps extends {} = {},
 > extends IconLayer<TData, TExtraProps & Required<_SymbolLayerProps<TData>>> {
-  static override defaultProps = defaultProps;
+  static override defaultProps: DefaultProps<SymbolLayerProps> = defaultProps;
   static override layerName = 'SymbolLayer';
 
   /**
@@ -149,7 +149,7 @@ export class SymbolLayer<
    * @internal
    * @todo Use LRU cache to limit memory usage.
    */
-  protected generationCache = new Map<string, string>();
+  protected generationCache: Map<string, string> = new Map<string, string>();
 
   constructor(...args: Partial<SymbolLayerProps<TData>>[]) {
     // Props are frozen after the construction
@@ -176,7 +176,10 @@ export class SymbolLayer<
    * @param info Contextual information about the point
    * @returns DeckGL Icon Object
    */
-  protected generateIcon = (data: TData, info: AccessorContext<TData>) => {
+  protected generateIcon = (
+    data: TData,
+    info: AccessorContext<TData>,
+  ): { id: string; url: string; height: number; width: number } => {
     const { getSidc, getSymbolOptions } = this.props;
     const sidc = getSidc(data, info).toString();
 

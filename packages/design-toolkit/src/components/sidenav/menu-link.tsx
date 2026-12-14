@@ -16,6 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Link } from 'react-aria-components/Link';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { SidenavMenuLinkProps } from './types';
 
 /**
@@ -44,7 +45,7 @@ export function SidenavMenuLink({
   className,
   children,
   ...rest
-}: SidenavMenuLinkProps) {
+}: SidenavMenuLinkProps): ReactElement {
   return (
     <Link
       {...rest}

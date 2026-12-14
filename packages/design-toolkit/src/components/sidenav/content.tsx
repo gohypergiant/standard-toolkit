@@ -16,6 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Provider } from 'react-aria-components/slots';
 import { DividerContext } from '../divider/context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { SidenavContentProps } from './types';
 
 /**
@@ -47,7 +48,7 @@ export function SidenavContent({
   className,
   children,
   ...rest
-}: SidenavContentProps) {
+}: SidenavContentProps): ReactElement {
   return (
     <Provider values={[[DividerContext, { className: styles.divider }]]}>
       <div {...rest} className={clsx(styles.content, className)}>

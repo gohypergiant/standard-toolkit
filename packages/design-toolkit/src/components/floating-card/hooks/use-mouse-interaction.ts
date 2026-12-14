@@ -65,7 +65,9 @@ export function useMouseInteraction<Session, Payload = void>({
   onMove,
   onEnd,
   shouldStart,
-}: MouseInteractionConfig<Session, Payload>) {
+}: MouseInteractionConfig<Session, Payload>): {
+  handleStart: (event: PointerEvent, payload: Payload) => void;
+} {
   const sessionRef = useRef<Session | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -81,7 +83,7 @@ export function useMouseInteraction<Session, Payload = void>({
   }, []);
 
   const handleStart = useCallback(
-    (event: PointerEvent, payload: Payload) => {
+    (event: PointerEvent, payload: Payload): void => {
       if (handlers.current.shouldStart?.(event) === false) {
         return;
       }

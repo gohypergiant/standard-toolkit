@@ -13,7 +13,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useEffect, useState } from 'react';
+import { type ReactElement, useEffect, useState } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { Tooltip as AriaTooltip } from 'react-aria-components/Tooltip';
 import { PortalProvider } from '@/providers/portal';
@@ -48,7 +48,7 @@ export function Tooltip({
   offset = 5,
   placement = 'bottom',
   ...props
-}: TooltipProps) {
+}: TooltipProps): ReactElement {
   const [overlayContainer, setOverlayContainer] = useState<HTMLElement | null>(
     null,
   );

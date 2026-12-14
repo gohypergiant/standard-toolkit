@@ -13,14 +13,15 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ProviderProps } from '@/lib/types';
 import type { TextAreaFieldProps } from './types';
 
 /** Context for sharing props across TextAreaField components */
-export const TextAreaFieldContext =
-  createContext<ContextValue<TextAreaFieldProps, HTMLDivElement>>(null);
+export const TextAreaFieldContext: Context<
+  ContextValue<TextAreaFieldProps, HTMLDivElement>
+> = createContext<ContextValue<TextAreaFieldProps, HTMLDivElement>>(null);
 
 /**
  * Sets default props for all TextAreaField components within.
@@ -44,7 +45,7 @@ export const TextAreaFieldContext =
 export function TextAreaFieldProvider({
   children,
   ...props
-}: ProviderProps<TextAreaFieldProps>) {
+}: ProviderProps<TextAreaFieldProps>): ReactElement {
   return (
     <TextAreaFieldContext.Provider value={props}>
       {children}

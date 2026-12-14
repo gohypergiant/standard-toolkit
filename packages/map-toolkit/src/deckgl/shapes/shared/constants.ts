@@ -79,7 +79,10 @@ export const DEFAULT_COLORS = {
  * Fill is semi-transparent (8% opacity) to not obscure underlying features.
  * Border/outline uses the same color as saved shapes for consistency.
  */
-export const DEFAULT_TENTATIVE_COLORS = {
+export const DEFAULT_TENTATIVE_COLORS: {
+  readonly fill: Color;
+  readonly line: Color;
+} = {
   /** Tentative fill color (white at 8% opacity: 0.08 * 255 ≈ 20) */
   fill: [255, 255, 255, 20] as Color,
   /** Tentative border/outline color (same as saved shapes for consistency) */
@@ -112,7 +115,11 @@ export const LINE_PATTERNS = ['solid', 'dashed', 'dotted'] as const;
 /**
  * Dash array patterns for border/outline rendering
  */
-export const DASH_ARRAYS = {
+export const DASH_ARRAYS: {
+  solid: null;
+  dashed: [number, number];
+  dotted: [number, number];
+} = {
   solid: null,
   dashed: [8, 4],
   dotted: [2, 4],
@@ -209,7 +216,15 @@ export const TOOLTIP_CHARACTER_SET: string[] = [
  * Sublayer props for tooltip text rendering.
  * Used by both draw-shape-layer and edit-shape-layer for area/distance tooltips.
  */
-export const TOOLTIP_SUBLAYER_PROPS = {
+export const TOOLTIP_SUBLAYER_PROPS: {
+  tooltips: typeof DEFAULT_TEXT_STYLE & {
+    fontFamily: string;
+    characterSet: string[];
+    getTextAnchor: string;
+    getAlignmentBaseline: string;
+    getPixelOffset: number[];
+  };
+} = {
   tooltips: {
     ...DEFAULT_TEXT_STYLE,
     fontFamily: 'Roboto MonoVariable, monospace',
@@ -224,7 +239,10 @@ export const TOOLTIP_SUBLAYER_PROPS = {
  * Shared edit handle sublayer props for EditableGeoJsonLayer.
  * Used by both draw-shape-layer and edit-shape-layer.
  */
-export const EDIT_HANDLE_SUBLAYER_PROPS = {
+export const EDIT_HANDLE_SUBLAYER_PROPS: {
+  editHandlePointOutline: { getFillColor: Color; getRadius: number };
+  editHandlePoint: { getFillColor: Color; getRadius: number };
+} = {
   editHandlePointOutline: {
     getFillColor: DEFAULT_EDIT_HANDLE_COLOR,
     getRadius: 6,
@@ -239,7 +257,8 @@ export const EDIT_HANDLE_SUBLAYER_PROPS = {
  * Combined sublayer props for EditableGeoJsonLayer with tooltips and edit handles.
  * Used by both draw-shape-layer and edit-shape-layer.
  */
-export const EDITABLE_LAYER_SUBLAYER_PROPS = {
+export const EDITABLE_LAYER_SUBLAYER_PROPS: typeof TOOLTIP_SUBLAYER_PROPS &
+  typeof EDIT_HANDLE_SUBLAYER_PROPS = {
   ...TOOLTIP_SUBLAYER_PROPS,
   ...EDIT_HANDLE_SUBLAYER_PROPS,
 };
@@ -375,7 +394,7 @@ export function formatDistanceTooltip(
  * Continuous edit event types that fire during dragging.
  * These are emitted repeatedly while the user drags during an edit operation.
  */
-export const CONTINUOUS_EDIT_TYPES = new Set([
+export const CONTINUOUS_EDIT_TYPES: Set<string> = new Set([
   'movePosition',
   'unionGeometry',
   'scaling',
@@ -387,7 +406,7 @@ export const CONTINUOUS_EDIT_TYPES = new Set([
  * Completion edit event types that fire when dragging ends.
  * These are emitted once when the user finishes an edit action.
  */
-export const COMPLETION_EDIT_TYPES = new Set([
+export const COMPLETION_EDIT_TYPES: Set<string> = new Set([
   'finishMovePosition',
   'addPosition',
   'removePosition',

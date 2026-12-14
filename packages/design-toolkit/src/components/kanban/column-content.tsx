@@ -18,6 +18,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { KanbanColContentProps } from './types';
 
 /**
@@ -47,7 +48,7 @@ export function KanbanColumnContent({
   className,
   column,
   ...rest
-}: KanbanColContentProps) {
+}: KanbanColContentProps): ReactElement {
   const cardIds = column.cards.map((card) => card.id);
 
   return (

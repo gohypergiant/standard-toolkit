@@ -18,7 +18,7 @@ import { useToastRegion } from 'react-aria/useToast';
 import { useToastQueue } from 'react-stately/useToastState';
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactElement, useEffect, useMemo, useRef, useState } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import {
   type QueuedToast,
@@ -80,7 +80,7 @@ export function NoticeList({
   placement,
   size = 'medium',
   ...rest
-}: NoticeListProps) {
+}: NoticeListProps): ReactElement {
   const queue = useMemo(
     () =>
       new ToastQueue<NoticeContent>({

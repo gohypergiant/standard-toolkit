@@ -15,6 +15,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { CarouselProvider } from './context';
 import styles from './style.module.css';
+import type { ReactElement } from 'react';
 import type { CarouselData, CarouselProps } from './types';
 
 const EMPTY_ITEMS: CarouselData[] = [];
@@ -53,7 +54,7 @@ export function Carousel({
   currentPosition,
   setCurrentPosition,
   ...rest
-}: CarouselProps) {
+}: CarouselProps): ReactElement {
   return (
     <CarouselProvider
       items={items}

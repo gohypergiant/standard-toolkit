@@ -16,6 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { useContextProps } from 'react-aria-components/slots';
 import { BadgeContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { BadgeProps } from './types';
 
 /**
@@ -56,7 +57,7 @@ import type { BadgeProps } from './types';
  * <Badge placement="top right" offset={designTokens.spacing.xs}>3</Badge>
  * ```
  */
-export function Badge({ ref, ...props }: BadgeProps) {
+export function Badge({ ref, ...props }: BadgeProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, BadgeContext);
 
   const { className, color = 'info', offset, placement, ...rest } = props;

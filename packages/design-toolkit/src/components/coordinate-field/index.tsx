@@ -20,6 +20,7 @@ import { filterDOMProps } from 'react-aria/filterDOMProps';
 import 'client-only';
 import {
   type CSSProperties,
+  type ReactElement,
   type ReactNode,
   useCallback,
   useMemo,
@@ -153,7 +154,10 @@ import type { CoordinateFieldProps } from './types';
  * />
  * ```
  */
-export function CoordinateField({ ref, ...props }: CoordinateFieldProps) {
+export function CoordinateField({
+  ref,
+  ...props
+}: CoordinateFieldProps): ReactElement {
   [props, ref] = useContextProps(props, ref, CoordinateFieldContext);
 
   const {

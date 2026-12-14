@@ -102,7 +102,7 @@ export class ScaleModeWithFreeTransform extends ScaleMode {
   override handleDragging(
     event: DraggingEvent,
     props: ModeProps<SimpleFeatureCollection>,
-  ) {
+  ): void {
     // biome-ignore lint/suspicious/noExplicitAny: Accessing private properties from parent class
     const self = this as any;
 
@@ -156,7 +156,7 @@ export class ScaleModeWithFreeTransform extends ScaleMode {
   override handleStopDragging(
     event: StopDraggingEvent,
     props: ModeProps<SimpleFeatureCollection>,
-  ) {
+  ): void {
     // biome-ignore lint/suspicious/noExplicitAny: Accessing private properties from parent class
     const self = this as any;
 

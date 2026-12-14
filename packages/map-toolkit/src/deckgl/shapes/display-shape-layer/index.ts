@@ -185,7 +185,7 @@ export class DisplayShapeLayer extends CompositeLayer<DisplayShapeLayerProps> {
 
   static override layerName = 'DisplayShapeLayer';
 
-  static override defaultProps = {
+  static override defaultProps: typeof DEFAULT_DISPLAY_PROPS = {
     ...DEFAULT_DISPLAY_PROPS,
   };
 
@@ -305,7 +305,7 @@ export class DisplayShapeLayer extends CompositeLayer<DisplayShapeLayerProps> {
     info: PickingInfo;
     mode?: string;
     sourceLayer?: Layer | null;
-  }) {
+  }): PickingInfo {
     // Handle hover end (moving off all shapes to empty space)
     // This must be checked BEFORE layer-specific logic to ensure hover state clears properly
     if (

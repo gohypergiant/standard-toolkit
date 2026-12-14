@@ -45,7 +45,7 @@ import {
 } from '../shared/create-map-store';
 import { MapModeEvents } from './events';
 import type { UniqueId } from '@accelint/core';
-import type { StoreHelpers } from '../shared/create-map-store';
+import type { MapStore, StoreHelpers } from '../shared/create-map-store';
 import type { MapModeEventType, ModeChangeDecisionPayload } from './types';
 
 const logger = createLoggerDomain('[MapMode]');
@@ -388,7 +388,10 @@ function handleModeChangeRequest(
 /**
  * Map mode store
  */
-export const modeStore = createMapStore<MapModeState, MapModeActions>({
+export const modeStore: MapStore<MapModeState, MapModeActions> = createMapStore<
+  MapModeState,
+  MapModeActions
+>({
   defaultState: {
     mode: DEFAULT_MODE,
     modeOwners: new Map(),

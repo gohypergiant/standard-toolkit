@@ -16,7 +16,7 @@ import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { IconProvider } from '../icon/context';
 import styles from './styles.module.css';
-import type { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef, ReactElement } from 'react';
 
 /**
  * HotkeySet - Container for grouping multiple Hotkey components.
@@ -39,7 +39,7 @@ import type { ComponentPropsWithRef } from 'react';
 export function HotkeySet({
   className,
   ...rest
-}: ComponentPropsWithRef<'div'>) {
+}: ComponentPropsWithRef<'div'>): ReactElement {
   return (
     <IconProvider size='large'>
       <div {...rest} className={clsx(styles.set, className)} />

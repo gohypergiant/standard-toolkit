@@ -17,6 +17,7 @@ import { useCardInteractions } from '../../hooks/kanban';
 import { Divider } from '../divider';
 import { useDragContext } from './kanban';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { KanbanCardProps } from './types';
 
 /**
@@ -48,7 +49,7 @@ export function KanbanCard({
   card,
   isActive,
   ...rest
-}: KanbanCardProps) {
+}: KanbanCardProps): ReactElement {
   const { isDragging, closestEdge, ref, style, attributes, listeners } =
     useCardInteractions(card);
   const { activeId } = useDragContext();

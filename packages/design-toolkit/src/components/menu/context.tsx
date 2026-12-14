@@ -13,7 +13,7 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { MenuProps } from './types';
 
@@ -21,5 +21,6 @@ import type { MenuProps } from './types';
  * Context for sharing Menu props across component tree.
  * Used internally by Menu subcomponents for variant and state coordination.
  */
-export const MenuContext =
-  createContext<ContextValue<MenuProps<unknown>, HTMLDivElement>>(null);
+export const MenuContext: Context<
+  ContextValue<MenuProps<unknown>, HTMLDivElement>
+> = createContext<ContextValue<MenuProps<unknown>, HTMLDivElement>>(null);

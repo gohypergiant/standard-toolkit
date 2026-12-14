@@ -12,7 +12,7 @@
 
 import { useGanttContext } from '../../context';
 import styles from './styles.module.css';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactElement } from 'react';
 
 /**
  * Row wrapper for the panel side, typically containing a row label. Paired 1:1 with `GanttContentRow`.
@@ -29,7 +29,10 @@ import type { PropsWithChildren } from 'react';
  * </GanttPanelContainer>
  * ```
  */
-export function GanttPanelRow({ children, ...rest }: PropsWithChildren) {
+export function GanttPanelRow({
+  children,
+  ...rest
+}: PropsWithChildren): ReactElement {
   const { rowHeightPx } = useGanttContext();
 
   return (

@@ -14,7 +14,7 @@
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { ColorPicker as ColorPickerIcon } from '@accelint/icons';
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import {
   ColorPicker as AriaColorPicker,
   ColorArea,
@@ -64,7 +64,7 @@ export function CustomColorPicker({
   isActive,
   isDisabled,
   onChange,
-}: Readonly<CustomColorPickerProps>) {
+}: Readonly<CustomColorPickerProps>): ReactElement {
   const [isOpen, setIsOpen] = useState(false);
 
   return (

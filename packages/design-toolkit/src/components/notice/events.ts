@@ -21,7 +21,13 @@ export const NoticeEventNamespace = 'Notice';
  * - actionSecondary: Secondary button was pressed
  * - close: Notice was closed/dismissed
  */
-export const NoticeEventTypes = {
+export const NoticeEventTypes: {
+  readonly queue: 'Notice:queue';
+  readonly dequeue: 'Notice:dequeue';
+  readonly actionPrimary: 'Notice:action:primary';
+  readonly actionSecondary: 'Notice:action:secondary';
+  readonly close: 'Notice:close';
+} = {
   queue: `${NoticeEventNamespace}:queue`,
   dequeue: `${NoticeEventNamespace}:dequeue`,
   actionPrimary: `${NoticeEventNamespace}:action:primary`,

@@ -13,7 +13,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useContext, useMemo } from 'react';
+import { type ReactElement, useContext, useMemo } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { TreeItem as AriaTreeItem } from 'react-aria-components/Tree';
 import { TreeContext, TreeItemContext } from './context';
@@ -44,7 +44,11 @@ import type { TreeItemProps } from './types';
  * @param props.id - Unique identifier for the tree item.
  * @returns The rendered TreeItem component.
  */
-export function TreeItem({ className, id, ...rest }: TreeItemProps) {
+export function TreeItem({
+  className,
+  id,
+  ...rest
+}: TreeItemProps): ReactElement {
   const { visibilityComputedKeys, visibleKeys, isStatic } =
     useContext(TreeContext);
   const { ancestors } = useContext(TreeItemContext);

@@ -12,6 +12,7 @@
 
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { LinesProps } from './types';
 
 /**
@@ -37,7 +38,7 @@ export function Lines({
   size = 'medium',
   variant = 'branch',
   isVisible = true,
-}: LinesProps) {
+}: LinesProps): ReactElement {
   return (
     <div
       className={clsx(styles.lines, styles[variant], className)}

@@ -16,6 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { useContextProps } from 'react-aria-components/slots';
 import { ClassificationBannerContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ClassificationBannerProps } from './types';
 
 const fallbackContent = {
@@ -51,7 +52,7 @@ const fallbackContent = {
 export function ClassificationBanner({
   ref,
   ...props
-}: ClassificationBannerProps) {
+}: ClassificationBannerProps): ReactElement {
   [props, ref] = useContextProps(
     props,
     ref ?? null,

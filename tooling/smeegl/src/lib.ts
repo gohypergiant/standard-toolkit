@@ -29,7 +29,7 @@ export async function smeegl(
   inOpt = '',
   outOpt = '',
   target: TargetType = 'SPRITESHEET',
-) {
+): Promise<void> {
   const cwd = process.cwd();
   const cmd = spreet ?? 'spreet';
 

@@ -19,6 +19,7 @@ import Problem from '@accelint/icons/problem';
 import Success from '@accelint/icons/success';
 import Warning from '@accelint/icons/warning';
 import { Icon } from '../icon';
+import type { ReactElement } from 'react';
 import type { NoticeIconProps } from './types';
 
 /**
@@ -40,7 +41,10 @@ import type { NoticeIconProps } from './types';
  * @param props.size - Size of the icon.
  * @returns The rendered NoticeIcon component.
  */
-export function NoticeIcon({ color = 'info', size }: NoticeIconProps) {
+export function NoticeIcon({
+  color = 'info',
+  size,
+}: NoticeIconProps): ReactElement {
   return (
     <Icon size={size === 'small' ? 'medium' : 'large'}>
       {color === 'info' && <Information />}

@@ -14,6 +14,6 @@ import fs from 'node:fs';
 import { stringify } from 'yaml';
 import type { CatalogInfo } from './catalog-info-template.js';
 
-export function saveCatalogInfo(catalogInfo: CatalogInfo, path: string) {
+export function saveCatalogInfo(catalogInfo: CatalogInfo, path: string): void {
   fs.writeFileSync(path, `---\n${stringify(catalogInfo)}`);
 }

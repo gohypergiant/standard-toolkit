@@ -13,6 +13,7 @@
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { Heading } from 'react-aria-components/Heading';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { DrawerTitleProps } from './types';
 
 /**
@@ -41,7 +42,7 @@ export function DrawerHeaderTitle({
   className,
   level = 2,
   ...rest
-}: DrawerTitleProps) {
+}: DrawerTitleProps): ReactElement {
   return (
     <Heading
       {...rest}

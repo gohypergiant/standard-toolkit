@@ -1,0 +1,28 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "generate": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "src/tokens/primitive.json",
+        "src/tokens/semantic.json",
+        "src/variants/variants.json",
+        "scripts/**",
+        "src/theme.css",
+        "oxfmt.config.ts",
+        "biome.json",
+        "$TURBO_ROOT$/biome.json",
+        "$TURBO_ROOT$/tooling/biome-config/*.json",
+        "$TURBO_ROOT$/tooling/oxfmt-config/config.js",
+        "$TURBO_ROOT$/scripts/license.js",
+        "$TURBO_ROOT$/scripts/license.mjs"
+      ],
+      "outputs": [
+        "src/tokens/tokens.css",
+        "src/tokens/themes.css",
+        "src/tokens/index.ts",
+        "src/variants/variants.css"
+      ]
+    }
+  }
+}

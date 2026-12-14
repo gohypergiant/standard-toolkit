@@ -14,8 +14,10 @@
 import 'client-only';
 import { useMediaStore } from 'media-chrome/react/media-store';
 import {
+  type Context,
   createContext,
   type PropsWithChildren,
+  type ReactElement,
   useContext,
   useMemo,
 } from 'react';
@@ -26,9 +28,10 @@ import type { MediaControlsContextValue } from './types';
  *
  * Provides shared configuration values (isDisabled) to all child controls.
  */
-export const MediaControlsContext = createContext<MediaControlsContextValue>({
-  isDisabled: false,
-});
+export const MediaControlsContext: Context<MediaControlsContextValue> =
+  createContext<MediaControlsContextValue>({
+    isDisabled: false,
+  });
 
 /**
  * Validates that media-chrome's MediaProvider is present.
@@ -99,7 +102,7 @@ export function useMediaControlsDisabled(propIsDisabled?: boolean): boolean {
 export function MediaControlsProvider({
   children,
   isDisabled = false,
-}: PropsWithChildren<Partial<MediaControlsContextValue>>) {
+}: PropsWithChildren<Partial<MediaControlsContextValue>>): ReactElement {
   const value = useMemo(() => ({ isDisabled }), [isDisabled]);
 
   return (

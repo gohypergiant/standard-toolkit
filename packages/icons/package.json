@@ -319,11 +319,12 @@
     "url": "https://github.com/gohypergiant/standard-toolkit"
   },
   "scripts": {
-    "build": "pnpm generate:icons && pnpm tsdown && pnpm run license && pnpm run check --linter-enabled=false",
+    "build": "pnpm tsdown",
     "check": "pnpm biome check --write .",
     "constellation-tracker": "pnpm exec constellation-tracker",
     "format": "pnpm biome format . --write --verbose",
     "format:check": "pnpm biome format . --verbose",
+    "generate": "pnpm generate:icons && pnpm run license && pnpm run check --linter-enabled=false",
     "generate:icons": "svgr --no-prettier --config-file svgr.config.mjs -- src/svg",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",

@@ -97,7 +97,10 @@ export class Cache<T> {
     nodes: TreeNode<T>[],
     lookup: Map<Key, CacheTreeNode<T>> = new Map(),
     parentKey: Key | null = null,
-  ) {
+  ): {
+    lookup: Map<Key, CacheTreeNode<T>>;
+    roots: Key[];
+  } {
     nodes.forEach((node) => {
       const { children, ...rest } = node;
 
@@ -135,7 +138,7 @@ export class Cache<T> {
    * @returns The cached node.
    * @throws {Error} If key is null/undefined or doesn't exist in cache.
    */
-  protected get(key: Key) {
+  protected get(key: Key): CacheTreeNode<T> {
     if (key == null) {
       throw new Error(`Key is ${key} (null/undefined) - this is invalid`);
     }
@@ -155,7 +158,7 @@ export class Cache<T> {
    * @param key - The node key to update.
    * @param node - The cache node data to store.
    */
-  protected set(key: Key, node: CacheTreeNode<T>) {
+  protected set(key: Key, node: CacheTreeNode<T>): void {
     this.cache.lookup.set(key, node);
   }
 
@@ -164,7 +167,7 @@ export class Cache<T> {
    *
    * @param key - The node key to remove.
    */
-  protected delete(key: Key) {
+  protected delete(key: Key): void {
     this.cache.lookup.delete(key);
   }
 
@@ -175,7 +178,7 @@ export class Cache<T> {
    * @param childKey - The child node key to add.
    * @param idx - The index position within parent's children.
    */
-  protected addToParent(parentKey: Key, childKey: Key, idx: number) {
+  protected addToParent(parentKey: Key, childKey: Key, idx: number): void {
     const parent = this.get(parentKey);
     const child = this.get(childKey);
     const index = Math.max(0, idx);
@@ -201,7 +204,7 @@ export class Cache<T> {
    * @param key - The node key to add to roots.
    * @param idx - The index position within roots array.
    */
-  protected addToRoot(key: Key, idx: number) {
+  protected addToRoot(key: Key, idx: number): void {
     const node = this.get(key);
     const index = Math.max(0, idx);
 
@@ -219,7 +222,7 @@ export class Cache<T> {
    * @param parentKey - The parent node key.
    * @param childKey - The child node key to remove.
    */
-  protected removeFromParent(parentKey: Key, childKey: Key) {
+  protected removeFromParent(parentKey: Key, childKey: Key): void {
     const parent = this.get(parentKey);
     const child = this.get(childKey);
 
@@ -239,7 +242,7 @@ export class Cache<T> {
    *
    * @param key - The node key to remove from roots.
    */
-  protected removeFromRoot(key: Key) {
+  protected removeFromRoot(key: Key): void {
     const node = this.get(key);
     const idx = this.cache.roots.indexOf(key);
 
@@ -260,7 +263,13 @@ export class Cache<T> {
    * @param position - Whether positioning before or after target.
    * @returns Object with parentKey and index for insertion.
    */
-  protected parentOrSibling(target: Key | null, position: 'before' | 'after') {
+  protected parentOrSibling(
+    target: Key | null,
+    position: 'before' | 'after',
+  ): {
+    parentKey: Key | null;
+    index: number;
+  } {
     let index: number;
     let parentKey: Key | null = null;
 
@@ -287,7 +296,7 @@ export class Cache<T> {
    *
    * @param key - The node key to traverse from.
    */
-  protected traverse(key: Key) {
+  protected traverse(key: Key): void {
     const node = this.get(key);
 
     this.cache.lookup.set(key, {
@@ -304,7 +313,7 @@ export class Cache<T> {
    * @param key - The node key to calculate visibility for.
    * @returns True if node and all ancestors have isVisible: true.
    */
-  protected calculateVisibility(key: Key) {
+  protected calculateVisibility(key: Key): boolean {
     let current = this.get(key);
     const ancestry = [current];
 
@@ -322,7 +331,7 @@ export class Cache<T> {
   /**
    * Recomputes visibility for all nodes in the tree.
    */
-  protected deriveVisibility() {
+  protected deriveVisibility(): void[] {
     return this.cache.roots.map((key) => this.traverse(key));
   }
 
@@ -425,7 +434,7 @@ export class Cache<T> {
    * }
    * ```
    */
-  getAllKeys() {
+  getAllKeys(): MapIterator<Key> {
     return this.cache.lookup.keys();
   }
 
@@ -445,7 +454,7 @@ export class Cache<T> {
    * }
    * ```
    */
-  getAllNodes() {
+  getAllNodes(): MapIterator<CacheTreeNode<T>> {
     return this.cache.lookup.values();
   }
 
@@ -491,7 +500,7 @@ export class Cache<T> {
    * cache.setNode('node-1', { key: 'node-1', isSelected: true, children: ['child-1', 'child-2'] });
    * ```
    */
-  setNode(key: Key, node: TreeNode<T>) {
+  setNode(key: Key, node: TreeNode<T>): void {
     this.set(key, {
       ...node,
       children: (node.children ?? []).map((child) => child.key),
@@ -517,7 +526,7 @@ export class Cache<T> {
    * cache.setAllNodes({ isVisible: false });
    * ```
    */
-  setAllNodes({ parentKey, children, ...rest }: Partial<TreeNode<T>>) {
+  setAllNodes({ parentKey, children, ...rest }: Partial<TreeNode<T>>): void {
     for (const node of this.cache.lookup.values()) {
       this.set(node.key, {
         ...node,
@@ -541,7 +550,7 @@ export class Cache<T> {
    * cache.deleteNode('node-1');
    * ```
    */
-  deleteNode(key: Key) {
+  deleteNode(key: Key): void {
     const node = this.cache.lookup.get(key);
 
     if (!node) {
@@ -583,7 +592,7 @@ export class Cache<T> {
     target: Key | null,
     nodes: TreeNode<T>[],
     position: 'before' | 'after',
-  ) {
+  ): void {
     const { parentKey, index } = this.parentOrSibling(target, position);
     const idx = index + (position === 'before' ? 0 : 1);
 
@@ -610,7 +619,7 @@ export class Cache<T> {
    * cache.insertNode(null, newNode, 0);
    * ```
    */
-  insertNode(parentKey: Key | null, node: TreeNode<T>, idx: number) {
+  insertNode(parentKey: Key | null, node: TreeNode<T>, idx: number): void {
     const { children, ...rest } = node;
 
     this.set(node.key, {
@@ -655,7 +664,11 @@ export class Cache<T> {
    * cache.moveNodes(null, new Set(['node-3']), 'after');
    * ```
    */
-  moveNodes(target: Key | null, nodes: Set<Key>, position: 'before' | 'after') {
+  moveNodes(
+    target: Key | null,
+    nodes: Set<Key>,
+    position: 'before' | 'after',
+  ): void {
     const { parentKey, index } = this.parentOrSibling(target, position);
     const idx = index + (position === 'before' ? 0 : 1);
 
@@ -681,7 +694,7 @@ export class Cache<T> {
    * cache.moveNode(null, 'node-1', 0);
    * ```
    */
-  moveNode(parentKey: Key | null, key: Key, idx: number) {
+  moveNode(parentKey: Key | null, key: Key, idx: number): void {
     const node = this.get(key);
 
     // remove from previous parent

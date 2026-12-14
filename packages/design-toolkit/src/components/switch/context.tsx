@@ -12,14 +12,15 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ProviderProps } from '@/lib/types';
 import type { SwitchProps } from './types';
 
 /** Context for sharing props across Switch components */
-export const SwitchContext =
-  createContext<ContextValue<SwitchProps, HTMLLabelElement>>(null);
+export const SwitchContext: Context<
+  ContextValue<SwitchProps, HTMLLabelElement>
+> = createContext<ContextValue<SwitchProps, HTMLLabelElement>>(null);
 
 /**
  * Sets default props for all Switch components within.
@@ -39,7 +40,7 @@ export const SwitchContext =
 export function SwitchProvider({
   children,
   ...props
-}: ProviderProps<SwitchProps>) {
+}: ProviderProps<SwitchProps>): ReactElement {
   return (
     <SwitchContext.Provider value={props}>{children}</SwitchContext.Provider>
   );

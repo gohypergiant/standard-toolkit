@@ -11,7 +11,7 @@
  */
 
 import { GanttStoreProvider } from '../context/store';
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 
 export type GanttStoreProviderProps = {
   startTimeMs?: number;
@@ -20,7 +20,11 @@ export type GanttStoreProviderProps = {
 export function createGanttStoreProvider({
   startTimeMs = 0,
 }: GanttStoreProviderProps = {}) {
-  return function GanttStoreWrapper({ children }: { children: ReactNode }) {
+  return function GanttStoreWrapper({
+    children,
+  }: {
+    children: ReactNode;
+  }): ReactElement {
     return (
       <GanttStoreProvider startTimeMs={startTimeMs}>
         {children}

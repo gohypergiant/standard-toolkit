@@ -17,6 +17,7 @@ import { DEFAULT_SLOT, useContextProps } from 'react-aria-components/slots';
 import { TextContext } from 'react-aria-components/Text';
 import { DetailsListContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { DetailsListProps } from './types';
 
 /**
@@ -55,7 +56,7 @@ import type { DetailsListProps } from './types';
  * - **DetailsListLabel**: Minimum of 1
  * - **DetailsListValue**: Minimum of 1
  */
-export function DetailsList({ ref, ...props }: DetailsListProps) {
+export function DetailsList({ ref, ...props }: DetailsListProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, DetailsListContext);
 
   const { children, classNames, align = 'justify', ...rest } = props;

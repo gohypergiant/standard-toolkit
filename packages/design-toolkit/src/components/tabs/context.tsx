@@ -13,13 +13,13 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ProviderProps } from '@/lib/types';
 import type { TabProps, TabsProps } from './types';
 
 /** Context for sharing props across Tabs components */
-export const TabsContext =
+export const TabsContext: Context<ContextValue<TabsProps, HTMLDivElement>> =
   createContext<ContextValue<TabsProps, HTMLDivElement>>(null);
 
 /**
@@ -41,11 +41,15 @@ export const TabsContext =
  * @param props.children - Child components that receive the context.
  * @returns The TabsContext provider wrapping children.
  */
-export function TabsProvider({ children, ...props }: ProviderProps<TabsProps>) {
+export function TabsProvider({
+  children,
+  ...props
+}: ProviderProps<TabsProps>): ReactElement {
   return <TabsContext.Provider value={props}>{children}</TabsContext.Provider>;
 }
 
-export const TabContext = createContext<ContextValue<TabProps, Element>>(null);
+export const TabContext: Context<ContextValue<TabProps, Element>> =
+  createContext<ContextValue<TabProps, Element>>(null);
 
 /**
  * Sets default props for all Tab components within, such as alignment or
@@ -67,6 +71,9 @@ export const TabContext = createContext<ContextValue<TabProps, Element>>(null);
  * </Tabs>
  * ```
  */
-export function TabProvider({ children, ...props }: ProviderProps<TabProps>) {
+export function TabProvider({
+  children,
+  ...props
+}: ProviderProps<TabProps>): ReactElement {
   return <TabContext.Provider value={props}>{children}</TabContext.Provider>;
 }

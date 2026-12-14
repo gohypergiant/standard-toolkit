@@ -12,7 +12,7 @@
 'use client';
 
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { ProviderProps } from '@/lib/types';
 import type { SearchFieldProps } from './types';
@@ -22,8 +22,9 @@ import type { SearchFieldProps } from './types';
  *
  * Provides context for SearchField component to share props
  */
-export const SearchFieldContext =
-  createContext<ContextValue<SearchFieldProps, HTMLDivElement>>(null);
+export const SearchFieldContext: Context<
+  ContextValue<SearchFieldProps, HTMLDivElement>
+> = createContext<ContextValue<SearchFieldProps, HTMLDivElement>>(null);
 
 /**
  * Provider for SearchField component
@@ -44,7 +45,7 @@ export const SearchFieldContext =
 export function SearchFieldProvider({
   children,
   ...props
-}: ProviderProps<SearchFieldProps>) {
+}: ProviderProps<SearchFieldProps>): ReactElement {
   return (
     <SearchFieldContext.Provider value={props}>
       {children}

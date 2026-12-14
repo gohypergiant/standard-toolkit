@@ -18,6 +18,7 @@ import { Radio as AriaRadio } from 'react-aria-components/RadioGroup';
 import { useContextProps } from 'react-aria-components/slots';
 import { RadioContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { RadioProps } from './types';
 
 /**
@@ -38,7 +39,7 @@ import type { RadioProps } from './types';
  * </RadioGroup>
  * ```
  */
-export function Radio({ ref, ...props }: RadioProps) {
+export function Radio({ ref, ...props }: RadioProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, RadioContext);
 
   const { classNames, children, labelPosition = 'end', ...rest } = props;

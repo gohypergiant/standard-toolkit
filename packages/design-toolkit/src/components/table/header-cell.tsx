@@ -16,7 +16,7 @@ import ArrowDown from '@accelint/icons/arrow-down';
 import ArrowUp from '@accelint/icons/arrow-up';
 import Kebab from '@accelint/icons/kebab';
 import { flexRender, type Header, type RowData } from '@tanstack/react-table';
-import { useContext, useState } from 'react';
+import { type ReactElement, useContext, useState } from 'react';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { Menu } from '../menu';
@@ -171,7 +171,7 @@ export function TableHeaderCell<T extends RowData>({
   header,
   hiddenKebabMenuIds,
   ...rest
-}: TableHeaderCellProps<T>) {
+}: TableHeaderCellProps<T>): ReactElement {
   const { columnSelection, variant, displayNumerals } =
     useContext(TableContext);
   const renderProps = header?.getContext();

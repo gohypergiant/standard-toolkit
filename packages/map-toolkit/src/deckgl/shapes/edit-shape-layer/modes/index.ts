@@ -59,7 +59,17 @@ import type { EditMode } from '../types';
  *
  * TranslateMode allows dragging to move the shape (generic translation).
  */
-const EDIT_MODE_INSTANCES = {
+const EDIT_MODE_INSTANCES: {
+  readonly view: ViewMode;
+  readonly 'bounding-transform': BoundingTransformMode;
+  readonly 'rectangle-transform': RectangleTransformMode;
+  readonly 'ellipse-transform': EllipseTransformMode;
+  readonly 'locked-bounding-transform': LockedBoundingTransformMode;
+  readonly 'vertex-transform': VertexTransformMode;
+  readonly 'circle-transform': CircleTransformMode;
+  readonly translate: TranslateMode;
+  readonly 'point-translate': PointTranslateMode;
+} = {
   view: new ViewMode(),
   'bounding-transform': new BoundingTransformMode(),
   'rectangle-transform': new RectangleTransformMode(),

@@ -29,7 +29,7 @@ import {
   sortFn_textCaseSensitive,
 } from '@tanstack/react-table';
 import { rowOrderingFeature } from './row-ordering-feature';
-import type { RowData } from '@tanstack/react-table';
+import type { ColumnHelper, RowData } from '@tanstack/react-table';
 
 /**
  * The TanStack Table feature set registered for every Table instance.
@@ -38,7 +38,25 @@ import type { RowData } from '@tanstack/react-table';
  * of TanStack types (`ColumnDef`, `CellContext`, etc.) when typing columns
  * for the Table component.
  */
-export const tableFeatures = createTableFeatures({
+export const tableFeatures: {
+  rowSortingFeature: typeof rowSortingFeature;
+  rowSelectionFeature: typeof rowSelectionFeature;
+  rowPinningFeature: typeof rowPinningFeature;
+  rowPaginationFeature: typeof rowPaginationFeature;
+  rowOrderingFeature: typeof rowOrderingFeature;
+  columnOrderingFeature: typeof columnOrderingFeature;
+  columnSizingFeature: typeof columnSizingFeature;
+  sortedRowModel: ReturnType<typeof createSortedRowModel>;
+  paginatedRowModel: ReturnType<typeof createPaginatedRowModel>;
+  sortFns: {
+    alphanumeric: typeof sortFn_alphanumeric;
+    alphanumericCaseSensitive: typeof sortFn_alphanumericCaseSensitive;
+    basic: typeof sortFn_basic;
+    datetime: typeof sortFn_datetime;
+    text: typeof sortFn_text;
+    textCaseSensitive: typeof sortFn_textCaseSensitive;
+  };
+} = createTableFeatures({
   rowSortingFeature,
   rowSelectionFeature,
   rowPinningFeature,
@@ -76,6 +94,9 @@ export type TableFeatures = typeof tableFeatures;
  * const columns = [columnHelper.accessor('firstName', { header: 'First Name' })];
  * ```
  */
-export function createTableColumnHelper<TData extends RowData>() {
+export function createTableColumnHelper<TData extends RowData>(): ColumnHelper<
+  TableFeatures,
+  TData
+> {
   return createColumnHelper<TableFeatures, TData>();
 }

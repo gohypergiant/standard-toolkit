@@ -14,6 +14,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import CloseIcon from '@accelint/icons/cancel';
 import PinIcon from '@accelint/icons/pin';
 import {
+  type ReactElement,
   useCallback,
   useMemo,
   useRef,
@@ -167,7 +168,7 @@ export function FloatingCardProvider({
   initialPinned,
   bounds = 'provider',
   className,
-}: FloatingCardProviderProps) {
+}: FloatingCardProviderProps): ReactElement {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [cards, setCards] = useState<Record<UniqueId, HTMLDivElement>>({});
 

@@ -14,6 +14,7 @@
 import { TIMELINE_CHUNK_WIDTH_PX } from '../../constants';
 import { formatTimestampLabel } from '../../utils/formatting';
 import styles from '../styles.module.css';
+import type { ReactElement } from 'react';
 
 /**
  * Single tick mark drawn beneath a timeline chunk label.
@@ -26,7 +27,7 @@ import styles from '../styles.module.css';
  * </div>
  * ```
  */
-export function Tick() {
+export function Tick(): ReactElement {
   return (
     <div className={styles['chunk-tick-container']}>
       <span className={styles['chunk-tick']} />
@@ -51,7 +52,9 @@ type TimelineChunkProps = {
  * ))}
  * ```
  */
-export function TimelineChunk({ timestampMs }: TimelineChunkProps) {
+export function TimelineChunk({
+  timestampMs,
+}: TimelineChunkProps): ReactElement {
   return (
     <div
       className={styles.chunk}

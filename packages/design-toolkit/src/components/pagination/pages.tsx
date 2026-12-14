@@ -14,7 +14,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useContext, useMemo } from 'react';
+import { type ReactElement, useContext, useMemo } from 'react';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { ToggleButton } from '../button/toggle';
 import { PaginationContext } from './context';
@@ -40,7 +40,10 @@ import type { PaginationPagesProps } from './types';
  * @param props.onPress - Handler called when a page button is pressed.
  * @returns The rendered PaginationPages component, or null if invalid state.
  */
-export function PaginationPages({ className, onPress }: PaginationPagesProps) {
+export function PaginationPages({
+  className,
+  onPress,
+}: PaginationPagesProps): ReactElement[] | null {
   const { page, total, isLoading, setPage } = useContext(PaginationContext);
   const { minRange, maxRange } = useMemo(
     () => getPaginationRange(total, page),

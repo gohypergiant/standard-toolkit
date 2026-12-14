@@ -14,7 +14,7 @@
 
 import type { Key } from '@react-types/shared';
 import 'client-only';
-import { useCallback, useMemo } from 'react';
+import { type ReactElement, useCallback, useMemo } from 'react';
 import {
   isOptionGroupArray,
   useValueSelector,
@@ -44,7 +44,7 @@ import { OptionsSection } from '../options/section';
  * @param props - ValueSelectorProps from react-querybuilder.
  * @returns The rendered ValueSelector dropdown.
  */
-export function ValueSelector(props: ValueSelectorProps) {
+export function ValueSelector(props: ValueSelectorProps): ReactElement {
   const {
     className,
     handleOnChange,

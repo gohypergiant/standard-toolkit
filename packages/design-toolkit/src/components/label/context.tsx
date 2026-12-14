@@ -13,14 +13,14 @@
 
 import type { ProviderProps } from '@/lib/types';
 import 'client-only';
-import { createContext } from 'react';
+import { type Context, createContext, type ReactElement } from 'react';
 import type { ContextValue } from 'react-aria-components/slots';
 import type { LabelProps } from './types';
 
 /**
  * Context for sharing Label props across component tree.
  */
-export const LabelContext =
+export const LabelContext: Context<ContextValue<LabelProps, HTMLLabelElement>> =
   createContext<ContextValue<LabelProps, HTMLLabelElement>>(null);
 
 /**
@@ -44,7 +44,7 @@ export const LabelContext =
 export function LabelProvider({
   children,
   ...props
-}: ProviderProps<LabelProps>) {
+}: ProviderProps<LabelProps>): ReactElement {
   return (
     <LabelContext.Provider value={props}>{children}</LabelContext.Provider>
   );

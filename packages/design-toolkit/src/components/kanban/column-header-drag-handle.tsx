@@ -14,6 +14,7 @@ import 'client-only';
 
 import DragVert from '@accelint/icons/drag-vert';
 import { Icon } from '../icon';
+import type { ReactElement } from 'react';
 
 /**
  * KanbanColumnHeaderDragHandle - Visual indicator for column dragging
@@ -28,7 +29,7 @@ import { Icon } from '../icon';
  * </KanbanColumnHeader>
  * ```
  */
-export function KanbanColumnHeaderDragHandle() {
+export function KanbanColumnHeaderDragHandle(): ReactElement {
   return (
     <Icon size='small' aria-label='Drag column'>
       <DragVert />

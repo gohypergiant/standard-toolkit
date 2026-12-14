@@ -19,6 +19,7 @@ import { useContextProps } from 'react-aria-components/slots';
 import { IconProvider } from '../icon/context';
 import { ButtonContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ButtonProps } from './types';
 
 /**
@@ -74,7 +75,7 @@ import type { ButtonProps } from './types';
  * <Button color="serious">Delete</Button>
  * ```
  */
-export function Button({ ref, ...props }: ButtonProps) {
+export function Button({ ref, ...props }: ButtonProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, ButtonContext);
 
   const {

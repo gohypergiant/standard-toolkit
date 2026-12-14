@@ -40,7 +40,9 @@ type UseScrollSyncProps = {
  * useScrollSync({ horizontalScrollElement: ganttContentElement });
  * ```
  */
-export function useScrollSync({ horizontalScrollElement }: UseScrollSyncProps) {
+export function useScrollSync({
+  horizontalScrollElement,
+}: UseScrollSyncProps): void {
   const { ganttContentElement, ganttPanelElement, rootElement } =
     useGanttContext();
   const { totalBounds, msPerPx } = useTemporalDataContext();

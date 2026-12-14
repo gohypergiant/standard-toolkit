@@ -16,6 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { useContextProps } from 'react-aria-components/slots';
 import { IconContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { IconProps } from './types';
 
 /**
@@ -60,7 +61,7 @@ import type { IconProps } from './types';
  * </Button>
  * ```
  */
-export function Icon({ ref, ...props }: IconProps) {
+export function Icon({ ref, ...props }: IconProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, IconContext);
 
   const { children, className, size = 'medium', ...rest } = props;

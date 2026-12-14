@@ -36,7 +36,22 @@ const EXPANDED = `${ASCII_ALL}${LATIN_ALL}`;
  * Valid keys for predefined character sets.
  * Used for type-safe character set selection.
  */
-export type CharacterSetsKeys = keyof typeof CHARACTER_SETS;
+export type CharacterSetsKeys =
+  | 'ALL_NUMBERS'
+  | 'ASCII_ALL'
+  | 'ASCII_ALPHA_NUMERIC'
+  | 'ASCII_LETTERS'
+  | 'ASCII_LETTERS_LOWERCASE'
+  | 'ASCII_LETTERS_UPPERCASE'
+  | 'ASCII_SYMBOLS'
+  | 'AUTO'
+  | 'EXPANDED'
+  | 'LATIN_ALL'
+  | 'LATIN_ALPHA_NUMERIC'
+  | 'LATIN_LETTERS'
+  | 'LATIN_LETTERS_LOWERCASE'
+  | 'LATIN_LETTERS_UPPERCASE'
+  | 'LATIN_SYMBOLS';
 
 /**
  * Predefined character sets for TextLayer.
@@ -71,23 +86,24 @@ export type CharacterSetsKeys = keyof typeof CHARACTER_SETS;
  * });
  * ```
  */
-export const CHARACTER_SETS = Object.freeze({
-  ALL_NUMBERS,
+export const CHARACTER_SETS: Readonly<Record<CharacterSetsKeys, string>> =
+  Object.freeze({
+    ALL_NUMBERS,
 
-  ASCII_ALL,
-  ASCII_ALPHA_NUMERIC,
-  ASCII_LETTERS,
-  ASCII_LETTERS_LOWERCASE,
-  ASCII_LETTERS_UPPERCASE,
-  ASCII_SYMBOLS,
+    ASCII_ALL,
+    ASCII_ALPHA_NUMERIC,
+    ASCII_LETTERS,
+    ASCII_LETTERS_LOWERCASE,
+    ASCII_LETTERS_UPPERCASE,
+    ASCII_SYMBOLS,
 
-  AUTO,
-  EXPANDED,
+    AUTO,
+    EXPANDED,
 
-  LATIN_ALL,
-  LATIN_ALPHA_NUMERIC,
-  LATIN_LETTERS,
-  LATIN_LETTERS_LOWERCASE,
-  LATIN_LETTERS_UPPERCASE,
-  LATIN_SYMBOLS,
-} as const);
+    LATIN_ALL,
+    LATIN_ALPHA_NUMERIC,
+    LATIN_LETTERS,
+    LATIN_LETTERS_LOWERCASE,
+    LATIN_LETTERS_UPPERCASE,
+    LATIN_SYMBOLS,
+  } as const);

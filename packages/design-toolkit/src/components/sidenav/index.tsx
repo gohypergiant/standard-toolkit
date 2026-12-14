@@ -14,7 +14,7 @@
 import 'client-only';
 import { useOn } from '@accelint/bus/react';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { useState } from 'react';
+import { type ReactElement, useState } from 'react';
 import { HeadingContext } from 'react-aria-components/Heading';
 import { DEFAULT_SLOT, Provider } from 'react-aria-components/slots';
 import { SidenavContext } from './context';
@@ -98,7 +98,7 @@ export function Sidenav({
   isHiddenWhenClosed,
   children,
   ...rest
-}: SidenavProps) {
+}: SidenavProps): ReactElement | null {
   const [isOpen, setIsOpen] = useState(false);
 
   useOn(SidenavEventTypes.toggle, (data: SidenavToggleEvent) => {

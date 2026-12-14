@@ -13,9 +13,14 @@
 'use client';
 
 import 'client-only';
-import { useMemo } from 'react';
+import {
+  type ChangeEvent,
+  type FocusEvent,
+  type KeyboardEvent,
+  type ReactElement,
+  useMemo,
+} from 'react';
 import { useCoordinateFieldStateContext } from './context';
-import type { ChangeEvent, FocusEvent, KeyboardEvent } from 'react';
 import type { CoordinateSegmentProps } from './types';
 
 /**
@@ -93,7 +98,7 @@ export function CoordinateSegment({
   onAutoRetreat,
   pad,
   ariaLabel,
-}: CoordinateSegmentProps) {
+}: CoordinateSegmentProps): ReactElement {
   const contextState = useCoordinateFieldStateContext();
 
   const effectiveIsDisabled = contextState.isDisabled ?? isDisabled;

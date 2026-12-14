@@ -16,6 +16,7 @@ import { clsx } from '@accelint/design-foundation/lib/utils';
 import { composeRenderProps } from 'react-aria-components/composeRenderProps';
 import { DisclosurePanel } from 'react-aria-components/Disclosure';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { AccordionPanelProps } from './types';
 
 /**
@@ -49,7 +50,7 @@ export function AccordionPanel({
   children,
   className,
   ...rest
-}: AccordionPanelProps) {
+}: AccordionPanelProps): ReactElement {
   return (
     <DisclosurePanel
       {...rest}

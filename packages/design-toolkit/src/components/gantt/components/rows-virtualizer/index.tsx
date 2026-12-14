@@ -11,7 +11,12 @@
  * governing permissions and limitations under the License.
  */
 
-import { Children, type ComponentProps, type PropsWithChildren } from 'react';
+import {
+  Children,
+  type ComponentProps,
+  type PropsWithChildren,
+  type ReactElement,
+} from 'react';
 import { useGanttContext } from '@/components/gantt/context';
 import { useRootElementHeight } from '@/components/gantt/hooks/use-root-element-height';
 import { useTotalDataRegionThresholds } from '@/components/gantt/hooks/use-total-data-region-thresholds';
@@ -68,7 +73,9 @@ function RowsVirtualizerRoot({
  * </ContentRowsVirtualizer>
  * ```
  */
-export function ContentRowsVirtualizer({ children }: PropsWithChildren) {
+export function ContentRowsVirtualizer({
+  children,
+}: PropsWithChildren): ReactElement {
   const { ganttContentElement } = useGanttContext();
   const { totalBounds, msPerPx } = useTemporalDataContext();
 
@@ -102,6 +109,8 @@ export function ContentRowsVirtualizer({ children }: PropsWithChildren) {
  * </PanelRowsVirtualizer>
  * ```
  */
-export function PanelRowsVirtualizer({ children }: PropsWithChildren) {
+export function PanelRowsVirtualizer({
+  children,
+}: PropsWithChildren): ReactElement {
   return <RowsVirtualizerRoot role='list'>{children}</RowsVirtualizerRoot>;
 }

@@ -20,6 +20,7 @@ import { TextContext } from 'react-aria-components/Text';
 import { IconContext } from '../icon/context';
 import { HeroContext } from './context';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { HeroProps } from './types';
 
 /**
@@ -59,7 +60,7 @@ import type { HeroProps } from './types';
  * - **Stack** (default): Vertical layout with larger icon and stacked content
  * - **Grid** (compact=true): Horizontal layout with smaller icon beside content
  */
-export function Hero({ ref, ...props }: HeroProps) {
+export function Hero({ ref, ...props }: HeroProps): ReactElement {
   [props, ref] = useContextProps(props, ref ?? null, HeroContext);
 
   const { children, classNames, compact, ...rest } = props;

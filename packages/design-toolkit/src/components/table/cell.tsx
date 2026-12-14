@@ -13,7 +13,7 @@
 
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { flexRender, type RowData } from '@tanstack/react-table';
-import { useContext } from 'react';
+import { type ReactElement, useContext } from 'react';
 import { HeaderColumnAction } from './constants/table';
 import { TableContext } from './context';
 import styles from './styles.module.css';
@@ -44,7 +44,7 @@ export function TableCell<T extends RowData>({
   className,
   cell,
   ...rest
-}: TableCellProps<T>) {
+}: TableCellProps<T>): ReactElement {
   const { columnSelection, persistNumerals, displayNumerals, variant } =
     useContext(TableContext);
   const isNumeral = cell?.column.id === HeaderColumnAction.NUMERAL;

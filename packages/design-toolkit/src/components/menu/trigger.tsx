@@ -30,4 +30,4 @@ import { MenuTrigger as AriaMenuTrigger } from 'react-aria-components/Menu';
  * </MenuTrigger>
  * ```
  */
-export const MenuTrigger = AriaMenuTrigger;
+export const MenuTrigger: typeof AriaMenuTrigger = AriaMenuTrigger;

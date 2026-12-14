@@ -14,7 +14,7 @@
 // These tokens drive the storybook stories.
 // future: generate these
 
-export const tokens = {
+export const tokens: Record<string, Record<string, string[]>> = {
   bg: {
     base: [
       'bg-surface-default',

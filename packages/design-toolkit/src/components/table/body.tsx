@@ -14,6 +14,7 @@
 import { clsx } from '@accelint/design-foundation/lib/utils';
 import { TableRow } from './row';
 import type { RowData } from '@tanstack/react-table';
+import type { ReactElement } from 'react';
 import type { TableBodyProps } from './types';
 
 /**
@@ -40,7 +41,7 @@ export function TableBody<T extends RowData>({
   ref,
   rows,
   ...rest
-}: TableBodyProps<T>) {
+}: TableBodyProps<T>): ReactElement {
   return (
     <tbody
       {...rest}

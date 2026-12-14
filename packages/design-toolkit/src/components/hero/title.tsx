@@ -27,4 +27,4 @@ import { Heading } from 'react-aria-components/Heading';
  * </Hero>
  * ```
  */
-export const HeroTitle = Heading;
+export const HeroTitle: typeof Heading = Heading;
