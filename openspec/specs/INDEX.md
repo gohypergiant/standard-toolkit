@@ -3,6 +3,7 @@
 | Capability | Purpose | Related | Last touched by |
 | --- | --- | --- | --- |
 | api-doc-generation | Automated generation of TypeScript/React API reference documentation from source code, outputting to a centralized documentation site structure. | | |
+| barrel-generation | Defines how a package's root barrel file (default `src/index.ts`) is derived from its source files: which files are indexed, which exports are re-exported, and how names are ordered, bannered and formatted. | indexer-cli | configurable-indexer-cli |
 | bearing-range-measurement | Interactive drag-to-measure tool providing great-circle distance (km + NM) and true bearing (0-360°) between two map points, rendered at the line's midpoint. |  | bearing-range |
 | coordinate-formatting | Structured, per-part coordinate formatting (DD/DDM/DMS/MGRS/UTM) in `@accelint/geo` — the parts data model, carry/precision rules, boundary handling, and out-of-range signaling that string formatters compose over. |  | plain-decimal-coordinate-magnitudes |
 | coordinate-grid-layers | Defines requirements for the coordinate grid layer system in `@accelint/map-toolkit`. Provides `GARSLayer` and `MGRSLayer` as standalone deck.gl layers built on a shared `BaseGridLayer` abstraction. Covers rendering, zoom configuration, styling, and event bus integration. | | |
@@ -14,6 +15,7 @@
 | docs-website-foundation | Core infrastructure for the fumadocs-based documentation website including routing, content loading, and page rendering. | | |
 | drawer-layout-tracks | Allows consumers to configure an open DrawerLayout placement’s grid track while preserving existing semantic Drawer-size behavior by default. | | add-configurable-drawer-layout-tracks |
 | generation-task-orchestration | Specifies deterministic, correctly ordered, cached, and documented generation of monorepo source artifacts. |  | coordinate-turbo-generation-tasks |
+| indexer-cli | Defines how the `indexer` command is invoked and configured (target resolution, flag and config precedence, formatter selection, exit codes, distribution), forming the stable contract for package `index` scripts and downstream monorepos. | barrel-generation | configurable-indexer-cli |
 | land-defense-icons | Defines the 25 land and defense icons published by `@accelint/icons` (launchers, air-defense systems, artillery, vehicles, radar, comms, missile profiles, troops, sites), and how they share the existing icon contract and coexist with the `radar` icon. | | add-land-defense-icons-batch-2 |
 | side-nav-links | Defines how design-toolkit sidenav links render: the external-link arrow, current-page styling, and links inside `SidenavMenu`. | | sidenav-items-native-links |
 | stepper-accessibility | Defines accessibility requirements for Stepper components including ARIA patterns, keyboard navigation, screen reader announcements, and focus management to ensure keyboard-only and assistive technology users can navigate multi-step workflows. | stepper-composition, stepper-navigation, stepper-state-management, stepper-styling | add-stepper-component |

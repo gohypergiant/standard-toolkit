@@ -524,7 +524,7 @@
     "format:check": "pnpm format:biome:check && pnpm format:css:check",
     "format:css": "pnpm oxfmt --write \"./src/**/*.css\"",
     "format:css:check": "pnpm oxfmt --check \"./src/**/*.css\"",
-    "index": "pnpm zx ../../scripts/build-index.ts packages/design-toolkit",
+    "index": "indexer",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",

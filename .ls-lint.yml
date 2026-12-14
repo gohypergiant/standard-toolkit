@@ -25,6 +25,7 @@ ignore:
   - .agents
   - .pi
   - .devin
+  - .auditkit
   - EPISTEMIC-MAP.md
   - node_modules
   - 'apps/docs'

@@ -71,8 +71,9 @@ context: |
                         libraries; next build for apps/next and apps/docs;
                         cached Turbo `generate` tasks produce tracked source
                         outputs before package indexing and builds; generated
-                        barrel index.ts files use `pnpm index` (Turbo `index`
-                        task → scripts/build-index.ts on oxc-parser).
+                        barrel index.ts files use `pnpm index` per package or
+                        `pnpm indexer` at the root (Turbo `index` task →
+                        the `indexer` CLI in tooling/indexer).
                         NTDS masked spritesheets are regenerated manually
                         with `pnpm --filter @accelint/ntds run
                         generate:masked`, which requires `spreet`.

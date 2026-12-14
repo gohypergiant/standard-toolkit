@@ -190,6 +190,9 @@ importers:
       '@accelint/constellation-tracker':
         specifier: workspace:*
         version: link:tooling/constellation-tracker
+      '@accelint/indexer':
+        specifier: workspace:*
+        version: link:tooling/indexer
       '@accelint/smeegl':
         specifier: workspace:*
         version: link:tooling/smeegl
@@ -1645,6 +1648,40 @@ importers:
         version: 4.1.12(@types/node@24.19.5)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-istanbul@4.1.12)(happy-dom@21.0.4)(jsdom@25.0.1(supports-color@8.1.1))(supports-color@8.1.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
 
   tooling/eslint-config: {}
+
+  tooling/indexer:
+    dependencies:
+      '@biomejs/biome':
+        specifier: ~2.5.13
+        version: 2.5.13
+      commander:
+        specifier: ^14.0.0
+        version: 14.0.3
+      globby:
+        specifier: ^14.1.0
+        version: 14.1.0
+      oxc-parser:
+        specifier: ^0.149.0
+        version: 0.149.0
+    devDependencies:
+      '@accelint/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@accelint/vitest-config':
+        specifier: workspace:*
+        version: link:../vitest-config
+      '@types/node':
+        specifier: ^24
+        version: 24.19.5
+      tsdown:
+        specifier: ^0.18.0
+        version: 0.18.4(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)(publint@0.3.25)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^4.0.15
+        version: 4.1.12(@types/node@24.19.5)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-istanbul@4.1.12)(happy-dom@21.0.4)(jsdom@25.0.1(supports-color@8.1.1))(supports-color@8.1.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
 
   tooling/oxfmt-config: {}
 

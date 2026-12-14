@@ -1,0 +1,46 @@
+---
+title: "generatedNotice"
+description: The default banner that marks a barrel file as generated
+source: tooling/indexer/src/index.ts
+source_sha: 528deaeb74991d023be2ddb31a6046e730bae857
+doc_sha: e17780dc9b594e2e7689b850a86b518c7ccb61d3
+deprecated: false
+updated: 2026-12-14
+---
+
+## Usage
+
+```javascript
+import { defineConfig, generatedNotice } from '@accelint/indexer';
+
+export default defineConfig({
+  banner: `// my header\n\n${generatedNotice}`,
+});
+```
+
+## Reference
+
+```typescript
+const generatedNotice: string
+```
+
+The value is a doc comment reading `THIS IS A GENERATED FILE. DO NOT ALTER DIRECTLY.`, followed by a newline. It carries no license text, so a `banner` option replaces the whole top of file. Include `generatedNotice` in your own banner to keep the notice.
+
+## Examples
+
+### Example: License header plus notice
+
+```javascript
+import { defineConfig, generatedNotice } from '@accelint/indexer';
+
+const license = '/* Copyright 2026 Example Corp. */\n\n';
+
+export default defineConfig({
+  banner: `${license}${generatedNotice}`,
+});
+```
+
+## Related
+
+- [defineConfig](./define-config) - Type a config file's default export
+- [@accelint/indexer](./index) - CLI options and behavior

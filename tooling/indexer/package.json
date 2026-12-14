@@ -1,0 +1,80 @@
+{
+  "name": "@accelint/indexer",
+  "description": "A configurable CLI that generates a package's root barrel file from its source files.",
+  "version": "0.0.0",
+  "author": "https://hypergiant.com",
+  "$schema": "https://json.schemastore.org/package",
+  "bin": {
+    "indexer": "./dist/main.mjs"
+  },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "globby": "^14.1.0",
+    "oxc-parser": "^0.149.0"
+  },
+  "devDependencies": {
+    "@accelint/typescript-config": "workspace:*",
+    "@accelint/vitest-config": "workspace:*",
+    "@types/node": "^24",
+    "tsdown": "^0.18.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  },
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
+  },
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "./dist/**",
+    "./catalog-info.yaml",
+    "./CHANGELOG.md",
+    "./package.json",
+    "./README.md"
+  ],
+  "keywords": [
+    "dev-tk",
+    "tooling"
+  ],
+  "license": "Apache-2.0",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "owner": "default/pathfinder",
+  "peerDependencies": {
+    "@biomejs/biome": "^2.5.13"
+  },
+  "peerDependenciesMeta": {
+    "@biomejs/biome": {
+      "optional": true
+    }
+  },
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gohypergiant/standard-toolkit"
+  },
+  "scripts": {
+    "check": "pnpm biome check --write .",
+    "constellation-tracker": "pnpm exec constellation-tracker",
+    "format": "pnpm biome format . --write --verbose",
+    "format:check": "pnpm biome format . --verbose",
+    "license": "pnpm zx ../../scripts/license.mjs",
+    "lint": "pnpm biome lint . --verbose",
+    "lint:package": "pnpm publint",
+    "pre-build": "pnpm tsdown",
+    "prepare": "pnpm run pre-build",
+    "test": "pnpm vitest --dir=src",
+    "typecheck": "pnpm tsc --noEmit -p tsconfig.dev.json"
+  },
+  "sideEffects": false,
+  "subPath": "tooling/indexer",
+  "title": "Indexer",
+  "type": "module",
+  "types": "./dist/index.d.mts"
+}
