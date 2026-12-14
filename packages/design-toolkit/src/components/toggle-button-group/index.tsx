@@ -19,6 +19,7 @@ import {
 } from 'react-aria-components';
 import { Icon } from '../icon';
 import styles from './styles.module.css';
+import type { ReactElement } from 'react';
 import type { ToggleButtonGroupProps } from './types';
 
 /**
@@ -52,7 +53,7 @@ export function ToggleButtonGroup({
   isIconOnly = false,
   selectedKeys,
   ...rest
-}: Readonly<ToggleButtonGroupProps>) {
+}: Readonly<ToggleButtonGroupProps>): ReactElement {
   return (
     <BaseToggleButtonGroup
       aria-label='button-group'
