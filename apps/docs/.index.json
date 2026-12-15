@@ -1980,6 +1980,30 @@
       "source_sha": "d11bf0c9cd595573047ade6929a6c0028564db50",
       "doc_sha": "7dad6ad1027c3a643100471980faee426f5b1852",
       "updated": "2026-07-14T00:00:00.000Z"
+    },
+    {
+      "source": "tooling/indexer/package.json",
+      "doc": "apps/docs/content/docs/tooling/indexer/index.mdx",
+      "entities": ["@accelint/indexer"],
+      "source_sha": "825acc0d7f6b290ae3f9821914c65bfce1d53942",
+      "doc_sha": "367ad3ba652935a32d563fce780634b87fcc1d0b",
+      "updated": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "source": "tooling/indexer/src/config.ts",
+      "doc": "apps/docs/content/docs/tooling/indexer/define-config.mdx",
+      "entities": ["defineConfig"],
+      "source_sha": "fe7ded01c6780ea471367bb2fbc253ece8a7ae9d",
+      "doc_sha": "a7f5ff52311ff3f21cc49c9ac395f67b3c254a82",
+      "updated": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "source": "tooling/indexer/src/index.ts",
+      "doc": "apps/docs/content/docs/tooling/indexer/generated-notice.mdx",
+      "entities": ["generatedNotice"],
+      "source_sha": "528deaeb74991d023be2ddb31a6046e730bae857",
+      "doc_sha": "e17780dc9b594e2e7689b850a86b518c7ccb61d3",
+      "updated": "2026-12-14T00:00:00.000Z"
     }
   ]
 }

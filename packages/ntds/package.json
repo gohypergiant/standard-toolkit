@@ -114,7 +114,7 @@
     "generate": "pnpm run generate:core && pnpm run license && pnpm run check --linter-enabled=false",
     "generate:core": "pnpm exec smeegl --in ./icons/core --out ./src/core --target REACT",
     "generate:masked": "pnpm exec smeegl --in ./icons/masked --out ./src/spritesheets/masked --crc DEC --target SPRITESHEET && pnpm run license && pnpm run check --linter-enabled=false",
-    "index": "pnpm zx ../../scripts/build-index.ts packages/ntds",
+    "index": "indexer",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",
