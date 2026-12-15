@@ -21,8 +21,11 @@ context: |
   define generation inputs, outputs, and dependency edges in package-level
   `turbo.json`; NTDS `index` depends on `generate`, and `license` depends on
   `index`.
-  Package manager: pnpm 10.25; develop on Node >=24 (.nvmrc), published
-  packages support Node >=22; public npm registry.
+  Package manager: pnpm, version pinned by the root `packageManager` field
+  (source of truth). Workspace-level pnpm settings (allowBuilds, overrides,
+  patchedDependencies, nodeOptions) live in `pnpm-workspace.yaml`; `.npmrc`
+  holds registry and fund settings only. Develop on Node >=24 (.nvmrc),
+  published packages support Node >=22; public npm registry.
 
   ## Tech Stack
   - Runtime:            Node.js 22+ for consumers, 24+ for development

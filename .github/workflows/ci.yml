@@ -4,6 +4,8 @@ on:
     branches: ['main']
   pull_request:
     types: [opened, synchronize]
+permissions:
+  contents: read
 env:
   TURBO_TELEMETRY_DISABLED: 1
 concurrency:
@@ -25,6 +27,11 @@ jobs:
           key: ${{ runner.os }}-turbo-${{ github.sha }}
           restore-keys: |
             ${{ runner.os }}-turbo-
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
 
       - name: Setup PNPM
         uses: pnpm/setup@v3
@@ -57,4 +64,45 @@ jobs:
       - run: pnpm run typecheck:scripts
 
       - name: Test Packages
+        run: pnpm run test
+
+  # Exercises the Node floor (>=22) that published packages declare in
+  # `engines.node`. Install and build on the development Node (.nvmrc), then
+  # run the tests on Node 22.
+  node-22-floor:
+    name: Test on Node 22 (consumer floor)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Repo
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node (development)
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Setup PNPM
+        uses: pnpm/setup@v3
+        with:
+          cache: true
+          save-cache: false
+          install: false
+
+      - name: Install Dependencies
+        run: pnpm install
+
+      - name: Prebuild Bin Executables
+        run: pnpm run pre-build
+
+      - name: Build Packages
+        run: pnpm run build
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Test Packages on Node 22
         run: pnpm run test

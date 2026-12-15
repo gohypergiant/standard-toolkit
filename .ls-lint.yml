@@ -41,6 +41,7 @@ ignore:
   - '{apps,packages,tooling}/*/playwright-report'
   - '{apps,packages,tooling}/*/test-results'
   - '{apps,packages,tooling}/*/storybook-static'
+  - '{apps,packages,tooling}/*/.vitest-attachments'
   - '*/*/*/__*__'
   - '*/*/*/*/__*__'
   - '*/*/*/*/*/__*__'
