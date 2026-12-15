@@ -64,8 +64,7 @@
     "vitest": "^4.0.15"
   },
   "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
+    "node": ">=22"
   },
   "exports": {
     "./camera": "./dist/camera/index.js",

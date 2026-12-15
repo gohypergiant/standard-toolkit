@@ -177,7 +177,7 @@ The only persisted browser state is design-toolkit's audio/video volume and mute
 - `coverage-comment.yml` — PR coverage reporting
 - `security.yml` — TruffleHog secret scanning + Semgrep OSS
 
-Node version for all workflows comes from `.nvmrc`.
+Node version: every workflow that installs dependencies runs `actions/setup-node` with `node-version-file: .nvmrc` (currently 24, the development floor), placed before `pnpm/setup`. `ci.yml` also has a `node-22-floor` job that builds on the `.nvmrc` Node and then runs `pnpm run test` on Node 22, the floor published packages declare in `engines.node`. The pnpm version comes from the root `packageManager` field; the root `devEngines.packageManager` enforces pnpm >=12 for development. Published packages declare no `engines.pnpm`, so consumers are not tied to a pnpm version.
 
 **Build orchestration:** Turbo (`turbo.json`) defines a cached root `generate` task; `build` depends on `generate`, `index`, `^index` (generated barrels), and `^build`. Packages with generated outputs declare their generation inputs, outputs, and dependency edges in package-level `turbo.json` files. NTDS orders `generate` before `index`; the root `license` task depends on `index`; `check`, `format`, and `format:check` depend on `license`. Git hooks use lefthook: pre-commit runs the piped `index-license-check` job (`pnpm turbo run index --filter='[HEAD]'`, then the license script and Biome check for staged files) alongside `pnpm run format:deps`; fixed files are staged. Pre-push runs the non-blocking JSDoc audit plus type checking, dependency/package/file linting, and script type checking.
 
@@ -195,7 +195,7 @@ Node version for all workflows comes from `.nvmrc`.
 
 > Testing patterns and standards are defined in [openspec/config.yaml](./openspec/config.yaml); this section covers local setup and commands.
 
-**Local Setup:** Node ≥24 for development (`.nvmrc`; published packages support ≥22) + pnpm 10.25 (see `packageManager`); `pnpm install`, then `pnpm build`. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [documentation/getting-started.md](./documentation/getting-started.md).
+**Local Setup:** Node ≥24 for development (`.nvmrc`; published packages support ≥22) + the pnpm version pinned in the root `packageManager` field (source of truth; workspace-level pnpm settings such as the build-script allowlist, overrides, patches and node options live in `pnpm-workspace.yaml`, while `.npmrc` holds only registry and fund settings); `pnpm install`, then `pnpm build`. See [CONTRIBUTING.md](./CONTRIBUTING.md) and [documentation/getting-started.md](./documentation/getting-started.md).
 
 **Verification Gate (run after every change):** `pnpm run build` → `pnpm run typecheck` → `pnpm run test` → `pnpm run lint` → `pnpm run format`. CI runs `typecheck` in every package right after `build`, and additionally runs `pre-build`, `format:check`, `lint:fs`, `lint:deps`, `lint:rac`, `lint:package`, and `typecheck:scripts`.
 

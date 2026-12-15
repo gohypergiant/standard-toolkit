@@ -26,9 +26,15 @@
     "typescript": "^5.9.3",
     "zx": "^8.8.5"
   },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=12",
+      "onFail": "error"
+    }
+  },
   "engines": {
-    "node": ">=24",
-    "pnpm": ">=12"
+    "node": ">=24"
   },
   "license": "Apache-2.0",
   "packageManager": "pnpm@12.21.0",
