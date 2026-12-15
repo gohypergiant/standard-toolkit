@@ -4,6 +4,8 @@ on:
     branches: ['main']
   pull_request:
     types: [opened, synchronize]
+permissions:
+  contents: read
 env:
   TURBO_TELEMETRY_DISABLED: 1
 concurrency:
