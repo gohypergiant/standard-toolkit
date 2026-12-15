@@ -1,7 +1,7 @@
 {
   "name": "@accelint/bus",
   "description": "An open-source event bus library.",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "dependencies": {
