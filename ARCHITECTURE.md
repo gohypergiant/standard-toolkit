@@ -200,7 +200,7 @@ Node version: every workflow that installs dependencies runs `actions/setup-node
 
 **Verification Gate (run after every change):** `pnpm run build` → `pnpm run typecheck` → `pnpm run test` → `pnpm run lint` → `pnpm run format`. CI runs `typecheck` in every package right after `build`, and additionally runs `pre-build`, `format:check`, `lint:fs`, `lint:deps`, `lint:rac`, `lint:package`, and `typecheck:scripts`.
 
-**Testing Frameworks:** Vitest 4 (shared `@accelint/vitest-config` dom/no-dom, istanbul coverage, BroadcastChannel mock), @testing-library/react + user-event + jest-dom, fast-check (property-based, predicates), Playwright Test (apps/next integration tests and MemLab driver), Vitest browser mode via `@vitest/browser-playwright` on Chromium (visual regression, `*.visual.tsx`), MemLab (memory), vitest bench (`*.bench.ts`, predicates).
+**Testing Frameworks:** Vitest 5 (shared `@accelint/vitest-config` dom/no-dom, istanbul coverage, BroadcastChannel mock), @testing-library/react + user-event + jest-dom, fast-check (property-based, predicates), Playwright Test (apps/next integration tests and MemLab driver), Vitest browser mode via `@vitest/browser-playwright` on Chromium (visual regression, `*.visual.tsx`), MemLab (memory), vitest bench (`*.bench.ts`, predicates).
 
 **Code Quality Tools:** Biome 2 (shared config) for TS/JS; Oxfmt for CSS in design-toolkit and design-foundation; `@accelint/prettier-config` remains unchanged but is no longer used there; ls-lint (kebab-case filenames); syncpack; publint; lefthook git hooks; `scripts/audit-docblocks.mjs` JSDoc audit (pre-push, non-blocking).
 

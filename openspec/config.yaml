@@ -50,7 +50,7 @@ context: |
   - Data Layer:         No databases. Geospatial data formats: coordinates
                         (DD/DDM/DMS/MGRS), GeoJSON via turf, tile coords;
                         @accelint/dataset for type-safe geospatial config
-  - Testing:            Vitest 4 via shared @accelint/vitest-config
+  - Testing:            Vitest 5 via shared @accelint/vitest-config
                         (istanbul coverage; clearMocks/mockReset/restoreMocks
                         all true); @testing-library/react + user-event +
                         jest-dom; fast-check (packages/predicates); in
