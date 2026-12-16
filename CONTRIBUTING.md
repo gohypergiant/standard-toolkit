@@ -83,7 +83,7 @@ For the big picture, see [ARCHITECTURE.md](./ARCHITECTURE.md). If a word or acro
 
 1. **Pick a task.** Choose an issue. Ask the team if someone is already on it (Accelint staff can ask in team chat; outside contributors should comment on the issue). Assign it to yourself.
 2. **Make a branch** from `main`. Never work directly on `main`. Name it like `feat/short-title` or `fix/short-title`.
-3. **Plan bigger changes first.** If the change touches many files, adds public API, or adds a new component, write down your approach before you code. The repository uses a spec-first process for this (see `openspec/config.yaml`). For a small fix or a docs change, skip this.
+3. **Plan bigger changes first.** If the change touches many files, adds public API, or adds a new component, write down your approach before you code. The repository uses a spec-first process for this (see `openspec/config.yaml`). For a small fix or a docs change, skip this. Contributors perform the OpenSpec workflow; code owners own `openspec/config.yaml` and the two INDEX files (`openspec/specs/INDEX.md`, `openspec/changes/archive/INDEX.md`).
 4. **Fix bugs test-first.** Write a test that fails because of the bug. Then fix the bug and watch the test pass.
 5. **Make the change.** Keep it small and focused. Do not refactor unrelated code in the same pull request.
 6. **Run the checks** in the next section.
