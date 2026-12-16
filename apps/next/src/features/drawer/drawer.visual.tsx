@@ -250,7 +250,7 @@ describe('DrawerLayout effective tracks', () => {
   test.each(DRAWER_TRACK_CASES)(
     'should resolve the configured $placement track in a fixed container',
     async ({ placement, configured }) => {
-      render(
+      await render(
         <DrawerTrackFixture
           tracks={{ [placement]: configured }}
           placement={placement}
@@ -264,7 +264,7 @@ describe('DrawerLayout effective tracks', () => {
   test.each(DRAWER_TRACK_CASES)(
     'should fall back to the semantic $placement track when it is not configured',
     async ({ placement }) => {
-      render(<DrawerTrackFixture placement={placement} />);
+      await render(<DrawerTrackFixture placement={placement} />);
 
       await expectDrawerTrack(getDrawerLayout(), placement, '200px');
     },
@@ -273,7 +273,7 @@ describe('DrawerLayout effective tracks', () => {
   test.each(DRAWER_TRACK_CASES)(
     'should keep the configured $placement track at zero with no open Drawer',
     async ({ placement, configured }) => {
-      render(
+      await render(
         <DrawerTrackFixture
           isOpen={false}
           placement={placement}
@@ -288,7 +288,7 @@ describe('DrawerLayout effective tracks', () => {
   test.each(DRAWER_TRACK_CASES)(
     'should resolve the configured $placement track after a settled close and reopen',
     async ({ placement, configured }) => {
-      render(
+      await render(
         <DrawerTrackFixture
           tracks={{ [placement]: configured }}
           placement={placement}
@@ -302,7 +302,7 @@ describe('DrawerLayout effective tracks', () => {
   test.each(DRAWER_TRACK_CASES)(
     'should use one configured $placement track for concurrent same-placement Drawers',
     async ({ placement, configured }) => {
-      render(
+      await render(
         <DrawerTrackFixture
           hasDuplicate
           placement={placement}
@@ -340,7 +340,7 @@ describe('DrawerLayout push and overlay compatibility', () => {
   ] as const)(
     'should preserve $name effective track and main placement',
     async ({ push, track, tracks, expectedMainColumns }) => {
-      render(
+      await render(
         <DrawerTrackFixture placement='right' push={push} tracks={tracks} />,
       );
 
@@ -350,7 +350,7 @@ describe('DrawerLayout push and overlay compatibility', () => {
   );
 
   test('should retain configured Drawer accessible names, keyboard operation, and visibility', async () => {
-    render(
+    await render(
       <DrawerTrackFixture
         isOpen={false}
         placement='right'
@@ -381,7 +381,7 @@ describe('DrawerLayout push and overlay compatibility', () => {
   });
 
   test('should retain Sidenav reservation when a different configured Drawer is open', async () => {
-    render(
+    await render(
       <DrawerTrackFixture
         placement='right'
         hasSidenav
@@ -413,7 +413,7 @@ describe('DrawerLayout configured track visual regression', () => {
       );
 
       test(`should capture the configured ${scenario.name} track after a settled close and reopen (${mode} mode)`, async () => {
-        render(
+        await render(
           <ThemeProvider defaultMode={mode}>
             <DrawerTrackFixture
               placement='right'
