@@ -63,6 +63,15 @@ jobs:
       - run: pnpm run lint:package
       - run: pnpm run typecheck:scripts
 
+      - name: Cache Vitest module transforms
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.vitest-cache
+          key: vitest-fs-cache-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml', '**/vitest.config.*') }}-${{ github.sha }}
+          restore-keys: |
+            vitest-fs-cache-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml', '**/vitest.config.*') }}-
+            vitest-fs-cache-${{ runner.os }}-
+
       - name: Test Packages
         run: pnpm run test
 
