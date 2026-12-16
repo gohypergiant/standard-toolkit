@@ -1,7 +1,7 @@
 {
   "name": "@accelint/indexer",
   "description": "A configurable CLI that generates a package's root barrel file from its source files.",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "bin": {

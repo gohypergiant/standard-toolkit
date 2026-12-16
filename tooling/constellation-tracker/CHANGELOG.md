@@ -1,5 +1,11 @@
 # @accelint/constellation-tracker
 
+## 1.0.3
+
+### Patch Changes
+
+- a4f6724: Removes the `engines.pnpm` constraint so consumers are no longer tied to a pnpm version range. Node support (`>=22`) is unchanged. The monorepo now requires pnpm >=12 through the root `devEngines.packageManager`.
+
 ## 1.0.2
 
 ### Patch Changes

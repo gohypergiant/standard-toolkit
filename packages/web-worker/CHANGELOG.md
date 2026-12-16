@@ -1,5 +1,15 @@
 # @accelint/worker
 
+## 0.2.0
+
+### Minor Changes
+
+- aebc239: Export the `WorkerClient<Functions>` type, which describes the object `create()` returns. `create()` now declares it as its return type, which is the same shape as before.
+
+### Patch Changes
+
+- a4f6724: Removes the `engines.pnpm` constraint so consumers are no longer tied to a pnpm version range. Node support (`>=22`) is unchanged. The monorepo now requires pnpm >=12 through the root `devEngines.packageManager`.
+
 ## 0.1.7
 
 ### Patch Changes

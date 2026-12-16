@@ -1,5 +1,11 @@
 # @accelint/temporal
 
+## 0.1.7
+
+### Patch Changes
+
+- a4f6724: Removes the `engines.pnpm` constraint so consumers are no longer tied to a pnpm version range. Node support (`>=22`) is unchanged. The monorepo now requires pnpm >=12 through the root `devEngines.packageManager`.
+
 ## 0.1.6
 
 ### Patch Changes
