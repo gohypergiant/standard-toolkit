@@ -95,7 +95,7 @@
     "memlab:headed": "playwright test --config=src/memlab/config/playwright.config.ts --headed",
     "memlab:report": "npx tsx src/memlab/scripts/generate-report.ts",
     "start": "NODE_ENV=production next start",
-    "test": "pnpm vitest --ui --project=unit",
+    "test": "pnpm vitest --project=unit",
     "test:integration": "playwright test",
     "test:integration:headed": "playwright test --headed",
     "visual": "vitest --project=visual --run --no-coverage",

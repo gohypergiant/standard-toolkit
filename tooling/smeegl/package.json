@@ -78,7 +78,7 @@
     "lint:package": "pnpm publint",
     "pre-build": "pnpm tsdown",
     "prepare": "pnpm run pre-build",
-    "test": "pnpm vitest --ui --dir=test"
+    "test": "pnpm vitest --dir=test"
   },
   "sideEffects": false,
   "subPath": "tooling/smeegl",

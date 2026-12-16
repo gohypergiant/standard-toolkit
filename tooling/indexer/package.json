@@ -70,7 +70,7 @@
     "lint:package": "pnpm publint",
     "pre-build": "pnpm tsdown",
     "prepare": "pnpm run pre-build",
-    "test": "pnpm vitest --ui --dir=src",
+    "test": "pnpm vitest --dir=src",
     "typecheck": "pnpm tsc --noEmit -p tsconfig.dev.json"
   },
   "sideEffects": false,

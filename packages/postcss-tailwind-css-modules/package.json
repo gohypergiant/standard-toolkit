@@ -56,7 +56,7 @@
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",
-    "test": "pnpm vitest --ui run",
+    "test": "pnpm vitest run",
     "typecheck": "pnpm tsc --noEmit"
   },
   "sideEffects": false,
