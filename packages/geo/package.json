@@ -11,6 +11,7 @@
   "devDependencies": {
     "@accelint/typescript-config": "workspace:*",
     "@accelint/vitest-config": "workspace:*",
+    "@vitest/ui": "^5.1.2",
     "fast-check": "^4.1.1",
     "tsdown": "^0.18.0",
     "typescript": "^5.9.3",
@@ -104,7 +105,7 @@
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",
-    "test": "pnpm vitest --dir=src",
+    "test": "pnpm vitest --ui --dir=src",
     "typecheck": "pnpm tsc --noEmit -p tsconfig.dev.json"
   },
   "sideEffects": false,

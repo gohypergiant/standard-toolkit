@@ -11,7 +11,8 @@
  */
 
 import { uuid } from '@accelint/core';
-import { Add, Kebab } from '@accelint/icons';
+import Add from '@accelint/icons/add';
+import Kebab from '@accelint/icons/kebab';
 import { useState } from 'react';
 import { Button } from '../button';
 import { Icon } from '../icon';

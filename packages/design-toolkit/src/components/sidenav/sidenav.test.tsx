@@ -11,7 +11,7 @@
  */
 
 import { uuid } from '@accelint/core';
-import { Placeholder } from '@accelint/icons';
+import Placeholder from '@accelint/icons/placeholder';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Heading } from 'react-aria-components/Heading';
@@ -42,6 +42,20 @@ import type {
 } from './types';
 
 const id = uuid();
+
+const TOOLTIP_DELAY_MS = 250;
+
+/** Fake timers so the validation debounce can be advanced instead of awaited. */
+function setupUser() {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  userEvent.setup({
+    advanceTimers: vi.advanceTimersByTime,
+  });
+}
+
+function flushTooltip() {
+  return act(() => vi.advanceTimersByTimeAsync(TOOLTIP_DELAY_MS));
+}
 
 function setup(
   {
@@ -127,7 +141,6 @@ function setup(
 describe('Sidenav', () => {
   it('should not render expanded content', async () => {
     setup();
-    screen.debug();
     expect(
       screen.getByText('Application Header').classList.toString(),
     ).includes('transient');
@@ -276,6 +289,7 @@ describe('SidenavLink arrow and tooltip', () => {
   });
 
   it('does not show the tooltip while the nav is open', async () => {
+    setupUser();
     render(
       <SidenavContext value={{ id, isOpen: true }}>
         <SidenavLink href='/internal' textValue='Test link'>
@@ -287,11 +301,11 @@ describe('SidenavLink arrow and tooltip', () => {
     await userEvent.click(document.body);
     await userEvent.hover(screen.getByRole('link'));
 
-    // Wait past the 250ms tooltip delay before asserting it never opened.
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    await flushTooltip();
 
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
+  vi.useRealTimers();
 });
 
 describe('SidenavLink current state', () => {

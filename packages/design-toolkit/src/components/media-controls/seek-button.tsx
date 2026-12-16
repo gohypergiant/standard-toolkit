@@ -12,7 +12,8 @@
 'use client';
 
 import 'client-only';
-import { FastForward, FastRewind } from '@accelint/icons';
+import FastForward from '@accelint/icons/fast-forward';
+import FastRewind from '@accelint/icons/fast-rewind';
 import {
   MediaActionTypes,
   useMediaDispatch,

@@ -46,6 +46,7 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/ui": "^5.1.2",
     "client-only": "^0.0.1",
     "maplibre-gl": "^5.24.0",
     "milsymbol": "^3.0.2",
@@ -239,7 +240,7 @@
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",
     "preview": "pnpm storybook dev -p 6007",
-    "test": "pnpm vitest --dir=src",
+    "test": "pnpm vitest --ui --dir=src",
     "test:watch": "pnpm vitest --dir=src --watch",
     "typecheck": "pnpm tsc --noEmit -p tsconfig.dist.json",
     "typecheck:dev": "pnpm tsc --noEmit -p tsconfig.dev.json"

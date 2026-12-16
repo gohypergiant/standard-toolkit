@@ -22,6 +22,7 @@
     "@accelint/typescript-config": "workspace:*",
     "@accelint/vitest-config": "workspace:*",
     "@types/node": "^24",
+    "@vitest/ui": "^5.1.2",
     "tsdown": "^0.18.0",
     "vitest": "^5.1.2"
   },
@@ -77,7 +78,7 @@
     "lint:package": "pnpm publint",
     "pre-build": "pnpm tsdown",
     "prepare": "pnpm run pre-build",
-    "test": "pnpm vitest --dir=test"
+    "test": "pnpm vitest --ui --dir=test"
   },
   "sideEffects": false,
   "subPath": "tooling/smeegl",

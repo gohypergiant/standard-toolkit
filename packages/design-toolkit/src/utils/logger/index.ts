@@ -11,7 +11,8 @@
  * governing permissions and limitations under the License.
  */
 
-import { bootstrap, type LogLevel } from '@accelint/logger';
+import { bootstrap } from '@accelint/logger/default/bootstrap';
+import type { LogLevel } from '@accelint/logger';
 
 // NOTE: we don't want to use the singleton variant getLogger to
 // allow for an independent logging setup that can be controlled

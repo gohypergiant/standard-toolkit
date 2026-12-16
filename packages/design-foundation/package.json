@@ -22,6 +22,7 @@
     "@types/css-modules": "^1.0.5",
     "@types/node": "^24",
     "@types/string-hash": "^1.1.3",
+    "@vitest/ui": "^5.1.2",
     "autoprefixer": "^10.4.21",
     "clsx": "^2.1.1",
     "esbuild-fix-imports-plugin": "^1.0.23",
@@ -94,7 +95,7 @@
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",
-    "test": "pnpm vitest --dir=src",
+    "test": "pnpm vitest --ui --dir=src",
     "test:watch": "pnpm vitest --dir=src --watch",
     "typecheck": "pnpm tsc --noEmit -p tsconfig.dev.json"
   },

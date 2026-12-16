@@ -15,6 +15,7 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@types/react": "^19",
+    "@vitest/ui": "^5.1.2",
     "goober": "^2.1.16",
     "radashi": "^12.6.2",
     "react": "^19",
@@ -84,7 +85,7 @@
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",
-    "test": "pnpm vitest --dir=src",
+    "test": "pnpm vitest --ui --dir=src",
     "test:watch": "pnpm vitest --dir=src --watch",
     "typecheck": "pnpm tsc --noEmit -p tsconfig.dev.json"
   },

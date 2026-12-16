@@ -11,13 +11,11 @@
  */
 /** biome-ignore-all lint/correctness/useUniqueElementIds: ids are unique for these stories */
 
-import {
-  CenterOn,
-  CollapseAll,
-  ExpandAll,
-  LockFill,
-  Placeholder,
-} from '@accelint/icons';
+import CenterOn from '@accelint/icons/center-on';
+import CollapseAll from '@accelint/icons/collapse-all';
+import ExpandAll from '@accelint/icons/expand-all';
+import LockFill from '@accelint/icons/lock-fill';
+import Placeholder from '@accelint/icons/placeholder';
 import Warning from '@accelint/icons/warning';
 import { type ReactNode, useState } from 'react';
 import { useTreeActions } from '@/hooks/use-tree/actions';

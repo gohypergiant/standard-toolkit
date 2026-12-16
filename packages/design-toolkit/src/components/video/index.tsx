@@ -13,7 +13,8 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { Loop, Problem } from '@accelint/icons';
+import Loop from '@accelint/icons/loop';
+import Problem from '@accelint/icons/problem';
 import { formatError } from 'media-chrome/dist/labels/labels.js';
 import { MediaController } from 'media-chrome/react';
 import {

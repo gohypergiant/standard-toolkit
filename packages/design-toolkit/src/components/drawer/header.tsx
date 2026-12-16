@@ -12,7 +12,7 @@
 'use client';
 
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { Cancel } from '@accelint/icons';
+import Cancel from '@accelint/icons/cancel';
 import 'client-only';
 import {
   type ComponentPropsWithRef,

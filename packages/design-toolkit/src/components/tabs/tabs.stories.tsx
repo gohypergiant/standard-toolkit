@@ -12,7 +12,9 @@
 /** biome-ignore-all lint/correctness/useUniqueElementIds: ids are unique for these stories */
 
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { Add, Check, Group } from '@accelint/icons';
+import Add from '@accelint/icons/add';
+import Check from '@accelint/icons/check';
+import Group from '@accelint/icons/group';
 import { useState } from 'react';
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';

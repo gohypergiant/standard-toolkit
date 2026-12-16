@@ -15,6 +15,7 @@
     "@changesets/cli": "^3.0.2",
     "@ls-lint/ls-lint": "^2.3.1",
     "@types/node": "^24",
+    "@vitest/ui": "^5.1.2",
     "lefthook": "^2.0.11",
     "oxc-parser": "^0.149.0",
     "oxfmt": "^0.82.0",
@@ -25,6 +26,7 @@
     "tsx": "^4.21.0",
     "turbo": "^2.11.5",
     "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
     "zx": "^8.8.5"
   },
   "devEngines": {
@@ -85,6 +87,9 @@
     "preview": "pnpm turbo run preview",
     "preview:filter": "pnpm turbo-filter preview",
     "test": "pnpm turbo run test",
+    "test:projects": "pnpm vitest run --project '!*visual*'",
+    "test:projects:ui": "pnpm vitest --ui --project '!*visual*'",
+    "test:projects:watch": "pnpm vitest --watch --project '!*visual*'",
     "typecheck": "pnpm turbo run typecheck",
     "typecheck:scripts": "pnpm tsc --noEmit -p scripts"
   },

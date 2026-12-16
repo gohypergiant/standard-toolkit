@@ -27,15 +27,13 @@ import {
   SidenavTrigger,
   useTheme,
 } from '@accelint/design-toolkit';
-import {
-  Brightness,
-  Connection,
-  ExpandLeftPanel,
-  GlobalShare,
-  Grid,
-  Newspaper,
-  Waffle,
-} from '@accelint/icons';
+import Brightness from '@accelint/icons/brightness';
+import Connection from '@accelint/icons/connection';
+import ExpandLeftPanel from '@accelint/icons/expand-left-panel';
+import GlobalShare from '@accelint/icons/global-share';
+import Grid from '@accelint/icons/grid';
+import Newspaper from '@accelint/icons/newspaper';
+import Waffle from '@accelint/icons/waffle';
 import { useRouter } from 'next/navigation';
 import { Heading, Text } from 'react-aria-components';
 

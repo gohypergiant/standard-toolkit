@@ -15,14 +15,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import type { VideoProps } from './types';
 
-vi.mock('@accelint/icons', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@accelint/icons')>();
-  return {
-    ...actual,
-    Loop: () => <svg data-testid='loop-icon' />,
-    Problem: () => <svg data-testid='problem-icon' />,
-  };
-});
+vi.mock('@accelint/icons/loop', () => ({
+  default: () => <svg data-testid='loop-icon' />,
+}));
+vi.mock('@accelint/icons/problem', () => ({
+  default: () => <svg data-testid='problem-icon' />,
+}));
 
 // Mock media-chrome hooks
 const mockDispatch = vi.fn();

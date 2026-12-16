@@ -12,17 +12,18 @@
 
 import baseConfig from '@accelint/vitest-config/dom';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig, mergeConfig } from 'vitest/config';
+import { configDefaults, defineProject, mergeConfig } from 'vitest/config';
+import { mockPrettyTerminal } from '../../scripts/vitest/pretty-terminal.js';
 
 export default mergeConfig(
-  baseConfig,
-  defineConfig({
+  mergeConfig(baseConfig, mockPrettyTerminal),
+  defineProject({
     plugins: [tailwindcss()],
     test: {
       globals: true,
       setupFiles: './src/test/setup.ts',
       environment: 'jsdom',
-      exclude: ['./storybook-static'],
+      exclude: [...configDefaults.exclude, './storybook-static'],
       typecheck: {
         tsconfig: './tsconfig.dev.json',
       },

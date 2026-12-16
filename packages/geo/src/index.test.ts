@@ -12,15 +12,12 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import {
-  createCoordinate,
-  parseDecimalDegrees,
-  parseDegreesDecimalMinutes,
-  parseDegreesMinutesSeconds,
-  parseMGRS,
-} from '.';
-import { coordinateSystems } from './coordinates/coordinate';
+import { coordinateSystems, createCoordinate } from './coordinates/coordinate';
+import { parseDecimalDegrees } from './coordinates/latlon/decimal-degrees/parser';
+import { parseDegreesDecimalMinutes } from './coordinates/latlon/degrees-decimal-minutes/parser';
+import { parseDegreesMinutesSeconds } from './coordinates/latlon/degrees-minutes-seconds/parser';
 import { EXHAUSTIVE_ERRORS } from './coordinates/latlon/internal/exhaustive-errors';
+import { parseMGRS } from './coordinates/mgrs/parser';
 import { toMgrsParts } from './coordinates/mgrs/parts';
 import { parseUTM } from './coordinates/utm/parser';
 import { toUtmParts } from './coordinates/utm/parts';

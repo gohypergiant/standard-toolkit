@@ -39,6 +39,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^4.3.2",
+    "@vitest/ui": "^5.1.2",
     "autoprefixer": "^10.4.21",
     "client-only": "^0.0.1",
     "esbuild-fix-imports-plugin": "^1.0.23",
@@ -530,7 +531,7 @@
     "lint:package": "pnpm publint",
     "preview": "pnpm storybook dev -p 6006",
     "preview:docs": "pnpm storybook dev --docs -p 6006",
-    "test": "pnpm vitest --dir=src",
+    "test": "pnpm vitest --ui --dir=src",
     "test:watch": "pnpm vitest --dir=src --watch",
     "typecheck": "pnpm tsc --noEmit -p tsconfig.dist.json",
     "typecheck:dev": "pnpm tsc --noEmit -p tsconfig.dev.json"
