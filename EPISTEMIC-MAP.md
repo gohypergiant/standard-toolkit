@@ -1,8 +1,8 @@
 # Epistemic Map
 
-_Last updated: 2026-12-15 · 144 facts · 51 open questions · 280 assumptions · 15 risks · 4 resolved since tracking began_
+_Last updated: 2026-12-15 · 145 facts · 51 open questions · 280 assumptions · 14 risks · 4 resolved since tracking began_
 
-This repository is currently **Assumption-Heavy**: 144 validated facts against 346 unresolved questions, assumptions, and risks. Most of what matters here is still unvalidated — treat this as the priority list before scaling.
+This repository is currently **Assumption-Heavy**: 145 validated facts against 345 unresolved questions, assumptions, and risks. Most of what matters here is still unvalidated — treat this as the priority list before scaling.
 
 ## Facts (Known Known)
 
@@ -2583,32 +2583,27 @@ The seven *.test-d.ts type-level test files (every, filter, xor, lens, get-safe-
 - `tooling/vitest-config/no-dom.js:lines 18-31` -- test block has no typecheck option, so vitest does not execute test-d files
 - `packages/core/src/safe-enum/safe-enum/index.test-d.ts:lines 62 and 72` -- ts-expect-error assertions that SafeEnum yields an error string for non-const or mixed enums
 
-## Questions (Known Unknown)
-
 ### EM-001 · How and where the three accelint.io sites (design-toolkit Storybook,...
 
 Confidence: CONFIRMED
 Category: architecture-technical
-Severity: high
+Severity: medium
 First seen: 2026-12-03
-Evidence: `ARCHITECTURE.md:line 128 (section 3.3 Deployment)`, `ARCHITECTURE.md:line 160 (section 5 table)`, `ARCHITECTURE.md:line 164 (section 6)`, `ARCHITECTURE.md:line 217 (section 9 tech debt)`, `.github/workflows/ci.yml:lines 41-43`, `apps/docs/.gitignore:line 25`, `apps/docs/next.config.mjs:lines 5-11`, `.github/workflows:directory listing of all 11 workflow files`, `apps/docs/src/app/api/search/route.ts:file exists`, `apps/docs/proxy.ts:file`, `builder-interview:2026-12-03 docs hosting question` (11 refs)
+History (2026-12-15): known-unknown -> known-known — Documented 2026-12-15: hosting is Vercel via the Git integration and the build settings are recorded. A team taking over still needs a code owner with Vercel team access to read environment variables and team settings, which are not written down.
+Evidence: `documentation/DEPLOYMENT.md:Hostnames and Vercel projects sections`, `documentation/DEPLOYMENT.md:Vercel project settings section`, `documentation/DEPLOYMENT.md:Platform and trigger section`, `ARCHITECTURE.md:sections 3.3 and 6`, `documentation/DEPLOYMENT.md:Not readable from public data section` (5 refs)
 
-How and where the three accelint.io sites (design-toolkit Storybook, map-toolkit Storybook, and the standard-toolkit API docs site) are hosted and deployed is not documented anywhere in this repo. The docs site is a Next.js app that needs a Node runtime (a dynamic /api/search route and proxy.ts, no static export), and the repo contains no deploy workflow or hosting configuration, so static-only hosting would break search and markdown negotiation. The builder interview could not answer it either.
+How and where the three accelint.io sites (design-toolkit Storybook, map-toolkit Storybook, and the standard-toolkit API docs site) are hosted and deployed is now documented in documentation/DEPLOYMENT.md (Vercel, with maintainer-stated hostnames and build settings). The docs site is a Next.js app that needs a Node runtime (a dynamic /api/search route and proxy.ts, no static export), and the repo contains no deploy workflow or hosting configuration, so static-only hosting would break search and markdown negotiation. The builder interview could not answer it either; the maintainers did.
 
-**Why it matters:** A team taking over cannot redeploy, debug, or move the public documentation sites without first finding whoever owns the out-of-repo hosting.
+**Why it matters:** Documented 2026-12-15: hosting is Vercel via the Git integration and the build settings are recorded. A team taking over still needs a code owner with Vercel team access to read environment variables and team settings, which are not written down.
 
 **Evidence notes:**
-- `ARCHITECTURE.md:line 128 (section 3.3 Deployment)` -- TODO: fill in - no deploy config, workflow, or hosting reference exists in this repo or the gohypergiant infra repos; likely managed outside this public repo
-- `ARCHITECTURE.md:line 160 (section 5 table)` -- Storybook / docs hosting row: TODO fill in - not discoverable from this repo
-- `ARCHITECTURE.md:line 164 (section 6)` -- Hosting for the Storybooks and docs site: TODO fill in
-- `ARCHITECTURE.md:line 217 (section 9 tech debt)` -- Storybook/docs hosting is undocumented in-repo
-- `.github/workflows/ci.yml:lines 41-43` -- pnpm run build only; no workflow references apps/docs or any deploy target
-- `apps/docs/.gitignore:line 25` -- template artifact; only hint of a host
-- `apps/docs/next.config.mjs:lines 5-11` -- no output: 'export'
-- `.github/workflows:directory listing of all 11 workflow files` -- none contains a deploy, Pages, Vercel or Netlify step; only release, test and PR-comment automation
-- `apps/docs/src/app/api/search/route.ts:file exists` -- dynamic API route handler, so the site needs a server runtime rather than static hosting alone
-- `apps/docs/proxy.ts:file` -- request proxy that serves markdown variants of pages; also needs a runtime
-- `builder-interview:2026-12-03 docs hosting question` -- Answer was Don't know
+- `documentation/DEPLOYMENT.md:Hostnames and Vercel projects sections` -- Four accelint.io hostnames are CNAMEs to Vercel, observed 2026-12-15; project-to-hostname mapping maintainer-stated, including testbed.accelint.io for apps/next
+- `documentation/DEPLOYMENT.md:Vercel project settings section` -- Install, build, root and output settings for all four Vercel projects are maintainer-stated
+- `documentation/DEPLOYMENT.md:Platform and trigger section` -- A push or merge to main triggers a Vercel production deployment through the Git integration, observed from deployment records
+- `ARCHITECTURE.md:sections 3.3 and 6` -- Placeholders replaced with Vercel hosting facts and a link to DEPLOYMENT.md
+- `documentation/DEPLOYMENT.md:Not readable from public data section` -- Vercel environment variables, team members and registrar auto-renew are still not verifiable from public data
+
+## Questions (Known Unknown)
 
 ### EM-002 · There is no recorded roadmap of planned architectural changes for the...
 
@@ -3467,6 +3462,26 @@ scripts/build-index.ts, which generates every src/index.ts barrel, only collects
 
 **Evidence notes:**
 - `scripts/build-index.ts:lines 104-107` -- TODO: support export ... from syntax; filter keeps only node.type === ExportNamedDeclaration
+
+### EM-422 · Redeploying the public sites and running the release paths depended...
+
+Confidence: CONFIRMED
+Category: team-process
+Severity: high
+First seen: 2026-12-03
+History (2026-12-15): unknown-unknown -> known-unknown — Release paths are documented as of 2026-12-15, but the beta exit path cannot work today, the npm token scope is unknown, and publishing from branch-controlled workflows is a configuration the maintainers have not assessed.
+Evidence: `documentation/STABLE_RELEASE.md:whole file`, `documentation/BETA_RELEASE.md:beta exit notice`, `.github/workflows/release-beta.yml:Verify beta prerelease mode step`, `documentation/STABLE_RELEASE.md:NPM_TOKEN section`, `documentation/STABLE_RELEASE.md:main ruleset section` (5 refs)
+
+Redeploying the public sites and running the release paths depended on knowledge that was not written down, and for hosting not even the builder interview could supply it; the beta exit path and the npm token scope remain open.
+
+**Why it matters:** Release paths are documented as of 2026-12-15, but the beta exit path cannot work today, the npm token scope is unknown, and publishing from branch-controlled workflows is a configuration the maintainers have not assessed.
+
+**Evidence notes:**
+- `documentation/STABLE_RELEASE.md:whole file` -- Release paths, token placement, ruleset shape and failure signatures now documented as observed 2026-12-15 or maintainer-stated
+- `documentation/BETA_RELEASE.md:beta exit notice` -- States that beta exit does not work today and documents no workaround; a follow-up change is needed
+- `.github/workflows/release-beta.yml:Verify beta prerelease mode step` -- Exits 1 unless pre.json has mode pre and tag beta, so exit mode is rejected
+- `documentation/STABLE_RELEASE.md:NPM_TOKEN section` -- Owner, token type and 90-day rotation are maintainer-stated; scope is unknown and EM-004 calls it an org automation token
+- `documentation/STABLE_RELEASE.md:main ruleset section` -- Ruleset has 1 required approval and no required status checks, unlike the earlier reading of required reviews and status checks
 
 ## Assumptions (Unknown Known)
 
@@ -8475,21 +8490,6 @@ The pre-commit hook was rewritten from pnpm run check plus format:deps to parall
 
 ## Risks (Unknown Unknown)
 
-### EM-422 · Redeploying the public sites and running the release paths depends on...
-
-Confidence: INFERRED
-Category: team-process
-Severity: high
-First seen: 2026-12-03
-Sources considered: .github/workflows/release.yml, .github/workflows/release-beta.yml, .github/workflows/publish-experimental.yml, .github/CODEOWNERS, CONTRIBUTING.md, documentation/BETA_RELEASE.md, documentation/workflows.md, ARCHITECTURE.md, package.json, .changeset/config.json, builder-interview
-
-Redeploying the public sites and running the release paths depends on knowledge that is not written down, and for hosting not even the builder interview could supply it.
-
-**Why it matters:** A new team may be unable to redeploy or fix the public documentation sites at all, and will meet broken or undocumented release steps at the moment it is under pressure to ship.
-
-**Reasoning:**
-Hosting and deployment of the three accelint.io sites is a TODO in ARCHITECTURE.md with no deploy workflow, and the builder interview answered that it is not known. The interview narrowed two other concerns: the npm token is an organization automation token, and main is protected with required reviews and status checks. Neither fact is written in the repo. The rest of the release path still has gaps: publishing from beta/** and experimental/* branches runs branch-controlled code with the token and no GitHub environment, approver or provenance, and protection of those branches was not covered; the documented beta exit runbook cannot work as written (the beta workflow rejects exit mode) and its direct push to main conflicts with the reported protection; CODEOWNERS is a catch-all of three accounts that overlaps the five-person TSC list by two; ARCHITECTURE.md and openspec/config.yaml state pnpm 10.25 while package.json pins 12.21.0; and no owner is recorded for the mandated OpenSpec process. Each gap is one fact a new team must obtain from people rather than from the repository.
-
 ### EM-423 · Coordinates in a tactical-map toolkit can be silently wrong because...
 
 Confidence: INFERRED
@@ -8702,8 +8702,8 @@ CONTRIBUTING.md requires visual and MemLab tests for every design-toolkit compon
 
 ## Epistemic Backlog
 
-- [ ] A new team may be unable to redeploy or fix the public documentation sites at all, and will meet broken or undocumented release steps at the moment it is under pressure to ship. — resolves EM-422 (high)
 - [ ] A downstream tactical application can display or compute a wrong position or range with no error raised, and the discrepancy would not reproduce in this repo's own patched tests. — resolves EM-423 (high)
 - [ ] A new team that treats a green CI run as proof of correctness can merge and publish type errors, stale generated assets and broken integration behavior without any automated warning. — resolves EM-424 (high)
 - [ ] Consumer applications inherit both the gaps and the documentation's accessibility claims, so an accessibility or compliance review of a downstream app could fail on components the docs describe as compliant. — resolves EM-425 (high)
 - [ ] New engineers and AI agents following the repo's documented guidance will act on wrong versions, wrong procedures and features that do not exist. — resolves EM-426 (high)
+- [ ] Consumers can be broken or locked into accidental APIs by a routine refactor or file rename, and the maintainers learn about it from bug reports. — resolves EM-427 (high)
