@@ -26,8 +26,8 @@ packages/map-toolkit/
 ├── catalog-info.yaml           # Constellation/Backstage ownership metadata
 ├── package.json                # Published package metadata and large subpath export surface
 ├── tsconfig.json               # Solution-style TypeScript config
-├── tsconfig.dist.json          # Source, stories and .storybook/*.tsx (`pnpm typecheck`)
-├── tsconfig.dev.json           # Tests and test helpers (`pnpm typecheck:dev`, advisory)
+├── tsconfig.dist.json          # Shipped source; stories and tests excluded (`pnpm typecheck`)
+├── tsconfig.dev.json           # Tests, helpers, stories and .storybook/*.tsx (`pnpm typecheck:dev`, advisory)
 ├── vitest.config.js            # jsdom-based test configuration
 └── ARCHITECTURE.md             # This document
 ```
