@@ -11,7 +11,7 @@
     "tsdown": "^0.18.0",
     "type-fest": "^5.3.1",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.15",
+    "vitest": "^5.1.2",
     "zod": "^4.1.12"
   },
   "engines": {

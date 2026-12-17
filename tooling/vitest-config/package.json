@@ -6,9 +6,9 @@
   "$schema": "https://json.schemastore.org/package",
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.2",
-    "@vitest/coverage-istanbul": "^4.0.8",
+    "@vitest/coverage-istanbul": "^5.1.2",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^4.0.15"
+    "vitest": "^5.1.2"
   },
   "exports": {
     "./dom": "./dom.js",

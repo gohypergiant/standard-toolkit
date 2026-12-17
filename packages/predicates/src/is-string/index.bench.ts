@@ -10,12 +10,14 @@
  * governing permissions and limitations under the License.
  */
 
-import { bench } from 'vitest';
+import { test } from 'vitest';
 import { isString } from './';
 import { nonStringPairs } from './__fixtures__';
 
-bench('isString', () => {
-  for (const pair of nonStringPairs) {
-    isString(pair[1]);
-  }
+test('isString', async ({ bench }) => {
+  await bench('isString', () => {
+    for (const pair of nonStringPairs) {
+      isString(pair[1]);
+    }
+  }).run();
 });

@@ -8,11 +8,11 @@
     "@accelint/core": "workspace:*",
     "@accelint/typescript-config": "workspace:*",
     "@accelint/vitest-config": "workspace:*",
-    "@vitest/web-worker": "^4.0.8",
+    "@vitest/web-worker": "^5.1.2",
     "fast-check": "^4.1.1",
     "tsdown": "^0.18.0",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.15"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22"

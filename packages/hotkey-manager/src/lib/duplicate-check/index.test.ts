@@ -34,7 +34,7 @@ describe('duplicate-check', () => {
 
     vi.resetModules();
 
-    expect(async () => {
+    await expect(async () => {
       await vi.importActual('.');
     }).rejects.toThrow();
   });

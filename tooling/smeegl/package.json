@@ -23,7 +23,7 @@
     "@accelint/vitest-config": "workspace:*",
     "@types/node": "^24",
     "tsdown": "^0.18.0",
-    "vitest": "^4.0.15"
+    "vitest": "^5.1.2"
   },
   "exports": {
     "./build-react-files": "./dist/build-react-files.mjs",
