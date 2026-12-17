@@ -11,7 +11,7 @@
  */
 
 import { uuid } from '@accelint/core';
-import { ChevronLeft } from '@accelint/icons';
+import ChevronLeft from '@accelint/icons/chevron-left';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { ViewStack } from './index';

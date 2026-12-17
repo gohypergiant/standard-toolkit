@@ -15,6 +15,7 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@types/react": "^19",
+    "@vitest/ui": "^5.1.2",
     "goober": "^2.1.16",
     "radashi": "^12.6.2",
     "react": "^19",

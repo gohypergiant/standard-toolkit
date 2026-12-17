@@ -28,6 +28,7 @@ ignore:
   - .auditkit
   - EPISTEMIC-MAP.md
   - node_modules
+  - coverage
   - 'apps/docs'
   - '{apps,packages,tooling}/*/.next'
   - '{apps,packages,tooling}/*/.ladle'

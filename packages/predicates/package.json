@@ -8,6 +8,7 @@
     "@accelint/core": "workspace:*",
     "@accelint/typescript-config": "workspace:*",
     "@accelint/vitest-config": "workspace:*",
+    "@vitest/ui": "^5.1.2",
     "@vitest/web-worker": "^5.1.2",
     "fast-check": "^4.1.1",
     "tsdown": "^0.18.0",

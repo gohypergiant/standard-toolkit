@@ -12,7 +12,7 @@
 
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { parseColor } from 'react-aria-components';
+import { parseColor } from 'react-stately/Color';
 import { describe, expect, it, vi } from 'vitest';
 import { ColorPicker } from './';
 import { CustomColorPicker } from './custom-color-picker';

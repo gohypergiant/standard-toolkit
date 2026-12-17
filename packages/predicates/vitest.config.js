@@ -11,11 +11,11 @@
  */
 
 import baseConfig from '@accelint/vitest-config/no-dom';
-import { defineConfig, mergeConfig } from 'vitest/config';
+import { defineProject, mergeConfig } from 'vitest/config';
 
 export default mergeConfig(
   baseConfig,
-  defineConfig({
+  defineProject({
     test: {
       setupFiles: './src/test.setup.ts',
     },

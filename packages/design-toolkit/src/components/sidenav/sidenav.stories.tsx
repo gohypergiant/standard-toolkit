@@ -12,7 +12,8 @@
 
 import { useEmit } from '@accelint/bus/react';
 import { uuid } from '@accelint/core';
-import { ExpandLeftPanel, Placeholder } from '@accelint/icons';
+import ExpandLeftPanel from '@accelint/icons/expand-left-panel';
+import Placeholder from '@accelint/icons/placeholder';
 import { type ComponentProps, Fragment, useEffect, useState } from 'react';
 import { Heading } from 'react-aria-components/Heading';
 import { Text } from 'react-aria-components/Text';

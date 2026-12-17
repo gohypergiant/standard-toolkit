@@ -57,23 +57,27 @@ const logger = createLoggerDomain('[CoordinateField]');
 import {
   coordinateSystems,
   createCoordinate,
-  formatCoordinateSystem,
+} from '@accelint/geo/coordinates/coordinate';
+import { toDdmParts } from '@accelint/geo/coordinates/latlon/degrees-decimal-minutes/formatter';
+import { toDmsParts } from '@accelint/geo/coordinates/latlon/degrees-minutes-seconds/formatter';
+import { formatCoordinateSystem } from '@accelint/geo/coordinates/latlon/internal/format';
+import { toPlainDecimalString } from '@accelint/geo/coordinates/latlon/internal/plain-decimal';
+import { isValidNumericCoordinate } from '@accelint/geo/coordinates/latlon/internal/validate';
+import {
   formatMgrsParts,
-  formatUtmParts,
-  isValidNumericCoordinate,
-  toDdmParts,
-  toDmsParts,
   toMgrsParts,
-  toPlainDecimalString,
+} from '@accelint/geo/coordinates/mgrs/parts';
+import {
+  formatUtmParts,
+  type GridPartsResult,
   toUtmParts,
-} from '@accelint/geo';
+} from '@accelint/geo/coordinates/utm/parts';
 import {
   COORDINATE_SYSTEMS,
   type CoordinateSystem,
   type CoordinateValue,
   type ParsedCoordinateMatch,
 } from './types';
-import type { GridPartsResult } from '@accelint/geo';
 
 /** Epsilon for coordinate equality comparison (≈11cm precision at equator) */
 export const COORDINATE_EPSILON = 0.000001;

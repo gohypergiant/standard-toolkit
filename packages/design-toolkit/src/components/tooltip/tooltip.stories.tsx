@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { Lasso } from '@accelint/icons';
+import Lasso from '@accelint/icons/lasso';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { Tooltip } from './';

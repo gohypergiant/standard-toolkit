@@ -12,7 +12,6 @@
  */
 'use client';
 
-import type { Key } from '@react-types/shared';
 import 'client-only';
 import { type ReactElement, useCallback, useMemo } from 'react';
 import {
@@ -23,6 +22,7 @@ import {
 import { ComboBoxField } from '../combobox-field';
 import { OptionsItem } from '../options/item';
 import { OptionsSection } from '../options/section';
+import type { Key } from '@react-types/shared';
 
 /**
  * ValueSelector - Dropdown for selecting predefined values

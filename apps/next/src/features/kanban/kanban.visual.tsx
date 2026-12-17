@@ -35,7 +35,8 @@ import { Menu } from '@accelint/design-toolkit/components/menu';
 import { MenuItem } from '@accelint/design-toolkit/components/menu/item';
 import { MenuItemLabel } from '@accelint/design-toolkit/components/menu/item-label';
 import { MenuTrigger } from '@accelint/design-toolkit/components/menu/trigger';
-import { Add, Kebab } from '@accelint/icons';
+import Add from '@accelint/icons/add';
+import Kebab from '@accelint/icons/kebab';
 import { createVisualTestScenarios } from '~/visual-regression/vitest';
 import type { KanbanColumnData } from '@accelint/design-toolkit/components/kanban/types';
 

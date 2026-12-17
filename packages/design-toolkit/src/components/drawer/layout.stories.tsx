@@ -10,13 +10,11 @@
  * governing permissions and limitations under the License.
  */
 import { uuid } from '@accelint/core';
-import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  Placeholder,
-} from '@accelint/icons';
+import ChevronDown from '@accelint/icons/chevron-down';
+import ChevronLeft from '@accelint/icons/chevron-left';
+import ChevronRight from '@accelint/icons/chevron-right';
+import ChevronUp from '@accelint/icons/chevron-up';
+import Placeholder from '@accelint/icons/placeholder';
 import { Drawer } from './';
 import { DrawerClose } from './close';
 import { DrawerContent } from './content';

@@ -11,11 +11,12 @@
  */
 
 import baseConfig from '@accelint/vitest-config/dom';
-import { defineConfig, mergeConfig } from 'vitest/config';
+import { defineProject, mergeConfig } from 'vitest/config';
+import { mockPrettyTerminal } from '../../scripts/vitest/pretty-terminal.js';
 
 export default mergeConfig(
-  baseConfig,
-  defineConfig({
+  mergeConfig(baseConfig, mockPrettyTerminal),
+  defineProject({
     plugins: [],
     test: {
       globals: true,

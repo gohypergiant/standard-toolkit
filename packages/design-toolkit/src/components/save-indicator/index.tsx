@@ -14,7 +14,8 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { Check, Warning } from '@accelint/icons';
+import Check from '@accelint/icons/check';
+import Warning from '@accelint/icons/warning';
 import { Icon } from '../icon';
 import { ProgressBar } from '../progress-bar';
 import styles from './styles.module.css';
