@@ -126,7 +126,7 @@ Package layering (runtime/peer dependencies only): foundation packages have no `
 
 **API reference (`apps/docs`):** private Fumadocs + Next.js 16 site at standard-toolkit.accelint.io. Content lives in `apps/docs/content/docs/{packages,toolkits,tooling}`; `apps/docs/.index.json` maps package source files to doc pages for drift tracking; `proxy.ts` serves markdown variants of pages for agents. The `stream` and `stream-devtools` packages do not yet have pages here.
 
-**Deployment:** <!-- TODO: fill in — no deploy config, workflow, or hosting reference exists in this repo or the gohypergiant infra repos; likely managed outside this public repo -->
+**Deployment:** Vercel hosts all three sites through its GitHub integration (no deploy files in the repo). A push or merge to `main` triggers a production deployment; pull requests get preview deployments. See [documentation/DEPLOYMENT.md](./documentation/DEPLOYMENT.md).
 
 ### 3.4. Shared Tooling (`tooling/*`)
 
@@ -158,11 +158,11 @@ The only persisted browser state is design-toolkit's audio/video volume and mute
 | Semgrep OSS                 | Static analysis (SAST)                                             | `security.yml`, `semgrep scan --config auto`                                            |
 | detect-secrets (Yelp)       | Local secret scanning                                              | `.pre-commit-config.yaml` + `.secrets.baseline`                                         |
 | GitHub API                  | PR coverage comments                                               | In-house `.github/scripts/*.mjs` via octokit (`coverage-comment.yml`)                   |
-| Storybook / docs hosting    | Serves the three accelint.io sites                                 | <!-- TODO: fill in — not discoverable from this repo -->                                |
+| Storybook / docs hosting    | Serves the three accelint.io sites                                 | Vercel Git integration, triggered by `main`; see [DEPLOYMENT.md](./documentation/DEPLOYMENT.md) |
 
 ## 6. Deployment & Infrastructure
 
-**Cloud Provider:** None owned by this repo — deliverables are npm packages. Hosting for the Storybooks and docs site: <!-- TODO: fill in -->
+**Cloud Provider:** None owned by this repo — deliverables are npm packages. Storybooks and the docs site are hosted on Vercel, served from `accelint.io` hostnames (CNAME to `cname.vercel-dns.com`); see [documentation/DEPLOYMENT.md](./documentation/DEPLOYMENT.md). Stable releases to npm are described in [documentation/STABLE_RELEASE.md](./documentation/STABLE_RELEASE.md).
 
 **Key Services Used:** GitHub Actions, public npm registry
 
@@ -215,7 +215,7 @@ Node version: every workflow that installs dependencies runs `actions/setup-node
   - `@accelint/websocket` is an empty stub; `@accelint/stream` covers WebSocket connections today.
   - `stream` and `stream-devtools` have no pages in `apps/docs`.
   - Test-program type errors remain in the two toolkits, visible only through the advisory `typecheck:dev`: `design-toolkit` 57 and `map-toolkit` 121, all in test files. Once resolved, retarget their `typecheck` to `tsconfig.dev.json` and drop `typecheck:dev`.
-  - Storybook/docs hosting is undocumented in-repo (see §3.3, §6).
+  - Some Vercel-side facts (Storybook project mapping, project settings) are not readable from the repo; see [documentation/DEPLOYMENT.md](./documentation/DEPLOYMENT.md).
 
 ## 10. Project Identification
 

@@ -52,7 +52,7 @@ export function createVisualTests(config: VisualTestConfig): void {
       const filename = insertModeInFilename(baseFilename, mode);
 
       test(`all variants (${mode} mode)`, async () => {
-        const { container } = render(
+        const { container } = await render(
           <ThemeProvider defaultMode={mode}>
             <VariantsComponent />
           </ThemeProvider>,
@@ -101,7 +101,7 @@ export function createVisualTestScenarios(
         test(`${scenario.name} (${mode} mode)`, async () => {
           const testIdValue = `vrt-scenario-${dash(scenario.name)}`;
 
-          render(
+          await render(
             <ThemeProvider defaultMode={mode}>
               <div data-testid={testIdValue} className={scenario.className}>
                 {scenario.render()}
