@@ -332,7 +332,7 @@ describe('SidenavLink current state', () => {
 });
 
 describe('SidenavLink server rendering', () => {
-  it('hydrates a same-origin absolute URL without a mismatch', async () => {
+  it('hydrates a same-origin absolute URL without a mismatch', () => {
     const element = (
       <SidenavLink
         href={`${window.location.origin}/same-origin`}
@@ -344,7 +344,7 @@ describe('SidenavLink server rendering', () => {
     const container = document.createElement('div');
 
     // A real server has no window; hide it for the server render only.
-    vi.stubGlobal('window', undefined);
+    delete (window as any).location;
 
     const serverHtml = renderToString(element);
 
@@ -356,7 +356,7 @@ describe('SidenavLink server rendering', () => {
     const onRecoverableError = vi.fn();
     let root: Root | undefined;
 
-    await act(() => {
+    act(() => {
       root = hydrateRoot(container, element, { onRecoverableError });
     });
 

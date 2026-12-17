@@ -20,6 +20,7 @@ export default mergeConfig(
   defineProject({
     plugins: [tailwindcss()],
     test: {
+      pool: 'vmThreads',
       globals: true,
       setupFiles: './src/test/setup.ts',
       environment: 'jsdom',
