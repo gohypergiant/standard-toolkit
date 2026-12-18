@@ -417,6 +417,8 @@
     "./components/text-field/types": "./dist/components/text-field/types.js",
     "./components/time-field": "./dist/components/time-field/index.js",
     "./components/time-field/types": "./dist/components/time-field/types.js",
+    "./components/toggle-button-group": "./dist/components/toggle-button-group/index.js",
+    "./components/toggle-button-group/types": "./dist/components/toggle-button-group/types.js",
     "./components/tooltip": "./dist/components/tooltip/index.js",
     "./components/tooltip/context": "./dist/components/tooltip/context.js",
     "./components/tooltip/trigger": "./dist/components/tooltip/trigger.js",
