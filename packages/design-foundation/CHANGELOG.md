@@ -1,5 +1,14 @@
 # @accelint/design-toolkit
 
+## 3.2.4
+
+### Patch Changes
+
+- Updated dependencies [406e1c6]
+  - @accelint/predicates@0.5.5
+  - @accelint/constants@0.4.1
+  - @accelint/converters@1.0.5
+
 ## 3.2.3
 
 ### Patch Changes
