@@ -2,10 +2,10 @@
 title: "Overview"
 description: Type-safe dataset configuration with lens-based accessors and validation for spatial data integration
 source: packages/dataset/src/index.ts
-source_sha: 0072aaa45bb164912d54b4529945a71b21647496
-doc_sha: 657b6f15f1765fb3fdd7f53d0c0dd70a08dd464c
+source_sha: 6bd567ce7db9177d874f005012ac6af21e0070cf
+doc_sha: 9e76f28de93e431286d285667b79b376a0926fa0
 deprecated: false
-updated: 2026-07-13
+updated: 2026-12-17
 ---
 
 ## Installation
@@ -102,7 +102,7 @@ Zod-based schema validation with formatted error messages:
 
 ## Package Structure
 
-### [Types](./types/datasets.mdx)
+### [Types](./types.mdx)
 
 Complete TypeScript type definitions for datasets, fields, and metadata. Includes:
 - `LayerDataset<DataType, ServiceType, ExtensionType>` - Generic dataset type
@@ -116,7 +116,7 @@ Lens-based accessors for type-safe property extraction. Includes:
 - **Root Property Lenses**: `datasetId`, `datasetName`, `datasetServiceType`
 - **Metadata Lenses**: `metaDataTable`, `metaDataServiceUrls`, `metaDataBackend`
 - **Composed Lenses**: `datasetTable`, `datasetServiceUrls`, `datasetGeometryProperty`
-- **Generic Lenses**: `datasetIdProperty<T>`, `datasetGeometryProperty<T>`
+- **Generic Lenses**: `datasetIdProperty<T = Record<string, unknown>>` (may return `undefined`), `datasetGeometryProperty<T = Record<string, unknown>>`
 
 ### [Validation](./validation.mdx)
 

@@ -41,7 +41,7 @@
   "module": "./dist/index.js",
   "owner": "default/pathfinder",
   "peerDependencies": {
-    "@accelint/core": "workspace:*",
+    "@accelint/core": "workspace:^",
     "zod": "^4.1.12"
   },
   "private": false,

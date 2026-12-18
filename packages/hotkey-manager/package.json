@@ -79,7 +79,7 @@
     "react": "^19"
   },
   "peerDependencies": {
-    "@accelint/core": "workspace:*"
+    "@accelint/core": "workspace:^"
   },
   "private": false,
   "publishConfig": {

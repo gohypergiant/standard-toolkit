@@ -48,6 +48,13 @@
   ],
   "versionGroups": [
     {
+      "dependencies": ["@accelint/core"],
+      "dependencyTypes": ["peer"],
+      "label": "Core peer is a caret workspace range so it publishes as ^x.y.z",
+      "packages": ["**"],
+      "pinVersion": "workspace:^"
+    },
+    {
       "dependencies": [
         "@accelint/**"
       ],

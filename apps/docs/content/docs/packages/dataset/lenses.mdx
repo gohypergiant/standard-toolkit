@@ -2,10 +2,10 @@
 title: Lenses
 description: Lens-based accessors for type-safe extraction of dataset properties and metadata
 source: packages/dataset/src/lenses.ts
-source_sha: 10b1ea922bf9625aa82fc9648cfa741b4fea379e
-doc_sha: 1ae3656e60a2bf72fe496ff2c72ab5c53d9937ce
+source_sha: 284005c0045b440433336e3858dbe7005f98a280
+doc_sha: 0110e03fd7a410b93db966a979e6475c4945e230
 deprecated: false
-updated: 2026-07-13
+updated: 2026-12-17
 ---
 
 ## Usage
@@ -268,6 +268,32 @@ Extracts backend-specific vendor parameters from metadata.
 
 **Returns:** Record of vendor-specific parameters or undefined
 
+#### metaDataIdProperty
+
+```typescript
+function metaDataIdProperty(metadata: LayerDatasetMetadata): string | undefined
+```
+
+Extracts the feature identifier property name from metadata. Takes the metadata object (`dataset.metadata`), not the dataset.
+
+**Parameters:**
+- `metadata` - The metadata object to extract from
+
+**Returns:** The id property name or undefined
+
+#### metaDataGeometryProperty
+
+```typescript
+function metaDataGeometryProperty(metadata: LayerDatasetMetadata): string | undefined
+```
+
+Extracts the geometry property name from metadata. Takes the metadata object (`dataset.metadata`), not the dataset.
+
+**Parameters:**
+- `metadata` - The metadata object to extract from
+
+**Returns:** The geometry property name, or undefined
+
 ### Composed Dataset Lenses
 
 Extract metadata properties directly from dataset objects using composed lenses (dataset → metadata → property).
@@ -353,29 +379,29 @@ Extracts backend-specific vendor parameters directly from a dataset.
 #### datasetIdProperty
 
 ```typescript
-function datasetIdProperty<T>(dataset: AnyDataset): keyof T
+function datasetIdProperty<T = Record<string, unknown>>(dataset: AnyDataset): keyof T | undefined
 ```
 
 Extracts the feature identifier property name directly from a dataset.
 
 **Type Parameters:**
-- `T` - The expected feature type with typed property keys
+- `T` - The expected feature type with typed property keys. Defaults to `Record<string, unknown>`, so the call works without a type argument and returns `string | undefined`
 
 **Parameters:**
 - `dataset` - The dataset to extract id property from
 
-**Returns:** The id property name as a key of T
+**Returns:** The id property name as a key of T, or `undefined` when the dataset has no id property
 
 #### datasetGeometryProperty
 
 ```typescript
-function datasetGeometryProperty<T>(dataset: AnyDataset): keyof T
+function datasetGeometryProperty<T = Record<string, unknown>>(dataset: AnyDataset): keyof T
 ```
 
 Extracts the geometry property name directly from a dataset.
 
 **Type Parameters:**
-- `T` - The expected feature type with typed property keys
+- `T` - The expected feature type with typed property keys. Defaults to `Record<string, unknown>`, so the call works without a type argument and returns `string`
 
 **Parameters:**
 - `dataset` - The dataset to extract geometry property from
@@ -564,11 +590,11 @@ function extractFeatureData(
   feature: WeatherFeature
 ) {
   // Type-safe property extraction
-  const idKey = datasetIdProperty<WeatherFeature>(dataset); // 'station_id'
+  const idKey = datasetIdProperty<WeatherFeature>(dataset); // 'station_id' | undefined
   const geomKey = datasetGeometryProperty<WeatherFeature>(dataset); // 'location'
 
   return {
-    id: feature[idKey],
+    id: idKey === undefined ? undefined : feature[idKey],
     coordinates: feature[geomKey],
     temperature: feature.temperature,
   };
@@ -657,10 +683,10 @@ function selectVisualization(dataset: AnyDataset, fieldName: string) {
 }
 ```
 
-> **Good to know:** All lens functions are pure and do not modify the input dataset. Optional properties return `undefined` when not present. The generic type parameters on `datasetIdProperty` and `datasetGeometryProperty` provide compile-time type safety for feature property access.
+> **Good to know:** All lens functions are pure and do not modify the input dataset. Optional properties return `undefined` when not present. The generic type parameters on `datasetIdProperty` and `datasetGeometryProperty` provide compile-time type safety for feature property access and default to `Record<string, unknown>`, so both can be called without a type argument. `datasetIdProperty` can return `undefined`; `metaDataIdProperty` and `metaDataGeometryProperty` take metadata, not a dataset.
 
 ## Related
 
-- [types/datasets](./types/datasets.mdx) - Dataset type definitions and unions
+- [types/datasets](./types.mdx) - Dataset type definitions and unions
 - [validation](./validation.mdx) - Dataset configuration validation
-- [@accelint/core](../../core/index.mdx) - Lens utilities (lensProp, composeLens, get)
+- [@accelint/core](../core/index.mdx) - Lens utilities (lensProp, composeLens, get)
