@@ -12,7 +12,8 @@
 'use client';
 
 import 'client-only';
-import { Pause, Play } from '@accelint/icons';
+import Pause from '@accelint/icons/pause';
+import Play from '@accelint/icons/play';
 import {
   MediaActionTypes,
   useMediaDispatch,

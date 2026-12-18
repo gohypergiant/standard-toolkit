@@ -1,19 +1,19 @@
 {
   "name": "@accelint/temporal",
   "description": "A lightweight JavaScript library offering a collection of simple temporal functions for parsing, formatting, manipulating dates and times, and specialty timers.",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "devDependencies": {
     "@accelint/typescript-config": "workspace:*",
     "@accelint/vitest-config": "workspace:*",
+    "@vitest/ui": "^5.1.2",
     "tsdown": "^0.18.0",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.15"
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
+    "node": ">=22"
   },
   "exports": {
     ".": "./dist/index.js",
@@ -52,7 +52,7 @@
     "dev": "tsdown --watch --no-clean",
     "format": "pnpm biome format . --write --verbose",
     "format:check": "pnpm biome format . --verbose",
-    "index": "pnpm zx ../../scripts/build-index.ts packages/temporal",
+    "index": "indexer",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",

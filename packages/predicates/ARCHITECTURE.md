@@ -136,7 +136,7 @@ This package has no server, database, or hosted runtime. It is a published utili
 
 > Testing patterns and standards are defined in [../../openspec/config.yaml](../../openspec/config.yaml); this section covers local setup and commands.
 
-**Local Setup:** Develop on Node.js 24+ (`.nvmrc`); published packages support Node 22+. Use pnpm 10+. Install from the repo root, then run repo-wide verification or package-local scripts from `packages/predicates`.
+**Local Setup:** Develop on Node.js 24+ (`.nvmrc`); published packages support Node 22+. Use the pnpm version pinned by the root `packageManager` field. Install from the repo root, then run repo-wide verification or package-local scripts from `packages/predicates`.
 
 **Testing Frameworks:** Vitest with the shared no-DOM base config, fast-check for property-oriented coverage, and worker-oriented tests where relevant.
 

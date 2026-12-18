@@ -26,8 +26,8 @@ packages/map-toolkit/
 ├── catalog-info.yaml           # Constellation/Backstage ownership metadata
 ├── package.json                # Published package metadata and large subpath export surface
 ├── tsconfig.json               # Solution-style TypeScript config
-├── tsconfig.dist.json          # Source, stories and .storybook/*.tsx (`pnpm typecheck`)
-├── tsconfig.dev.json           # Tests and test helpers (`pnpm typecheck:dev`, advisory)
+├── tsconfig.dist.json          # Shipped source; stories and tests excluded (`pnpm typecheck`)
+├── tsconfig.dev.json           # Tests, helpers, stories and .storybook/*.tsx (`pnpm typecheck:dev`, advisory)
 ├── vitest.config.js            # jsdom-based test configuration
 └── ARCHITECTURE.md             # This document
 ```
@@ -145,7 +145,7 @@ This package has no server, database, or hosted runtime of its own. It is a publ
 
 > Testing patterns and standards are defined in [../../openspec/config.yaml](../../openspec/config.yaml); this section covers local setup and commands.
 
-**Local Setup:** Develop on Node.js 24+ (`.nvmrc`); published packages support Node 22+. Use pnpm 10+. Install from the repo root. Some geospatial dependencies are optional by feature, and local development includes Storybook preview plus package-local build/test flows.
+**Local Setup:** Develop on Node.js 24+ (`.nvmrc`); published packages support Node 22+. Use the pnpm version pinned by the root `packageManager` field. Install from the repo root. Some geospatial dependencies are optional by feature, and local development includes Storybook preview plus package-local build/test flows.
 
 **Testing Frameworks:** Vitest with jsdom, React Testing Library where relevant, shared test setup, and integration-style tests for map layers, state flows, and event-driven behavior.
 

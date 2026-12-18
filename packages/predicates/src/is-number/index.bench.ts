@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { bench, describe } from 'vitest';
+import { test } from 'vitest';
 import { isFiniteNumber, isFiniteNumeric, isNumber, isNumeric } from './';
 import {
   floatingPointPairs,
@@ -23,196 +23,231 @@ import {
 } from './__fixtures__';
 
 // NOTE: doing a bench() inside of the for/of loop causes heap allocation errors
-describe('is-number: number literals', () => {
-  bench('isFiniteNumber', () => {
+test('is-number: number literals', async ({ bench }) => {
+  const benches: ReturnType<typeof bench>[] = [];
+  const add = (name: string, fn: () => void) => benches.push(bench(name, fn));
+
+  add('isFiniteNumber', () => {
     for (const pairs of numberLiteralPairs) {
       isFiniteNumber(pairs[1]);
     }
   });
 
-  bench('isFiniteNumeric', () => {
+  add('isFiniteNumeric', () => {
     for (const pairs of numberLiteralPairs) {
       isFiniteNumeric(pairs[1]);
     }
   });
 
-  bench('isNumber', () => {
+  add('isNumber', () => {
     for (const pairs of numberLiteralPairs) {
       isNumber(pairs[1]);
     }
   });
 
-  bench('isNumeric', () => {
+  add('isNumeric', () => {
     for (const pairs of numberLiteralPairs) {
       isNumeric(pairs[1]);
     }
   });
+
+  await bench.compare(...benches);
 });
 
 // --------------------------------------------------
 
-describe('is-number: floating point literals', () => {
-  bench('isFiniteNumber', () => {
+test('is-number: floating point literals', async ({ bench }) => {
+  const benches: ReturnType<typeof bench>[] = [];
+  const add = (name: string, fn: () => void) => benches.push(bench(name, fn));
+
+  add('isFiniteNumber', () => {
     for (const pairs of floatingPointPairs) {
       isFiniteNumber(pairs[1]);
     }
   });
 
-  bench('isFiniteNumeric', () => {
+  add('isFiniteNumeric', () => {
     for (const pairs of floatingPointPairs) {
       isFiniteNumeric(pairs[1]);
     }
   });
 
-  bench('isNumber', () => {
+  add('isNumber', () => {
     for (const pairs of floatingPointPairs) {
       isNumber(pairs[1]);
     }
   });
 
-  bench('isNumeric', () => {
+  add('isNumeric', () => {
     for (const pairs of floatingPointPairs) {
       isNumeric(pairs[1]);
     }
   });
+
+  await bench.compare(...benches);
 });
 
 // --------------------------------------------------
 
-describe('is-number: number like strings', () => {
-  bench('isFiniteNumber', () => {
+test('is-number: number like strings', async ({ bench }) => {
+  const benches: ReturnType<typeof bench>[] = [];
+  const add = (name: string, fn: () => void) => benches.push(bench(name, fn));
+
+  add('isFiniteNumber', () => {
     for (const pairs of numberLikeStringPairs) {
       isFiniteNumber(pairs[1]);
     }
   });
 
-  bench('isFiniteNumeric', () => {
+  add('isFiniteNumeric', () => {
     for (const pairs of numberLikeStringPairs) {
       isFiniteNumeric(pairs[1]);
     }
   });
 
-  bench('isNumber', () => {
+  add('isNumber', () => {
     for (const pairs of numberLikeStringPairs) {
       isNumber(pairs[1]);
     }
   });
 
-  bench('isNumeric', () => {
+  add('isNumeric', () => {
     for (const pairs of numberLikeStringPairs) {
       isNumeric(pairs[1]);
     }
   });
+
+  await bench.compare(...benches);
 });
 
 // --------------------------------------------------
 
-describe('is-number: floating point like strings', () => {
-  bench('isFiniteNumber', () => {
+test('is-number: floating point like strings', async ({ bench }) => {
+  const benches: ReturnType<typeof bench>[] = [];
+  const add = (name: string, fn: () => void) => benches.push(bench(name, fn));
+
+  add('isFiniteNumber', () => {
     for (const pairs of floatingPointStringPairs) {
       isFiniteNumber(pairs[1]);
     }
   });
 
-  bench('isFiniteNumeric', () => {
+  add('isFiniteNumeric', () => {
     for (const pairs of floatingPointStringPairs) {
       isFiniteNumeric(pairs[1]);
     }
   });
 
-  bench('isNumber', () => {
+  add('isNumber', () => {
     for (const pairs of floatingPointStringPairs) {
       isNumber(pairs[1]);
     }
   });
 
-  bench('isNumeric', () => {
+  add('isNumeric', () => {
     for (const pairs of floatingPointStringPairs) {
       isNumeric(pairs[1]);
     }
   });
+
+  await bench.compare(...benches);
 });
 
 // --------------------------------------------------
 
-describe('is-number: non finite values', () => {
-  bench('isFiniteNumber', () => {
+test('is-number: non finite values', async ({ bench }) => {
+  const benches: ReturnType<typeof bench>[] = [];
+  const add = (name: string, fn: () => void) => benches.push(bench(name, fn));
+
+  add('isFiniteNumber', () => {
     for (const pairs of nonFinitePairs) {
       isFiniteNumber(pairs[1]);
     }
   });
 
-  bench('isFiniteNumeric', () => {
+  add('isFiniteNumeric', () => {
     for (const pairs of nonFinitePairs) {
       isFiniteNumeric(pairs[1]);
     }
   });
 
-  bench('isNumber', () => {
+  add('isNumber', () => {
     for (const pairs of nonFinitePairs) {
       isNumber(pairs[1]);
     }
   });
 
-  bench('isNumeric', () => {
+  add('isNumeric', () => {
     for (const pairs of nonFinitePairs) {
       isNumeric(pairs[1]);
     }
   });
+
+  await bench.compare(...benches);
 });
 
 // --------------------------------------------------
 
-describe('is-number: non finite string values', () => {
-  bench('isFiniteNumber', () => {
+test('is-number: non finite string values', async ({ bench }) => {
+  const benches: ReturnType<typeof bench>[] = [];
+  const add = (name: string, fn: () => void) => benches.push(bench(name, fn));
+
+  add('isFiniteNumber', () => {
     for (const pairs of nonFiniteStringPairs) {
       isFiniteNumber(pairs[1]);
     }
   });
 
-  bench('isFiniteNumeric', () => {
+  add('isFiniteNumeric', () => {
     for (const pairs of nonFiniteStringPairs) {
       isFiniteNumeric(pairs[1]);
     }
   });
 
-  bench('isNumber', () => {
+  add('isNumber', () => {
     for (const pairs of nonFiniteStringPairs) {
       isNumber(pairs[1]);
     }
   });
 
-  bench('isNumeric', () => {
+  add('isNumeric', () => {
     for (const pairs of nonFiniteStringPairs) {
       isNumeric(pairs[1]);
     }
   });
+
+  await bench.compare(...benches);
 });
 
 // --------------------------------------------------
 
-describe('is-number: non numeric values', () => {
-  bench('isFiniteNumber', () => {
+test('is-number: non numeric values', async ({ bench }) => {
+  const benches: ReturnType<typeof bench>[] = [];
+  const add = (name: string, fn: () => void) => benches.push(bench(name, fn));
+
+  add('isFiniteNumber', () => {
     for (const pairs of nonNumericPairs) {
       isFiniteNumber(pairs[1]);
     }
   });
 
-  bench('isFiniteNumeric', () => {
+  add('isFiniteNumeric', () => {
     for (const pairs of nonNumericPairs) {
       isFiniteNumeric(pairs[1]);
     }
   });
 
-  bench('isNumber', () => {
+  add('isNumber', () => {
     for (const pairs of nonNumericPairs) {
       isNumber(pairs[1]);
     }
   });
 
-  bench('isNumeric', () => {
+  add('isNumeric', () => {
     for (const pairs of nonNumericPairs) {
       isNumeric(pairs[1]);
     }
   });
+
+  await bench.compare(...benches);
 });

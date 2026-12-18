@@ -1,4 +1,4 @@
-import { Placeholder } from '@accelint/icons';
+import Placeholder from '@accelint/icons/placeholder';
 import { Button } from '../button';
 import { ToggleButton } from '../button/toggle';
 import { Icon } from '../icon';

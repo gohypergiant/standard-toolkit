@@ -12,7 +12,8 @@
 'use client';
 
 import 'client-only';
-import { SoundAudible, SoundMute } from '@accelint/icons';
+import SoundAudible from '@accelint/icons/sound-audible';
+import SoundMute from '@accelint/icons/sound-mute';
 import {
   MediaActionTypes,
   useMediaDispatch,

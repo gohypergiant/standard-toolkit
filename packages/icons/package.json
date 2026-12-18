@@ -1,7 +1,7 @@
 {
   "name": "@accelint/icons",
   "description": "An open-source icon library to serve as part of the entire ecosystem of UX for Accelint.",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "dependencies": {},
@@ -12,13 +12,13 @@
     "@svgr/cli": "^8.1.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/ui": "^5.1.2",
     "prettier": "^3.7.4",
     "tsdown": "^0.18.0",
     "typescript": "^5.9.3"
   },
   "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
+    "node": ">=22"
   },
   "exports": {
     ".": "./dist/index.js",

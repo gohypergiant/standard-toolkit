@@ -1,7 +1,7 @@
 {
   "name": "@accelint/smeegl",
   "description": "A small, spreet-based spritesheet/texture package for use with Deck.gl.",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "bin": {
@@ -22,8 +22,9 @@
     "@accelint/typescript-config": "workspace:*",
     "@accelint/vitest-config": "workspace:*",
     "@types/node": "^24",
+    "@vitest/ui": "^5.1.2",
     "tsdown": "^0.18.0",
-    "vitest": "^4.0.15"
+    "vitest": "^5.1.2"
   },
   "exports": {
     "./build-react-files": "./dist/build-react-files.mjs",

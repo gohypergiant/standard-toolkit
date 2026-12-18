@@ -12,11 +12,11 @@
 
 import baseConfig from '@accelint/vitest-config/no-dom';
 import solid from 'vite-plugin-solid';
-import { defineConfig, mergeConfig } from 'vitest/config';
+import { defineProject, mergeConfig } from 'vitest/config';
 
 export default mergeConfig(
   baseConfig,
-  defineConfig({
+  defineProject({
     // Solid compiles every .tsx except the React wrapper entry and its
     // tests; those fall through to esbuild's automatic React JSX below.
     plugins: [solid({ exclude: /src[/\\]react[/\\]/ })],

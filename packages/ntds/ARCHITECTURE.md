@@ -139,7 +139,7 @@ This package has no server, database, or hosted runtime. It is a published tacti
 
 > Testing patterns and standards are defined in [../../openspec/config.yaml](../../openspec/config.yaml); this section covers local setup and commands.
 
-**Local Setup:** Develop on Node.js 24+ (`.nvmrc`); published packages support Node 22+. Use pnpm 10+. Install from the repo root, then run `pnpm build` to generate core symbols, update barrels, and package outputs. To regenerate masked spritesheets, install `spreet` and run `pnpm --filter @accelint/ntds run generate:masked`; this manual command is outside the normal build graph.
+**Local Setup:** Develop on Node.js 24+ (`.nvmrc`); published packages support Node 22+. Use the pnpm version pinned by the root `packageManager` field. Install from the repo root, then run `pnpm build` to generate core symbols, update barrels, and package outputs. To regenerate masked spritesheets, install `spreet` and run `pnpm --filter @accelint/ntds run generate:masked`; this manual command is outside the normal build graph.
 
 **Testing Frameworks:** This package does not expose a notable package-local runtime test suite. Validation is primarily through generation, build, and downstream consumption.
 

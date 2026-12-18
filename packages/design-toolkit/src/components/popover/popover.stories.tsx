@@ -10,7 +10,8 @@
  * governing permissions and limitations under the License.
  */
 
-import { Delete, Information } from '@accelint/icons';
+import Delete from '@accelint/icons/delete';
+import Information from '@accelint/icons/information';
 import { Button } from '../button';
 import { Checkbox } from '../checkbox';
 import { Icon } from '../icon';

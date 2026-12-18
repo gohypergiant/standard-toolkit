@@ -10,7 +10,8 @@
  * governing permissions and limitations under the License.
  */
 
-import { ChevronDown, Placeholder } from '@accelint/icons';
+import ChevronDown from '@accelint/icons/chevron-down';
+import Placeholder from '@accelint/icons/placeholder';
 import { useState } from 'react';
 import { Icon } from '@/components/icon';
 import { Menu } from '@/components/menu';

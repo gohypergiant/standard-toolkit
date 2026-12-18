@@ -21,8 +21,11 @@ context: |
   define generation inputs, outputs, and dependency edges in package-level
   `turbo.json`; NTDS `index` depends on `generate`, and `license` depends on
   `index`.
-  Package manager: pnpm 10.25; develop on Node >=24 (.nvmrc), published
-  packages support Node >=22; public npm registry.
+  Package manager: pnpm, version pinned by the root `packageManager` field
+  (source of truth). Workspace-level pnpm settings (allowBuilds, overrides,
+  patchedDependencies, nodeOptions) live in `pnpm-workspace.yaml`; `.npmrc`
+  holds registry and fund settings only. Develop on Node >=24 (.nvmrc),
+  published packages support Node >=22; public npm registry.
 
   ## Tech Stack
   - Runtime:            Node.js 22+ for consumers, 24+ for development
@@ -47,7 +50,7 @@ context: |
   - Data Layer:         No databases. Geospatial data formats: coordinates
                         (DD/DDM/DMS/MGRS), GeoJSON via turf, tile coords;
                         @accelint/dataset for type-safe geospatial config
-  - Testing:            Vitest 4 via shared @accelint/vitest-config
+  - Testing:            Vitest 5 via shared @accelint/vitest-config
                         (istanbul coverage; clearMocks/mockReset/restoreMocks
                         all true); @testing-library/react + user-event +
                         jest-dom; fast-check (packages/predicates); in
@@ -71,8 +74,9 @@ context: |
                         libraries; next build for apps/next and apps/docs;
                         cached Turbo `generate` tasks produce tracked source
                         outputs before package indexing and builds; generated
-                        barrel index.ts files use `pnpm index` (Turbo `index`
-                        task → scripts/build-index.ts on oxc-parser).
+                        barrel index.ts files use `pnpm index` per package or
+                        `pnpm indexer` at the root (Turbo `index` task →
+                        the `indexer` CLI in tooling/indexer).
                         NTDS masked spritesheets are regenerated manually
                         with `pnpm --filter @accelint/ntds run
                         generate:masked`, which requires `spreet`.

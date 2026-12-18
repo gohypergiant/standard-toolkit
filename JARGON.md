@@ -48,7 +48,7 @@
 - **NGA grid libraries**: The @ngageoint grid, GARS, and MGRS JavaScript libraries from the U.S. National Geospatial-Intelligence Agency, optional dependencies of map-toolkit.
 - **NTDS**: Naval Tactical Data System: the tactical symbology standard implemented by @accelint/ntds, which provides NTDS-compliant tactical-symbol SVG components and COP spritesheets.
 - **OpenSpec**: The repository’s specification-driven change-management workflow, including stored change artifacts and supporting skills.
-- **oxc-parser**: A parser used by scripts/build-index.ts to generate barrel indexes.
+- **oxc-parser**: A parser used by the `indexer` CLI (`tooling/indexer`) to generate barrel indexes.
 - **Oxfmt**: The formatter used for CSS in design-toolkit and design-foundation.
 - **Project DNA**: The project's canonical facts, patterns, standards, concepts, and QRSPI artifact rules, as defined by its OpenSpec configuration.
 - **publint**: A tool that validates package.json and published-package configuration; this repository uses it through lint:package.

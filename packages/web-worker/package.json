@@ -1,7 +1,7 @@
 {
   "name": "@accelint/worker",
   "description": "A lightweight JavaScript library that simplifies working with Web Workers.",
-  "version": "0.1.7",
+  "version": "0.2.0",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "dependencies": {
@@ -10,13 +10,13 @@
   "devDependencies": {
     "@accelint/typescript-config": "workspace:*",
     "@accelint/vitest-config": "workspace:*",
+    "@vitest/ui": "^5.1.2",
     "tsdown": "^0.18.0",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.15"
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
+    "node": ">=22"
   },
   "exports": {
     ".": "./dist/index.js",
@@ -54,7 +54,7 @@
     "dev": "tsdown --watch --no-clean",
     "format": "pnpm biome format . --write --verbose",
     "format:check": "pnpm biome format . --verbose",
-    "index": "pnpm zx ../../scripts/build-index.ts packages/web-worker",
+    "index": "indexer",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",

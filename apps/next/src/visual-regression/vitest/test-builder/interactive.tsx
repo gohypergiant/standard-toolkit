@@ -228,7 +228,7 @@ async function runStateTest<TProps>(
 
   const testIdValue = ctx.testId ?? `test-${dash(ctx.componentName)}`;
 
-  render(
+  await render(
     <ThemeProvider defaultMode={ctx.mode}>
       <div
         data-testid={testIdValue}

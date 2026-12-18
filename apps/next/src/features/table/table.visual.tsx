@@ -109,7 +109,7 @@ describe('Table Sorted Visual Regression', () => {
       test(`${scenario.name} (${mode} mode)`, async () => {
         const testIdValue = `vrt-scenario-${dash(scenario.name)}`;
 
-        render(
+        await render(
           <ThemeProvider defaultMode={mode}>
             <div data-testid={testIdValue} className={scenario.className}>
               <Table

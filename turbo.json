@@ -4,6 +4,7 @@
   "agentGuidance": false,
   "tasks": {
     "index": {
+      "dependsOn": ["@accelint/indexer#pre-build"],
       "cache": false,
       "outputs": ["src/index.ts"]
     },

@@ -1,5 +1,23 @@
 # @accelint/map-toolkit
 
+## 6.1.1
+
+### Patch Changes
+
+- a4f6724: Removes the `engines.pnpm` constraint so consumers are no longer tied to a pnpm version range. Node support (`>=22`) is unchanged. The monorepo now requires pnpm >=12 through the root `devEngines.packageManager`.
+- cfa97a6: Fixes a `BaseMap` type error when building against react-map-gl 8.1.3 or later, which types `minZoom`, `maxZoom`, `minPitch`, `maxPitch`, and `maxBounds` more narrowly than MapLibre's `MapOptions`. `mapLibreOptions` accepts the same values as before.
+- Updated dependencies [a4f6724]
+- Updated dependencies [bdbedfe]
+- Updated dependencies [aebc239]
+  - @accelint/bus@4.0.1
+  - @accelint/constants@0.4.1
+  - @accelint/core@0.6.1
+  - @accelint/formatters@0.2.1
+  - @accelint/geo@0.8.1
+  - @accelint/hotkey-manager@1.0.3
+  - @accelint/logger@1.1.1
+  - @accelint/math@0.2.1
+
 ## 6.1.0
 
 ### Minor Changes

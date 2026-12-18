@@ -1,19 +1,19 @@
 {
   "name": "@accelint/websocket",
   "description": "A library to simplify working with websockets.",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "devDependencies": {
     "@accelint/typescript-config": "workspace:*",
     "@accelint/vitest-config": "workspace:*",
+    "@vitest/ui": "^5.1.2",
     "tsdown": "^0.18.0",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.15"
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
+    "node": ">=22"
   },
   "exports": {
     ".": "./dist/index.js",
@@ -50,7 +50,7 @@
     "dev": "tsdown --watch --no-clean",
     "format": "pnpm biome format . --write --verbose",
     "format:check": "pnpm biome format . --verbose",
-    "index": "pnpm zx ../../scripts/build-index.ts packages/websocket",
+    "index": "indexer",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",

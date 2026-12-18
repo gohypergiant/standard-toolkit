@@ -162,3 +162,4 @@ A change is not done until it meets the repository’s quality bar and you repor
 - **[`.github/SECURITY.md`](./.github/SECURITY.md)** — Vulnerability-reporting procedure and security-contact expectations.
 - **[`CONTRIBUTING.md`](./CONTRIBUTING.md)** — Contributor workflow details, especially fork/PR expectations for external contributors.
 - **[`JARGON.md`](./JARGON.md)** — Plain-English definitions of project terminology, acronyms, and shorthand; check it when a term isn't self-explanatory.
+- **[`EPISTEMIC-MAP.md`](./EPISTEMIC-MAP.md)** — What's proven, what's assumed, and what's still unknown about this project; most relevant during handoff. Check it before making changes in an area flagged as an open Question or Assumption, and treat an entry there as something to verify, not something to rely on.

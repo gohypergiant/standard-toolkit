@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { Add } from '@accelint/icons';
+import Add from '@accelint/icons/add';
 import { Icon } from './';
 import { IconProvider } from './context';
 import type { Meta, StoryObj } from '@storybook/react-vite';

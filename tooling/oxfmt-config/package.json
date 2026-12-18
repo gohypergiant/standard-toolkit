@@ -1,7 +1,7 @@
 {
   "name": "@accelint/oxfmt-config",
   "description": "The shared Oxfmt configuration used across Accelint projects.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "devDependencies": {},

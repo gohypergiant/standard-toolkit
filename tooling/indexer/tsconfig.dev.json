@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.dist.json",
+  "include": ["./src"],
+  "exclude": ["node_modules"],
+  "compilerOptions": {
+    "isolatedDeclarations": false,
+    "noEmit": true
+  }
+}

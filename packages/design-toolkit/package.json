@@ -1,7 +1,7 @@
 {
   "name": "@accelint/design-toolkit",
   "description": "An open-source component library to serve as part of the entire ecosystem of UX for Accelint.",
-  "version": "12.1.0",
+  "version": "12.2.0",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "devDependencies": {
@@ -39,6 +39,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^4.3.2",
+    "@vitest/ui": "^5.1.2",
     "autoprefixer": "^10.4.21",
     "client-only": "^0.0.1",
     "esbuild-fix-imports-plugin": "^1.0.23",
@@ -62,7 +63,7 @@
     "uuid": "^11.1.0",
     "vite": "^7.2.7",
     "vite-tsconfig-paths": "^5.1.4",
-    "vitest": "^4.0.15",
+    "vitest": "^5.1.2",
     "zod": "^4.1.12"
   },
   "exports": {
@@ -526,7 +527,7 @@
     "format:check": "pnpm format:biome:check && pnpm format:css:check",
     "format:css": "pnpm oxfmt --write \"./src/**/*.css\"",
     "format:css:check": "pnpm oxfmt --check \"./src/**/*.css\"",
-    "index": "pnpm zx ../../scripts/build-index.ts packages/design-toolkit",
+    "index": "indexer",
     "license": "pnpm zx ../../scripts/license.mjs",
     "lint": "pnpm biome lint . --verbose",
     "lint:package": "pnpm publint",

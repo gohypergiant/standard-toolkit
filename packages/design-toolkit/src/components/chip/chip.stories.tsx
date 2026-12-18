@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { Placeholder } from '@accelint/icons';
+import Placeholder from '@accelint/icons/placeholder';
 import { type FC, useState } from 'react';
 import { Button } from '../button';
 import { Icon } from '../icon';

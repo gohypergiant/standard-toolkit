@@ -13,18 +13,16 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { ColorPicker as ColorPickerIcon } from '@accelint/icons';
+import ColorPickerIcon from '@accelint/icons/color-picker';
 import { type ReactElement, useState } from 'react';
-import {
-  ColorPicker as AriaColorPicker,
-  ColorArea,
-  ColorField,
-  ColorSlider,
-  ColorThumb,
-  Input,
-  Label,
-  SliderTrack,
-} from 'react-aria-components';
+import { ColorArea } from 'react-aria-components/ColorArea';
+import { ColorField } from 'react-aria-components/ColorField';
+import { ColorPicker as AriaColorPicker } from 'react-aria-components/ColorPicker';
+import { ColorSlider } from 'react-aria-components/ColorSlider';
+import { ColorThumb } from 'react-aria-components/ColorThumb';
+import { Input } from 'react-aria-components/Input';
+import { Label } from 'react-aria-components/Label';
+import { SliderTrack } from 'react-aria-components/Slider';
 import { Button } from '../button';
 import { DialogContent } from '../dialog/content';
 import { DialogTrigger } from '../dialog/trigger';

@@ -14,7 +14,7 @@ Better to be explicit/specific on topics than to wait for avoidable confusion du
     - Testing coverage thresholds
 3. All changes must be reviewed and approved by another contributor
     - An author can not "approve" their own changes
-    - Some areas might have [code owners](../.github/CODEOWNERS.md) assigned requiring specific people to review
+    - Some areas might have [code owners](../.github/CODEOWNERS) assigned requiring specific people to review
 
 ## Development Workflows
 
@@ -53,6 +53,8 @@ Better to be explicit/specific on topics than to wait for avoidable confusion du
 ### Pipelines
 
 See the [GitHub Actions](../.github/workflows/).
+
+For how releases and deployments work, see [Deployment](DEPLOYMENT.md) and [Stable release](STABLE_RELEASE.md).
 
 ### Changesets
 

@@ -15,13 +15,13 @@ import { fileURLToPath } from 'node:url';
 import baseConfig from '@accelint/vitest-config/dom';
 import tailwindcss from '@tailwindcss/vite';
 import { playwright } from '@vitest/browser-playwright';
-import { defineConfig, mergeConfig } from 'vitest/config';
+import { defineProject, mergeConfig } from 'vitest/config';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default mergeConfig(
   baseConfig,
-  defineConfig({
+  defineProject({
     plugins: [tailwindcss()],
     resolve: {
       alias: {
