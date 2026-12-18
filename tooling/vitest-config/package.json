@@ -5,9 +5,8 @@
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "dependencies": {
-    "@vitejs/plugin-react": "^4.3.2",
+    "@vitejs/plugin-react": "^6.0.0",
     "@vitest/coverage-istanbul": "^5.1.2",
-    "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^5.1.2"
   },
   "exports": {

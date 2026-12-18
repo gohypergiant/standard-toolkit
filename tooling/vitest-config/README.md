@@ -95,7 +95,7 @@ export { default } from '@accelint/vitest-config/dom';
 
 ```javascript
 {
-  plugins: [tsconfigPaths()],
+  resolve: { tsconfigPaths: true },
   test: {
     watch: false,
     coverage: {
@@ -119,7 +119,8 @@ Extends `no-dom` configuration and adds:
 
 ```javascript
 {
-  plugins: [react(), tsconfigPaths()],
+  plugins: [react()],
+  resolve: { tsconfigPaths: true },
   // ... other settings from no-dom
 }
 ```

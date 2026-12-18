@@ -10,16 +10,24 @@
  * governing permissions and limitations under the License.
  */
 
-import { dirname, join } from 'node:path';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import remarkGfm from 'remark-gfm';
 import type { StorybookConfig } from '@storybook/react-vite';
 
 /**
- * This function is used to resolve the absolute path of a package.
- * It is needed in projects that use Yarn PnP or are set up within a monorepo.
+ * Resolves the entry file of a package. Needed in projects that use Yarn PnP
+ * or are set up within a monorepo.
+ */
+function resolveEntry(specifier: string): string {
+  return fileURLToPath(import.meta.resolve(specifier));
+}
+
+/**
+ * Resolves the absolute directory of a package.
  */
 function getAbsolutePath(packageName: string): string {
-  return dirname(require.resolve(join(packageName, 'package.json')));
+  return dirname(resolveEntry(`${packageName}/package.json`));
 }
 
 const config: StorybookConfig = {
@@ -46,28 +54,11 @@ const config: StorybookConfig = {
     options: {},
   },
   core: {
-    builder: getAbsolutePath('@storybook/builder-vite'), // 👈 The builder enabled here.
+    builder: resolveEntry('@storybook/builder-vite'),
     disableWhatsNewNotifications: true,
   },
   docs: {
     defaultName: 'Playground',
-  },
-  typescript: {
-    reactDocgen: 'react-docgen-typescript',
-    reactDocgenTypescriptOptions: {
-      tsconfigPath: '../tsconfig.dev.json',
-      shouldExtractLiteralValuesFromEnum: true,
-      shouldRemoveUndefinedFromOptional: true,
-      savePropValueAsString: true,
-      propFilter: (prop) => {
-        // Exclude props that are not relevant for documentation
-        return prop.parent
-          ? /react-aria-components|@react-types\/datepicker/.test(
-              prop.parent?.fileName,
-            ) || !/node_modules/.test(prop.parent?.fileName)
-          : true;
-      },
-    },
   },
   staticDirs: ['./assets'],
 };

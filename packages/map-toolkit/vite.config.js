@@ -19,15 +19,13 @@ export default defineConfig({
   plugins: [tailwindcss()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   optimizeDeps: {
-    esbuildOptions: {
-      target: 'esnext',
-      supported: {
-        'class-field': true,
-        'class-static-field': true,
+    rolldownOptions: {
+      transform: {
+        target: 'esnext',
       },
     },
   },
