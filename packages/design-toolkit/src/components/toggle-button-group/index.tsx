@@ -13,10 +13,8 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import {
-  ToggleButton as BaseToggleButton,
-  ToggleButtonGroup as BaseToggleButtonGroup,
-} from 'react-aria-components';
+import { ToggleButton as BaseToggleButton } from 'react-aria-components/ToggleButton';
+import { ToggleButtonGroup as BaseToggleButtonGroup } from 'react-aria-components/ToggleButtonGroup';
 import { Icon } from '../icon';
 import styles from './styles.module.css';
 import type { ReactElement } from 'react';
@@ -44,6 +42,7 @@ import type { ToggleButtonGroupProps } from './types';
  */
 
 export function ToggleButtonGroup({
+  ref,
   options,
   size = 'medium',
   classNames,
@@ -51,11 +50,11 @@ export function ToggleButtonGroup({
   orientation = 'horizontal',
   selectionMode = 'single',
   isIconOnly = false,
-  selectedKeys,
   ...rest
 }: Readonly<ToggleButtonGroupProps>): ReactElement {
   return (
     <BaseToggleButtonGroup
+      ref={ref}
       aria-label='button-group'
       data-orientation={orientation}
       data-size={size}

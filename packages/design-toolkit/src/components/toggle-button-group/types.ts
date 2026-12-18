@@ -11,6 +11,7 @@
  */
 
 import type React from 'react';
+import type { RefAttributes } from 'react';
 import type { ToggleButtonGroupProps as BaseToggleButtonGroupProps } from 'react-aria-components';
 
 type Option = {
@@ -20,16 +21,17 @@ type Option = {
   disabled?: boolean;
 };
 
-export type ToggleButtonGroupProps = BaseToggleButtonGroupProps & {
-  options: Option[];
-  size?: 'xsmall' | 'small' | 'medium' | 'large';
-  orientation?: 'horizontal' | 'vertical';
-  selectionMode?: 'single' | 'multiple';
-  onSelectionChange?: (selectedKeys: Set<string | number>) => void;
-  isIconOnly?: boolean;
-  classNames?: {
-    container?: string;
-    button?: string;
-    icon?: string;
+export type ToggleButtonGroupProps = BaseToggleButtonGroupProps &
+  RefAttributes<HTMLDivElement> & {
+    options: Option[];
+    size?: 'xsmall' | 'small' | 'medium' | 'large';
+    orientation?: 'horizontal' | 'vertical';
+    selectionMode?: 'single' | 'multiple';
+    onSelectionChange?: (selectedKeys: Set<string | number>) => void;
+    isIconOnly?: boolean;
+    classNames?: {
+      container?: string;
+      button?: string;
+      icon?: string;
+    };
   };
-};
