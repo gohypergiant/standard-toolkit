@@ -11,11 +11,11 @@
  */
 
 import baseConfig from '@accelint/vitest-config/dom';
-import { defineConfig, mergeConfig } from 'vitest/config';
+import { defineProject, mergeConfig } from 'vitest/config';
 
 export default mergeConfig(
   baseConfig,
-  defineConfig({
+  defineProject({
     plugins: [],
     test: {
       globals: true,

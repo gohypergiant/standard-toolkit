@@ -12,7 +12,11 @@
 
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { validateDatasetConfig, validateSchema } from './validation';
+import {
+  anyDatasetSchema,
+  validateDatasetConfig,
+  validateSchema,
+} from './validation';
 import type {
   LayerDataset,
   LayerDataType,
@@ -249,6 +253,7 @@ describe('validateDatasetConfig - Field Validation', () => {
       'datetime',
       'f32',
       'f64',
+      'geometry',
       'i32',
       'i64',
       'linestring',
@@ -278,11 +283,175 @@ describe('validateDatasetConfig - Field Validation', () => {
       expect(() => validateDatasetConfig(ds)).not.toThrow();
     });
   });
+
+  it.each(['Point', 'str[]', 'geom'])(
+    'should reject unknown field type %s with a path-aware message',
+    (type) => {
+      const ds = {
+        ...genericDatasetConfig('ARROW', 'WFS'),
+        fields: [
+          {
+            id: 'f',
+            visible: true,
+            nullable: true,
+            type,
+            label: 'F',
+          },
+        ],
+      };
+
+      expect(() => validateDatasetConfig(ds)).toThrow('fields.0.type:');
+    },
+  );
+
+  it('should validate a single geometry field named by geometryProperty', () => {
+    const base = genericDatasetConfig('ARROW', 'WFS');
+    const ds = {
+      ...base,
+      metadata: {
+        ...base.metadata,
+        geometryProperty: 'the_geom',
+      },
+      fields: [
+        {
+          id: 'shape',
+          visible: true,
+          nullable: false,
+          type: 'geometry',
+          label: 'Shape',
+        },
+      ],
+    };
+
+    expect(() => validateDatasetConfig(ds)).not.toThrow();
+  });
+});
+
+const fieldWith = (availableValues: unknown) => ({
+  ...genericDatasetConfig('ARROW', 'WFS'),
+  fields: [
+    {
+      id: 'status',
+      visible: true,
+      nullable: false,
+      type: 'str' as const,
+      label: 'Status',
+      availableValues,
+    },
+  ],
+});
+
+describe('validateDatasetConfig - Option Names', () => {
+  it.each([['active'], [10], [-0], [true], [false]])(
+    'accepts option name %j',
+    (name) => {
+      const ds = fieldWith([{ name, label: 'L' }]);
+
+      expect(() => validateDatasetConfig(ds)).not.toThrow();
+    },
+  );
+
+  it.each([
+    [null],
+    [{}],
+    [[]],
+    [Number.NaN],
+    [Number.POSITIVE_INFINITY],
+    [undefined],
+  ])('rejects option name %j', (name) => {
+    const ds = fieldWith([{ name, label: 'L' }]);
+
+    expect(() => validateDatasetConfig(ds)).toThrow(
+      'fields.0.availableValues.0.name:',
+    );
+  });
+
+  it.each([[10], [undefined]])('rejects option label %j', (label) => {
+    const ds = fieldWith([{ name: 'a', label }]);
+
+    expect(() => validateDatasetConfig(ds)).toThrow(
+      'fields.0.availableValues.0.label:',
+    );
+  });
+
+  it.each([[10], [-0], ['10']])('preserves option name %j', (name) => {
+    const result = validateDatasetConfig(fieldWith([{ name, label: 'L' }]));
+
+    expect(Object.is(result.fields[0]?.availableValues?.[0]?.name, name)).toBe(
+      true,
+    );
+  });
+
+  it('accepts a numeric name on a str field', () => {
+    const ds = fieldWith([{ name: 1, label: 'One' }]);
+
+    expect(() => validateDatasetConfig(ds)).not.toThrow();
+  });
+
+  it('accepts an empty availableValues', () => {
+    expect(() => validateDatasetConfig(fieldWith([]))).not.toThrow();
+  });
+
+  it('reports a path-aware message for a null name', () => {
+    const ds = fieldWith([
+      { name: 'a', label: 'A' },
+      { name: 'b', label: 'B' },
+      { name: null, label: 'C' },
+    ]);
+
+    expect(() => validateDatasetConfig(ds)).toThrow(
+      /^Validation failed:[\s\S]*fields\.0\.availableValues\.2\.name:[\s\S]*string[\s\S]*number[\s\S]*boolean/,
+    );
+  });
 });
 
 // == Negative space
 
 describe('validateDatasetConfig - Version Validation', () => {
+  const withVersion = (serviceVersion?: string) => {
+    const base = genericDatasetConfig('ARROW', 'WFS');
+
+    return {
+      ...base,
+      metadata: { ...base.metadata, serviceVersion },
+    };
+  };
+
+  it.each(['1.2', '1.x.3'])(
+    'should reject %s with a path-aware message',
+    (v) => {
+      expect(() => validateDatasetConfig(withVersion(v))).toThrow(
+        'metadata.serviceVersion: Invalid version: must be x.y.z',
+      );
+    },
+  );
+
+  it('should accept an omitted version', () => {
+    expect(() => validateDatasetConfig(withVersion())).not.toThrow();
+  });
+
+  it('should preserve the runtime value of a valid version', () => {
+    expect(
+      validateDatasetConfig(withVersion('2.0.0')).metadata.serviceVersion,
+    ).toBe('2.0.0');
+  });
+
+  it('should keep the regex pattern in the input JSON Schema', () => {
+    const json = z.toJSONSchema(anyDatasetSchema, {
+      io: 'input',
+    }) as unknown as {
+      properties: {
+        metadata: {
+          properties: { serviceVersion: { pattern?: string } };
+        };
+      };
+    };
+
+    expect(json.properties.metadata.properties.serviceVersion.pattern).toBe(
+      '^\\d+\\.\\d+\\.\\d+$',
+    );
+  });
+
   it('should reject invalid version formats', () => {
     const invalidVersions = ['1.0', '1', 'v1.0.0', '1.0.0-beta', '1.0.0.0'];
 

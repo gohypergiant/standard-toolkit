@@ -1,7 +1,7 @@
 {
   "name": "@accelint/map-toolkit",
   "description": "A collection of components and utilities to simplify visualizing and working with geospatial data.",
-  "version": "6.1.0",
+  "version": "6.1.1",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "devDependencies": {
@@ -46,6 +46,7 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/ui": "^5.1.2",
     "client-only": "^0.0.1",
     "maplibre-gl": "^5.24.0",
     "milsymbol": "^3.0.2",
@@ -61,11 +62,10 @@
     "type-fest": "^5.3.1",
     "typescript": "^5.9.3",
     "vite": "^7.2.7",
-    "vitest": "^4.0.15"
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
+    "node": ">=22"
   },
   "exports": {
     "./camera": "./dist/camera/index.js",
@@ -209,7 +209,7 @@
   "peerDependencies": {
     "@accelint/bus": "workspace:*",
     "@accelint/constants": "workspace:*",
-    "@accelint/core": "workspace:*",
+    "@accelint/core": "workspace:^",
     "@accelint/formatters": "workspace:*",
     "@accelint/geo": "workspace:*",
     "@accelint/hotkey-manager": "workspace:*",

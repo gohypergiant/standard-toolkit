@@ -101,47 +101,12 @@ git push origin beta/v10.0
 
 ### Exiting Beta and Promoting to Stable
 
-**When to Exit:**
-- Beta validation complete
-- No critical issues remain
-- Ready for stable release
-- TSC approval obtained
-
-**Exit Sequence:**
-
-1. **On beta branch, exit prerelease mode:**
-   ```bash
-   git checkout beta/v10.0
-   pnpm beta:exit
-   ```
-   This sets `.changeset/pre.json` mode to "exit".
-
-2. **Commit the exit:**
-   ```bash
-   git add .changeset/pre.json
-   git commit -m "chore: exit beta prerelease mode"
-   git push origin beta/v10.0
-   ```
-
-3. **Wait for version PR to be created and merged:**
-   The beta workflow will create a final version PR that removes `-beta.N` suffixes.
-
-4. **After the version PR merges, merge beta branch to main:**
-   ```bash
-   git checkout main
-   git pull origin main
-   git merge beta/v10.0
-   git push origin main
-   ```
-
-5. **Main branch's release workflow publishes stable versions:**
-   The existing `.github/workflows/release.yml` automatically publishes packages with `@latest` tag.
-
-6. **Clean up: delete beta branch**
-   ```bash
-   git branch -d beta/v10.0
-   git push origin --delete beta/v10.0
-   ```
+> **Beta exit does not work today.** Do not follow an exit sequence from this guide.
+>
+> - `release-beta.yml` rejects `.changeset/pre.json` with mode `exit` at its "Verify beta prerelease mode" step, so a push to `beta/**` after `pnpm beta:exit` fails.
+> - The `main` ruleset refuses a direct `git push origin main`, so a local merge of the beta branch into `main` cannot be pushed.
+>
+> A follow-up to the `beta-experimental-releases` change will make the workflow accept mode `exit` and fix `changeset publish --tag beta` in pre mode. It has not been created yet. It must land before the next beta exit. No workaround is documented here.
 
 **IMPORTANT:** Stable versions are ALWAYS published from the `main` branch. Beta branch only publishes beta versions.
 
@@ -223,7 +188,7 @@ Main-first development is still encouraged for features, but urgent beta fixes c
 1. Verify `.changeset/pre.json` exists with mode "beta"
 2. Run quality checks: build, lint, and test
 3. Version packages: `pnpm changeset version` (direct call, skips constellation-tracker)
-4. Publish packages: `changeset:publish-beta`
+4. Publish packages: `changeset:release-beta`
 
 **Fails if:**
 - `.changeset/pre.json` missing (run `pnpm beta:start`)
@@ -246,11 +211,9 @@ The beta workflow calls `changeset version` directly instead of using the `chang
 
 Run `pnpm beta:start` on your beta branch to enter prerelease mode.
 
-### "Prerelease mode is 'exit', expected 'pre'"
+### "expected mode 'pre' with tag 'beta'"
 
-You've already exited beta mode. Either:
-- Merge beta to main to complete promotion
-- Re-enter beta mode with `pnpm beta:start` for more iterations
+The full message is "Error: Prerelease mode is '<mode>' with tag '<tag>', expected mode 'pre' with tag 'beta'". It appears when `.changeset/pre.json` has any other mode or tag, including mode `exit` after `pnpm beta:exit`. Beta exit is not supported today (see the notice above). To keep iterating, restore mode `pre` with tag `beta` (for example, `pnpm beta:start`).
 
 ### Beta versions not incrementing
 

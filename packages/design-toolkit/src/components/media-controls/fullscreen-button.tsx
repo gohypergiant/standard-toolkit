@@ -12,7 +12,8 @@
 'use client';
 
 import 'client-only';
-import { CollapseWindow, FullScreen } from '@accelint/icons';
+import CollapseWindow from '@accelint/icons/collapse-window';
+import FullScreen from '@accelint/icons/full-screen';
 import {
   MediaActionTypes,
   useMediaDispatch,

@@ -202,7 +202,7 @@ describe('ComboBoxField Open States', () => {
       );
 
       test(`${scenario.name} (${mode} mode)`, async () => {
-        render(
+        await render(
           <ThemeProvider defaultMode={mode}>
             <ComboboxScenarioComponent scenario={scenario} />
           </ThemeProvider>,

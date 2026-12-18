@@ -1,7 +1,7 @@
 {
   "name": "@accelint/constellation-tracker",
   "description": "A tool used to keep a project's catalog-info.yaml file up to date for use in Constellation.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "bin": {
@@ -21,12 +21,12 @@
     "@accelint/typescript-config": "workspace:*",
     "@accelint/vitest-config": "workspace:*",
     "@types/node": "^24",
+    "@vitest/ui": "^5.1.2",
     "tsdown": "^0.18.0",
-    "vitest": "^4.0.15"
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
+    "node": ">=22"
   },
   "exports": {
     "./collect-dependencies": "./dist/collect-dependencies.mjs",

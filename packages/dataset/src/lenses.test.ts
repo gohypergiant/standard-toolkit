@@ -727,6 +727,18 @@ describe('Composed Dataset Lenses', () => {
       const actual = datasetIdProperty<TestFeature>(minimalDataset);
       expect(actual).toBeUndefined();
     });
+
+    it('should work without a type argument', () => {
+      expect(datasetIdProperty(dataset)?.toUpperCase()).toBe('FEATURE_ID');
+      expect(
+        datasetIdProperty(genericDatasetConfig('GEOJSON', 'FS')),
+      ).toBeUndefined();
+    });
+
+    it('should return undefined for an unvalidated object without metadata', () => {
+      const bare = {} as unknown as AnyDataset;
+      expect(datasetIdProperty(bare)).toBeUndefined();
+    });
   });
 
   describe('datasetGeometryProperty', () => {
@@ -749,6 +761,15 @@ describe('Composed Dataset Lenses', () => {
       const minimalDataset = genericDatasetConfig('GEOJSON', 'FS');
       const actual = datasetGeometryProperty<MinimalFeature>(minimalDataset);
       expect(actual).toBe('geometry');
+    });
+
+    it('should work without a type argument', () => {
+      expect(datasetGeometryProperty(dataset).toUpperCase()).toBe('LOCATION');
+    });
+
+    it('should return undefined for an unvalidated object without metadata', () => {
+      const bare = {} as unknown as AnyDataset;
+      expect(datasetGeometryProperty(bare)).toBeUndefined();
     });
   });
 

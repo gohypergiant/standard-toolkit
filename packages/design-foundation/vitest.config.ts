@@ -11,5 +11,6 @@
  */
 
 import baseConfig from '@accelint/vitest-config/no-dom';
+import { defineProject } from 'vitest/config';
 
-export default baseConfig;
+export default defineProject(baseConfig);

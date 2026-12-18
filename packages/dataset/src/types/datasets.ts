@@ -100,7 +100,7 @@ export type LayerConfigType = 'icon' | 'point' | 'path' | 'polygon' | 'raster';
 export type FilterDialect = 'cql' | 'gml';
 
 /**
- * Supported data types for layer dataset fields.
+ * Supported data types for layer dataset fields (16 types).
  *
  * @remarks
  * Primitive types:
@@ -123,6 +123,8 @@ export type FilterDialect = 'cql' | 'gml';
  * - `multilinestring`: Collection of linestring geometries
  * - `polygon`: Closed area defined by linear rings
  * - `multipolygon`: Collection of polygon geometries
+ * - `geometry`: A column of any geometry kind (`gml:GeometryPropertyType` wrapping the
+ *   abstract `gml:AbstractGeometry`)
  *
  * @example
  * ```typescript
@@ -137,6 +139,7 @@ export type LayerDatasetFieldTypes =
   | 'datetime'
   | 'f32'
   | 'f64'
+  | 'geometry'
   | 'i32'
   | 'i64'
   | 'linestring'
@@ -168,11 +171,34 @@ export type LayerDatasetFieldTypes =
  *   nullable: true,
  *   type: 'str',
  *   label: 'Status',
- *   availableValues: {
- *     'active': 'Active',
- *     'inactive': 'Inactive',
- *     'pending': 'Pending Review'
- *   }
+ *   availableValues: [
+ *     { name: 'active', label: 'Active' },
+ *     { name: 'inactive', label: 'Inactive' },
+ *   ],
+ * };
+ *
+ * const levelField: LayerDatasetField = {
+ *   id: 'level',
+ *   visible: true,
+ *   nullable: false,
+ *   type: 'i32',
+ *   label: 'Level',
+ *   availableValues: [
+ *     { name: 1, label: 'Low' },
+ *     { name: 2, label: 'High' },
+ *   ],
+ * };
+ *
+ * const enabledField: LayerDatasetField = {
+ *   id: 'enabled',
+ *   visible: true,
+ *   nullable: false,
+ *   type: 'bool',
+ *   label: 'Enabled',
+ *   availableValues: [
+ *     { name: true, label: 'Yes' },
+ *     { name: false, label: 'No' },
+ *   ],
  * };
  * ```
  */
@@ -208,6 +234,9 @@ export type LayerDatasetField = {
   /**
    * Predefined options for select/dropdown components.
    * Array of structured options with internal name and display label.
+   * `name` may be a string, number, or boolean. It is compared to raw values
+   * with strict equality, so its kind must match the data (`-0` equals `0`),
+   * and validation does not check `name` against `type`.
    * Only populated for fields with finite, enumerable options.
    *
    * @example
@@ -219,7 +248,7 @@ export type LayerDatasetField = {
    * ]
    * ```
    */
-  availableValues?: { name: string; label: string }[];
+  availableValues?: { name: string | number | boolean; label: string }[];
 };
 
 /**

@@ -1,5 +1,15 @@
 # @accelint/formatters
 
+## 0.2.1
+
+### Patch Changes
+
+- a4f6724: Removes the `engines.pnpm` constraint so consumers are no longer tied to a pnpm version range. Node support (`>=22`) is unchanged. The monorepo now requires pnpm >=12 through the root `devEngines.packageManager`.
+- Updated dependencies [a4f6724]
+- Updated dependencies [aebc239]
+  - @accelint/constants@0.4.1
+  - @accelint/math@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes

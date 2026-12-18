@@ -47,3 +47,4 @@ apps/next/test-results/
 .auditkit/worktrees/
 
 # .auditkit/history/ is NOT ignored
+!.auditkit/history/

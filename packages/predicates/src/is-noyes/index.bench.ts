@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { bench, describe } from 'vitest';
+import { test } from 'vitest';
 
 // biome-ignore lint/suspicious/noExplicitAny: Generic callable type
 type Callable = (...a: any[]) => any;
@@ -35,9 +35,14 @@ const TEST_VALUES = [
 const runTestValues = (fn: Callable) => TEST_VALUES.forEach(fn);
 
 // NOTE: doing a bench() inside of the for/of loop causes heap allocation errors
-describe('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', () => {
+test('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', async ({
+  bench,
+}) => {
+  const benches: ReturnType<typeof bench>[] = [];
+  const add = (name: string, fn: () => void) => benches.push(bench(name, fn));
+
   /**/ // <--- remove space to disable block comment
-  bench('original (regex) with setup', () => {
+  add('original (regex) with setup', () => {
     const trueRegex = /^(?:y|yes|true|1|on)$/i;
     const falseRegex = /^(?:n|no|false|0|off)$/i;
 
@@ -80,7 +85,7 @@ describe('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', ()
       return `${val}`.trim();
     }
 
-    bench('original (regex) without setup', () => {
+    add('original (regex) without setup', () => {
       runTestValues(isTrue);
       runTestValues(isFalse);
     });
@@ -88,7 +93,7 @@ describe('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', ()
   //*/
 
   /**/
-  bench('[altered] original (regex) with setup', () => {
+  add('[altered] original (regex) with setup', () => {
     const trueRegex = /^(?:y|yes|true|1|on)$/i;
     const falseRegex = /^(?:n|no|false|0|off)$/i;
 
@@ -113,7 +118,7 @@ describe('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', ()
     const isFalse = (val: unknown) => test(falseRegex, val);
     const isTrue = (val: unknown) => test(trueRegex, val);
 
-    bench('[altered] original (regex) without setup', () => {
+    add('[altered] original (regex) without setup', () => {
       runTestValues(isTrue);
       runTestValues(isFalse);
     });
@@ -121,7 +126,7 @@ describe('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', ()
   //*/
 
   /**/
-  bench('array lookup with setup', () => {
+  add('array lookup with setup', () => {
     const falseValues = ['0', 'false', 'n', 'no', 'off'];
     const trueValues = ['1', 'true', 'y', 'yes', 'on'];
 
@@ -146,7 +151,7 @@ describe('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', ()
     const isFalse = (val: unknown) => test(falseValues, val);
     const isTrue = (val: unknown) => test(trueValues, val);
 
-    bench('array lookup without setup', () => {
+    add('array lookup without setup', () => {
       runTestValues(isTrue);
       runTestValues(isFalse);
     });
@@ -154,7 +159,7 @@ describe('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', ()
   //*/
 
   /**/ // <--- remove space to disable block comment
-  bench('cached lowercase literal values with setup', () => {
+  add('cached lowercase literal values with setup', () => {
     const cachedValues: Record<string, boolean> = {
       0: false,
       false: false,
@@ -198,7 +203,7 @@ describe('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', ()
     const isFalse = (val: unknown) => cachedValues[normal(val)] === false;
     const isTrue = (val: unknown) => cachedValues[normal(val)] === true;
 
-    bench('cached lowercase literal values without setup', () => {
+    add('cached lowercase literal values without setup', () => {
       runTestValues(isTrue);
       runTestValues(isFalse);
     });
@@ -211,7 +216,7 @@ describe('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', ()
   // ---------------------------------------------------------------------------
 
   /**/ // <--- remove space to disable block comment
-  bench('explicit literal values with setup', () => {
+  add('explicit literal values with setup', () => {
     const cachedValues: Record<string, boolean> = {
       0: false,
       false: false,
@@ -306,10 +311,12 @@ describe('variations on isFalse|isNo|isOff|isOn|isTrue|isYes implementation', ()
     const isFalse = (val: unknown) => cachedValues[`${val}`.trim()] === false;
     const isTrue = (val: unknown) => cachedValues[`${val}`.trim()] === true;
 
-    bench('explicit literal values without setup', () => {
+    add('explicit literal values without setup', () => {
       runTestValues(isTrue);
       runTestValues(isFalse);
     });
   })();
   //*/
+
+  await bench.compare(...benches);
 });

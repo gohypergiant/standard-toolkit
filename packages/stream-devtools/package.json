@@ -1,7 +1,7 @@
 {
   "name": "@accelint/stream-devtools",
   "description": "TanStack Devtools panel for @accelint/stream — every stream's status, observers, message log, and lifecycle timeline, with reconnect/close/simulate/inject actions.",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
   "devDependencies": {
@@ -15,6 +15,7 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@types/react": "^19",
+    "@vitest/ui": "^5.1.2",
     "goober": "^2.1.16",
     "radashi": "^12.6.2",
     "react": "^19",
@@ -23,11 +24,10 @@
     "tsdown": "^0.18.0",
     "typescript": "^5.9.3",
     "vite-plugin-solid": "^2.11.9",
-    "vitest": "^4.0.15"
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
+    "node": ">=22"
   },
   "exports": {
     ".": "./dist/index.js",

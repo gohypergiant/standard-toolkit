@@ -10,10 +10,10 @@
  * governing permissions and limitations under the License.
  */
 
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   convertDDToDisplaySegments,
   convertDisplaySegmentsToDD,
@@ -45,6 +45,27 @@ import type { CoordinateValue, ParsedCoordinateMatch } from './types';
  * - Accessibility compliance (WCAG 2.1 AA)
  * - Edge cases (boundary values, invalid characters, etc.)
  */
+
+/** Validation is debounced by 400ms once all segments are filled. */
+const VALIDATION_DEBOUNCE_MS = 400;
+
+/** Fake timers so the validation debounce can be advanced instead of awaited. */
+function setupUser() {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  return userEvent.setup({
+    skipHover: true,
+    advanceTimers: vi.advanceTimersByTime,
+  });
+}
+
+function flushValidation() {
+  return act(() => vi.advanceTimersByTimeAsync(VALIDATION_DEBOUNCE_MS));
+}
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 describe('CoordinateField', () => {
   describe('Basic Rendering', () => {
     it('renders with label', () => {
@@ -93,31 +114,31 @@ describe('CoordinateField', () => {
       it('renders 2 editable segments for DD format', () => {
         render(<CoordinateField label='Location' format='dd' />);
         const inputs = screen.getAllByRole('textbox') as HTMLInputElement[];
-        expect(inputs.length).toBe(2);
+        expect(inputs).toHaveLength(2);
       });
 
       it('renders 6 editable segments for DDM format', () => {
         render(<CoordinateField label='Location' format='ddm' />);
         const inputs = screen.getAllByRole('textbox') as HTMLInputElement[];
-        expect(inputs.length).toBe(6);
+        expect(inputs).toHaveLength(6);
       });
 
       it('renders 8 editable segments for DMS format', () => {
         render(<CoordinateField label='Location' format='dms' />);
         const inputs = screen.getAllByRole('textbox') as HTMLInputElement[];
-        expect(inputs.length).toBe(8);
+        expect(inputs).toHaveLength(8);
       });
 
       it('renders 5 editable segments for MGRS format', () => {
         render(<CoordinateField label='Location' format='mgrs' />);
         const inputs = screen.getAllByRole('textbox') as HTMLInputElement[];
-        expect(inputs.length).toBe(5);
+        expect(inputs).toHaveLength(5);
       });
 
       it('renders 4 editable segments for UTM format', () => {
         render(<CoordinateField label='Location' format='utm' />);
         const inputs = screen.getAllByRole('textbox') as HTMLInputElement[];
-        expect(inputs.length).toBe(4);
+        expect(inputs).toHaveLength(4);
       });
 
       it('renders literal separators correctly for DD', () => {
@@ -585,7 +606,7 @@ describe('CoordinateField', () => {
           <CoordinateField label='Location' value={newYorkCity} format='dd' />,
         );
         const inputs = screen.getAllByRole('textbox') as HTMLInputElement[];
-        expect(inputs.length).toBe(2);
+        expect(inputs).toHaveLength(2);
         for (const input of inputs) {
           expect(input.value).toBeTruthy();
         }
@@ -596,7 +617,7 @@ describe('CoordinateField', () => {
           <CoordinateField label='Location' value={newYorkCity} format='ddm' />,
         );
 
-        expect(screen.getAllByRole('textbox').length).toBe(6);
+        expect(screen.getAllByRole('textbox')).toHaveLength(6);
 
         const latitude = screen.getByLabelText(
           'Latitude degrees',
@@ -610,7 +631,7 @@ describe('CoordinateField', () => {
       });
 
       it('calls onChange with DD value when segments are filled and valid', async () => {
-        const user = userEvent.setup();
+        const user = setupUser();
         const handleChange = vi.fn();
         render(
           <CoordinateField
@@ -623,24 +644,23 @@ describe('CoordinateField', () => {
         const latInput = screen.getByLabelText('Latitude');
         const lonInput = screen.getByLabelText('Longitude');
 
-        await user.type(latInput, '40.7128');
+        await user.type(latInput, '40.71');
 
         expect(handleChange).not.toHaveBeenCalled();
 
-        await user.type(lonInput, '-74.0060');
+        await user.type(lonInput, '-74.0');
 
-        await waitFor(() => {
-          expect(handleChange).toHaveBeenCalledTimes(1);
-        });
+        await flushValidation();
+        expect(handleChange).toHaveBeenCalledTimes(1);
 
         const callArg = handleChange.mock.lastCall?.[0];
         expect(callArg).toBeTruthy();
-        expect(callArg.lat).toBeCloseTo(40.7128, 4);
-        expect(callArg.lon).toBeCloseTo(-74.006, 3);
+        expect(callArg.lat).toBeCloseTo(40.71, 4);
+        expect(callArg.lon).toBeCloseTo(-74.0, 3);
       });
 
       it('calls onChange with null when segments are invalid', async () => {
-        const user = userEvent.setup();
+        const user = setupUser();
         const handleChange = vi.fn();
         render(
           <CoordinateField
@@ -656,13 +676,14 @@ describe('CoordinateField', () => {
         await user.type(latInput, '91');
         await user.type(lonInput, '0');
 
+        await flushValidation();
         await waitFor(() => {
           expect(handleChange).toHaveBeenCalledWith(null);
         });
       });
 
       it('displays validation error for invalid coordinates', async () => {
-        const user = userEvent.setup();
+        const user = setupUser();
         render(<CoordinateField label='Location' format='dd' />);
 
         const latInput = screen.getByLabelText('Latitude');
@@ -671,6 +692,7 @@ describe('CoordinateField', () => {
         await user.type(latInput, '91');
         await user.type(lonInput, '0');
 
+        await flushValidation();
         await waitFor(() => {
           const errorText = screen.queryByText('Invalid coordinate value');
           expect(errorText).toBeInTheDocument();
@@ -710,7 +732,7 @@ describe('CoordinateField', () => {
       });
 
       it('keeps the validation error visible in controlled mode', async () => {
-        const user = userEvent.setup();
+        const user = setupUser();
         render(<ControlledCoordinateField />);
 
         const latInput = screen.getByLabelText('Latitude');
@@ -720,6 +742,7 @@ describe('CoordinateField', () => {
         await user.clear(latInput);
         await user.type(latInput, '95');
 
+        await flushValidation();
         await waitFor(() => {
           expect(
             screen.getByText('Invalid coordinate value'),
@@ -756,7 +779,7 @@ describe('CoordinateField', () => {
         );
 
         const inputs = screen.getAllByRole('textbox') as HTMLInputElement[];
-        expect(inputs.length).toBe(2);
+        expect(inputs).toHaveLength(2);
 
         rerender(
           <CoordinateField label='Location' value={newYorkCity} format='ddm' />,
@@ -768,7 +791,7 @@ describe('CoordinateField', () => {
         const latDirectionInput = screen.getByLabelText(
           'Latitude direction',
         ) as HTMLInputElement;
-        expect(screen.getAllByRole('textbox').length).toBe(6);
+        expect(screen.getAllByRole('textbox')).toHaveLength(6);
         expect(latDegreesInput.value).toBe('40');
         expect(latDirectionInput.value).toBe('N');
       });
@@ -932,7 +955,7 @@ describe('CoordinateField', () => {
         name: /view coordinate in all formats/i,
       });
 
-      button.focus();
+      await user.click(button);
       await user.keyboard('{Enter}');
 
       await waitFor(() => {
@@ -996,7 +1019,7 @@ describe('CoordinateField', () => {
       const copyButtons = screen.queryAllByRole('button', {
         name: /Copy.*format/i,
       });
-      expect(copyButtons.length).toBe(5);
+      expect(copyButtons).toHaveLength(5);
 
       const ddCopyButton = screen.getByRole('button', {
         name: /Copy DD format/i,
@@ -1050,7 +1073,7 @@ describe('CoordinateField', () => {
     });
 
     it('disables format button for invalid coordinates', async () => {
-      const user = userEvent.setup();
+      const user = setupUser();
       const onChange = vi.fn();
       render(<CoordinateField label='Location' onChange={onChange} />);
 
@@ -1069,6 +1092,7 @@ describe('CoordinateField', () => {
       await user.type(lonInput, '0');
 
       // Wait for validation to complete (400ms debounce)
+      await flushValidation();
       await waitFor(
         () => {
           expect(onChange).toHaveBeenCalledWith(null);
@@ -1090,7 +1114,7 @@ describe('CoordinateField', () => {
       );
 
       const latInput = screen.getByLabelText('Latitude');
-      latInput.focus();
+      await user.click(latInput);
 
       await user.paste('40.7128, -74.0060');
 
@@ -1098,12 +1122,12 @@ describe('CoordinateField', () => {
       await waitFor(
         () => {
           expect(onChange).toHaveBeenCalled();
-          const value = onChange.mock.lastCall?.[0];
-          expect(value.lat).toBeCloseTo(40.7128, 4);
-          expect(value.lon).toBeCloseTo(-74.006, 3);
         },
         { timeout: 200 },
       );
+      const value = onChange.mock.lastCall?.[0];
+      expect(value.lat).toBeCloseTo(40.7128, 4);
+      expect(value.lon).toBeCloseTo(-74.006, 3);
     });
 
     it('detects and applies complete DDM coordinate paste', async () => {
@@ -1114,7 +1138,7 @@ describe('CoordinateField', () => {
       );
 
       const latDegreesInput = screen.getByLabelText('Latitude degrees');
-      latDegreesInput.focus();
+      await user.click(latDegreesInput);
 
       await user.paste("40° 42.768' N, 74° 0.360' W");
 
@@ -1138,7 +1162,7 @@ describe('CoordinateField', () => {
       );
 
       const latDegreesInput = screen.getByLabelText('Latitude degrees');
-      latDegreesInput.focus();
+      await user.click(latDegreesInput);
 
       await user.paste('40° 42\' 46.08" N, 74° 0\' 21.60" W');
 
@@ -1162,7 +1186,7 @@ describe('CoordinateField', () => {
       );
 
       const zoneInput = screen.getByLabelText('MGRS zone');
-      zoneInput.focus();
+      await user.click(zoneInput);
 
       await user.paste('18T WL 80654 06346');
 
@@ -1170,12 +1194,12 @@ describe('CoordinateField', () => {
       await waitFor(
         () => {
           expect(onChange).toHaveBeenCalled();
-          const value = onChange.mock.lastCall?.[0];
-          expect(value.lat).toBeTruthy();
-          expect(value.lon).toBeTruthy();
         },
         { timeout: 200 },
       );
+      const value = onChange.mock.lastCall?.[0];
+      expect(value.lat).toBeTruthy();
+      expect(value.lon).toBeTruthy();
     });
 
     it('detects and applies complete UTM coordinate paste', async () => {
@@ -1186,12 +1210,9 @@ describe('CoordinateField', () => {
       );
 
       const zoneInput = screen.getByLabelText('UTM zone');
-      zoneInput.focus();
+      await user.click(zoneInput);
 
       await user.paste('18N 585628 4511644');
-
-      // Give paste handler time to process
-      await new Promise((resolve) => setTimeout(resolve, 100));
 
       // If paste succeeded, verify the coordinate was parsed correctly
       // Note: UTM paste may not be fully supported in JSDOM, so we check if it was called
@@ -1212,7 +1233,7 @@ describe('CoordinateField', () => {
       render(<CoordinateField label='Location' onError={onError} />);
 
       const latInput = screen.getByLabelText('Latitude');
-      latInput.focus();
+      await user.click(latInput);
 
       // Use text that looks like a complete coordinate but is invalid
       await user.paste('99.9999, 999.9999');
@@ -1232,7 +1253,7 @@ describe('CoordinateField', () => {
       render(<CoordinateField label='Location' />);
 
       const latInput = screen.getByLabelText('Latitude');
-      latInput.focus();
+      await user.click(latInput);
 
       await user.paste('invalid coordinate');
 
@@ -1265,7 +1286,7 @@ describe('CoordinateField', () => {
       render(<TestComponent />);
 
       const latInput = screen.getByLabelText('Latitude');
-      latInput.focus();
+      await user.click(latInput);
 
       // Use text that looks like a complete coordinate but is invalid
       await user.paste('99.9999, 999.9999');
@@ -1281,7 +1302,7 @@ describe('CoordinateField', () => {
       render(<CoordinateField label='Location' />);
 
       const latInput = screen.getByLabelText('Latitude');
-      latInput.focus();
+      await user.click(latInput);
 
       await user.paste('40.7128, -74.0060');
 
@@ -1304,7 +1325,7 @@ describe('CoordinateField', () => {
       render(<CoordinateField label='Location' format='dd' />);
 
       const latInput = screen.getByLabelText('Latitude') as HTMLInputElement;
-      latInput.focus();
+      await user.click(latInput);
 
       await user.paste('42');
 
@@ -1317,7 +1338,7 @@ describe('CoordinateField', () => {
       render(<CoordinateField label='Location' format='ddm' />);
 
       const latDegreesInput = screen.getByLabelText('Latitude degrees');
-      latDegreesInput.focus();
+      await user.click(latDegreesInput);
 
       await user.paste('40.7128, -74.0060');
 
@@ -1341,7 +1362,7 @@ describe('CoordinateField', () => {
         render(<CoordinateField format='dd' onChange={mockOnChange} />);
 
         const latInput = screen.getByLabelText('Latitude');
-        latInput.focus();
+        await user.click(latInput);
 
         // This coordinate should parse but deduplicate to single location
         await user.paste('40.7128, -74.0060');
@@ -1371,7 +1392,7 @@ describe('CoordinateField', () => {
         render(<CoordinateField format='dd' onChange={mockOnChange} />);
 
         const latInput = screen.getByLabelText('Latitude');
-        latInput.focus();
+        await user.click(latInput);
 
         // Coordinate "40 0 0 N, 74 0 0 W" can be parsed as DDM and DMS
         // but both represent the exact same location (40.0, -74.0)
@@ -1454,7 +1475,7 @@ describe('CoordinateField', () => {
         const deduplicated = deduplicateMatchesByLocation(
           mockDifferentLocationMatches,
         );
-        expect(deduplicated.length).toBe(2);
+        expect(deduplicated).toHaveLength(2);
 
         // When deduplicated.length > 1, the paste handler shows the disambiguation modal
         // This flow is verified in the paste handler hook tests and integration tests below
@@ -1475,7 +1496,7 @@ describe('CoordinateField', () => {
         render(<CoordinateField format='dd' onChange={mockOnChange} />);
 
         const latInput = screen.getByLabelText('Latitude');
-        latInput.focus();
+        await user.click(latInput);
 
         // Paste a coordinate that might have tiny precision differences
         // when parsed in different formats but represents same location
@@ -1506,7 +1527,7 @@ describe('CoordinateField', () => {
         render(<CoordinateField format='ddm' onChange={mockOnChange} />);
 
         const latDegreesInput = screen.getByLabelText('Latitude degrees');
-        latDegreesInput.focus();
+        await user.click(latDegreesInput);
 
         // Paste coordinate that should deduplicate and auto-apply
         await user.paste('40.7130, -74.0050');
@@ -1535,7 +1556,7 @@ describe('CoordinateField', () => {
         render(<CoordinateField format='dd' onChange={mockOnChange} />);
 
         const latInput = screen.getByLabelText('Latitude');
-        latInput.focus();
+        await user.click(latInput);
 
         // Paste boundary coordinate - use a value that won't trigger disambiguation
         await user.paste('89.9999, 0.0001');
@@ -1564,7 +1585,7 @@ describe('CoordinateField', () => {
         render(<CoordinateField format='dd' onChange={mockOnChange} />);
 
         const latInput = screen.getByLabelText('Latitude');
-        latInput.focus();
+        await user.click(latInput);
 
         // Paste negative coordinate (southern/western hemisphere)
         await user.paste('-40.7128, -74.006');
@@ -1584,7 +1605,7 @@ describe('CoordinateField', () => {
         render(<CoordinateField label='Location' />);
 
         const latInput = screen.getByLabelText('Latitude');
-        latInput.focus();
+        await user.click(latInput);
 
         await user.paste('40.7128, -74.0060');
 
@@ -1743,7 +1764,7 @@ describe('CoordinateField', () => {
     });
 
     it('handles latitude boundary value +90', async () => {
-      const user = userEvent.setup();
+      const user = setupUser();
       const onChange = vi.fn();
       render(
         <CoordinateField label='Location' format='dd' onChange={onChange} />,
@@ -1754,6 +1775,7 @@ describe('CoordinateField', () => {
       await user.type(latInput, '90');
       await user.type(lonInput, '0');
 
+      await flushValidation();
       await waitFor(() => {
         expect(onChange).toHaveBeenCalled();
         const value = onChange.mock.lastCall?.[0];
@@ -1762,7 +1784,7 @@ describe('CoordinateField', () => {
     });
 
     it('handles latitude boundary value -90', async () => {
-      const user = userEvent.setup();
+      const user = setupUser();
       const onChange = vi.fn();
       render(
         <CoordinateField label='Location' format='dd' onChange={onChange} />,
@@ -1773,6 +1795,7 @@ describe('CoordinateField', () => {
       await user.type(latInput, '-90');
       await user.type(lonInput, '0');
 
+      await flushValidation();
       await waitFor(() => {
         expect(onChange).toHaveBeenCalled();
         const value = onChange.mock.lastCall?.[0];
@@ -1781,7 +1804,7 @@ describe('CoordinateField', () => {
     });
 
     it('handles longitude boundary value +180', async () => {
-      const user = userEvent.setup();
+      const user = setupUser();
       const onChange = vi.fn();
       render(
         <CoordinateField label='Location' format='dd' onChange={onChange} />,
@@ -1792,6 +1815,7 @@ describe('CoordinateField', () => {
       await user.type(latInput, '0');
       await user.type(lonInput, '180');
 
+      await flushValidation();
       await waitFor(() => {
         expect(onChange).toHaveBeenCalled();
         const value = onChange.mock.lastCall?.[0];
@@ -1800,7 +1824,7 @@ describe('CoordinateField', () => {
     });
 
     it('handles longitude boundary value -180', async () => {
-      const user = userEvent.setup();
+      const user = setupUser();
       const onChange = vi.fn();
       render(
         <CoordinateField label='Location' format='dd' onChange={onChange} />,
@@ -1811,6 +1835,7 @@ describe('CoordinateField', () => {
       await user.type(latInput, '0');
       await user.type(lonInput, '-180');
 
+      await flushValidation();
       await waitFor(() => {
         expect(onChange).toHaveBeenCalled();
         const value = onChange.mock.lastCall?.[0];
@@ -1819,7 +1844,7 @@ describe('CoordinateField', () => {
     });
 
     it('rejects invalid latitude > 90', async () => {
-      const user = userEvent.setup();
+      const user = setupUser();
       const onChange = vi.fn();
       render(
         <CoordinateField label='Location' format='dd' onChange={onChange} />,
@@ -1830,6 +1855,7 @@ describe('CoordinateField', () => {
       await user.type(latInput, '91');
       await user.type(lonInput, '0');
 
+      await flushValidation();
       await waitFor(() => {
         expect(
           screen.queryByText('Invalid coordinate value'),
@@ -1840,7 +1866,7 @@ describe('CoordinateField', () => {
     });
 
     it('rejects invalid longitude > 180', async () => {
-      const user = userEvent.setup();
+      const user = setupUser();
       const onChange = vi.fn();
       render(
         <CoordinateField label='Location' format='dd' onChange={onChange} />,
@@ -1851,6 +1877,7 @@ describe('CoordinateField', () => {
       await user.type(latInput, '0');
       await user.type(lonInput, '181');
 
+      await flushValidation();
       await waitFor(() => {
         expect(
           screen.queryByText('Invalid coordinate value'),
@@ -1872,7 +1899,7 @@ describe('CoordinateField', () => {
       rerender(<CoordinateField label='Location' format='ddm' />);
 
       const inputs = screen.getAllByRole('textbox') as HTMLInputElement[];
-      expect(inputs.length).toBe(6);
+      expect(inputs).toHaveLength(6);
     });
 
     it('handles extremely long decimal precision', async () => {
@@ -1934,7 +1961,7 @@ describe('CoordinateField', () => {
     });
 
     it('clears error when user starts correcting input', async () => {
-      const user = userEvent.setup();
+      const user = setupUser();
       render(<CoordinateField label='Location' format='dd' />);
       const latInput = screen.getByLabelText('Latitude');
       const lonInput = screen.getByLabelText('Longitude');
@@ -1942,6 +1969,7 @@ describe('CoordinateField', () => {
       await user.type(latInput, '91');
       await user.type(lonInput, '0');
 
+      await flushValidation();
       await waitFor(() => {
         expect(
           screen.queryByText('Invalid coordinate value'),

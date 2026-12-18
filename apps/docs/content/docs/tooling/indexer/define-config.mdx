@@ -1,0 +1,99 @@
+---
+title: "defineConfig"
+description: Identity helper that types an indexer config file's default export
+source: tooling/indexer/src/config.ts
+source_sha: fe7ded01c6780ea471367bb2fbc253ece8a7ae9d
+doc_sha: a7f5ff52311ff3f21cc49c9ac395f67b3c254a82
+deprecated: false
+updated: 2026-12-14
+---
+
+## Usage
+
+```javascript
+// indexer.config.mjs
+import { defineConfig } from '@accelint/indexer';
+
+export default defineConfig({
+  exclude: ['legacy/**'],
+  client: true,
+});
+```
+
+## Reference
+
+```typescript
+function defineConfig(config: IndexerConfig): IndexerConfig
+```
+
+### Parameters
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `config` | `IndexerConfig` | The indexer options. Every key is optional. |
+
+### Returns
+
+Returns `config` unchanged. The function exists only to give editors type information.
+
+### IndexerConfig
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| `output` | `string` | `src/index.ts` | Output file, relative to the target directory. |
+| `include` | `string \| string[]` | `**/*.{ts,tsx,js,jsx}` | Globs relative to the output file's directory. |
+| `exclude` | `string \| string[]` | none | Globs added to the built-in excludes. |
+| `banner` | `string` | the generated-file notice | Replaces the whole top-of-file text. |
+| `client` | `boolean` | `false` | Emit a `'use client';` directive. |
+| `barrels` | `boolean` | `false` | Collect names from the `export { }` specifiers of index files. |
+| `formatter` | `'biome' \| 'none' \| Formatter` | `'biome'` | Built-in formatter name or a function. |
+
+A wrong key or value type makes the run exit 1 with a message that names the config file and the key.
+
+### Formatter
+
+```typescript
+type Formatter = (input: FormatterInput) => string | Promise<string>;
+
+type FormatterInput = {
+  filePath: string; // absolute path of the file that will be written
+  text: string;     // generated text, before formatting
+  cwd: string;      // directory the run targets
+};
+```
+
+## Examples
+
+### Example: Custom banner
+
+```javascript
+import { defineConfig, generatedNotice } from '@accelint/indexer';
+
+export default defineConfig({
+  banner: `// my header\n\n${generatedNotice}`,
+});
+```
+
+### Example: Custom formatter
+
+Wrap `oxfmt` (install it in your project first):
+
+```javascript
+import { defineConfig } from '@accelint/indexer';
+import { format } from 'oxfmt';
+
+export default defineConfig({
+  async formatter({ filePath, text }) {
+    const { code } = await format(filePath, text);
+
+    return code;
+  },
+});
+```
+
+> **Good to know:** The nearest config file wins and files are never merged. The CLI flags override every key set here, and a list flag such as `--exclude` replaces the config list.
+
+## Related
+
+- [@accelint/indexer](./index) - CLI options, config discovery and exit codes
+- [generatedNotice](./generated-notice) - The default banner text

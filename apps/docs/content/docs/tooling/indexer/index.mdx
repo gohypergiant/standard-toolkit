@@ -1,0 +1,142 @@
+---
+title: "@accelint/indexer"
+description: CLI that generates a package's root barrel file from its source files
+source: tooling/indexer/package.json
+source_sha: 825acc0d7f6b290ae3f9821914c65bfce1d53942
+doc_sha: 367ad3ba652935a32d563fce780634b87fcc1d0b
+deprecated: false
+updated: 2026-12-14
+---
+
+## Installation
+
+```bash
+pnpm add -D @accelint/indexer @biomejs/biome
+```
+
+`@biomejs/biome` is an optional peer dependency. It is needed only for the default `biome` formatter; pass `--formatter none` to skip it.
+
+Inside this repository the `indexer` bin is available to every workspace package after `pnpm install`. If `dist` was removed (for example by `pnpm clean:dist`), run `pnpm run pre-build` to rebuild it.
+
+## Usage
+
+```bash
+# Index the current directory (writes src/index.ts)
+indexer
+
+# Index another directory, in any path form
+indexer packages/core
+
+# Choose the output, inputs and banner
+indexer --output src/vanilla.ts --include "**/*.css.ts" --include "types.ts"
+indexer --client --exclude "legacy/**"
+```
+
+`[dir]` is a literal directory, never a glob. A missing path, a file, or a pattern such as `packages/*` exits 1 and writes nothing. The directory of the output file must already exist.
+
+Every workspace package runs `indexer` through its `index` script, and `pnpm indexer` at the repository root runs the Turbo `index` task for all packages. Never edit a generated `src/index.ts` by hand.
+
+## Reference
+
+### Options
+
+Every option is available as a flag and as a config key. Flags win over the config file, and the config file wins over defaults. A list given on the command line replaces the config list; it does not extend it. The built-in excludes always apply.
+
+| Flag | Config key | Default | Description |
+|------|------------|---------|-------------|
+| `--output <path>` | `output` | `src/index.ts` | File to write, relative to the target directory. |
+| `--include <glob>` | `include` | `**/*.{ts,tsx,js,jsx}` | Globs relative to the output file's directory. Repeatable. May reach `../shared/*.ts`. |
+| `--exclude <glob>` | `exclude` | none | Globs relative to the output file's directory. Repeatable. Added to the built-in excludes. |
+| `--banner <text>` | `banner` | the generated-file notice | Replaces the whole top-of-file text. |
+| `--client` | `client` | `false` | Emits a `'use client';` directive first. A switch: `--client=false` is a usage error. |
+| `--barrels` | `barrels` | `false` | Collects names from the `export { }` specifiers of index files. See [Barrels mode](#barrels-mode). |
+| `--formatter <name>` | `formatter` | `biome` | `biome` or `none`. A config file may also give a function. |
+| `--config <path>` | n/a | search upward | Loads exactly this config file and skips the search. |
+| `--help`, `--version` | n/a | n/a | Prints usage or the version and exits 0. |
+
+Built-in excludes: `**/node_modules`, `**/dist`, `**/__{fixtures,fixture,mocks,mock,tests,test}__`, `**/*.{bench,spec,test,test-d,stories}.*` and `**/examples.*`. The output file is never an input. For a `.js`, `.jsx` or `.mjs` output, type exports are omitted.
+
+A file whose first line is exactly `// __private-exports` is not hoisted into the barrel.
+
+### Config file
+
+The indexer looks for `indexer.config.mjs`, `indexer.config.js`, `indexer.config.mts` and `indexer.config.ts` (in that order) in the target directory, then in each parent up to the filesystem root. The first file found is used alone. Files are never merged, and finding none is not an error.
+
+`.ts` and `.mts` configs rely on Node's type stripping (Node 22.18 or newer). On older versions use `indexer.config.mjs`. Type the default export with [defineConfig](./define-config).
+
+### Formatters
+
+- `biome` (default) runs the Biome installed for the target directory, using the Biome config that applies to the output file, with linting off. If Biome cannot be found or fails, the run exits 1 and leaves the file unchanged.
+- `none` writes the generator's text as is.
+- A function in a config file receives `{ filePath, text, cwd }` and returns the text to write. See [defineConfig](./define-config#example-custom-formatter).
+
+### Barrels mode
+
+`--barrels` (or `barrels: true`) is for packages whose folders already have curated `index.ts` files. `include` defaults to `**/index.{ts,tsx,js,jsx}`, and names come from each file's `export { }` specifiers instead of inline declarations. Built-in excludes and `exclude` still apply, and an explicit `include` replaces the default.
+
+For a file containing `export { Button, type ButtonProps } from './button'; export { a as b };`, the output exports `Button` and `b` as values and `ButtonProps` as a type. Inline declarations, `export *` and `export default` contribute nothing. If index files exist but none yields an export, the output is rewritten with the banner only. If no index file exists, nothing is written.
+
+### Duplicate exports
+
+Every exported name is traced to its origin, the file that declares it. Re-exports with a relative specifier are followed, including into files that are not inputs. A chain that leaves the repository ends at its specifier string (`zod`). Then, per name:
+
+- **Same origin, several entries:** the name is emitted once, from the entry closest to the origin.
+- **Different origins:** the run exits 1, writes nothing and leaves the existing output byte-identical. This applies to two values, two types, or one of each.
+- **One origin exporting a value and a type of the same name** (`export const Side` plus `export type Side`): emitted once as a value export, because `export { Side }` carries both meanings.
+
+A conflict is reported like this:
+
+```text
+indexer: Conflicting exports named 'format': src/latlon/format.ts (format) and src/mgrs/format.ts (format). Exclude one of the files, or start it with // __private-exports to keep it out of the barrel.
+```
+
+Resolve a conflict by adding one of the files to `exclude`, or by making its first line exactly `// __private-exports`. The marker only silences the file that carries it. Every conflicting name is reported in one run.
+
+### Exit codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | The file was written, `--help` or `--version` ran, or no inputs remained (one notice is printed and nothing is written). |
+| `1` | Usage error, bad target or output directory, config load or shape error, source parse error, formatter failure or write failure. One diagnostic goes to stderr. |
+
+A failed run never leaves a partial or unformatted output file.
+
+## Examples
+
+### Example: Client package barrel
+
+```bash
+# Run from the package directory
+indexer --barrels --client
+```
+
+Writes `'use client';` first, then the banner, then one export statement per curated `index` file name.
+
+### Example: Second output from one package
+
+Give the second output its own config file and pass `--config`:
+
+```js
+// vanilla.config.mjs
+import { defineConfig } from '@accelint/indexer';
+
+export default defineConfig({
+  output: 'src/vanilla.ts',
+  include: ['**/*.css.ts', 'types.ts'],
+});
+```
+
+```bash
+indexer --config vanilla.config.mjs
+```
+
+### Example: Migrating from `scripts/build-index.ts`
+
+- `<runner> ../../scripts/build-index.ts packages/<dir> --barrels --client` becomes `indexer --barrels --client`, run from the package directory.
+- `--js` is removed. Name the output instead: `indexer --output src/index.js`.
+- The positional ignore list (`indexer packages/core "array/concat"`) is removed. Use `--exclude` or the `exclude` config key.
+
+## Related
+
+- [defineConfig](./define-config) - Type a config file's default export
+- [generatedNotice](./generated-notice) - The default banner text

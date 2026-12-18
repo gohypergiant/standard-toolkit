@@ -227,7 +227,7 @@ describe('Slider Dragging State', () => {
     describe(`${mode} mode`, () => {
       for (const variant of interactiveVariants) {
         test(`${variant.name} dragging state`, async () => {
-          render(
+          await render(
             <ThemeProvider defaultMode={mode}>
               <div data-testid='test-slider-dragging' className='inline-block'>
                 {renderSlider(variant.props)}
@@ -269,7 +269,7 @@ describe('Slider Tooltip on Hover', () => {
     describe(`${mode} mode`, () => {
       for (const variant of interactiveVariants) {
         test(`${variant.name} tooltip on hover`, async () => {
-          render(
+          await render(
             <ThemeProvider defaultMode={mode}>
               <div data-testid='test-slider-tooltip' className='inline-block'>
                 {renderSlider(variant.props)}

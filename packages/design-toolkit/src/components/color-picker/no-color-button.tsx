@@ -13,7 +13,7 @@
 
 import 'client-only';
 import { clsx } from '@accelint/design-foundation/lib/utils';
-import { None } from '@accelint/icons';
+import None from '@accelint/icons/none';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import styles from './styles.module.css';
