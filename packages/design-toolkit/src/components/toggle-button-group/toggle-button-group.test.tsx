@@ -64,7 +64,7 @@ describe('ToggleButtonGroup', () => {
   it('should render correctly when the entire group is disabled', () => {
     render(<ToggleButtonGroup options={mockOptions} isDisabled />);
     mockOptions.forEach(({ label }) => {
-      expect(screen.getByText(label)).toBeDisabled();
+      expect(screen.getByRole('radio', { name: label })).toBeDisabled();
     });
   });
 
@@ -75,8 +75,8 @@ describe('ToggleButtonGroup', () => {
       { value: 'zoom-to', label: 'Zoom to' },
     ];
     render(<ToggleButtonGroup options={optionsWithDisabled} />);
-    expect(screen.getByText('Zoom in')).toBeDisabled();
-    expect(screen.getByText('Zoom out')).not.toBeDisabled();
-    expect(screen.getByText('Zoom to')).not.toBeDisabled();
+    expect(screen.getByRole('radio', { name: 'Zoom in' })).toBeDisabled();
+    expect(screen.getByRole('radio', { name: 'Zoom out' })).not.toBeDisabled();
+    expect(screen.getByRole('radio', { name: 'Zoom to' })).not.toBeDisabled();
   });
 });

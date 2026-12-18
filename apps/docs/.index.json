@@ -571,8 +571,8 @@
       "doc": "apps/docs/content/docs/toolkits/design-toolkit/components/toggle-button-group.mdx",
       "entities": ["ToggleButtonGroup"],
       "source_sha": "18d78c44799971cb9690a974b837ae149e51bdce",
-      "doc_sha": "12f8b78c61bfd6fb45447a3984e1fadce9d589a7",
-      "updated": "2026-12-18T16:55:11.000Z"
+      "doc_sha": "a718886778bb107a8a277e48ee252381692bcba9",
+      "updated": "2026-12-18T17:29:17.000Z"
     },
     {
       "source": "packages/formatters/src/bearing/index.ts",

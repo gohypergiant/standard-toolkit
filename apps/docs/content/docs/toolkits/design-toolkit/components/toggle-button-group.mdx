@@ -3,7 +3,7 @@ title: ToggleButtonGroup
 description: Segmented group of toggle buttons with single or multiple selection, optional icons, and horizontal or vertical layout
 source: packages/design-toolkit/src/components/toggle-button-group/index.tsx
 source_sha: 18d78c44799971cb9690a974b837ae149e51bdce
-doc_sha: 12f8b78c61bfd6fb45447a3984e1fadce9d589a7
+doc_sha: a718886778bb107a8a277e48ee252381692bcba9
 deprecated: false
 updated: 2026-12-18
 ---
@@ -30,11 +30,24 @@ export function ZoomControls() {
 ## Reference
 
 ```typescript
-type Option = {
-  value: string | number;
-  label?: string;
-  icon?: React.ReactNode;
-  disabled?: boolean;
+type ToggleButtonGroupProps = BaseToggleButtonGroupProps &
+  RefAttributes<HTMLDivElement> & {
+  options: {
+    value: string | number;
+    label?: string;
+    icon?: React.ReactNode;
+    disabled?: boolean;
+  }[];
+  size?: 'xsmall' | 'small' | 'medium' | 'large';
+  orientation?: 'horizontal' | 'vertical';
+  selectionMode?: 'single' | 'multiple';
+  onSelectionChange?: (selectedKeys: Set<string | number>) => void;
+  isIconOnly?: boolean;
+  classNames?: {
+    container?: string;
+    button?: string;
+    icon?: string;
+  };
 };
 
 type ToggleButtonGroupProps = BaseToggleButtonGroupProps &
@@ -57,14 +70,14 @@ type ToggleButtonGroupProps = BaseToggleButtonGroupProps &
 
 | Prop | Type | Default | Required |
 |------|------|---------|----------|
-| `options` | `Option[]` | - | Yes |
-| `ref` | `React.Ref<HTMLDivElement>` | - | No |
+| `options` | `{ value: string \| number; label?: string; icon?: React.ReactNode; disabled?: boolean }[]` | - | Yes |
 | `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | No |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | No |
 | `selectionMode` | `'single' \| 'multiple'` | `'single'` | No |
 | `onSelectionChange` | `(selectedKeys: Set<string \| number>) => void` | - | No |
 | `isIconOnly` | `boolean` | `false` | No |
 | `classNames` | `{ container?: string; button?: string; icon?: string }` | - | No |
+| `ref` | `React.Ref<HTMLDivElement>` | - | No |
 
 #### `options`
 
@@ -75,7 +88,7 @@ Renders one toggle button per entry, in array order.
 | `value` | `string \| number` | Yes | Identifies the option. Used as the button `id` and React key, so it must be unique within the group. Appears in the set passed to `onSelectionChange`. |
 | `label` | `string` | No | Visible button text. Also set as the button's `aria-label`. |
 | `icon` | `React.ReactNode` | No | Rendered inside an [Icon](./icon.mdx) sized to `size`. |
-| `disabled` | `boolean` | No | Disables this button only. The rest of the group stays interactive. |
+| `disabled` | `boolean` | No | Disables this button only. Use the inherited `isDisabled` prop to disable the whole group. |
 
 #### `size`
 
@@ -119,13 +132,12 @@ Hides the label text and renders only the icon. An option without an `icon` rend
 
 - `selectedKeys` - Controlled selection, as an iterable of option `value`s. Pair it with `onSelectionChange`.
 - `defaultSelectedKeys` - Initial selection for uncontrolled use, as an iterable of option `value`s
+- `selectedKeys` - Current selection for controlled use, as an iterable of option `value`s. Pair it with `onSelectionChange`.
 - `disallowEmptySelection` - Prevents the user from clearing the selection
 - `isDisabled` - Disables all buttons in the group
 - `aria-label` / `aria-labelledby` - Names the group. `aria-label` defaults to `'button-group'`.
 
 `ref` is forwarded to the group's root `div`.
-
-See [React Aria ToggleButtonGroup](https://react-aria.adobe.com/ToggleButtonGroup) for the full API reference.
 
 > **Good to know:** A `className` prop replaces the built-in container styles instead of adding to them. Use `classNames.container` to add your own class. A `children` prop is ignored because buttons come from `options`.
 
@@ -259,6 +271,46 @@ import { ToggleButtonGroup } from '@accelint/design-toolkit';
 />
 ```
 
+### Example: Controlled selection
+
+```tsx
+import { useState } from 'react';
+import { ToggleButtonGroup } from '@accelint/design-toolkit';
+
+export function ViewSwitcher() {
+  const [selected, setSelected] = useState<Set<string | number>>(
+    new Set(['map']),
+  );
+
+  return (
+    <ToggleButtonGroup
+      aria-label="View mode"
+      selectedKeys={selected}
+      onSelectionChange={setSelected}
+      disallowEmptySelection
+      options={[
+        { value: 'map', label: 'Map' },
+        { value: 'table', label: 'Table' },
+      ]}
+    />
+  );
+}
+```
+
+### Example: Disabling a single option
+
+```tsx
+import { ToggleButtonGroup } from '@accelint/design-toolkit';
+
+<ToggleButtonGroup
+  aria-label="Layout"
+  options={[
+    { value: 'list', label: 'List' },
+    { value: 'grid', label: 'Grid', disabled: true },
+  ]}
+/>
+```
+
 ## Accessibility
 
 - Each button's `aria-label` is set from its option's `label`. In icon-only mode this is the button's only accessible name.
@@ -270,8 +322,5 @@ import { ToggleButtonGroup } from '@accelint/design-toolkit';
 
 ## Related
 
-<!-- Auto-generated from imports -->
 - [Icon](./icon.mdx) - Wraps each option's icon and applies the group `size`
-
-<!-- Add manual links below -->
 - [React Aria ToggleButtonGroup](https://react-aria.adobe.com/ToggleButtonGroup) - Underlying primitive and inherited props
