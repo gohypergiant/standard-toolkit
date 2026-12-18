@@ -2,10 +2,10 @@
 title: ToggleButtonGroup
 description: Segmented group of toggle buttons with single or multiple selection, optional icons, and horizontal or vertical layout
 source: packages/design-toolkit/src/components/toggle-button-group/index.tsx
-source_sha: d979d7af594684ed8a0b19d82f9ad80782ba0916
-doc_sha: 14b3b2c63ce2c6ff4576560f355ef13038165f89
+source_sha: 18d78c44799971cb9690a974b837ae149e51bdce
+doc_sha: 12f8b78c61bfd6fb45447a3984e1fadce9d589a7
 deprecated: false
-updated: 2026-12-11
+updated: 2026-12-18
 ---
 
 ## Usage
@@ -30,26 +30,35 @@ export function ZoomControls() {
 ## Reference
 
 ```typescript
-type ToggleButtonGroupProps = BaseToggleButtonGroupProps & {
-  options: { value: string | number; label?: string; icon?: React.ReactNode }[];
-  size?: 'xsmall' | 'small' | 'medium' | 'large';
-  orientation?: 'horizontal' | 'vertical';
-  selectionMode?: 'single' | 'multiple';
-  onSelectionChange?: (selectedKeys: Set<string | number>) => void;
-  isIconOnly?: boolean;
-  classNames?: {
-    container?: string;
-    button?: string;
-    icon?: string;
-  };
+type Option = {
+  value: string | number;
+  label?: string;
+  icon?: React.ReactNode;
+  disabled?: boolean;
 };
+
+type ToggleButtonGroupProps = BaseToggleButtonGroupProps &
+  RefAttributes<HTMLDivElement> & {
+    options: Option[];
+    size?: 'xsmall' | 'small' | 'medium' | 'large';
+    orientation?: 'horizontal' | 'vertical';
+    selectionMode?: 'single' | 'multiple';
+    onSelectionChange?: (selectedKeys: Set<string | number>) => void;
+    isIconOnly?: boolean;
+    classNames?: {
+      container?: string;
+      button?: string;
+      icon?: string;
+    };
+  };
 ```
 
 ### Props
 
 | Prop | Type | Default | Required |
 |------|------|---------|----------|
-| `options` | `{ value: string \| number; label?: string; icon?: React.ReactNode }[]` | - | Yes |
+| `options` | `Option[]` | - | Yes |
+| `ref` | `React.Ref<HTMLDivElement>` | - | No |
 | `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | No |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | No |
 | `selectionMode` | `'single' \| 'multiple'` | `'single'` | No |
@@ -66,6 +75,7 @@ Renders one toggle button per entry, in array order.
 | `value` | `string \| number` | Yes | Identifies the option. Used as the button `id` and React key, so it must be unique within the group. Appears in the set passed to `onSelectionChange`. |
 | `label` | `string` | No | Visible button text. Also set as the button's `aria-label`. |
 | `icon` | `React.ReactNode` | No | Rendered inside an [Icon](./icon.mdx) sized to `size`. |
+| `disabled` | `boolean` | No | Disables this button only. The rest of the group stays interactive. |
 
 #### `size`
 
@@ -107,14 +117,15 @@ Hides the label text and renders only the icon. An option without an `icon` rend
 
 `ToggleButtonGroupProps` intersects React Aria's `ToggleButtonGroupProps`, and the remaining props are spread onto the React Aria group. Commonly used inherited props:
 
+- `selectedKeys` - Controlled selection, as an iterable of option `value`s. Pair it with `onSelectionChange`.
 - `defaultSelectedKeys` - Initial selection for uncontrolled use, as an iterable of option `value`s
 - `disallowEmptySelection` - Prevents the user from clearing the selection
 - `isDisabled` - Disables all buttons in the group
 - `aria-label` / `aria-labelledby` - Names the group. `aria-label` defaults to `'button-group'`.
 
-See [React Aria ToggleButtonGroup](https://react-aria.adobe.com/ToggleButtonGroup) for the full API reference.
+`ref` is forwarded to the group's root `div`.
 
-> **Good to know:** `selectedKeys` is accepted by the type but has no effect. The component removes it from the props and does not pass it on, so the group cannot be controlled. Use `defaultSelectedKeys` and `onSelectionChange` instead.
+See [React Aria ToggleButtonGroup](https://react-aria.adobe.com/ToggleButtonGroup) for the full API reference.
 
 > **Good to know:** A `className` prop replaces the built-in container styles instead of adding to them. Use `classNames.container` to add your own class. A `children` prop is ignored because buttons come from `options`.
 
@@ -188,6 +199,49 @@ import { ToggleButtonGroup } from '@accelint/design-toolkit';
 />
 ```
 
+### Example: Disabling individual options
+
+```tsx
+import { ToggleButtonGroup } from '@accelint/design-toolkit';
+
+<ToggleButtonGroup
+  aria-label="Zoom tools"
+  options={[
+    { value: 'zoom-in', label: 'Zoom in', disabled: true },
+    { value: 'zoom-out', label: 'Zoom out' },
+    { value: 'zoom-to', label: 'Zoom to' },
+  ]}
+/>
+```
+
+> **Good to know:** Pass `isDisabled` to the group to disable every button at once.
+
+### Example: Controlled selection
+
+```tsx
+import { ToggleButtonGroup } from '@accelint/design-toolkit';
+import { useState } from 'react';
+
+export function ViewSwitcher() {
+  const [selectedKeys, setSelectedKeys] = useState<Set<string | number>>(
+    new Set(['map']),
+  );
+
+  return (
+    <ToggleButtonGroup
+      aria-label="View mode"
+      disallowEmptySelection
+      selectedKeys={selectedKeys}
+      onSelectionChange={setSelectedKeys}
+      options={[
+        { value: 'map', label: 'Map' },
+        { value: 'table', label: 'Table' },
+      ]}
+    />
+  );
+}
+```
+
 ### Example: Initial selection and change handling
 
 ```tsx
@@ -210,6 +264,7 @@ import { ToggleButtonGroup } from '@accelint/design-toolkit';
 - Each button's `aria-label` is set from its option's `label`. In icon-only mode this is the button's only accessible name.
 - With `selectionMode="single"`, the group has `role="radiogroup"` and each button has `role="radio"` with `aria-checked`.
 - With `selectionMode="multiple"`, the group has `role="toolbar"` (or `group` when nested inside another toolbar) and each button exposes its state through `aria-pressed`.
+- A disabled button, whether from an option's `disabled` or the group's `isDisabled`, renders with the native `disabled` attribute.
 - The group's default `aria-label` is `'button-group'`, which is not descriptive. Pass your own `aria-label` or `aria-labelledby`.
 - The group is a single tab stop. Arrow keys move focus between buttons along the `orientation` axis (Left and Right when horizontal, Up and Down when vertical), and Tab moves focus out of the group.
 
