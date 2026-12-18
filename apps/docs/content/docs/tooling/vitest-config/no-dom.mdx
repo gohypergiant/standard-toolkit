@@ -2,10 +2,10 @@
 title: no-dom
 description: Base Vitest configuration for Node.js and non-DOM testing
 source: tooling/vitest-config/no-dom.js
-source_sha: 30690e739754780eeec71a96203c069b7adf0c4b
-doc_sha: 1ddf92045bf6993713ec135ba614aa36e78db96f
+source_sha: fc5541e380298ee5011e07ec4bc737dc7ecd4964
+doc_sha: f3bce46c67ddc77c5bc15378aefa36bb03d750e9
 deprecated: false
-updated: 2026-07-13
+updated: 2026-12-18
 ---
 
 Base Vitest configuration for testing Node.js code and libraries without DOM dependencies. Includes TypeScript path resolution, Istanbul coverage, and sensible test defaults.
@@ -30,7 +30,7 @@ export default mergeConfig(
 
 ```javascript
 export default defineConfig({
-  plugins: [tsconfigPaths()],
+  resolve: { tsconfigPaths: true },
   test: {
     watch: false,
     coverage: {
@@ -49,11 +49,11 @@ export default defineConfig({
 });
 ```
 
-### Plugins
+### Resolution
 
-| Plugin | Purpose |
-|--------|---------|
-| `vite-tsconfig-paths` | Resolves TypeScript path aliases from `tsconfig.json` |
+| Setting | Value | Description |
+|---------|-------|-------------|
+| `resolve.tsconfigPaths` | `true` | Resolves TypeScript path aliases from `tsconfig.json` using Vite's built-in support (requires Vite 8) |
 
 ### Test Configuration
 

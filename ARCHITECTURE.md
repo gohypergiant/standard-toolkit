@@ -122,7 +122,7 @@ Package layering (runtime/peer dependencies only): foundation packages have no `
 
 ### 3.3. Documentation Sites
 
-**Storybooks:** design-toolkit and map-toolkit each have a `.storybook/` and `build-storybook` script, published at design-toolkit.accelint.io and map-toolkit.accelint.io.
+**Storybooks:** design-toolkit and map-toolkit each have a `.storybook/` (ESM `main.ts`) and `build-storybook` script, running Storybook 11 on Vite 8, published at design-toolkit.accelint.io and map-toolkit.accelint.io. design-toolkit uses Storybook's default docgen, so prop tables include some inherited `react-aria` props.
 
 **API reference (`apps/docs`):** private Fumadocs + Next.js 16 site at standard-toolkit.accelint.io. Content lives in `apps/docs/content/docs/{packages,toolkits,tooling}`; `apps/docs/.index.json` maps package source files to doc pages for drift tracking; `proxy.ts` serves markdown variants of pages for agents. The `stream` and `stream-devtools` packages do not yet have pages here.
 
@@ -130,7 +130,7 @@ Package layering (runtime/peer dependencies only): foundation packages have no `
 
 ### 3.4. Shared Tooling (`tooling/*`)
 
-Internal-facing packages standardizing the toolchain across Accelint projects: `typescript-config`, `biome-config`, `vitest-config`, `prettier-config` (unchanged, but no longer used for CSS formatting in design-toolkit or design-foundation), `eslint-config` (legacy, unused in-repo), `constellation-tracker`, `indexer`, `smeegl`, `turbo-filter`.
+Internal-facing packages standardizing the toolchain across Accelint projects: `typescript-config`, `biome-config`, `vitest-config`, `prettier-config` (unchanged, but no longer used for CSS formatting in design-toolkit or design-foundation), `eslint-config` (legacy, unused in-repo), `constellation-tracker`, `indexer`, `smeegl`, `turbo-filter`. `vitest-config` resolves tsconfig path aliases through Vite 8's built-in `resolve.tsconfigPaths`, so consumers must use Vite 8.
 
 ## 4. Data Stores
 
@@ -214,7 +214,7 @@ Node version: every workflow that installs dependencies runs `actions/setup-node
 - Known technical debt affecting the architecture:
   - `@accelint/websocket` is an empty stub; `@accelint/stream` covers WebSocket connections today.
   - `stream` and `stream-devtools` have no pages in `apps/docs`.
-  - Test-program type errors remain in the two toolkits, visible only through the advisory `typecheck:dev`: `design-toolkit` 57 and `map-toolkit` 121, all in test files. Once resolved, retarget their `typecheck` to `tsconfig.dev.json` and drop `typecheck:dev`.
+  - Test-program type errors remain in the two toolkits, visible only through the advisory `typecheck:dev`: `design-toolkit` and `map-toolkit`, in test files and stories. Once resolved, retarget their `typecheck` to `tsconfig.dev.json` and drop `typecheck:dev`.
   - Some Vercel-side facts (Storybook project mapping, project settings) are not readable from the repo; see [documentation/DEPLOYMENT.md](./documentation/DEPLOYMENT.md).
 
 ## 10. Project Identification
@@ -225,7 +225,7 @@ Node version: every workflow that installs dependencies runs `actions/setup-node
 
 **Primary Contact / Team:** Accelint / Hypergiant — see [.github/CODEOWNERS](./.github/CODEOWNERS) for current reviewers and `catalog-info.yaml` (`owner: group:default/hypergiant`) for the catalog owner
 
-**Date of Last Update:** 2026-10-29
+**Date of Last Update:** 2026-12-18
 
 ## 11. Glossary / Acronyms
 
