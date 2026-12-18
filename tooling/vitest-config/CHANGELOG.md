@@ -1,5 +1,11 @@
 # @accelint/vitest-config
 
+## 0.2.0
+
+### Minor Changes
+
+- 669f68f: Upgrade to Vitest 5 and `@vitest/coverage-istanbul` 5. Consumers must use Node 22.12+ and Vite 6.4+.
+
 ## 0.1.6
 
 ### Patch Changes

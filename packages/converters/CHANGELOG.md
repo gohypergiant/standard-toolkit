@@ -1,5 +1,11 @@
 # @accelint/converters
 
+## 1.0.5
+
+### Patch Changes
+
+- @accelint/constants@0.4.1
+
 ## 1.0.4
 
 ### Patch Changes

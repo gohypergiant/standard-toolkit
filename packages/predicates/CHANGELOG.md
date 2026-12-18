@@ -1,5 +1,12 @@
 # @accelint/predicates
 
+## 0.5.5
+
+### Patch Changes
+
+- 406e1c6: The published `@accelint/core` peer is now a caret range, so a core patch no longer causes an unmet-peer warning.
+- @accelint/core@0.6.1
+
 ## 0.5.4
 
 ### Patch Changes

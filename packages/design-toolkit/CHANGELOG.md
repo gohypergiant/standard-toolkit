@@ -1,5 +1,26 @@
 # @accelint/design-toolkit
 
+## 12.3.0
+
+### Minor Changes
+
+- 30e7a94: Adds new ToggleButtonGroup component
+
+### Patch Changes
+
+- 406e1c6: The published `@accelint/core` peer is now a caret range, so a core patch no longer causes an unmet-peer warning.
+- Updated dependencies [406e1c6]
+  - @accelint/bus@4.0.2
+  - @accelint/predicates@0.5.5
+  - @accelint/converters@1.0.5
+  - @accelint/core@0.6.1
+  - @accelint/design-foundation@3.2.4
+  - @accelint/geo@0.8.1
+  - @accelint/icons@3.2.1
+  - @accelint/logger@1.1.1
+  - @accelint/math@0.2.1
+  - @accelint/temporal@0.1.7
+
 ## 12.2.0
 
 ### Minor Changes
