@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-12-10T20:47:38.000Z",
+  "generated": "2026-12-18T00:00:00.000Z",
   "entries": [
     {
       "source": "packages/bus/src/broadcast/index.ts",
@@ -516,6 +516,14 @@
       "source_sha": "28570e10ae713a87d4f98edee53cb571b8f0e2b0",
       "doc_sha": "76a46cc9060371a63b4c792663d9ef1f2e4f3f0c",
       "updated": "2026-07-13T00:00:00.000Z"
+    },
+    {
+      "source": "packages/design-toolkit/src/components/color-picker/index.tsx",
+      "doc": "apps/docs/content/docs/toolkits/design-toolkit/components/color-picker.mdx",
+      "entities": ["ColorPicker"],
+      "source_sha": "592ca6d74b634bd7e97be05cddcc78a8b583e5b4",
+      "doc_sha": "8ce558f15fe94349ce17c36e2754d7727488f00b",
+      "updated": "2026-12-18T00:00:00.000Z"
     },
     {
       "source": "packages/design-toolkit/src/components/icon/index.tsx",

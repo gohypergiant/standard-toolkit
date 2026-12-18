@@ -40,6 +40,10 @@
       @apply cursor-default;
       outline-color: var(--outline-accent-primary-bold);
     }
+
+    @variant disabled {
+      @apply cursor-not-allowed opacity-50;
+    }
   }
 
   .swatch {
@@ -55,6 +59,10 @@
 
   .colorArea {
     @apply size-full min-h-[192px] rounded-medium;
+
+    @variant disabled {
+      @apply cursor-not-allowed opacity-50;
+    }
   }
 
   .colorThumb {
@@ -92,25 +100,37 @@
     }
   }
 
+  .inputRow {
+    @apply flex items-end gap-xs;
+  }
+
+  .inputRowFields {
+    @apply min-w-0 flex-1;
+  }
+
   .rgbFieldsContainer {
     @apply grid grid-cols-3 gap-xs;
   }
 
-  .rgbField {
+  .colorField {
     @apply flex flex-col gap-xs;
   }
 
-  .rgbFieldLabel {
+  .colorFieldLabel {
     @apply text-body-xs font-medium fg-primary-muted;
   }
 
-  .rgbFieldInput {
+  .colorFieldInput {
     @apply w-full rounded-medium border bg-surface-default px-s py-xs text-body-s fg-primary-bold transition-colors;
     border-color: var(--border-surface-bold);
 
     @variant focus {
       @apply outline-none;
       border-color: var(--border-interactive-hover);
+    }
+
+    @variant disabled {
+      @apply cursor-not-allowed opacity-50;
     }
   }
 }

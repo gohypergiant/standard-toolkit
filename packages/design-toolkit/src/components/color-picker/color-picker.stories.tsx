@@ -56,6 +56,31 @@ const meta = {
       control: 'text',
       description: 'Label text displayed above the picker.',
     },
+    allowEmptySelection: {
+      control: 'boolean',
+      description:
+        'Shows a leading "No color" control that clears the selection.',
+    },
+    showCustomPicker: {
+      control: 'boolean',
+      description: 'Shows a trailing custom color control.',
+    },
+    customPickerInputFormat: {
+      control: 'select',
+      options: ['hex', 'rgb'],
+      description:
+        'Input fields shown in the custom color popover. Copy uses the same format.',
+    },
+    isDisabled: {
+      control: 'boolean',
+      description:
+        'Disables the no-color control, swatches, and custom picker.',
+    },
+    onChangeEnd: {
+      action: 'changeEnded',
+      description:
+        'Callback fired once at the end of each interaction that changed the color (click, drag end, keyboard step, or field commit).',
+    },
   },
 } satisfies Meta<typeof ColorPicker>;
 
@@ -181,34 +206,55 @@ export const CustomColorPickerStory: Story = {
   },
 };
 
+function CombinedControlsRender(args: Story['args']) {
+  const [selectedColor, setSelectedColor] = useState<string | undefined>(
+    '#30D27E',
+  );
+
+  return (
+    <div className='flex flex-col gap-4'>
+      <ColorPicker
+        {...args}
+        items={args?.items ?? []}
+        value={selectedColor}
+        onChange={(color) => {
+          args?.onChange?.(color);
+          setSelectedColor(color?.toString('hex'));
+        }}
+      />
+
+      <div className='fg-primary-bold text-body-s'>
+        {selectedColor ? `Selected: ${selectedColor}` : 'No color selected'}
+      </div>
+    </div>
+  );
+}
+
 export const CombinedColorControls: Story = {
   name: 'Combined Controls',
-  render: () => {
-    const [selectedColor, setSelectedColor] = useState<string | undefined>(
-      '#30D27E',
-    );
-
-    return (
-      <div className='flex flex-col gap-4'>
-        <ColorPicker
-          items={[
-            '#ECECE6',
-            '#898989',
-            '#62a6ff',
-            '#30D27E',
-            '#FCA400',
-            '#D4231D',
-          ]}
-          value={selectedColor}
-          onChange={(color) => setSelectedColor(color?.toString('hex'))}
-          allowEmptySelection
-          showCustomPicker
-        />
-
-        <div className='fg-primary-bold text-body-s'>
-          {selectedColor ? `Selected: ${selectedColor}` : 'No color selected'}
-        </div>
-      </div>
-    );
+  args: {
+    allowEmptySelection: true,
+    showCustomPicker: true,
+    customPickerInputFormat: 'rgb',
+    isDisabled: false,
   },
+  render: CombinedControlsRender,
+};
+
+export const CombinedColorControlsDisabled: Story = {
+  name: 'Combined Controls (Disabled)',
+  args: {
+    ...CombinedColorControls.args,
+    isDisabled: true,
+  },
+  render: CombinedControlsRender,
+};
+
+export const CombinedColorControlsHex: Story = {
+  name: 'Combined Controls (Hex Input)',
+  args: {
+    ...CombinedColorControls.args,
+    customPickerInputFormat: 'hex',
+  },
+  render: CombinedControlsRender,
 };
