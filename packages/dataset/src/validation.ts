@@ -11,6 +11,7 @@
  */
 
 import { z } from 'zod';
+import type { SemVerVersion } from './types/datasets';
 
 /**
  * Zod enum schema type for a readonly tuple of string literals.
@@ -36,6 +37,7 @@ const LAYER_DATASET_FIELD_TYPES = [
   'datetime',
   'f32',
   'f64',
+  'geometry',
   'i32',
   'i64',
   'linestring',
@@ -104,7 +106,13 @@ const layerDatasetFieldSchema: z.ZodObject<
     label: z.ZodString;
     availableValues: z.ZodOptional<
       z.ZodArray<
-        z.ZodObject<{ name: z.ZodString; label: z.ZodString }, z.core.$strip>
+        z.ZodObject<
+          {
+            name: z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>;
+            label: z.ZodString;
+          },
+          z.core.$strip
+        >
       >
     >;
   },
@@ -118,7 +126,9 @@ const layerDatasetFieldSchema: z.ZodObject<
   availableValues: z
     .array(
       z.object({
-        name: z.string(),
+        name: z.union([z.string(), z.number(), z.boolean()], {
+          error: 'expected a string, number, or boolean',
+        }),
         label: z.string(),
       }),
     )
@@ -132,7 +142,9 @@ const layerDatasetMetadataSchema: z.ZodObject<
   {
     table: z.ZodString;
     serviceUrls: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    serviceVersion: z.ZodOptional<z.ZodString>;
+    serviceVersion: z.ZodOptional<
+      z.ZodString & z.ZodType<SemVerVersion, string>
+    >;
     serviceLayer: z.ZodOptional<z.ZodString>;
     backend: z.ZodOptional<z.ZodString>;
     vendorParams: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
@@ -151,10 +163,14 @@ const layerDatasetMetadataSchema: z.ZodObject<
 > = z.object({
   table: z.string(),
   serviceUrls: z.array(z.string()).optional(),
-  serviceVersion: z
-    .string()
-    .regex(/^\d+\.\d+\.\d+$/, 'Invalid version: must be x.y.z')
-    .optional(),
+  serviceVersion: (
+    z
+      .string()
+      .regex(
+        /^\d+\.\d+\.\d+$/,
+        'Invalid version: must be x.y.z',
+      ) as z.ZodString & z.ZodType<SemVerVersion, string>
+  ).optional(),
   serviceLayer: z.string().optional(),
   backend: z.string().optional(),
   vendorParams: z.record(z.string(), z.unknown()).optional(),

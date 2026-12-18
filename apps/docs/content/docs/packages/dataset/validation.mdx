@@ -2,10 +2,10 @@
 title: Validation
 description: Zod-based validation for dataset configurations with formatted error messages
 source: packages/dataset/src/validation.ts
-source_sha: 34400f87e6627a9af7bac8719bb8748d1ef20dc6
-doc_sha: a10858e2b920c98f635f19715ab8f200ff1eaa48
+source_sha: 9e58bee0cebf985805d1da40e6c7edfc36284294
+doc_sha: cd40ff30279b80e21b5debb2afd2277f40801bb5
 deprecated: false
-updated: 2026-07-13
+updated: 2026-12-17
 ---
 
 ## Usage
@@ -47,7 +47,7 @@ Complete Zod schema for validating dataset configurations. Validates structure, 
 
 **Supported data types:** `'GEOJSON'` | `'ARROW'` | `'Unknown'`
 
-**Field types:** `'bool'`, `'date'`, `'datetime'`, `'f32'`, `'f64'`, `'i32'`, `'i64'`, `'linestring'`, `'multilinestring'`, `'multipoint'`, `'multipolygon'`, `'point'`, `'polygon'`, `'str'`, `'time'`
+**Field types:** `'bool'`, `'date'`, `'datetime'`, `'f32'`, `'f64'`, `'geometry'`, `'i32'`, `'i64'`, `'linestring'`, `'multilinestring'`, `'multipoint'`, `'multipolygon'`, `'point'`, `'polygon'`, `'str'`, `'time'`
 
 **Metadata validation includes:**
 - Required: `table`, `geometryProperty`, `defaultFields`
@@ -79,7 +79,7 @@ Provides consistent error formatting across all validation operations. Error mes
 ### validateDatasetConfig
 
 ```typescript
-function validateDatasetConfig(data: unknown): AnyDataset
+function validateDatasetConfig(data: unknown): z.output<typeof anyDatasetSchema>
 ```
 
 Pre-configured validator for dataset configurations. Convenience export that pre-applies `anyDatasetSchema` to the `validateSchema` function.
@@ -87,7 +87,7 @@ Pre-configured validator for dataset configurations. Convenience export that pre
 **Parameters:**
 - `data` - Raw dataset configuration to validate
 
-**Returns:** Validated `AnyDataset` object
+**Returns:** Validated dataset, typed as the schema output (`z.output<typeof anyDatasetSchema>`). It is assignable to `AnyDataset`, and `serviceVersion` is typed `SemVerVersion`.
 
 **Throws:** Error with formatted validation errors
 
@@ -286,6 +286,6 @@ function validateBatch(rawDatasets: unknown[]) {
 
 ## Related
 
-- [types/datasets](./types/datasets.mdx) - Dataset type definitions
+- [types/datasets](./types.mdx) - Dataset type definitions
 - [lenses](./lenses.mdx) - Lens-based property accessors
 - [Zod Documentation](https://zod.dev/) - Schema validation library

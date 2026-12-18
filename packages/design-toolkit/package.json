@@ -476,7 +476,7 @@
   "peerDependencies": {
     "@accelint/bus": "workspace:*",
     "@accelint/converters": "workspace:*",
-    "@accelint/core": "workspace:*",
+    "@accelint/core": "workspace:^",
     "@accelint/design-foundation": "workspace:*",
     "@accelint/geo": "workspace:*",
     "@accelint/icons": "workspace:*",

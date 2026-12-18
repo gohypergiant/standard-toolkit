@@ -10,6 +10,10 @@ This library provides a unified interface for managing dataset configurations ac
 npm install @accelint/dataset
 ```
 
+### `@accelint/core` compatibility
+
+The `@accelint/core` peer dependency is a caret range. Its floor is the `@accelint/core` version released with each `@accelint/dataset` version (for example `^0.6.1`). Consumers on an earlier `@accelint/core` must upgrade it.
+
 ## Migration Guide: Pre-Release → v0.1.0
 
 **This section is only relevant if upgrading from pre-release versions. New users can skip to [Core Concepts](#core-concepts).**
@@ -78,16 +82,16 @@ export const fieldMap: FieldMap = {
 
 // If lookup table still uses the old `'x[]'` keys
 const getPrefixedFieldConfig = (field: LayerDatasetField) => {
-  const key = `${field.dataType}${field.availableValues ? '[]' : ''}`;
+  const key = `${field.type}${(field.availableValues?.length ?? 0) > 0 ? '[]' : ''}`;
 
-  return fieldTypeMap[key];
+  return fieldMap[key];
 };
 
 const rqbPrefixFields = dataset.fields.map(getPrefixedFieldConfig);
 
 // If using updated lookup table
 const getFieldConfig = (field: LayerDatasetField) => {
-  if (field.availableValues?.length > 0) {
+  if ((field.availableValues?.length ?? 0) > 0) {
     // Swap out the scalar operators for the enumeration operators
     return { ...fieldMap[field.type], operators: ['=', '!=', 'in', 'not in'] };
   }
@@ -136,7 +140,7 @@ import {
 // Access properties immutably
 const id = datasetId(dataset);
 const urls = datasetServiceUrls(dataset);
-const geomProp = metaDataGeometryProperty(dataset);
+const geomProp = metaDataGeometryProperty(dataset.metadata);
 
 // Compose lenses for nested access
 const defaultFields = datasetDefaultFields(dataset);
@@ -202,7 +206,7 @@ const fields = datasetFields(config);     // Array<LayerDatasetField>
 
 ## Field Types
 
-Supported data types for dataset fields:
+Supported data types for dataset fields (16 types: 9 scalar and 7 geometry):
 
 ### Scalar Types
 - `bool` - Boolean values
@@ -222,6 +226,7 @@ Supported data types for dataset fields:
 - `multilinestring` - Collection of linestring geometries
 - `polygon` - Closed area defined by linear rings
 - `multipolygon` - Collection of polygon geometries
+- `geometry` - A column of any geometry kind (generic geometry)
 
 ### Categorical Fields
 
@@ -238,12 +243,24 @@ Fields with finite, enumerable options populate the `availableValues` property w
   ]
 }
 
+// Numeric and boolean option names
+{
+  id: 'level',
+  type: 'i32',
+  availableValues: [
+    { name: 1, label: 'Low' },
+    { name: 2, label: 'High' }
+  ]
+}
+
 // Unrestricted text field
 {
   id: 'description',
   type: 'str'
 }
 ```
+
+`name` may be a string, number, or boolean. It is compared to raw values with strict equality, so its kind must match the data (`-0` equals `0`). Validation does not check `name` against `type`.
 
 ## Service Types
 
@@ -339,9 +356,11 @@ try {
 
 ### Validation Functions
 
-#### `validateDatasetConfig(data: unknown): AnyDataset`
+#### `validateDatasetConfig(data: unknown): z.output<typeof anyDatasetSchema>`
 
 Pre-configured validator for dataset configurations. Convenience export that pre-applies `anyDatasetSchema` to the `validateSchema` function.
+
+The return type is declared as the schema output type (`z.output<typeof anyDatasetSchema>`), which is assignable to `AnyDataset`, with `serviceVersion` typed as `SemVerVersion`.
 
 **Example:**
 ```typescript
@@ -409,10 +428,10 @@ These functions provide direct access to nested metadata properties by composing
 - **`datasetVendorParams(dataset: AnyDataset): Record<string, unknown> | undefined`**
   - Extract backend-specific vendor parameters for customizing service requests
 
-- **`datasetIdProperty(dataset: AnyDataset): string | undefined`**
+- **`datasetIdProperty<T = Record<string, unknown>>(dataset: AnyDataset): keyof T | undefined`**
   - Extract unique feature identifier property name
 
-- **`datasetGeometryProperty(dataset: AnyDataset): string`**
+- **`datasetGeometryProperty<T = Record<string, unknown>>(dataset: AnyDataset): keyof T`**
   - Extract geometry field name in the dataset schema
 
 - **`datasetMinZoom(dataset: AnyDataset): number | undefined`**
@@ -450,7 +469,7 @@ For cases where you already have the metadata object extracted:
 - **`metaDataBackend(metadata: LayerDatasetMetadata): string | undefined`**
 - **`metaDataVendorParams(metadata: LayerDatasetMetadata): Record<string, unknown> | undefined`**
 - **`metaDataIdProperty(metadata: LayerDatasetMetadata): string | undefined`**
-- **`metaDataGeometryProperty(metadata: LayerDatasetMetadata): string`**
+- **`metaDataGeometryProperty(metadata: LayerDatasetMetadata): string | undefined`**
 - **`metaDataMinZoom(metadata: LayerDatasetMetadata): number | undefined`**
 - **`metaDataMaxZoom(metadata: LayerDatasetMetadata): number | undefined`**
 - **`metaDataPositionFormat(metadata: LayerDatasetMetadata): 'XY' | 'XYZ' | undefined`**

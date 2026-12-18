@@ -2,10 +2,10 @@
 title: Types
 description: TypeScript type definitions for spatial dataset configurations with service integration
 source: packages/dataset/src/types/datasets.ts
-source_sha: 01475fb2fd39a32d49facd468e94adce96ec4841
-doc_sha: b28c8cb0d6dc09f9f351352939aa4daf166d7f04
+source_sha: d3915d56f4a91e4a6328061a16545764ae534ece
+doc_sha: d11e3e06f2c91e3b42203ceea51e3d89cc5567e9
 deprecated: false
-updated: 2026-07-13
+updated: 2026-12-17
 ---
 
 ## Usage
@@ -154,7 +154,7 @@ type LayerDatasetField = {
   nullable: boolean;
   type: LayerDatasetFieldTypes;
   label: string;
-  availableValues?: { name: string; label: string }[];
+  availableValues?: { name: string | number | boolean; label: string }[];
 }
 ```
 
@@ -167,13 +167,14 @@ Configuration for a single field within a dataset. Defines field metadata, visib
 - `type` - Data type specification (see `LayerDatasetFieldTypes`)
 - `label` - Human-readable display name
 - `availableValues` - Predefined options for select/dropdown components (optional)
+  - `name` may be a string, number, or boolean. It is compared to raw values with strict equality, so its kind must match the data (`-0` equals `0`). Validation does not check `name` against `type`.
 
 #### LayerDatasetFieldTypes
 
 ```typescript
 type LayerDatasetFieldTypes =
   | 'bool' | 'date' | 'datetime' | 'f32' | 'f64'
-  | 'i32' | 'i64' | 'linestring' | 'multilinestring'
+  | 'geometry' | 'i32' | 'i64' | 'linestring' | 'multilinestring'
   | 'multipoint' | 'multipolygon' | 'point'
   | 'polygon' | 'str' | 'time'
 ```
@@ -184,7 +185,7 @@ Supported data types for layer dataset fields.
 
 **Temporal types:** `date`, `datetime`, `time`
 
-**Geometry types:** `point`, `multipoint`, `linestring`, `multilinestring`, `polygon`, `multipolygon`
+**Geometry types:** `point`, `multipoint`, `linestring`, `multilinestring`, `polygon`, `multipolygon`, `geometry` (a column of any geometry kind)
 
 ### Metadata Configuration
 
@@ -570,6 +571,6 @@ const customDataset: CustomGeoJsonWFS = {
 
 ## Related
 
-- [lenses](../lenses.mdx) - Lens-based property accessors
-- [validation](../validation.mdx) - Zod schema validation for datasets
+- [lenses](./lenses.mdx) - Lens-based property accessors
+- [validation](./validation.mdx) - Zod schema validation for datasets
 - [Deck.gl Layer Documentation](https://deck.gl/docs/api-reference/layers) - Visualization layer reference

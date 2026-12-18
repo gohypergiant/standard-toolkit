@@ -53,7 +53,7 @@
   },
   "owner": "default/pathfinder",
   "peerDependencies": {
-    "@accelint/core": "workspace:*"
+    "@accelint/core": "workspace:^"
   },
   "private": false,
   "publishConfig": {

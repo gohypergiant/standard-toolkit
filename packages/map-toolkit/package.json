@@ -209,7 +209,7 @@
   "peerDependencies": {
     "@accelint/bus": "workspace:*",
     "@accelint/constants": "workspace:*",
-    "@accelint/core": "workspace:*",
+    "@accelint/core": "workspace:^",
     "@accelint/formatters": "workspace:*",
     "@accelint/geo": "workspace:*",
     "@accelint/hotkey-manager": "workspace:*",

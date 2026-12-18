@@ -515,9 +515,9 @@ export const metaDataIdProperty: Getter<
 /**
  * Extract the feature identifier property name directly from a dataset.
  *
- * @template T - The expected feature type with typed property keys
+ * @template T - The expected feature type with typed property keys (defaults to `Record<string, unknown>`, so keys are `string`)
  * @param dataset - The dataset to extract id property from
- * @returns The id property name as a key of T
+ * @returns The id property name as a key of T, or undefined when the dataset has no id property
  *
  * @remarks
  * Composed lens that navigates: dataset → metadata → idProperty
@@ -529,8 +529,12 @@ export const metaDataIdProperty: Getter<
  * const id = feature[idKey];
  * ```
  */
-export const datasetIdProperty = <T>(dataset: AnyDataset): keyof T =>
-  get(composeLens(metadataLens, idPropertyLens))(dataset) as keyof T;
+export const datasetIdProperty = <T = Record<string, unknown>>(
+  dataset: AnyDataset,
+): keyof T | undefined =>
+  get(composeLens(metadataLens, idPropertyLens))(dataset) as
+    | keyof T
+    | undefined;
 
 /**
  * Lens focusing on the metadata's geometryProperty field.
@@ -548,7 +552,7 @@ const geometryPropertyLens =
  * Extract the geometry property name from metadata.
  *
  * @param metadata - The metadata object to extract from
- * @returns The geometry property name
+ * @returns The geometry property name, or undefined
  *
  * @example
  * ```typescript
@@ -563,7 +567,7 @@ export const metaDataGeometryProperty: Getter<
 /**
  * Extract the geometry property name directly from a dataset.
  *
- * @template T - The expected feature type with typed property keys
+ * @template T - The expected feature type with typed property keys (defaults to `Record<string, unknown>`, so keys are `string`)
  * @param dataset - The dataset to extract geometry property from
  * @returns The geometry property name as a key of T
  *
@@ -577,7 +581,9 @@ export const metaDataGeometryProperty: Getter<
  * const coords = feature[geomKey];
  * ```
  */
-export const datasetGeometryProperty = <T>(dataset: AnyDataset): keyof T =>
+export const datasetGeometryProperty = <T = Record<string, unknown>>(
+  dataset: AnyDataset,
+): keyof T =>
   get(composeLens(metadataLens, geometryPropertyLens))(dataset) as keyof T;
 
 /**
