@@ -130,6 +130,7 @@ Choice: use `optimizeDeps.rolldownOptions` (Vite auto-converts partially; do it 
 **Decision 6: Keep `vite-tsconfig-paths`; do not adopt `resolve.tsconfigPaths`.**
 Choice: bump to ^6 (no intentional breaking changes). Rationale: the built-in option is Vite 8 only and applies only to files covered by the tsconfig `include`, which differs from today's behavior across the packages' `tsconfig.dev.json` setups; adopting it is its own change. Alternative: switch now and drop the dependency (follow-up candidate).
 
+**Decision 7 (superseded): `design-foundation` moves `vite` to an optional peer dependency (`^8.0.0`, `peerDependenciesMeta.vite.optional`); the devDependency stays. Engineer chose this after the Vite 8 bump; changeset is minor because `./lib/vite` consumers must now install `vite` themselves. Original decision follows.**
 **Decision 7: `design-foundation` keeps `vite` as an optionalDependency, range bumped to ^8.**
 Choice: bump both the devDependency and the optionalDependency to ^8. Rationale: it is part of the shipped manifest; only a type import uses it, so the range change is low risk but visible to consumers, hence a changeset (patch) pending approval. Alternatives: move to optional peer (changes the published contract, out of scope); leave at ^7 (two Vite majors installed in the workspace for consumers who opt in, and `CSSModulesOptions` could drift).
 

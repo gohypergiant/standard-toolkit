@@ -48,6 +48,13 @@
   ],
   "versionGroups": [
     {
+      "dependencies": ["vite"],
+      "dependencyTypes": ["peer"],
+      "label": "Vite peer range is intentionally wider than the version used to build the repo",
+      "packages": ["@accelint/design-foundation"],
+      "isIgnored": true
+    },
+    {
       "dependencies": ["@accelint/core"],
       "dependencyTypes": ["peer"],
       "label": "Core peer is a caret workspace range so it publishes as ^x.y.z",

@@ -58,16 +58,22 @@
     "ui"
   ],
   "license": "Apache-2.0",
-  "optionalDependencies": {
-    "vite": "^8.0.0",
-    "webpack": "^5.103.0"
-  },
   "owner": "default/pathfinder",
   "peerDependencies": {
     "@fontsource-variable/roboto-flex": "^5.2.8",
     "@fontsource-variable/roboto-mono": "^5.2.8",
     "clsx": "^2.1.1",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^4.1.18",
+    "vite": "^7.0.0 || ^8.0.0",
+    "webpack": "^5.103.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    },
+    "webpack": {
+      "optional": true
+    }
   },
   "private": false,
   "publishConfig": {
