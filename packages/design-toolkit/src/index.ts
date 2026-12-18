@@ -385,6 +385,7 @@ export {
   TextFieldProvider,
 } from './components/text-field/context';
 export { TimeField } from './components/time-field';
+export { ToggleButtonGroup } from './components/toggle-button-group';
 export { Tooltip } from './components/tooltip';
 export { TooltipContext } from './components/tooltip/context';
 export { TooltipTrigger } from './components/tooltip/trigger';
@@ -711,6 +712,7 @@ export type {
 export type { TextAreaFieldProps } from './components/text-area-field/types';
 export type { TextFieldProps } from './components/text-field/types';
 export type { TimeFieldProps } from './components/time-field/types';
+export type { ToggleButtonGroupProps } from './components/toggle-button-group/types';
 export type {
   TooltipFocusableProps,
   TooltipProps,

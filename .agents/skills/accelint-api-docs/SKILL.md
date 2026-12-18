@@ -507,7 +507,7 @@ Follow these patterns from the reference examples:
 - **## Usage** - Minimal working example (body starts here, NO H1 in body)
 - **## Reference** - Type signatures, parameters, returns
 - **## Examples** - Named by use case ("### Example: Use case name")
-- **## Related** - Auto-generated from imports + manual additions
+- **## Related** - Plain link list drafted from imports, plus manual additions
 
 **IMPORTANT**: Do NOT include an H1 (`#`) or duplicate description paragraph in the body. The frontmatter `title` and `description` fields are rendered by the docs framework as the page H1 and intro text. Body content should start immediately with `## Usage`.
 
@@ -697,7 +697,7 @@ If "Use as reference":
 - Read existing content completely
 - Extract useful sections (examples, edge cases, gotchas)
 - Incorporate into new structure following reference examples
-- Cite source: `<!-- Referenced: TextField.docs.mdx for examples -->`
+- Cite source: `{/* Referenced: TextField.docs.mdx for examples */}` (MDX comment syntax; HTML comments break the docs build)
 
 ### Storybook Integration
 
@@ -867,24 +867,23 @@ Broadcast is a singleton. Use `Broadcast.getInstance()` to access the shared ins
 
 ---
 
-## Related Section (Hybrid Approach)
+## Related Section
 
 ```markdown
 ## Related
 
-<!-- Auto-generated from imports -->
 - [filter](../filter/index.md)
 - [reduce](../reduce/index.md)
-
-<!-- Add manual links below -->
 ```
 
-Auto-populate from:
+Use a plain link list. Do not add HTML comments (`<!-- -->`) to `.mdx` files: MDX cannot compile them and the docs build fails. If a comment is needed, use `{/* text */}`.
+
+Draft the list from:
 - Direct imports in source file
 - Type dependencies
 - Related types from same package
 
-Engineers can remove irrelevant links or add domain-specific relationships. The `--update` command preserves manual additions below the marker.
+Engineers can remove irrelevant links or add domain-specific relationships. The `--update` command keeps any links already in the list and only adds or removes entries that the source change affects.
 
 ---
 

@@ -50,6 +50,11 @@
       "maxRetainedSize": 30720,
       "notes": "Coordinated accordions - zero tolerance for leaks"
     },
+    "toggle-button-group": {
+      "maxLeakedObjects": 0,
+      "maxRetainedSize": 30720,
+      "notes": "Group of toggle buttons with roving focus - zero tolerance for leaks"
+    },
     "badge": {
       "maxLeakedObjects": 0,
       "maxRetainedSize": 10240,

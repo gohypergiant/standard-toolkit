@@ -68,7 +68,7 @@
       "id": 10,
       "name": "existing-docs-reference",
       "prompt": "There's already some documentation for TextField at packages/design-toolkit/src/components/textfield/TextField.docs.mdx with good examples. Can you generate fresh API reference docs for packages/design-toolkit/src/components/textfield/index.tsx but use those existing docs as reference material? extract the examples from there",
-      "expected_output": "Prompt asking \"Found TextField.docs.mdx. [U]se as reference [I]gnore\", if use: new index.md incorporating examples/patterns from existing docs, citation comment at bottom (<!-- Referenced: TextField.docs.mdx for examples -->), structure follows reference examples from this skill",
+      "expected_output": "Prompt asking \"Found TextField.docs.mdx. [U]se as reference [I]gnore\", if use: new index.md incorporating examples/patterns from existing docs, citation comment at bottom ({/* Referenced: TextField.docs.mdx for examples */}), structure follows reference examples from this skill",
       "files": []
     },
     {
