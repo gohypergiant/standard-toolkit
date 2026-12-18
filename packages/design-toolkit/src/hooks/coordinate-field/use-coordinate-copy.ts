@@ -10,19 +10,13 @@
  * governing permissions and limitations under the License.
  */
 
-import { useState } from 'react';
-import { createLoggerDomain } from '@/utils/logger';
-
-const logger = createLoggerDomain('[CoordinateField]');
-
 import { getAllCoordinateFormats } from '../../components/coordinate-field/coordinate-utils';
+import { useCopyToClipboard } from '../use-copy-to-clipboard';
 import type {
   CoordinateSystem,
   CoordinateValue,
 } from '../../components/coordinate-field/types';
 import type { UseTimeoutCleanupResult } from './use-timeout-cleanup';
-
-const COPY_FEEDBACK_DURATION_MS = 2000;
 
 /** Options for the useCoordinateCopy hook */
 export interface UseCoordinateCopyOptions {
@@ -32,7 +26,10 @@ export interface UseCoordinateCopyOptions {
   validationErrors: string[];
   /** Whether copying is disabled */
   isDisabled: boolean;
-  /** Function to register timeouts for cleanup */
+  /**
+   * Function to register timeouts for cleanup. Accepted for compatibility; the
+   * copy feedback timer is now cleaned up by `useCopyToClipboard`.
+   */
   registerTimeout: UseTimeoutCleanupResult['registerTimeout'];
 }
 
@@ -48,6 +45,9 @@ export interface UseCoordinateCopyResult {
 
 /**
  * Handles copying coordinates to clipboard with format conversion and visual feedback
+ *
+ * Built on {@link useCopyToClipboard}, which writes with the Clipboard API, falls
+ * back to `document.execCommand`, and resets `copiedFormat` after 2 seconds.
  *
  * @example
  * ```tsx
@@ -78,68 +78,20 @@ export interface UseCoordinateCopyResult {
  * @param options.currentValue - Current coordinate value to copy (null if empty).
  * @param options.validationErrors - Array of validation error messages.
  * @param options.isDisabled - Whether copying is disabled.
- * @param options.registerTimeout - Function to register timeouts for cleanup.
+ * @param options.registerTimeout - Accepted for compatibility; no longer used.
  * @returns {@link UseCoordinateCopyResult} Copy utilities and feedback state.
  */
 export function useCoordinateCopy({
   currentValue,
   validationErrors,
   isDisabled,
-  registerTimeout,
 }: UseCoordinateCopyOptions): UseCoordinateCopyResult {
-  const [copiedFormat, setCopiedFormat] = useState<CoordinateSystem | null>(
-    null,
-  );
+  const { copiedKey: copiedFormat, copy } =
+    useCopyToClipboard<CoordinateSystem>();
 
   /**
-   * Fallback clipboard copy for browsers that don't support navigator.clipboard API.
-   * Creates a temporary textarea, copies text using document.execCommand('copy'),
-   * and provides visual feedback by setting copiedFormat state for 2 seconds.
-   *
-   * @param text - The coordinate string to copy to clipboard
-   * @param formatToCopy - The coordinate format being copied (for UI feedback)
-   */
-  const fallbackCopyToClipboard = (
-    text: string,
-    formatToCopy: CoordinateSystem,
-  ) => {
-    // Create temporary textarea for copy operation
-    const textArea = document.createElement('textarea');
-    textArea.value = text;
-    // Position off-screen so it's not visible to user
-    textArea.style.position = 'fixed';
-    textArea.style.left = '-999999px';
-    textArea.style.top = '-999999px';
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-
-    try {
-      document.execCommand('copy');
-
-      // Set copied format to show Check icon in UI
-      setCopiedFormat(formatToCopy);
-
-      // Reset to null after 2 seconds to return to Copy icon
-      registerTimeout(
-        setTimeout(() => {
-          setCopiedFormat(null);
-        }, COPY_FEEDBACK_DURATION_MS),
-      );
-    } catch (err) {
-      logger.withError(err).error('Fallback copy to clipboard failed');
-    }
-
-    // Clean up temporary textarea
-    document.body.removeChild(textArea);
-  };
-
-  /**
-   * Handles copying a coordinate in the specified format to the clipboard.
-   * Uses modern clipboard API (navigator.clipboard.writeText) with fallback
-   * to document.execCommand for older browsers.
-   *
-   * Sets copiedFormat state to show visual feedback (Check icon) for 2 seconds.
+   * Copies a coordinate in the specified format and sets copiedFormat for
+   * visual feedback (Check icon).
    *
    * @param formatToCopy - The coordinate format to copy (dd, ddm, dms, mgrs, utm)
    */
@@ -148,30 +100,13 @@ export function useCoordinateCopy({
       return;
     }
 
-    const allFormats = getAllCoordinateFormats(currentValue);
-    const formatResult = allFormats[formatToCopy];
+    const formatResult = getAllCoordinateFormats(currentValue)[formatToCopy];
 
     if (!formatResult.isValid) {
       return;
     }
 
-    try {
-      // Modern clipboard API - copy and show feedback
-      await navigator.clipboard.writeText(formatResult.value);
-
-      // Set copied format to show Check icon in UI
-      setCopiedFormat(formatToCopy);
-
-      // Reset to null after 2 seconds to return to Copy icon
-      registerTimeout(
-        setTimeout(() => {
-          setCopiedFormat(null);
-        }, COPY_FEEDBACK_DURATION_MS),
-      );
-    } catch (_err) {
-      // Fall back to document.execCommand for older browsers
-      fallbackCopyToClipboard(formatResult.value, formatToCopy);
-    }
+    await copy(formatResult.value, formatToCopy);
   };
 
   const isFormatButtonEnabled =

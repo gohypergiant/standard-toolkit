@@ -2,10 +2,10 @@
 title: ColorPicker
 description: A color picker component that renders a grid of color swatches for selection
 source: packages/design-toolkit/src/components/color-picker/index.tsx
-source_sha: 32b4325399e8e5d6cebb0bfcb13c8fc4f378af18
-doc_sha: 880386cb9b6454c532dab095e0fd2ca40c4f75c0
+source_sha: 592ca6d74b634bd7e97be05cddcc78a8b583e5b4
+doc_sha: 8ce558f15fe94349ce17c36e2754d7727488f00b
 deprecated: false
-updated: 2026-07-13
+updated: 2026-12-18
 ---
 
 ## Usage
@@ -34,7 +34,11 @@ interface ColorPickerProps {
   label?: string;
   value?: string | Color | Rgba255Tuple;
   defaultValue?: string | Color | Rgba255Tuple;
-  onChange?: (color: Color) => void;
+  onChange?: (value: Color | undefined) => void;
+  onChangeEnd?: (value: Color | undefined) => void;
+  allowEmptySelection?: boolean;
+  showCustomPicker?: boolean;
+  customPickerInputFormat?: 'hex' | 'rgb';
   isRequired?: boolean;
   isDisabled?: boolean;
   classNames?: {
@@ -55,7 +59,11 @@ interface ColorPickerProps {
 | `label` | `string` | - | No |
 | `value` | `string \| Color \| Rgba255Tuple` | - | No |
 | `defaultValue` | `string \| Color \| Rgba255Tuple` | - | No |
-| `onChange` | `(color: Color) => void` | - | No |
+| `onChange` | `(value: Color \| undefined) => void` | - | No |
+| `onChangeEnd` | `(value: Color \| undefined) => void` | - | No |
+| `allowEmptySelection` | `boolean` | `false` | No |
+| `showCustomPicker` | `boolean` | `false` | No |
+| `customPickerInputFormat` | `'hex' \| 'rgb'` | `'rgb'` | No |
 | `isRequired` | `boolean` | `false` | No |
 | `isDisabled` | `boolean` | `false` | No |
 | `classNames` | `object` | - | No |
@@ -70,6 +78,30 @@ Array of color values to display as selectable swatches. Supports multiple color
 #### `value` / `defaultValue`
 
 The selected color value. Use `value` for controlled components and `defaultValue` for uncontrolled components. Supports the same formats as `items`.
+
+#### `onChange` / `onChangeEnd`
+
+`onChange` fires on every change, including each move of a custom color drag. It receives `undefined` only when `allowEmptySelection` is enabled and the user picks "No color".
+
+`onChangeEnd` fires once at the end of each interaction that changed the color:
+- A "No color" click (`undefined`) or a swatch click. These fire `onChange` too.
+- The end of a custom color area or hue slider drag.
+- Each keyboard step on the custom area, slider, or input fields.
+- A custom input field commit on Enter or blur.
+
+It does not fire on intermediate drag moves or on a press that leaves the color unchanged. Use `onChange` for a live preview and `onChangeEnd` to persist a color.
+
+#### `allowEmptySelection` / `showCustomPicker`
+
+`allowEmptySelection` adds a leading "No color" button that clears the selection. `showCustomPicker` adds a trailing button that opens a popover with a saturation/brightness area, a hue slider, input fields, and a copy button.
+
+#### `customPickerInputFormat`
+
+Selects the custom popover's input fields: `'rgb'` (default) shows R, G, and B fields, and `'hex'` shows one hex field. The fields update live while the area or hue slider is dragged. The copy button copies the current color in the same format (`rgb(r, g, b)` or `#RRGGBB`). For 2 seconds after a copy it shows a check icon, its accessible name is "Copied", and a visually hidden status region announces the copied value (for example, "Copied #1C7E4C"). Copying falls back to `document.execCommand` where the Clipboard API is unavailable; a failed copy shows no feedback.
+
+#### `isDisabled`
+
+Disables the "No color" button, every swatch, the custom color trigger, and an open custom popover's area, slider, and fields, blocking pointer and keyboard picks.
 
 #### `classNames`
 
@@ -203,6 +235,33 @@ const colors = [
     swatch: 'w-10 h-10',
   }}
 />
+```
+
+### Example: Custom color with hex input, saved once per interaction
+
+```tsx
+import { ColorPicker } from '@accelint/design-toolkit';
+import { useState } from 'react';
+import type { Color } from 'react-aria-components';
+
+const colors = ['#ff0000', '#00ff00', '#0000ff'];
+
+export function SavedColorPicker({ onSave }: { onSave: (hex?: string) => void }) {
+  const [preview, setPreview] = useState<Color | undefined>();
+
+  return (
+    <ColorPicker
+      items={colors}
+      label="Layer color"
+      value={preview}
+      allowEmptySelection
+      showCustomPicker
+      customPickerInputFormat="hex"
+      onChange={setPreview}
+      onChangeEnd={(color) => onSave(color?.toString('hex'))}
+    />
+  );
+}
 ```
 
 ### Example: Disabled state

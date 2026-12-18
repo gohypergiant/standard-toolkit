@@ -22,7 +22,9 @@ import './assets/docs.css';
 const preview: Preview = {
   parameters: {
     actions: { argTypesRegex: '^on.*' },
-    disableSaveFromUI: true,
+    controls: {
+      disableSaveFromUI: true,
+    },
     docs: {
       // biome-ignore lint/suspicious/noExplicitAny: this is the sb type
       container: (props: any) => {
