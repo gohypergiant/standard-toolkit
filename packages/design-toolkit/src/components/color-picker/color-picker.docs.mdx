@@ -95,8 +95,11 @@ Extends [`ColorSwatchPicker`](https://react-spectrum.adobe.com/react-aria/ColorS
 | `value` | `Color \| string` | - | Controlled selected color |
 | `defaultValue` | `Color \| string \| Rgba255Tuple` | - | Default selected color |
 | `onChange` | `(color: Color \| undefined) => void` | - | Called when selection changes; `undefined` is only emitted when `allowEmptySelection` is enabled |
+| `onChangeEnd` | `(color: Color \| undefined) => void` | - | Called once at the end of each interaction that changed the color: a "No color" click, a swatch click, the end of a custom color area or hue slider drag, each keyboard step on the area, slider, or fields, or a custom input field commit on Enter or blur. Unlike `onChange`, it does not fire on each drag move or on a press that leaves the color unchanged, so use it to persist a color once per interaction |
 | `allowEmptySelection` | `boolean` | `false` | Shows a leading "No color" control that clears the selection |
-| `showCustomPicker` | `boolean` | `false` | Shows a trailing custom color control with HSB and RGB inputs |
+| `showCustomPicker` | `boolean` | `false` | Shows a trailing custom color control: a popover with an HSB area, a hue slider, hex or RGB inputs (see `customPickerInputFormat`), and a copy button that writes the current color in the input format (`#RRGGBB` or `rgb(r, g, b)`). For 2 seconds after a copy, the button shows a check icon and screen readers announce the copied value |
+| `customPickerInputFormat` | `'hex' \| 'rgb'` | `'rgb'` | Input fields in the custom color popover: one hex field, or R, G, and B fields. The fields update live while the color area or hue slider is dragged, and a typed value commits on Enter or blur |
+| `isDisabled` | `boolean` | - | Disables the "No color" button, every swatch, the custom color trigger, and an open custom color popover's area, slider, and fields, blocking pointer and keyboard picks. The copy button stays enabled |
 | `classNames` | `object` | - | Custom classes (see below) |
 
 **classNames:**
@@ -114,12 +117,18 @@ Extends [`ColorSwatchPicker`](https://react-spectrum.adobe.com/react-aria/ColorS
 - ARIA attributes for screen readers
 - Focus management and visual focus indicators
 - Color value announcements
+- `isDisabled` removes every control from pointer and keyboard interaction
+- The custom color trigger is labeled "Open custom color picker"
+- The copy button is labeled "Copy color", and "Copied" for 2 seconds after a copy
+- A visually hidden status region announces the copied value, for example "Copied #1C7E4C"; a failed copy announces nothing
+- Custom input fields commit on Enter or blur; `onChangeEnd` fires then
 
 ## Implementation Notes
 - Wraps `ColorSwatchPicker`, `ColorSwatchPickerItem`, and `ColorSwatch` from react-aria-components
 - Supports color strings in these formats: `hex`, `hexa`, `rgb`, `rgba`, `hsl`, `hsla`, `hsb`, `hsba`
 - Also accepts `Color` objects from `@react-stately/color` and `Rgba255Tuple` (`[r, g, b, a]`) from `@accelint/predicates`
 - Grid layout adapts to container width
+- The copy button uses `useCopyToClipboard`: the Clipboard API, with a `document.execCommand` fallback where the API is unavailable (for example, a non-secure origin)
 
 **Related:**
 - [React Aria ColorSwatchPicker](https://react-spectrum.adobe.com/react-aria/ColorSwatchPicker.html)

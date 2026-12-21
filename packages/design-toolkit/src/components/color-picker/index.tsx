@@ -92,6 +92,7 @@ function getSelectionKind(
 function renderSwatchItems(
   items: { color: string | Color; key: string }[],
   classNames: ColorPickerProps['classNames'],
+  isDisabled?: boolean,
 ) {
   return items.map((item) => (
     <ColorSwatchPickerItem
@@ -100,6 +101,7 @@ function renderSwatchItems(
         clsx(styles.item, className),
       )}
       color={item.color}
+      isDisabled={isDisabled}
     >
       <ColorSwatch
         className={composeRenderProps(classNames?.swatch, (className) =>
@@ -114,14 +116,17 @@ function renderPickerContent({
   allowEmptySelection,
   classNames,
   currentColor,
+  customPickerInputFormat,
   defaultValue,
   handleCustomColorChange,
   handleNoColorClick,
   handleSwatchChange,
   hasExtraButtons,
   isControlled,
+  isDisabled,
   labelId,
   lastCustomColor,
+  onChangeEnd,
   rest,
   selectionKind,
   showCustomPicker,
@@ -130,23 +135,29 @@ function renderPickerContent({
   allowEmptySelection?: boolean;
   classNames?: ColorPickerProps['classNames'];
   currentColor: Color | undefined;
+  customPickerInputFormat?: ColorPickerProps['customPickerInputFormat'];
   defaultValue: ColorPickerProps['defaultValue'];
   handleCustomColorChange: (newColor: Color) => void;
   handleNoColorClick: () => void;
   handleSwatchChange: (newValue: string | Color) => void;
   hasExtraButtons: boolean | undefined;
   isControlled: boolean;
+  isDisabled?: boolean;
   labelId: string | undefined;
   lastCustomColor: Color;
+  onChangeEnd?: ColorPickerProps['onChangeEnd'];
   rest: Omit<
     ColorPickerProps,
     | 'allowEmptySelection'
     | 'classNames'
+    | 'customPickerInputFormat'
     | 'defaultValue'
+    | 'isDisabled'
     | 'isRequired'
     | 'items'
     | 'label'
     | 'onChange'
+    | 'onChangeEnd'
     | 'ref'
     | 'showCustomPicker'
     | 'value'
@@ -166,6 +177,7 @@ function renderPickerContent({
         {allowEmptySelection && (
           <NoColorButton
             isActive={selectionKind === 'none'}
+            isDisabled={isDisabled}
             onClick={handleNoColorClick}
           />
         )}
@@ -188,13 +200,16 @@ function renderPickerContent({
 
         {showCustomPicker && (
           <CustomColorPicker
+            inputFormat={customPickerInputFormat}
             isActive={selectionKind === 'custom'}
+            isDisabled={isDisabled}
             colorValue={
               selectionKind === 'custom' && currentColor !== undefined
                 ? currentColor
                 : lastCustomColor
             }
             onChange={handleCustomColorChange}
+            onChangeEnd={onChangeEnd}
           />
         )}
       </div>
@@ -229,7 +244,9 @@ function renderPickerContent({
  * @param props.classNames.picker - Class name for the swatch picker container.
  * @param props.classNames.item - Class name for each swatch picker item.
  * @param props.classNames.swatch - Class name for each rendered color swatch.
+ * @param props.customPickerInputFormat - Input fields in the custom color popover: `'hex'` or `'rgb'` (default).
  * @param props.defaultValue - Initial selected color for uncontrolled usage.
+ * @param props.isDisabled - Whether the "no color" button, every swatch, and the custom color picker are disabled.
  * @param props.isRequired - Whether the associated field is required.
  * @param props.items - Color values to render as selectable swatches.
  * @param props.label - Label text displayed above the picker.
@@ -237,10 +254,16 @@ function renderPickerContent({
  * @param props.showCustomPicker - Whether to show the custom color picker control.
  * @param props.value - Controlled selected color value.
  * @param props.onChange - Called when the selected color changes or is cleared.
+ * @param props.onChangeEnd - Called once at the end of each interaction that changed the color.
  * @returns The rendered color picker component.
  *
  * @remarks
  * Supports color strings, React Aria Color objects, and RGBA 255 tuples through prop normalization.
+ *
+ * Use `onChange` for a live preview and `onChangeEnd` to persist a color once per
+ * interaction. A swatch or "no color" click fires both. In the custom color
+ * popover, `onChange` fires on every drag move and `onChangeEnd` fires when the
+ * drag ends, after each keyboard step, and when a field commits.
  *
  * @example
  * ```tsx
@@ -249,8 +272,13 @@ function renderPickerContent({
  * <ColorPicker
  *   items={colors}
  *   value="#ff0000"
+ *   showCustomPicker
+ *   customPickerInputFormat="hex"
  *   onChange={(color) => {
  *     console.log('Selected color:', color);
+ *   }}
+ *   onChangeEnd={(color) => {
+ *     saveColor(color?.toString('hex'));
  *   }}
  *   classNames={{
  *     picker: 'gap-4',
@@ -264,7 +292,9 @@ export function ColorPicker(props: ColorPickerProps): ReactElement {
   const {
     allowEmptySelection,
     classNames,
+    customPickerInputFormat,
     defaultValue,
+    isDisabled,
     isRequired,
     items,
     label,
@@ -272,6 +302,7 @@ export function ColorPicker(props: ColorPickerProps): ReactElement {
     showCustomPicker,
     value,
     onChange,
+    onChangeEnd,
     ...rest
   } = props;
 
@@ -340,17 +371,21 @@ export function ColorPicker(props: ColorPickerProps): ReactElement {
     }
   };
 
-  const handleNoColorClick = () => {
-    updateInternalValue(undefined);
-    onChange?.(undefined);
-  };
-
-  const handleSwatchChange = (newValue: string | Color) => {
-    const nextColor = toColor(newValue);
-
+  // A click is a whole interaction, so it also reports its end, unless it picked
+  // the color that was already selected (for example "No color" while empty).
+  const commitColor = (nextColor: Color | undefined) => {
     updateInternalValue(nextColor);
     onChange?.(nextColor);
+
+    if (getColorKey(nextColor) !== currentValueKey) {
+      onChangeEnd?.(nextColor);
+    }
   };
+
+  const handleNoColorClick = () => commitColor(undefined);
+
+  const handleSwatchChange = (newValue: string | Color) =>
+    commitColor(toColor(newValue));
 
   const handleCustomColorChange = (newColor: Color) => {
     updateInternalValue(newColor);
@@ -359,7 +394,11 @@ export function ColorPicker(props: ColorPickerProps): ReactElement {
   };
 
   const hasExtraButtons = allowEmptySelection || showCustomPicker;
-  const swatchItems = renderSwatchItems(normalizedItems, classNames);
+  const swatchItems = renderSwatchItems(
+    normalizedItems,
+    classNames,
+    isDisabled,
+  );
 
   return (
     <div ref={ref} className={clsx(styles.container, classNames?.container)}>
@@ -376,14 +415,17 @@ export function ColorPicker(props: ColorPickerProps): ReactElement {
         allowEmptySelection,
         classNames,
         currentColor,
+        customPickerInputFormat,
         defaultValue,
         handleCustomColorChange,
         handleNoColorClick,
         handleSwatchChange,
         hasExtraButtons,
         isControlled,
+        isDisabled,
         labelId,
         lastCustomColor,
+        onChangeEnd,
         rest,
         selectionKind,
         showCustomPicker,

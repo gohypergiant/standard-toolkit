@@ -418,6 +418,7 @@ export { useCoordinateFocus } from './hooks/coordinate-field/use-coordinate-focu
 export { useCoordinatePaste } from './hooks/coordinate-field/use-coordinate-paste';
 export { useTimeoutCleanup } from './hooks/coordinate-field/use-timeout-cleanup';
 export { useCardInteractions, useColumnInteractions } from './hooks/kanban';
+export { useCopyToClipboard } from './hooks/use-copy-to-clipboard';
 export { useFrameDelay } from './hooks/use-frame-delay';
 export { usePreventScrollFocus } from './hooks/use-prevent-scroll-focus';
 export { useTreeActions } from './hooks/use-tree/actions';
@@ -757,6 +758,7 @@ export type {
   UseCoordinatePasteResult,
 } from './hooks/coordinate-field/use-coordinate-paste';
 export type { UseTimeoutCleanupResult } from './hooks/coordinate-field/use-timeout-cleanup';
+export type { UseCopyToClipboardResult } from './hooks/use-copy-to-clipboard';
 export type {
   UseFrameDelayOptions,
   UseFrameDelayResult,

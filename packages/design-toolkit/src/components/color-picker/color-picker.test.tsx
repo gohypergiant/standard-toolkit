@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { parseColor } from 'react-stately/Color';
 import { describe, expect, it, vi } from 'vitest';
@@ -50,6 +50,54 @@ function getOptionByColor(color: string) {
 
   return option;
 }
+
+/**
+ * Drags the open popover's color area thumb left, one pixel per move, so the
+ * saturation never clamps at the area edge.
+ * jsdom has no PointerEvent, so React Aria falls back to mouse events.
+ */
+function dragColorArea(moveCount: number, afterMove?: () => void) {
+  const thumb = screen.getByRole('slider', { name: 'Color picker' })
+    .parentElement as HTMLElement;
+  const area = thumb.parentElement as HTMLElement;
+
+  vi.spyOn(area, 'getBoundingClientRect').mockReturnValue(
+    new DOMRect(0, 0, 100, 100),
+  );
+
+  const pointerAt = (clientX: number) => ({
+    button: 0,
+    clientX,
+    clientY: 50,
+    pageX: clientX,
+    pageY: 50,
+  });
+
+  fireEvent.mouseDown(thumb, pointerAt(50));
+
+  for (let i = 1; i <= moveCount; i++) {
+    fireEvent.mouseMove(window, pointerAt(50 - i));
+    afterMove?.();
+  }
+
+  fireEvent.mouseUp(window, pointerAt(50 - moveCount));
+}
+
+async function openCustomPicker(props: Partial<ColorPickerProps> = {}) {
+  const user = userEvent.setup();
+  const view = setup({ showCustomPicker: true, ...props });
+
+  await user.click(
+    screen.getByRole('button', { name: 'Open custom color picker' }),
+  );
+
+  return { ...view, user };
+}
+
+const extraControlsCases = [
+  { name: 'with extra controls', extraControls: true },
+  { name: 'without extra controls', extraControls: false },
+];
 
 describe('ColorPicker', () => {
   it('should render', () => {
@@ -271,6 +319,323 @@ describe('ColorPicker', () => {
     expect(
       screen.getByLabelText('Open custom color picker'),
     ).not.toHaveAttribute('data-selected');
+  });
+
+  it('should ignore pointer picks on every control when disabled', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const onChangeEnd = vi.fn();
+
+    setup({
+      allowEmptySelection: true,
+      showCustomPicker: true,
+      isDisabled: true,
+      onChange,
+      onChangeEnd,
+    });
+
+    await user.click(screen.getByRole('button', { name: 'No color' }));
+    await user.click(getOptionByColor('#FCA400'));
+    await user.click(
+      screen.getByRole('button', { name: 'Open custom color picker' }),
+    );
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onChangeEnd).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(getOptionByColor('#FCA400')).toHaveAttribute(
+      'aria-selected',
+      'false',
+    );
+  });
+
+  it.each(extraControlsCases)(
+    'should ignore keyboard picks when disabled $name',
+    async ({ extraControls }) => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+
+      setup({
+        allowEmptySelection: extraControls,
+        showCustomPicker: extraControls,
+        isDisabled: true,
+        onChange,
+      });
+
+      await user.tab();
+      await user.keyboard('{Enter}');
+      await user.keyboard(' ');
+
+      expect(onChange).not.toHaveBeenCalled();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+      for (const option of screen.getAllByRole('option')) {
+        expect(option).toHaveAttribute('aria-selected', 'false');
+        expect(option).toHaveAttribute('aria-disabled', 'true');
+      }
+    },
+  );
+
+  it('should call onChange and onChangeEnd once with undefined when No color is clicked', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const onChangeEnd = vi.fn();
+
+    setup({
+      allowEmptySelection: true,
+      showCustomPicker: true,
+      value: '#D4231D',
+      onChange,
+      onChangeEnd,
+    });
+
+    await user.click(screen.getByRole('button', { name: 'No color' }));
+
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveBeenCalledWith(undefined);
+    expect(onChangeEnd).toHaveBeenCalledOnce();
+    expect(onChangeEnd).toHaveBeenCalledWith(undefined);
+  });
+
+  it('should not call onChangeEnd when No color is clicked while the picker is already empty', async () => {
+    const user = userEvent.setup();
+    const onChangeEnd = vi.fn();
+
+    setup({ allowEmptySelection: true, showCustomPicker: true, onChangeEnd });
+
+    await user.click(screen.getByRole('button', { name: 'No color' }));
+
+    expect(onChangeEnd).not.toHaveBeenCalled();
+  });
+
+  it.each(extraControlsCases)(
+    'should call onChange and onChangeEnd once on a swatch click $name',
+    async ({ extraControls }) => {
+      const user = userEvent.setup();
+      const onChange = vi.fn();
+      const onChangeEnd = vi.fn();
+
+      setup({
+        allowEmptySelection: extraControls,
+        showCustomPicker: extraControls,
+        onChange,
+        onChangeEnd,
+      });
+
+      await user.click(getOptionByColor('#30D27E'));
+
+      expect(onChange).toHaveBeenCalledOnce();
+      expect(onChangeEnd).toHaveBeenCalledOnce();
+      expect(onChangeEnd.mock.calls[0]?.[0]?.toString('hex')).toBe('#30D27E');
+    },
+  );
+
+  it('should call onChange on every drag move and onChangeEnd once with the final color', async () => {
+    const onChange = vi.fn();
+    const onChangeEnd = vi.fn();
+
+    await openCustomPicker({
+      allowEmptySelection: true,
+      defaultValue: '#3A7FC2',
+      onChange,
+      onChangeEnd,
+    });
+    dragColorArea(5);
+
+    expect(onChange).toHaveBeenCalledTimes(5);
+    expect(onChangeEnd).toHaveBeenCalledOnce();
+    expect(onChangeEnd.mock.calls[0]?.[0]?.toString('hexa')).toBe(
+      onChange.mock.lastCall?.[0]?.toString('hexa'),
+    );
+  });
+
+  it('should not call onChangeEnd when the color area is pressed without moving', async () => {
+    const onChange = vi.fn();
+    const onChangeEnd = vi.fn();
+
+    await openCustomPicker({ value: '#30D27E', onChange, onChangeEnd });
+    dragColorArea(0);
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(onChangeEnd).not.toHaveBeenCalled();
+  });
+
+  it('should disable the open popover color controls but keep copy enabled when isDisabled turns on', async () => {
+    const { rerender } = await openCustomPicker();
+
+    rerender(<ColorPicker items={items} showCustomPicker isDisabled />);
+
+    for (const control of [
+      ...screen.getAllByRole('slider'),
+      ...screen.getAllByRole('textbox'),
+    ]) {
+      expect(control).toBeDisabled();
+    }
+
+    // Copying reads the color without changing it, so it stays available.
+    expect(screen.getByRole('button', { name: 'Copy color' })).toBeEnabled();
+  });
+
+  describe('customPickerInputFormat', () => {
+    async function openHexPicker(props: Partial<ColorPickerProps> = {}) {
+      const view = await openCustomPicker({
+        allowEmptySelection: true,
+        customPickerInputFormat: 'hex',
+        defaultValue: '#3A7FC2',
+        ...props,
+      });
+
+      return {
+        ...view,
+        hexField: screen.getByRole('textbox', { name: 'Hex' }),
+      };
+    }
+
+    it('should show one hex field with the current color and no RGB fields', async () => {
+      const { hexField } = await openHexPicker();
+
+      expect(hexField).toHaveValue('#3A7FC2');
+      expect(
+        screen.queryByRole('textbox', { name: 'R' }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('textbox', { name: 'G' }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('textbox', { name: 'B' }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('should update the hex field on each color area step', async () => {
+      const { user, hexField } = await openHexPicker();
+      const hexValues: string[] = [];
+
+      act(() => screen.getByRole('slider', { name: 'Color picker' }).focus());
+
+      for (let i = 0; i < 5; i++) {
+        await user.keyboard('{ArrowLeft}');
+        hexValues.push((hexField as HTMLInputElement).value);
+      }
+
+      expect(new Set(hexValues).size).toBe(5);
+      expect(hexValues).not.toContain('#3A7FC2');
+    });
+
+    it('should commit a typed hex value on Enter', async () => {
+      const onChange = vi.fn();
+      const onChangeEnd = vi.fn();
+      const { user, hexField } = await openHexPicker({ onChange, onChangeEnd });
+
+      await user.clear(hexField);
+      await user.type(hexField, 'FF8A00{Enter}');
+
+      expect(onChange.mock.lastCall?.[0]?.toString('hex')).toBe('#FF8A00');
+      expect(onChangeEnd).toHaveBeenCalledOnce();
+      expect(onChangeEnd.mock.calls[0]?.[0]?.toString('hex')).toBe('#FF8A00');
+    });
+
+    it('should revert an invalid hex value on blur without emitting', async () => {
+      const onChange = vi.fn();
+      const onChangeEnd = vi.fn();
+      const { user, hexField } = await openHexPicker({ onChange, onChangeEnd });
+
+      await user.clear(hexField);
+      await user.type(hexField, 'ZZZ');
+      await user.tab();
+
+      expect(hexField).toHaveValue('#3A7FC2');
+      expect(onChange).not.toHaveBeenCalled();
+      expect(onChangeEnd).not.toHaveBeenCalled();
+    });
+
+    it('should default to R, G, and B fields', async () => {
+      await openCustomPicker({ defaultValue: '#3A7FC2' });
+
+      expect(screen.getByRole('textbox', { name: 'R' })).toBeInTheDocument();
+      expect(screen.getByRole('textbox', { name: 'G' })).toBeInTheDocument();
+      expect(screen.getByRole('textbox', { name: 'B' })).toBeInTheDocument();
+      expect(
+        screen.queryByRole('textbox', { name: 'Hex' }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  describe('copy to clipboard', () => {
+    it('should copy the hex string and show Copied feedback in hex format', async () => {
+      const { user } = await openCustomPicker({
+        defaultValue: '#1C7E4C',
+        customPickerInputFormat: 'hex',
+      });
+
+      await user.click(screen.getByRole('button', { name: 'Copy color' }));
+
+      expect(await navigator.clipboard.readText()).toBe('#1C7E4C');
+      await screen.findByRole('button', { name: 'Copied' });
+    });
+
+    it('should announce the copied color in a status region', async () => {
+      const { user } = await openCustomPicker({
+        defaultValue: '#1C7E4C',
+        customPickerInputFormat: 'hex',
+      });
+
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+
+      await user.click(screen.getByRole('button', { name: 'Copy color' }));
+
+      expect(await screen.findByRole('status')).toHaveTextContent(
+        'Copied #1C7E4C',
+      );
+    });
+
+    it('should keep announcing the copied value after the color changes', async () => {
+      const { user } = await openCustomPicker({
+        defaultValue: '#1C7E4C',
+        customPickerInputFormat: 'hex',
+      });
+      const hexField = screen.getByRole('textbox', { name: 'Hex' });
+
+      await user.click(screen.getByRole('button', { name: 'Copy color' }));
+      await screen.findByRole('button', { name: 'Copied' });
+      await user.clear(hexField);
+      await user.type(hexField, 'FF8A00{Enter}');
+
+      expect(hexField).toHaveValue('#FF8A00');
+      expect(screen.getByRole('status')).toHaveTextContent('Copied #1C7E4C');
+    });
+
+    it('should copy the rgb string in the default rgb format', async () => {
+      const { user } = await openCustomPicker({ defaultValue: '#1C7E4C' });
+
+      await user.click(screen.getByRole('button', { name: 'Copy color' }));
+
+      expect(await navigator.clipboard.readText()).toBe('rgb(28, 126, 76)');
+    });
+
+    it('should show no feedback when the clipboard write fails', async () => {
+      const { user } = await openCustomPicker({ defaultValue: '#1C7E4C' });
+      const writeText = vi
+        .spyOn(navigator.clipboard, 'writeText')
+        .mockRejectedValue(new Error('denied'));
+      const execCommand = vi.fn(() => false);
+
+      Object.defineProperty(document, 'execCommand', {
+        configurable: true,
+        value: execCommand,
+      });
+
+      await user.click(screen.getByRole('button', { name: 'Copy color' }));
+      Reflect.deleteProperty(document, 'execCommand');
+
+      expect(writeText).toHaveBeenCalledOnce();
+      expect(execCommand).toHaveBeenCalledWith('copy');
+      expect(
+        screen.queryByRole('button', { name: 'Copied' }),
+      ).not.toBeInTheDocument();
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+      // The fallback's temporary textarea must not move focus out of the popover.
+      expect(screen.getByRole('button', { name: 'Copy color' })).toHaveFocus();
+    });
   });
 
   it('should apply picker class render props when extra controls are enabled', () => {

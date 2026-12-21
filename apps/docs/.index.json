@@ -518,6 +518,14 @@
       "updated": "2026-07-13T00:00:00.000Z"
     },
     {
+      "source": "packages/design-toolkit/src/components/color-picker/index.tsx",
+      "doc": "apps/docs/content/docs/toolkits/design-toolkit/components/color-picker.mdx",
+      "entities": ["ColorPicker"],
+      "source_sha": "72c96add2582af7f1a8f9dce73a36ec6eefac24f",
+      "doc_sha": "bbba95cb92572c2a149fc52794e6a4a71318c491",
+      "updated": "2026-12-18T00:00:00.000Z"
+    },
+    {
       "source": "packages/design-toolkit/src/components/icon/index.tsx",
       "doc": "apps/docs/content/toolkits/design-toolkit/components/icon/index.mdx",
       "entities": ["Icon"],
