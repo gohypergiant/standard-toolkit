@@ -1,5 +1,12 @@
 # @accelint/map-toolkit
 
+## 6.1.3
+
+### Patch Changes
+
+- Updated dependencies [d46b109]
+  - @accelint/geo@0.8.2
+
 ## 6.1.2
 
 ### Patch Changes
