@@ -20,7 +20,7 @@ export default mergeConfig(
     // Solid compiles every .tsx except the React wrapper entry and its
     // tests; those fall through to esbuild's automatic React JSX below.
     plugins: [solid({ exclude: /src[/\\]react[/\\]/ })],
-    esbuild: { jsx: 'automatic' },
+    oxc: { jsx: { runtime: 'automatic' } },
     test: {
       // the package entries no-op outside development (TanStack devtools
       // convention); tests exercise the real implementations

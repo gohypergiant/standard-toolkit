@@ -2,10 +2,10 @@
 title: "@accelint/vitest-config"
 description: Shared Vitest configuration presets with coverage, TypeScript paths, and React support for browser and Node.js testing
 source: tooling/vitest-config/package.json
-source_sha: d11bf0c9cd595573047ade6929a6c0028564db50
-doc_sha: 7dad6ad1027c3a643100471980faee426f5b1852
+source_sha: 9e7bab2327cf05152cb2b24a2b286ef0843af16e
+doc_sha: 2ae8b7d8d6f32e2ba4ba37a746bd9b6ac8be680f
 deprecated: false
-updated: 2026-07-14
+updated: 2026-12-18
 ---
 
 Shared [Vitest](https://vitest.dev/) configuration used across Accelint projects. Provides standardized testing setup with coverage, TypeScript path support, and React integration.
@@ -27,7 +27,7 @@ pnpm add -D @accelint/vitest-config
 ## Features
 
 - **Pre-configured Coverage**: Istanbul provider with JSON, LCOV, and text reporters
-- **TypeScript Path Resolution**: Automatic tsconfig path alias support via vite-tsconfig-paths
+- **TypeScript Path Resolution**: Automatic tsconfig path alias support via Vite's built-in `resolve.tsconfigPaths`
 - **React Integration**: DOM preset includes @vitejs/plugin-react
 - **Mock Auto-reset**: Automatic mock clearing and restoration between tests
 - **Zero Watch Mode**: Tests run once by default (override with `--watch`)
@@ -93,4 +93,4 @@ Add these scripts to your `package.json`:
 
 - [Vitest Documentation](https://vitest.dev)
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react)
-- [vite-tsconfig-paths](https://github.com/aleclarson/vite-tsconfig-paths)
+- [resolve.tsconfigPaths](https://vite.dev/config/shared-options#resolve-tsconfigpaths)

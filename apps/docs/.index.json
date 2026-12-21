@@ -1962,8 +1962,8 @@
       "doc": "apps/docs/content/docs/tooling/vitest-config/dom.mdx",
       "entities": ["dom"],
       "source_sha": "d00b33c76fb880a9175a250ce39171a5d8223c0b",
-      "doc_sha": "165009f9331a8792ee65c03d17b8639f9bc5160d",
-      "updated": "2026-07-14T00:00:00.000Z"
+      "doc_sha": "b6a92f95788187a413d93e39aa37b7d20e273ec8",
+      "updated": "2026-12-18T18:50:27.000Z"
     },
     {
       "source": "tooling/vitest-config/mocks/broadcast-channel.ts",
@@ -1977,17 +1977,17 @@
       "source": "tooling/vitest-config/no-dom.js",
       "doc": "apps/docs/content/docs/tooling/vitest-config/no-dom.mdx",
       "entities": ["no-dom"],
-      "source_sha": "30690e739754780eeec71a96203c069b7adf0c4b",
-      "doc_sha": "1ddf92045bf6993713ec135ba614aa36e78db96f",
-      "updated": "2026-07-14T00:00:00.000Z"
+      "source_sha": "fc5541e380298ee5011e07ec4bc737dc7ecd4964",
+      "doc_sha": "f3bce46c67ddc77c5bc15378aefa36bb03d750e9",
+      "updated": "2026-12-18T18:50:27.000Z"
     },
     {
       "source": "tooling/vitest-config/package.json",
       "doc": "apps/docs/content/docs/tooling/vitest-config/index.mdx",
       "entities": ["@accelint/vitest-config"],
-      "source_sha": "d11bf0c9cd595573047ade6929a6c0028564db50",
-      "doc_sha": "7dad6ad1027c3a643100471980faee426f5b1852",
-      "updated": "2026-07-14T00:00:00.000Z"
+      "source_sha": "9e7bab2327cf05152cb2b24a2b286ef0843af16e",
+      "doc_sha": "2ae8b7d8d6f32e2ba4ba37a746bd9b6ac8be680f",
+      "updated": "2026-12-18T18:50:27.000Z"
     },
     {
       "source": "tooling/indexer/package.json",

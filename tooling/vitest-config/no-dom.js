@@ -10,11 +10,10 @@
  * governing permissions and limitations under the License.
  */
 
-import tsconfigPaths from 'vite-tsconfig-paths';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [tsconfigPaths()],
+  resolve: { tsconfigPaths: true },
   test: {
     watch: false,
     coverage: {

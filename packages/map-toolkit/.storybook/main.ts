@@ -10,16 +10,24 @@
  * governing permissions and limitations under the License.
  */
 
-import { dirname, join, resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import remarkGfm from 'remark-gfm';
 import type { StorybookConfig } from '@storybook/react-vite';
 
 /**
- * This function is used to resolve the absolute path of a package.
- * It is needed in projects that use Yarn PnP or are set up within a monorepo.
+ * Resolves the entry file of a package. Needed in projects that use Yarn PnP
+ * or are set up within a monorepo.
  */
-function getAbsolutePath(value: string): string {
-  return dirname(require.resolve(join(value, 'package.json')));
+function resolveEntry(specifier: string): string {
+  return fileURLToPath(import.meta.resolve(specifier));
+}
+
+/**
+ * Resolves the absolute directory of a package.
+ */
+function getAbsolutePath(packageName: string): string {
+  return dirname(resolveEntry(`${packageName}/package.json`));
 }
 const config: StorybookConfig = {
   managerHead: (head) => `
@@ -54,7 +62,7 @@ const config: StorybookConfig = {
       ...config.resolve,
       alias: {
         ...config.resolve?.alias,
-        '@': resolve(__dirname, '../src'),
+        '@': resolve(import.meta.dirname, '../src'),
       },
     },
   }),
