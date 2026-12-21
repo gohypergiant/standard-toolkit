@@ -12,7 +12,7 @@ metadata:
     Dependencies:
 
     accelint_constants@0.4.1, accelint_math@0.2.1,
-    accelint_typescript-config@0.2.0, accelint_vitest-config@0.1.6
+    accelint_typescript-config@0.2.0, accelint_vitest-config@0.2.0
   annotations:
     backstage.io/edit-url: https://github.com/gohypergiant/standard-toolkit/blob/main/packages/formatters/catalog-info.yaml
     backstage.io/techdocs-ref: dir:.
