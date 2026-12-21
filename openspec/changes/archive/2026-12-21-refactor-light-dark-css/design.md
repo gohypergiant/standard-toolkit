@@ -1,3 +1,29 @@
+---
+change: refactor-light-dark-css
+specs_touched: [css-light-dark-tokens]
+decisions:
+  - id: D1
+    choice: use light-dark() function for all semantic tokens
+    rationale: single declaration per token, native color-scheme theming, ~50% smaller CSS
+    alternatives: [separate @variant blocks, prefers-color-scheme media query]
+  - id: D2
+    choice: set color-scheme alongside dark/light class toggling
+    rationale: light-dark() needs color-scheme; Storybook and Tailwind @variant dark rely on classes
+    alternatives: [replace class toggling with color-scheme only]
+  - id: D3
+    choice: remove empty @theme static declarations block
+    rationale: tokens defined once, registration block no longer needed
+    alternatives: [keep static block for IDE autocomplete]
+  - id: D4
+    choice: static @variant blocks in index.css; @theme static in themes.css
+    rationale: themes.css is generated; @theme static required for Tailwind to recognize tokens
+    alternatives: []
+  - id: D5
+    choice: keep semantic.json structure unchanged
+    rationale: parallel light/dark trees are clear; only output format changes
+    alternatives: [merge light/dark into single JSON structure]
+---
+
 ## Context
 
 The current theming system generates duplicate CSS variable definitions for each theme mode:
