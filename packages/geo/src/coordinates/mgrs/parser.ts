@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import Mgrs from 'geodesy/mgrs';
+import Mgrs from '@/geodesy/mgrs';
 import { type ParseResults, parse } from '../latlon/internal/parse';
 import { violation } from '../latlon/internal/violation';
 
@@ -67,7 +67,7 @@ function detailedErrors(input: string) {
   }
 
   const [utm, bnd, hkm, east, north] = (
-    input.trim().replace(/\s+/g, ' ').match(PATTERN_PARTS) ?? []
+    new RegExp(PATTERN_PARTS).exec(input.trim().replace(/\s+/g, ' ')) ?? []
   ).slice(1) as Match;
 
   if (!utm || +utm > 60 || +utm < 1) {
@@ -119,6 +119,13 @@ function detailedErrors(input: string) {
 // biome-ignore lint/suspicious/noExplicitAny: Format is unused
 export function parseMGRS(_format: any, input: string): ParseResults {
   try {
+    // Keep the established parser contract: published MGRS input requires a
+    // two-digit grid-zone designator even though the private port accepts a
+    // one-digit form for upstream compatibility.
+    if (!/^\d{2}[A-Z]/i.test(input.trim())) {
+      return detailedErrors(input);
+    }
+
     const point = Mgrs.parse(input).toUtm().toLatLon();
 
     return parse(`${point.lat} / ${point.lon}`, 'LATLON');

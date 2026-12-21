@@ -10,22 +10,22 @@
  * governing permissions and limitations under the License.
  */
 
-import { LatLon } from 'geodesy/utm';
+import { LatLon } from '@/geodesy/utm';
 import { isValidNumericCoordinate } from '../latlon/internal';
 
 /**
  * Lowest latitude (degrees) the UTM/MGRS grid is defined for, inclusive.
  *
- * Matches the patched geodesy valid range; latitudes below this yield an
- * out-of-range result rather than a projected grid reference.
+ * Matches the documented grid range; latitudes below this yield an out-of-range
+ * result rather than a projected grid reference.
  */
 export const GRID_LATITUDE_MIN = -80;
 
 /**
  * Highest latitude (degrees) the UTM/MGRS grid is defined for, inclusive.
  *
- * Matches the patched geodesy valid range; latitudes above this yield an
- * out-of-range result rather than a projected grid reference.
+ * Matches the documented grid range; latitudes above this yield an out-of-range
+ * result rather than a projected grid reference.
  */
 export const GRID_LATITUDE_MAX = 84;
 
@@ -175,8 +175,8 @@ export const toUtmParts = ([lat, lon]: [
       },
     };
   } catch {
-    // geodesy applies its own bounds after projecting; keep the result total
-    // rather than leaking a RangeError (e.g. an unpatched geodesy at 84°N).
+    // Preserve the total result if the private conversion implementation
+    // rejects an otherwise projectable coordinate.
     return { ok: false, reason: 'out-of-range' };
   }
 };
