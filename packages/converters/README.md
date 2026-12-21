@@ -94,20 +94,20 @@ For more restrictive comparisons against `true`, `false`, `on`, `off`, `yes`, `n
 
 #### `zxyToBbox(tile: ZxyTuple): BoundingBoxTuple`
 
-Convert map tile coordinates (z, x, y) to bounding box coordinates (west, south, east, north).
+Convert a top-origin Web Mercator XYZ tile from `[x, y, z]` order (column, row, zoom) to geographic bounding box coordinates `[west, south, east, north]`.
 
 **Types:**
 
-- `ZxyTuple`: `[z, x, y]`
+- `ZxyTuple`: `[x, y, z]`
 - `BoundingBoxTuple`: `[west, south, east, north]`
 
 ```ts
 import { zxyToBbox } from '@accelint/converters/zxy-to-bbox';
-import type { ZxyTuple, BoundingBoxTuple } from '@accelint/converters/zxy-to-bbox';
+import type { BoundingBoxTuple, ZxyTuple } from '@accelint/converters/zxy-to-bbox';
 
-const tile: ZxyTuple = [8, 71, 96];
+const tile: ZxyTuple = [71, 96, 8];
 const bbox: BoundingBoxTuple = zxyToBbox(tile);
-// [west, south, east, north]
+// [-80.15625, 39.909736234537185, -78.75, 40.97989806962013]
 ```
 
 Based on the [OpenStreetMap Slippy Map tile naming convention](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames).

@@ -1172,10 +1172,14 @@ describe('Coordinate Utils - Paste Handling', () => {
       expect(formats.ddm.isValid).toBe(true);
       expect(formats.dms.value).not.toBe('Invalid coordinate');
       expect(formats.dms.isValid).toBe(true);
-      // UTM/MGRS are not available at poles (outside their valid range)
-      expect(formats.utm.value).toBe('Not available at poles');
+      // UTM/MGRS are unavailable outside their valid grid range.
+      expect(formats.utm.value).toBe(
+        'MGRS and UTM unavailable for this coordinate',
+      );
       expect(formats.utm.isValid).toBe(false);
-      expect(formats.mgrs.value).toBe('Not available at poles');
+      expect(formats.mgrs.value).toBe(
+        'MGRS and UTM unavailable for this coordinate',
+      );
       expect(formats.mgrs.isValid).toBe(false);
     });
 
@@ -1190,14 +1194,18 @@ describe('Coordinate Utils - Paste Handling', () => {
       expect(formats.ddm.isValid).toBe(true);
       expect(formats.dms.value).not.toBe('Invalid coordinate');
       expect(formats.dms.isValid).toBe(true);
-      // UTM/MGRS are not available at poles (outside their valid range)
-      expect(formats.utm.value).toBe('Not available at poles');
+      // UTM/MGRS are unavailable outside their valid grid range.
+      expect(formats.utm.value).toBe(
+        'MGRS and UTM unavailable for this coordinate',
+      );
       expect(formats.utm.isValid).toBe(false);
-      expect(formats.mgrs.value).toBe('Not available at poles');
+      expect(formats.mgrs.value).toBe(
+        'MGRS and UTM unavailable for this coordinate',
+      );
       expect(formats.mgrs.isValid).toBe(false);
     });
 
-    it('handles longitude boundary +180 (DD/DDM/DMS work, UTM/MGRS may vary)', () => {
+    it('handles longitude boundary +180 (DD/DDM/DMS work, UTM/MGRS unavailable)', () => {
       const formats = getAllCoordinateFormats({ lat: 0, lon: 180 });
       // DD, DDM, DMS should work at longitude boundary
       expect(formats.dd.value).not.toBe('Invalid coordinate');
@@ -1207,10 +1215,15 @@ describe('Coordinate Utils - Paste Handling', () => {
       expect(formats.ddm.isValid).toBe(true);
       expect(formats.dms.value).not.toBe('Invalid coordinate');
       expect(formats.dms.isValid).toBe(true);
-      // UTM/MGRS may or may not be available at ±180° depending on how the library handles it
-      // We just check they return something reasonable (not 'Invalid coordinate')
-      expect(formats.utm.value).not.toBe('Conversion failed');
-      expect(formats.mgrs.value).not.toBe('Conversion failed');
+      // The typed grid-parts result marks the eastern antimeridian unavailable.
+      expect(formats.utm).toEqual({
+        value: 'MGRS and UTM unavailable for this coordinate',
+        isValid: false,
+      });
+      expect(formats.mgrs).toEqual({
+        value: 'MGRS and UTM unavailable for this coordinate',
+        isValid: false,
+      });
     });
 
     it('handles longitude boundary -180 (normalizes to 180)', () => {
@@ -1341,21 +1354,28 @@ describe('Coordinate Utils - geo-parts migration regression', () => {
       });
     });
 
-    it('maps MGRS/UTM out-of-range to the poles sentinel', () => {
-      const formats = getAllCoordinateFormats({ lat: 89.999, lon: 179.999 });
+    it.each`
+      label                           | value
+      ${'latitude outside grid band'} | ${{ lat: 89.999, lon: 179.999 }}
+      ${'eastern antimeridian'}       | ${{ lat: 0, lon: 180 }}
+    `(
+      'maps MGRS/UTM unavailable $label to the generic message',
+      ({ value }) => {
+        const formats = getAllCoordinateFormats(value);
 
-      expect(formats.dd.isValid).toBe(true);
-      expect(formats.ddm.isValid).toBe(true);
-      expect(formats.dms.isValid).toBe(true);
-      expect(formats.mgrs).toEqual({
-        value: 'Not available at poles',
-        isValid: false,
-      });
-      expect(formats.utm).toEqual({
-        value: 'Not available at poles',
-        isValid: false,
-      });
-    });
+        expect(formats.dd.isValid).toBe(true);
+        expect(formats.ddm.isValid).toBe(true);
+        expect(formats.dms.isValid).toBe(true);
+        expect(formats.mgrs).toEqual({
+          value: 'MGRS and UTM unavailable for this coordinate',
+          isValid: false,
+        });
+        expect(formats.utm).toEqual({
+          value: 'MGRS and UTM unavailable for this coordinate',
+          isValid: false,
+        });
+      },
+    );
   });
 
   // Values where the parts migration deliberately differs from the old

@@ -71,12 +71,12 @@ describe('tile-to-bbox', () => {
       expect(bbox[3]).toBeCloseTo(85.051, 3);
     });
 
-    it('should handle high zoom level tiles', () => {
-      const bbox = zxyToBbox([512, 512, 10]);
+    it('converts documented [x, y, z] tiles at zoom 10 to exact bounds', () => {
+      const bbox = zxyToBbox([512, 768, 10]);
 
-      expect(bbox).toBeDefined();
-      expect(bbox).toHaveLength(4);
-      expect(bbox[2]).toBeGreaterThan(bbox[0]);
+      expect(bbox).toStrictEqual([
+        0, -66.65297740055277, 0.3515625, -66.51326044311186,
+      ]);
     });
 
     it('should handle tiles crossing hemispheres', () => {
