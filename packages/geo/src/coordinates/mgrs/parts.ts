@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import { LatLon } from 'geodesy/mgrs';
+import { LatLon } from '@/geodesy/mgrs';
 import { type GridPartsResult, isGridProjectable } from '../utm/parts';
 
 /**

@@ -1,7 +1,7 @@
 ---
-related: []
-last_touched_by: plain-decimal-coordinate-magnitudes
-last_touched_on: 2026-09-10
+related: [coordinate-validity]
+last_touched_by: unpatched-geo-mgrs-utm-output
+last_touched_on: 2026-12-21
 ---
 
 ## Purpose
@@ -10,7 +10,7 @@ Structured, per-part coordinate formatting (DD/DDM/DMS/MGRS/UTM) in `@accelint/g
 
 ## Related Specs
 
-_none yet_
+- [coordinate-validity](../coordinate-validity/spec.md) - Defines which coordinate strings produce a trustworthy normalized Coordinate and ensures a valid result always contains finite, in-range latitude and longitude.
 
 ## Requirements
 
@@ -122,6 +122,15 @@ Non-finite input SHALL be rejected via the existing
 - **THEN** it returns `{ ok: true, value }` where `value` carries `zone`,
   `band`, `e100k`, `n100k`, and integer `easting`/`northing`
 
+#### Scenario: Packed consumers convert supported edge coordinates
+
+- **GIVEN** `@accelint/geo` is packed and installed into a clean consumer
+  project, with its declared production dependencies resolved normally
+- **WHEN** the consumer calls `toMgrsParts([-72, -179])`,
+  `toUtmParts([-80, 0])`, and `toMgrsParts([84, 39])`
+- **THEN** each call returns `{ ok: true, value }` without an unhandled
+  dependency-conversion exception
+
 ### Requirement: Discriminated out-of-range result for grid formatters
 
 `toMgrsParts` and `toUtmParts` SHALL return a discriminated union
@@ -159,8 +168,8 @@ they return parts directly.
 ### Requirement: 80°S–84°N inclusive boundary checked once in geo
 
 The grid parts functions SHALL treat `-80 ≤ lat ≤ 84` as valid, inclusive
-at both edges, matching the patched geodesy range. This boundary SHALL be
-the single definition; consumers SHALL NOT keep their own stricter guards.
+at both edges. This boundary SHALL be the single definition; consumers SHALL
+NOT keep their own stricter guards.
 
 #### Scenario: Both band edges are inclusive
 
@@ -174,6 +183,13 @@ the single definition; consumers SHALL NOT keep their own stricter guards.
 - **GIVEN** a latitude just below `-80` (e.g. `-80.0001`)
 - **WHEN** `toUtmParts([-80.0001, lon])` is called
 - **THEN** it returns `{ ok: false, reason: 'out-of-range' }`
+
+#### Scenario: A northern extended zone is valid at the grid edge
+
+- **GIVEN** the signed tuple `[84, 39]`, within a northern extended UTM zone
+- **WHEN** `toMgrsParts([84, 39])` is called
+- **THEN** it returns `{ ok: true, value }` rather than an out-of-range
+  result or a thrown conversion error
 
 ### Requirement: String formatters compose over the parts layer
 

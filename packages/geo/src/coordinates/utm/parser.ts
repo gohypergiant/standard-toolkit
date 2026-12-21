@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import Utm from 'geodesy/utm';
+import Utm from '@/geodesy/utm';
 import { type ParseResults, parse } from '../latlon/internal/parse';
 import { violation } from '../latlon/internal/violation';
 

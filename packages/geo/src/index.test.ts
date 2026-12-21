@@ -18,10 +18,50 @@ import { parseDegreesDecimalMinutes } from './coordinates/latlon/degrees-decimal
 import { parseDegreesMinutesSeconds } from './coordinates/latlon/degrees-minutes-seconds/parser';
 import { EXHAUSTIVE_ERRORS } from './coordinates/latlon/internal/exhaustive-errors';
 import { parseMGRS } from './coordinates/mgrs/parser';
-import { toMgrsParts } from './coordinates/mgrs/parts';
+import { formatMgrsParts, toMgrsParts } from './coordinates/mgrs/parts';
 import { parseUTM } from './coordinates/utm/parser';
-import { toUtmParts } from './coordinates/utm/parts';
+import { formatUtmParts, toUtmParts } from './coordinates/utm/parts';
 import type { Format } from './coordinates/latlon/internal';
+
+const GRID_REGRESSION_CASES = [
+  {
+    label: 'normal coordinate',
+    coordinate: [38.8977, -77.0365] as [number, number],
+    mgrs: '18S UJ 23394 07395',
+    utm: '18N 323394 4307396',
+  },
+  {
+    label: 'southern interior [-72, -179]',
+    coordinate: [-72, -179] as [number, number],
+    mgrs: '01D DA 31030 09922',
+    utm: '01S 431030 2009923',
+  },
+  {
+    label: 'inclusive southern edge [-80, 0]',
+    coordinate: [-80, 0] as [number, number],
+    mgrs: '31C DM 41867 16915',
+    utm: '31S 441868 1116915',
+  },
+  {
+    label: 'inclusive Svalbard northing edge [84, 33]',
+    coordinate: [84, 33] as [number, number],
+    mgrs: '37X DP 30104 31736',
+    utm: '37N 430105 9331737',
+  },
+  {
+    label: 'inclusive Svalbard edge [84, 39]',
+    coordinate: [84, 39] as [number, number],
+    mgrs: '37X EP 00000 28093',
+    utm: '37N 500000 9328094',
+  },
+] as const;
+
+const SVALBARD_EXTENDED_ZONE_CASES = [
+  [84, 9],
+  [84, 20],
+  [84, 33],
+  [84, 39],
+] as const;
 
 describe('creating a coordinate object', () => {
   it.each`
@@ -61,10 +101,8 @@ describe('creating a coordinate object', () => {
     },
   );
 
-  // MGRS/UTM are valid across 80°S–84°N inclusive. geodesy 2.4.0 threw a
-  // RangeError at the exact edges (too-strict northing bounds at 84°N; a
-  // float-precision band lookup at 80°S); both are fixed by the geodesy patch
-  // (patches/geodesy@2.4.0.patch, back-porting the upstream master fixes).
+  // MGRS/UTM are valid across the inclusive 80°S–84°N grid band, including
+  // the exact latitude edges.
   it.each`
     label     | input           | mgrs                    | utm
     ${'84°N'} | ${'84 N / 0 E'} | ${'31X DP 65005 29005'} | ${'31N 465005 9329005'}
@@ -109,36 +147,90 @@ describe('creating a coordinate object', () => {
       expect(value.n100k).toBe('J');
     });
 
-    // 80°S and 84°N are inclusive edges of the UTM/MGRS grid band.
-    it.each`
-      label                          | lat    | lon
-      ${'84°N'}                      | ${84}  | ${0}
-      ${'80°S'}                      | ${-80} | ${0}
-      ${'84°N in zone 33X (lon 9)'}  | ${84}  | ${9}
-      ${'84°N in zone 33X (lon 20)'} | ${84}  | ${20}
-      ${'84°N in zone 37X (lon 33)'} | ${84}  | ${33}
-    `('accepts the inclusive boundary $label', ({ lat, lon }) => {
-      // The Svalbard rows sit where UTM northing peaks (~9331737 m); geodesy's
-      // default northing bound rejected them even though they're in band.
-      expect(toUtmParts([lat, lon]).ok).toBe(true);
-      expect(toMgrsParts([lat, lon]).ok).toBe(true);
-    });
+    it.each(GRID_REGRESSION_CASES)(
+      'keeps direct parts and legacy rendering aligned for $label',
+      ({ coordinate, mgrs, utm }) => {
+        const mgrsParts = toMgrsParts(coordinate);
+        const utmParts = toUtmParts(coordinate);
+        const coord = createCoordinate(
+          coordinateSystems.dd,
+          'LATLON',
+        )(coordinate);
 
-    // Just past either edge falls outside the projected grid.
+        expect(mgrsParts.ok).toBe(true);
+        expect(utmParts.ok).toBe(true);
+        if (!(mgrsParts.ok && utmParts.ok)) {
+          throw new Error('expected projectable grid parts');
+        }
+        expect(formatMgrsParts(mgrsParts.value)).toBe(mgrs);
+        expect(formatUtmParts(utmParts.value)).toBe(utm);
+        expect(coord.valid).toBe(true);
+        expect(coord.mgrs()).toBe(mgrs);
+        expect(coord.utm()).toBe(utm);
+      },
+    );
+
+    it.each(GRID_REGRESSION_CASES)(
+      'parses $label MGRS/UTM and creates a valid Coordinate',
+      ({ mgrs, utm }) => {
+        const [mgrsTokens, mgrsErrors] = parseMGRS('LATLON', mgrs);
+        const [utmTokens, utmErrors] = parseUTM('LATLON', utm);
+        const mgrsCoordinate = createCoordinate(
+          coordinateSystems.mgrs,
+          'LATLON',
+        )(mgrs);
+        const utmCoordinate = createCoordinate(
+          coordinateSystems.utm,
+          'LATLON',
+        )(utm);
+
+        expect(mgrsErrors).toEqual([]);
+        expect(mgrsTokens).not.toHaveLength(0);
+        expect(utmErrors).toEqual([]);
+        expect(utmTokens).not.toHaveLength(0);
+        expect(mgrsCoordinate.valid).toBe(true);
+        expect(Number.isFinite(mgrsCoordinate.raw.LAT)).toBe(true);
+        expect(Number.isFinite(mgrsCoordinate.raw.LON)).toBe(true);
+        expect(utmCoordinate.valid).toBe(true);
+        expect(Number.isFinite(utmCoordinate.raw.LAT)).toBe(true);
+        expect(Number.isFinite(utmCoordinate.raw.LON)).toBe(true);
+      },
+    );
+
+    it.each(SVALBARD_EXTENDED_ZONE_CASES)(
+      'accepts the Svalbard extended zone [84, %i]',
+      (lon) => {
+        expect(toUtmParts([84, lon]).ok).toBe(true);
+        expect(toMgrsParts([84, lon]).ok).toBe(true);
+      },
+    );
+
     it.each`
-      label          | lat
-      ${'past 84°N'} | ${84.0001}
-      ${'past 80°S'} | ${-80.0001}
-    `('rejects $label as out-of-range', ({ lat }) => {
-      expect(toUtmParts([lat, 0])).toStrictEqual({
-        ok: false,
-        reason: 'out-of-range',
-      });
-      expect(toMgrsParts([lat, 0])).toStrictEqual({
-        ok: false,
-        reason: 'out-of-range',
-      });
-    });
+      label                       | coordinate
+      ${'past 84°N'}              | ${[84.0001, 0]}
+      ${'past 80°S'}              | ${[-80.0001, 0]}
+      ${'the +180° antimeridian'} | ${[0, 180]}
+    `(
+      'rejects $label as out-of-range while retaining a valid Coordinate',
+      ({ coordinate }) => {
+        expect(toUtmParts(coordinate)).toStrictEqual({
+          ok: false,
+          reason: 'out-of-range',
+        });
+        expect(toMgrsParts(coordinate)).toStrictEqual({
+          ok: false,
+          reason: 'out-of-range',
+        });
+
+        const coord = createCoordinate(
+          coordinateSystems.dd,
+          'LATLON',
+        )(coordinate);
+        expect(coord.valid).toBe(true);
+        expect(coord.mgrs).toThrow(RangeError);
+        expect(coord.utm).toThrow(RangeError);
+      },
+    );
 
     it('rejects non-finite input as out-of-range', () => {
       expect(toUtmParts([Number.NaN, 0]).ok).toBe(false);
@@ -165,9 +257,14 @@ describe('creating a coordinate object', () => {
       label                  | lon
       ${'-180° (west edge)'} | ${-180}
       ${'just under +180°'}  | ${179.999}
-    `('keeps $label a valid grid reference', ({ lon }) => {
+    `('keeps $label a valid grid reference and Coordinate', ({ lon }) => {
       expect(toUtmParts([0, lon]).ok).toBe(true);
       expect(toMgrsParts([0, lon]).ok).toBe(true);
+
+      const coord = createCoordinate(coordinateSystems.dd, 'LATLON')([0, lon]);
+      expect(coord.valid).toBe(true);
+      expect(coord.mgrs).not.toThrow();
+      expect(coord.utm).not.toThrow();
     });
   });
 
