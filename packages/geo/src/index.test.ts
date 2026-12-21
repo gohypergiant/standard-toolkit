@@ -192,6 +192,63 @@ describe('creating a coordinate object', () => {
     expect(coord.valid).toBe(false);
     expect(coord.errors).toEqual(['[ERROR] Invalid coordinate value.']);
   });
+
+  describe('one-sided hemisphere notation', () => {
+    it.each`
+      system                   | format      | side       | input
+      ${coordinateSystems.dd}  | ${'LATLON'} | ${'left'}  | ${'45 N / -122'}
+      ${coordinateSystems.dd}  | ${'LATLON'} | ${'right'} | ${'45 / 122 W'}
+      ${coordinateSystems.dd}  | ${'LONLAT'} | ${'left'}  | ${'-122 W / 45'}
+      ${coordinateSystems.dd}  | ${'LONLAT'} | ${'right'} | ${'-122 / 45 N'}
+      ${coordinateSystems.ddm} | ${'LATLON'} | ${'left'}  | ${'45 15 N / -122 30'}
+      ${coordinateSystems.ddm} | ${'LATLON'} | ${'right'} | ${'45 15 / 122 30 W'}
+      ${coordinateSystems.ddm} | ${'LONLAT'} | ${'left'}  | ${'-122 30 W / 45 15'}
+      ${coordinateSystems.ddm} | ${'LONLAT'} | ${'right'} | ${'-122 30 / 45 15 N'}
+      ${coordinateSystems.dms} | ${'LATLON'} | ${'left'}  | ${'45 15 30 N / -122 30 15'}
+      ${coordinateSystems.dms} | ${'LATLON'} | ${'right'} | ${'45 15 30 / 122 30 15 W'}
+      ${coordinateSystems.dms} | ${'LONLAT'} | ${'left'}  | ${'-122 30 15 W / 45 15 30'}
+      ${coordinateSystems.dms} | ${'LONLAT'} | ${'right'} | ${'-122 30 15 / 45 15 30 N'}
+    `(
+      '$system.name rejects a $side-only bearing in $format order',
+      ({ format, input, system }) => {
+        const coord = createCoordinate(system, format)(input);
+
+        expect(coord.valid).toBe(false);
+        expect(coord.errors.length).toBeGreaterThan(0);
+        expect(coord.raw).toEqual({});
+        expect(coord.dd()).toBe('');
+        expect(coord.ddm()).toBe('');
+        expect(coord.dms()).toBe('');
+        expect(coord.mgrs()).toBe('');
+        expect(coord.utm()).toBe('');
+      },
+    );
+
+    it.each`
+      system                   | format      | input                         | raw
+      ${coordinateSystems.dd}  | ${'LATLON'} | ${'45 N / 122 W'}             | ${{ LAT: 45, LON: -122 }}
+      ${coordinateSystems.dd}  | ${'LONLAT'} | ${'122 W / 45 N'}             | ${{ LAT: 45, LON: -122 }}
+      ${coordinateSystems.dd}  | ${'LATLON'} | ${'45 / -122'}                | ${{ LAT: 45, LON: -122 }}
+      ${coordinateSystems.dd}  | ${'LONLAT'} | ${'-122 / 45'}                | ${{ LAT: 45, LON: -122 }}
+      ${coordinateSystems.ddm} | ${'LATLON'} | ${'45 15 N / 122 30 W'}       | ${{ LAT: 45.25, LON: -122.5 }}
+      ${coordinateSystems.ddm} | ${'LONLAT'} | ${'122 30 W / 45 15 N'}       | ${{ LAT: 45.25, LON: -122.5 }}
+      ${coordinateSystems.ddm} | ${'LATLON'} | ${'45 15 / -122 30'}          | ${{ LAT: 45.25, LON: -122.5 }}
+      ${coordinateSystems.ddm} | ${'LONLAT'} | ${'-122 30 / 45 15'}          | ${{ LAT: 45.25, LON: -122.5 }}
+      ${coordinateSystems.dms} | ${'LATLON'} | ${'45 15 30 N / 122 30 15 W'} | ${{ LAT: 45.258333333, LON: -122.504166667 }}
+      ${coordinateSystems.dms} | ${'LONLAT'} | ${'122 30 15 W / 45 15 30 N'} | ${{ LAT: 45.258333333, LON: -122.504166667 }}
+      ${coordinateSystems.dms} | ${'LATLON'} | ${'45 15 30 / -122 30 15'}    | ${{ LAT: 45.258333333, LON: -122.504166667 }}
+      ${coordinateSystems.dms} | ${'LONLAT'} | ${'-122 30 15 / 45 15 30'}    | ${{ LAT: 45.258333333, LON: -122.504166667 }}
+    `(
+      '$system.name retains complete and signed-only input in $format order',
+      ({ format, input, raw, system }) => {
+        const coord = createCoordinate(system, format)(input);
+
+        expect(coord.errors).toEqual([]);
+        expect(coord.valid).toBe(true);
+        expect(coord.raw).toEqual(raw);
+      },
+    );
+  });
 });
 
 describe.each`
@@ -299,7 +356,7 @@ describe('raw coordinate parsing', () => {
       ${`12   ° 56 '  , 12° 56'`}       | ${'LATLON'} | ${'12 56 N / 12 56 E'}         | ${[]}
       ${`12   ° 56 '      12° 56'`}     | ${'LATLON'} | ${'12 56 N / 12 56 E'}         | ${[]}
       ${'12   ° 56       12° 56'}       | ${'LATLON'} | ${'12 56 N / 12 56 E'}         | ${[]}
-      ${`89° 59.999" N, 179° 59.999"`}  | ${'LATLON'} | ${''}                          | ${['[ERROR] Seconds indicator (") not valid in Degree Decimal Minutes.']}
+      ${`89° 59.999" N, 179° 59.999"`}  | ${'LATLON'} | ${''}                          | ${['[ERROR] Incomplete hemisphere notation.']}
       ${`1° 2" 3°`}                     | ${'LONLAT'} | ${''}                          | ${['[ERROR] Seconds indicator (") not valid in Degree Decimal Minutes.']}
       ${`12   ° 56 '      12 56'`}      | ${'LATLON'} | ${''}                          | ${['[ERROR] Ambiguous grouping of numbers with no divider.']}
       ${`12   ° 56 '      12 56 `}      | ${'LATLON'} | ${''}                          | ${['[ERROR] Ambiguous grouping of numbers with no divider.']}
@@ -317,42 +374,42 @@ describe('raw coordinate parsing', () => {
 
   describe('Degrees Minutes Seconds', () => {
     it.each`
-      input                                            | format      | tokens                                | errors
-      ${'1 N 1'}                                       | ${'LATLON'} | ${'1 0 0 N / 1 0 0 E'}                | ${[]}
-      ${'1 E 1'}                                       | ${'LONLAT'} | ${'1 0 0 E / 1 0 0 N'}                | ${[]}
-      ${`40° 26' 46.302" N, 79° 58' 56.207" W`}        | ${'LATLON'} | ${'40 26 46.302 N / 79 58 56.207 W'}  | ${[]}
-      ${`90° 0' 0" S, 180° 0' 0" W`}                   | ${'LATLON'} | ${'90 0 0 S / 180 0 0 W'}             | ${[]}
-      ${`0° 0' 0" N 0° 0' 0" E`}                       | ${'LATLON'} | ${'0 0 0 N / 0 0 0 E'}                | ${[]}
-      ${`0° 0' 0" N, 0° 0' 0" E`}                      | ${'LATLON'} | ${'0 0 0 N / 0 0 0 E'}                | ${[]}
-      ${`15° 45' 30" S, 75° 45' 10" E`}                | ${'LATLON'} | ${'15 45 30 S / 75 45 10 E'}          | ${[]}
-      ${`89° 59' 59.999" N, 179° 59' 59.999"`}         | ${'LATLON'} | ${'89 59 59.999 N / 179 59 59.999 E'} | ${[]}
-      ${` + 89  ° 59   59.999 " N, 179° 59 59.999"  `} | ${'LATLON'} | ${'89 59 59.999 N / 179 59 59.999 E'} | ${[]}
-      ${`40°26'46.302"N,79°58'56.207"W`}               | ${'LATLON'} | ${'40 26 46.302 N / 79 58 56.207 W'}  | ${[]}
-      ${`40° 26' 46.3" N, 79° 58' 56.2" W`}            | ${'LATLON'} | ${'40 26 46.3 N / 79 58 56.2 W'}      | ${[]}
-      ${`40°26'46"N,79°58'56"W`}                       | ${'LATLON'} | ${'40 26 46 N / 79 58 56 W'}          | ${[]}
-      ${`40° 26' 46.302" W , 79° 58' 56.207" N`}       | ${'LONLAT'} | ${'40 26 46.302 W / 79 58 56.207 N'}  | ${[]}
-      ${`12   ° 56 "  , 12° 56"`}                      | ${'LATLON'} | ${'12 0 56 N / 12 0 56 E'}            | ${[]}
-      ${`12   ° 56 "      12° 56"`}                    | ${'LATLON'} | ${'12 0 56 N / 12 0 56 E'}            | ${[]}
-      ${'12   ° 56       12° 56'}                      | ${'LATLON'} | ${'12 56 0 N / 12 56 0 E'}            | ${[]}
-      ${`1° 2" 3°`}                                    | ${'LONLAT'} | ${'1 0 2 E / 3 0 0 N'}                | ${[]}
-      ${`40° 26' 46.302" N 79° 58' 56.207" W`}         | ${'LATLON'} | ${'40 26 46.302 N / 79 58 56.207 W'}  | ${[]}
-      ${`12   ° 56 "      12 56"`}                     | ${'LATLON'} | ${'12 0 56 N / 12 0 56 E'}            | ${[]}
-      ${`12   ° 56 "      12 56 `}                     | ${'LATLON'} | ${'12 0 56 N / 12 56 0 E'}            | ${[]}
-      ${`9° 8" 9 8 `}                                  | ${'LATLON'} | ${'9 0 8 N / 9 8 0 E'}                | ${[]}
-      ${`9° 8' 9 8 `}                                  | ${'LATLON'} | ${''}                                 | ${['[ERROR] Ambiguous grouping of numbers with no divider.']}
-      ${`91° 0' 0" N, 79° 58' 56" W`}                  | ${'LATLON'} | ${''}                                 | ${['[ERROR] Degrees value (91°) exceeds max value (90).']}
-      ${`45° 60' 0" N, 75° 45' 10" W`}                 | ${'LATLON'} | ${''}                                 | ${["[ERROR] Minutes value (60') exceeds max value (59)."]}
-      ${`45° 30' 61" N, 75° 45' 0" W`}                 | ${'LATLON'} | ${''}                                 | ${['[ERROR] Seconds value (61") exceeds max value (59.999999999).']}
-      ${`45°0'0"N, 181° 0' 0" W`}                      | ${'LATLON'} | ${''}                                 | ${['[ERROR] Degrees value (181°) exceeds max value (180).']}
-      ${`40.1° 26' 46" N, 79° 58' 56" W`}              | ${'LATLON'} | ${''}                                 | ${['[ERROR] Degrees value (40.1°) must not include decimal value.']}
-      ${`+40° 26' 46.302" N, -79° 58' 56.207" E`}      | ${'LATLON'} | ${''}                                 | ${['[ERROR] Bearing (E) conflicts with negative number (-79°).']}
-      ${`45° -10' 10" N, 75° 30' 10" W`}               | ${'LATLON'} | ${''}                                 | ${['[ERROR] Negative value for non-degrees value found.']}
-      ${`45° -10' 10" N, 75° 30' 10" W`}               | ${'LONLAT'} | ${''}                                 | ${['[ERROR] Negative value for non-degrees value found.']}
-      ${`45° -10' 10" N, 75° 30' 10" W extra stuff`}   | ${'LATLON'} | ${''}                                 | ${['[ERROR] Too many bearings.']}
-      ${`45° -10' 10" N, 75° 30' 10" W 213`}           | ${'LATLON'} | ${''}                                 | ${['[ERROR] Too many numbers.']}
-      ${`45° 10' 10" E, 75° 30' 10" N`}                | ${'LATLON'} | ${''}                                 | ${['[ERROR] Mismatched formats: "LATLON" expected, "LONLAT" found.']}
-      ${'-40 26 46 / 79 58 56'}                        | ${'LATLON'} | ${'40 26 46 S / 79 58 56 E'}          | ${[]}
-      ${'-40 26 46 / -79 58 56'}                       | ${'LATLON'} | ${'40 26 46 S / 79 58 56 W'}          | ${[]}
+      input                                            | format      | tokens                               | errors
+      ${'1 N 1'}                                       | ${'LATLON'} | ${''}                                | ${['[ERROR] Incomplete hemisphere notation.']}
+      ${'1 E 1'}                                       | ${'LONLAT'} | ${''}                                | ${['[ERROR] Incomplete hemisphere notation.']}
+      ${`40° 26' 46.302" N, 79° 58' 56.207" W`}        | ${'LATLON'} | ${'40 26 46.302 N / 79 58 56.207 W'} | ${[]}
+      ${`90° 0' 0" S, 180° 0' 0" W`}                   | ${'LATLON'} | ${'90 0 0 S / 180 0 0 W'}            | ${[]}
+      ${`0° 0' 0" N 0° 0' 0" E`}                       | ${'LATLON'} | ${'0 0 0 N / 0 0 0 E'}               | ${[]}
+      ${`0° 0' 0" N, 0° 0' 0" E`}                      | ${'LATLON'} | ${'0 0 0 N / 0 0 0 E'}               | ${[]}
+      ${`15° 45' 30" S, 75° 45' 10" E`}                | ${'LATLON'} | ${'15 45 30 S / 75 45 10 E'}         | ${[]}
+      ${`89° 59' 59.999" N, 179° 59' 59.999"`}         | ${'LATLON'} | ${''}                                | ${['[ERROR] Incomplete hemisphere notation.']}
+      ${` + 89  ° 59   59.999 " N, 179° 59 59.999"  `} | ${'LATLON'} | ${''}                                | ${['[ERROR] Incomplete hemisphere notation.']}
+      ${`40°26'46.302"N,79°58'56.207"W`}               | ${'LATLON'} | ${'40 26 46.302 N / 79 58 56.207 W'} | ${[]}
+      ${`40° 26' 46.3" N, 79° 58' 56.2" W`}            | ${'LATLON'} | ${'40 26 46.3 N / 79 58 56.2 W'}     | ${[]}
+      ${`40°26'46"N,79°58'56"W`}                       | ${'LATLON'} | ${'40 26 46 N / 79 58 56 W'}         | ${[]}
+      ${`40° 26' 46.302" W , 79° 58' 56.207" N`}       | ${'LONLAT'} | ${'40 26 46.302 W / 79 58 56.207 N'} | ${[]}
+      ${`12   ° 56 "  , 12° 56"`}                      | ${'LATLON'} | ${'12 0 56 N / 12 0 56 E'}           | ${[]}
+      ${`12   ° 56 "      12° 56"`}                    | ${'LATLON'} | ${'12 0 56 N / 12 0 56 E'}           | ${[]}
+      ${'12   ° 56       12° 56'}                      | ${'LATLON'} | ${'12 56 0 N / 12 56 0 E'}           | ${[]}
+      ${`1° 2" 3°`}                                    | ${'LONLAT'} | ${'1 0 2 E / 3 0 0 N'}               | ${[]}
+      ${`40° 26' 46.302" N 79° 58' 56.207" W`}         | ${'LATLON'} | ${'40 26 46.302 N / 79 58 56.207 W'} | ${[]}
+      ${`12   ° 56 "      12 56"`}                     | ${'LATLON'} | ${'12 0 56 N / 12 0 56 E'}           | ${[]}
+      ${`12   ° 56 "      12 56 `}                     | ${'LATLON'} | ${'12 0 56 N / 12 56 0 E'}           | ${[]}
+      ${`9° 8" 9 8 `}                                  | ${'LATLON'} | ${'9 0 8 N / 9 8 0 E'}               | ${[]}
+      ${`9° 8' 9 8 `}                                  | ${'LATLON'} | ${''}                                | ${['[ERROR] Ambiguous grouping of numbers with no divider.']}
+      ${`91° 0' 0" N, 79° 58' 56" W`}                  | ${'LATLON'} | ${''}                                | ${['[ERROR] Degrees value (91°) exceeds max value (90).']}
+      ${`45° 60' 0" N, 75° 45' 10" W`}                 | ${'LATLON'} | ${''}                                | ${["[ERROR] Minutes value (60') exceeds max value (59)."]}
+      ${`45° 30' 61" N, 75° 45' 0" W`}                 | ${'LATLON'} | ${''}                                | ${['[ERROR] Seconds value (61") exceeds max value (59.999999999).']}
+      ${`45°0'0"N, 181° 0' 0" W`}                      | ${'LATLON'} | ${''}                                | ${['[ERROR] Degrees value (181°) exceeds max value (180).']}
+      ${`40.1° 26' 46" N, 79° 58' 56" W`}              | ${'LATLON'} | ${''}                                | ${['[ERROR] Degrees value (40.1°) must not include decimal value.']}
+      ${`+40° 26' 46.302" N, -79° 58' 56.207" E`}      | ${'LATLON'} | ${''}                                | ${['[ERROR] Bearing (E) conflicts with negative number (-79°).']}
+      ${`45° -10' 10" N, 75° 30' 10" W`}               | ${'LATLON'} | ${''}                                | ${['[ERROR] Negative value for non-degrees value found.']}
+      ${`45° -10' 10" N, 75° 30' 10" W`}               | ${'LONLAT'} | ${''}                                | ${['[ERROR] Negative value for non-degrees value found.']}
+      ${`45° -10' 10" N, 75° 30' 10" W extra stuff`}   | ${'LATLON'} | ${''}                                | ${['[ERROR] Too many bearings.']}
+      ${`45° -10' 10" N, 75° 30' 10" W 213`}           | ${'LATLON'} | ${''}                                | ${['[ERROR] Too many numbers.']}
+      ${`45° 10' 10" E, 75° 30' 10" N`}                | ${'LATLON'} | ${''}                                | ${['[ERROR] Mismatched formats: "LATLON" expected, "LONLAT" found.']}
+      ${'-40 26 46 / 79 58 56'}                        | ${'LATLON'} | ${'40 26 46 S / 79 58 56 E'}         | ${[]}
+      ${'-40 26 46 / -79 58 56'}                       | ${'LATLON'} | ${'40 26 46 S / 79 58 56 W'}         | ${[]}
     `('$format, $input', ({ format, input, ...expected }) => {
       const [tokens, errors] = parseDegreesMinutesSeconds(format, input);
 
@@ -509,6 +566,97 @@ describe('createCoordinate', () => {
       expect(create('0 N / 180 E').valid).toBe(true);
       expect(create('0 N / 180 W').valid).toBe(true);
     });
+  });
+});
+
+describe('string Coordinate numeric validity', () => {
+  it.each`
+    format      | input             | ddm                   | raw
+    ${'LATLON'} | ${'45 N / 122 W'} | ${'45 0 N / 122 0 W'} | ${{ LAT: 45, LON: -122 }}
+    ${'LONLAT'} | ${'122 W / 45 N'} | ${'122 0 W / 45 0 N'} | ${{ LAT: 45, LON: -122 }}
+  `(
+    'treats degrees-only DDM as zero minutes in $format order',
+    ({ format, input, ddm, raw }) => {
+      // Arrange
+      const create = createCoordinate(coordinateSystems.ddm, format);
+
+      // Act
+      const coord = create(input);
+
+      // Assert
+      expect(coord.valid).toBe(true);
+      expect(coord.raw).toEqual(raw);
+      expect(coord.ddm(format)).toBe(ddm);
+    },
+  );
+
+  it.each`
+    system                   | format      | input                     | error
+    ${coordinateSystems.ddm} | ${'LATLON'} | ${'90 30 N / 122 15 W'}   | ${'[ERROR] Latitude value (90.5) is outside valid range (-90 to 90).'}
+    ${coordinateSystems.dms} | ${'LONLAT'} | ${'180 0 1 W / 45 0 0 N'} | ${'[ERROR] Longitude value (-180.000277778) is outside valid range (-180 to 180).'}
+  `(
+    'rejects aggregate range overflow after $system.name conversion',
+    ({ system, format, input, error }) => {
+      // Arrange
+      const create = createCoordinate(system, format);
+
+      // Act
+      const coord = create(input);
+
+      // Assert
+      expect(coord.valid).toBe(false);
+      expect(coord.errors).toEqual([error]);
+      expect(coord.raw).toEqual({});
+      expect(coord.dd()).toBe('');
+      expect(coord.ddm()).toBe('');
+      expect(coord.dms()).toBe('');
+      expect(coord.mgrs()).toBe('');
+      expect(coord.utm()).toBe('');
+    },
+  );
+
+  it.each`
+    input          | raw
+    ${'-90 / 180'} | ${{ LAT: -90, LON: 180 }}
+    ${'90 / -180'} | ${{ LAT: 90, LON: -180 }}
+  `('accepts finite inclusive axis boundaries for $input', ({ input, raw }) => {
+    // Arrange
+    const create = createCoordinate(coordinateSystems.dd, 'LATLON');
+
+    // Act
+    const coord = create(input);
+
+    // Assert
+    expect(coord.valid).toBe(true);
+    expect(coord.raw).toEqual(raw);
+  });
+
+  it('keeps signed decimal input valid', () => {
+    // Arrange
+    const create = createCoordinate(coordinateSystems.dd, 'LATLON');
+
+    // Act
+    const coord = create('+27.5916 , -099.4523');
+
+    // Assert
+    expect(coord.valid).toBe(true);
+    expect(coord.raw).toEqual({ LAT: 27.5916, LON: -99.4523 });
+  });
+
+  it.each`
+    system                    | input                    | raw
+    ${coordinateSystems.mgrs} | ${'30U WB 85358 69660'}  | ${{ LAT: 51.17199279600467, LON: -1.7790080009934 }}
+    ${coordinateSystems.utm}  | ${'30 N 585358 5669660'} | ${{ LAT: 51.17199279600467, LON: -1.7790080009934 }}
+  `('keeps valid $system.name strings valid', ({ system, input, raw }) => {
+    // Arrange
+    const create = createCoordinate(system, 'LATLON');
+
+    // Act
+    const coord = create(input);
+
+    // Assert
+    expect(coord.valid).toBe(true);
+    expect(coord.raw).toEqual(raw);
   });
 });
 

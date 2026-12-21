@@ -131,6 +131,36 @@ if (coord.valid) {
 }
 ```
 
+### Coordinate Validity Rules
+
+When `coord.valid` is `true`, `coord.raw.LAT` and `coord.raw.LON` are finite
+and within the inclusive latitude `[-90, 90]` and longitude `[-180, 180]`
+ranges. Invalid results have a non-empty `errors` array, an empty `raw` object,
+and every formatter returns an empty string.
+
+A latitude/longitude string must include either both hemisphere letters or
+neither. Exactly one hemisphere letter is invalid; use complete bearings or
+signed decimal values instead:
+
+```typescript
+const parseDD = createCoordinate(coordinateSystems.dd, 'LATLON');
+
+parseDD('45 N / -122').valid; // false
+parseDD('45 N / 122 W').raw;  // { LAT: 45, LON: -122 }
+parseDD('45 / -122').raw;     // { LAT: 45, LON: -122 }
+```
+
+Degrees-only DDM input is supported and treats the omitted minute value as
+zero in either configured order:
+
+```typescript
+const parseDdm = createCoordinate(coordinateSystems.ddm, 'LATLON');
+const parseDdmLonLat = createCoordinate(coordinateSystems.ddm, 'LONLAT');
+
+parseDdm('45 N / 122 W').raw;       // { LAT: 45, LON: -122 }
+parseDdmLonLat('122 W / 45 N').raw; // { LAT: 45, LON: -122 }
+```
+
 ## API Reference
 
 ### `createCoordinate(system?, format?)`
@@ -347,6 +377,7 @@ To render results for display, use `formatBearing` and `formatDistance` from `@a
 ### Degrees Decimal Minutes (DDM)
 
 - Format: `±DD° MM.MMMM'`
+- Omitted minutes mean zero: `45 N / 122 W` is `45° 0' N / 122° 0' W`
 - Example: `40° 42.768' N / 74° 0.36' W`
 
 ### Degrees Minutes Seconds (DMS)

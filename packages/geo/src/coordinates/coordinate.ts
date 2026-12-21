@@ -227,16 +227,6 @@ export function createCoordinate(
       return { valid: false, errors: errors as string[] };
     }
 
-    const cachedValues: OutputCache = new Map([
-      [
-        initSystem,
-        createCache(
-          initFormat,
-          initSystem === systemMGRS ? input : tokens.join(' '),
-        ),
-      ],
-    ]);
-
     const dividerIndex = tokens.indexOf(SYMBOLS.DIVIDER);
     const raw = {
       [initFormat.slice(0, 3)]: initSystem.toFloat(
@@ -246,6 +236,21 @@ export function createCoordinate(
         tokens.slice(dividerIndex + 1) as ToFloatArg,
       ),
     } as CoordinateInternalValue;
+    const validationErrors = validateNumericCoordinate(raw.LAT, raw.LON);
+
+    if (validationErrors.length) {
+      return { valid: false, errors: validationErrors };
+    }
+
+    const cachedValues: OutputCache = new Map([
+      [
+        initSystem,
+        createCache(
+          initFormat,
+          initSystem === systemMGRS ? input : tokens.join(' '),
+        ),
+      ],
+    ]);
 
     return { valid: true, raw, cachedValues };
   }

@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import * as Patterning from '@/patterning';
+import { fromTemplate } from '@/patterning';
 import {
   BEARINGS,
   type Format,
@@ -39,7 +39,7 @@ const checks = {
       return `Degrees value (${deg}) exceeds max value (${limit}).`;
     }
 
-    if (/\./.test(deg)) {
+    if (deg.includes('.')) {
       return `Degrees value (${deg}) must not include decimal value.`;
     }
   },
@@ -52,24 +52,27 @@ const checks = {
 };
 
 const formats = {
-  LATLON: Patterning.fromTemplate(
+  LATLON: fromTemplate(
     PARTIAL_PATTERNS,
     `degLat minDec NS ${SYMBOLS.DIVIDER} degLon minDec EW`,
   ),
-  LONLAT: Patterning.fromTemplate(
+  LONLAT: fromTemplate(
     PARTIAL_PATTERNS,
     `degLon minDec EW ${SYMBOLS.DIVIDER} degLat minDec NS`,
   ),
 };
 
 /**
- * Creates an error identification function for degrees decimal minutes coordinates.
- *
- * Validates that degree values are integers, minutes are in valid range (0-59.999...),
- * and that seconds indicators are not present.
+ * Creates a validator for one coordinate half in degrees decimal minutes.
  *
  * @param format - The coordinate format (LATLON or LONLAT).
- * @returns Function that validates coordinate components and returns parse results.
+ * @returns Function taking a coordinate half and its axis index (0 or 1), returning `[[deg, min, bear], []]` on success or `[[], errors]` on failure.
+ *
+ * @remarks
+ * Degrees must be integers within the axis limit, and minutes must be
+ * 0-59.999.... Seconds indicators are rejected. A leading minus sign on degrees
+ * is converted to the negative bearing (S/W). A missing bearing is inferred
+ * from the format and axis index. Empty minutes default to '0'.
  *
  * @example
  * ```typescript
@@ -78,8 +81,10 @@ const formats = {
  * // [[], ['Degrees value (91) exceeds max value (90).']]
  * ```
  */
-function identifyErrors(format: Format) {
-  return (arg: DegreesDecimalMinutes | undefined, i: number): ParseResults => {
+function identifyErrors(
+  format: Format,
+): (arg: DegreesDecimalMinutes | undefined, i: number) => ParseResults {
+  return (arg, i): ParseResults => {
     if (!arg) {
       return [[], ['Invalid coordinate value.']] as ParseResults;
     }
@@ -87,22 +92,21 @@ function identifyErrors(format: Format) {
     let { bear, deg, min } = arg;
 
     deg ??= '0';
-    min ??= '0';
+    min ||= '0';
 
-    let isNegative: 0 | 1 = SYMBOL_PATTERNS.NEGATIVE_SIGN.test(deg) ? 1 : 0;
+    const isNegative: 0 | 1 = SYMBOL_PATTERNS.NEGATIVE_SIGN.test(deg) ? 1 : 0;
     const bearingOptions = BEARINGS[format][i] as [string, string];
 
     if (!bear || isNegative) {
       bear = bearingOptions[isNegative];
       deg = Math.abs(Number.parseFloat(deg)).toString();
-      isNegative = 0;
     }
 
     const errors = [
-      ...[checks.deg(deg, LIMITS[format][i] ?? 0)],
-      ...[checks.min(min)],
-      ...[checks.sec([bear, deg, min].join(''))],
-    ].filter(Boolean);
+      checks.deg(deg, LIMITS[format][i] ?? 0),
+      checks.min(min),
+      checks.sec([bear, deg, min].join('')),
+    ].filter((e): e is string => Boolean(e));
 
     return (
       errors.length ? [[], errors] : [[deg, min, bear], []]
@@ -111,13 +115,14 @@ function identifyErrors(format: Format) {
 }
 
 /**
- * Identifies and organizes coordinate components from parsed tokens.
+ * Identifies the bearing, degree, and minute components of one coordinate half.
  *
- * Separates bearing indicators (N/S/E/W), degree values, and minute values from tokens.
- * Uses symbol patterns to identify component types and positional logic as fallback.
+ * @param half - Array of 1-3 tokens representing one coordinate component.
+ * @returns Object with `bear`, `deg`, and `min` (symbols preserved), or undefined if the tokens cannot be classified.
  *
- * @param half - Array of tokens representing one coordinate component.
- * @returns Object with `bear`, `deg`, and `min` properties, or undefined if invalid.
+ * @remarks
+ * Classification uses the symbol patterns first, then falls back to token
+ * position (first is degrees, second is minutes, last is bearing).
  *
  * @example
  * ```typescript
@@ -127,8 +132,8 @@ function identifyErrors(format: Format) {
  *
  * @example
  * ```typescript
- * identifyPieces(['122°', '25.164'', 'W']);
- * // { bear: 'W', deg: '122', min: '25.164' }
+ * identifyPieces(['122°', "25.164'", 'W']);
+ * // { bear: 'W', deg: '122°', min: "25.164'" }
  * ```
  */
 function identifyPieces(half: string[]):
@@ -173,24 +178,27 @@ function identifyPieces(half: string[]):
 /**
  * Parses a Degrees Decimal Minutes coordinate string.
  *
- * Accepts coordinates in degrees decimal minutes format with bearing indicators.
- * Validates that degrees are integers, minutes are in valid range (0-59.999...),
- * and ensures no seconds indicators are present.
- *
+ * @param format - Expected axis order (LATLON or LONLAT).
  * @param input - Raw coordinate string to parse.
- * @param format - Expected format (LATLON or LONLAT).
- * @returns Parsed coordinate values or errors.
+ * @returns A tuple of normalized string tokens (including the `/` divider) and an error list. Tokens are empty when errors exist.
+ *
+ * @remarks
+ * Degrees must be integers, minutes must be 0-59.999..., and seconds
+ * indicators are rejected.
  *
  * @example
  * ```typescript
- * parseDegreesDecimalMinutes('37° 46.4940' N / 122° 25.1640' W', 'LATLON');
- * // [[37.7749, -122.4194], []]
+ * parseDegreesDecimalMinutes('LATLON', "45° 30.0' N / 122° 15.0' W");
+ * // [['45', '30', 'N', '/', '122', '15', 'W'], []]
  * ```
  *
  * @example
  * ```typescript
- * parseDegreesDecimalMinutes('45 30.5 N, 122 15.3 W');
- * // [[45.508333, -122.255], []]
+ * parseDegreesDecimalMinutes('LONLAT', "122° 15.0' W / 45° 30.0' N");
+ * // [['122', '15', 'W', '/', '45', '30', 'N'], []]
+ *
+ * parseDegreesDecimalMinutes('LATLON', "91° 0.0' N / 122° 15.0' W");
+ * // [[], ['[ERROR] Degrees value (91°) exceeds max value (90).']]
  * ```
  */
 export const parseDegreesDecimalMinutes: Parser =
