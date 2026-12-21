@@ -1,5 +1,18 @@
 # @accelint/design-toolkit
 
+## 3.3.0
+
+### Minor Changes
+
+- 089f7cb: Move `vite` (`^7.0.0 || ^8.0.0`) and `webpack` (`^5.103.0`) from `optionalDependencies` to optional peer dependencies. They are only needed for the type imports in `@accelint/design-foundation/lib/vite` and `@accelint/design-foundation/lib/webpack`. Consumers of those entry points must now install the bundler themselves.
+
+### Patch Changes
+
+- Updated dependencies [406e1c6]
+  - @accelint/predicates@0.5.5
+  - @accelint/constants@0.4.1
+  - @accelint/converters@1.0.5
+
 ## 3.2.3
 
 ### Patch Changes
