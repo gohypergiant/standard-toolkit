@@ -1,5 +1,11 @@
 # @accelint/geo
 
+## 0.8.2
+
+### Patch Changes
+
+- d46b109: Fix coordinate validity so strings with a hemisphere letter on only one coordinate, DDM/DMS values that exceed an axis range after conversion, and degrees-only DDM values that would yield `NaN` return invalid results.
+
 ## 0.8.1
 
 ### Patch Changes
