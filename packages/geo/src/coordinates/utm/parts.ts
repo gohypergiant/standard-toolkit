@@ -77,9 +77,10 @@ export const isWithinGridBand = (lat: number): boolean =>
  * Reports whether a longitude sits on the eastern antimeridian singularity.
  *
  * At exactly `+180°` the UTM zone formula yields the nonexistent zone `61`,
- * for which geodesy throws. `-180°` and values beyond `±180°` project
- * normally, so only `+180°` is excluded here — the same point is reachable as
- * `-180°`, or via a caller's own longitude normalization.
+ * for which geodesy throws. `-180°` remains projectable; values beyond the
+ * inclusive `[-180°, 180°]` geographic range are rejected before this check.
+ * The same point is reachable as `-180°`, or via a caller's own longitude
+ * normalization.
  *
  * @param lon - The longitude in degrees.
  * @returns `true` when `lon` is exactly `180`.

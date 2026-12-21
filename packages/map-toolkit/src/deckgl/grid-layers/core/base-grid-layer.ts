@@ -172,6 +172,9 @@ export class BaseGridLayer extends CompositeLayer<BaseGridLayerProps> {
     const pickable = enableInteractivity !== false;
     const zoom = viewport.zoom;
     const bounds = getViewportBounds(viewport);
+    if (!bounds) {
+      return [];
+    }
 
     const layers: Layer[] = [];
 

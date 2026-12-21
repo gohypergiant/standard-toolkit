@@ -10,6 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
+import { GRID_LATITUDE_MAX, GRID_LATITUDE_MIN } from '@accelint/geo';
 import { Bounds, Unit } from '@ngageoint/grid-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getViewportBounds } from './viewport-utils';
@@ -53,9 +54,9 @@ describe('getViewportBounds', () => {
     expect(result).toBeDefined();
     expect(vi.mocked(Bounds.bounds)).toHaveBeenCalledWith(
       -180,
-      -80,
+      GRID_LATITUDE_MIN,
       180,
-      84,
+      GRID_LATITUDE_MAX,
       Unit.DEGREE,
     );
   });
@@ -81,20 +82,20 @@ describe('getViewportBounds', () => {
     );
   });
 
-  it('should return empty bounds when unproject returns null', () => {
+  it('should return undefined when unproject returns null', () => {
     const unproject = vi.fn().mockReturnValue(null);
     const viewport = makeViewport(7, 800, 600, unproject);
-    const result = getViewportBounds(viewport);
-    // Returns EMPTY_BOUNDS constant (created at module load time)
-    expect(result).toBeDefined();
+
+    expect(getViewportBounds(viewport)).toBeUndefined();
+    expect(vi.mocked(Bounds.bounds)).not.toHaveBeenCalled();
   });
 
-  it('should return empty bounds when unproject values are undefined', () => {
+  it('should return undefined when unproject values are undefined', () => {
     const unproject = vi.fn().mockReturnValue([undefined, undefined]);
     const viewport = makeViewport(7, 800, 600, unproject);
-    const result = getViewportBounds(viewport);
-    // Returns EMPTY_BOUNDS constant (created at module load time)
-    expect(result).toBeDefined();
+
+    expect(getViewportBounds(viewport)).toBeUndefined();
+    expect(vi.mocked(Bounds.bounds)).not.toHaveBeenCalled();
   });
 
   it('should clamp to full longitude range when crossing the antimeridian', () => {
@@ -127,47 +128,20 @@ describe('getViewportBounds', () => {
 
     expect(vi.mocked(Bounds.bounds)).toHaveBeenCalledWith(
       0,
-      -80,
+      GRID_LATITUDE_MIN,
       10,
-      84,
+      GRID_LATITUDE_MAX,
       Unit.DEGREE,
     );
   });
 
-  it('should return empty bounds when unproject throws', () => {
+  it('should return undefined when unproject throws', () => {
     const unproject = vi.fn().mockImplementation(() => {
       throw new Error('viewport error');
     });
     const viewport = makeViewport(7, 800, 600, unproject);
-    const result = getViewportBounds(viewport);
-    // Returns EMPTY_BOUNDS constant (created at module load time)
-    expect(result).toBeDefined();
-  });
 
-  it('should return same EMPTY_BOUNDS instance for all error cases', () => {
-    // Test that all error cases return the same constant instance
-    const viewport1 = makeViewport(7, 800, 600, vi.fn().mockReturnValue(null));
-    const viewport2 = makeViewport(
-      7,
-      800,
-      600,
-      vi.fn().mockReturnValue([undefined, undefined]),
-    );
-    const viewport3 = makeViewport(
-      7,
-      800,
-      600,
-      vi.fn().mockImplementation(() => {
-        throw new Error('error');
-      }),
-    );
-
-    const result1 = getViewportBounds(viewport1);
-    const result2 = getViewportBounds(viewport2);
-    const result3 = getViewportBounds(viewport3);
-
-    // All error cases should return the same EMPTY_BOUNDS instance (referential equality)
-    expect(result1).toBe(result2);
-    expect(result2).toBe(result3);
+    expect(getViewportBounds(viewport)).toBeUndefined();
+    expect(vi.mocked(Bounds.bounds)).not.toHaveBeenCalled();
   });
 });

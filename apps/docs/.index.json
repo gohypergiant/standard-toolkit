@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated": "2026-12-18T16:55:11.000Z",
+  "generated": "2026-12-21T19:50:49.000Z",
   "entries": [
     {
       "source": "packages/bus/src/broadcast/index.ts",
@@ -159,9 +159,9 @@
       "source": "packages/converters/src/zxy-to-bbox/index.ts",
       "doc": "apps/docs/content/docs/packages/converters/zxy-to-bbox.mdx",
       "entities": ["zxyToBbox"],
-      "source_sha": "b901230c108c3798f91ecddcb71470b3bad99a8a",
-      "doc_sha": "e94eae2be5d200039f1bef8438d81f9c733a9029",
-      "updated": "2026-07-14T20:00:00.000Z"
+      "source_sha": "c7487cba8d76bad9d01295acb7c6af1c9e5824c1",
+      "doc_sha": "6cd1a91a65609f9dc6a1d821a7e99679441c833f",
+      "updated": "2026-12-21T19:50:49.000Z"
     },
     {
       "source": "packages/core/src/array/concat/index.ts",
