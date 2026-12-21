@@ -397,6 +397,17 @@ describe('ColorPicker', () => {
     expect(onChangeEnd).toHaveBeenCalledWith(undefined);
   });
 
+  it('should not call onChangeEnd when No color is clicked while the picker is already empty', async () => {
+    const user = userEvent.setup();
+    const onChangeEnd = vi.fn();
+
+    setup({ allowEmptySelection: true, showCustomPicker: true, onChangeEnd });
+
+    await user.click(screen.getByRole('button', { name: 'No color' }));
+
+    expect(onChangeEnd).not.toHaveBeenCalled();
+  });
+
   it.each(extraControlsCases)(
     'should call onChange and onChangeEnd once on a swatch click $name',
     async ({ extraControls }) => {
@@ -449,7 +460,7 @@ describe('ColorPicker', () => {
     expect(onChangeEnd).not.toHaveBeenCalled();
   });
 
-  it('should disable the open popover controls when isDisabled turns on', async () => {
+  it('should disable the open popover color controls but keep copy enabled when isDisabled turns on', async () => {
     const { rerender } = await openCustomPicker();
 
     rerender(<ColorPicker items={items} showCustomPicker isDisabled />);
@@ -460,6 +471,9 @@ describe('ColorPicker', () => {
     ]) {
       expect(control).toBeDisabled();
     }
+
+    // Copying reads the color without changing it, so it stays available.
+    expect(screen.getByRole('button', { name: 'Copy color' })).toBeEnabled();
   });
 
   describe('customPickerInputFormat', () => {
@@ -572,6 +586,22 @@ describe('ColorPicker', () => {
       expect(await screen.findByRole('status')).toHaveTextContent(
         'Copied #1C7E4C',
       );
+    });
+
+    it('should keep announcing the copied value after the color changes', async () => {
+      const { user } = await openCustomPicker({
+        defaultValue: '#1C7E4C',
+        customPickerInputFormat: 'hex',
+      });
+      const hexField = screen.getByRole('textbox', { name: 'Hex' });
+
+      await user.click(screen.getByRole('button', { name: 'Copy color' }));
+      await screen.findByRole('button', { name: 'Copied' });
+      await user.clear(hexField);
+      await user.type(hexField, 'FF8A00{Enter}');
+
+      expect(hexField).toHaveValue('#FF8A00');
+      expect(screen.getByRole('status')).toHaveTextContent('Copied #1C7E4C');
     });
 
     it('should copy the rgb string in the default rgb format', async () => {

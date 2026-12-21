@@ -371,11 +371,15 @@ export function ColorPicker(props: ColorPickerProps): ReactElement {
     }
   };
 
-  // A click is a whole interaction, so it reports both the change and its end.
+  // A click is a whole interaction, so it also reports its end, unless it picked
+  // the color that was already selected (for example "No color" while empty).
   const commitColor = (nextColor: Color | undefined) => {
     updateInternalValue(nextColor);
     onChange?.(nextColor);
-    onChangeEnd?.(nextColor);
+
+    if (getColorKey(nextColor) !== currentValueKey) {
+      onChangeEnd?.(nextColor);
+    }
   };
 
   const handleNoColorClick = () => commitColor(undefined);

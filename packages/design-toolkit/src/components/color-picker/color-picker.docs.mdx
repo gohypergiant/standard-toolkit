@@ -99,7 +99,7 @@ Extends [`ColorSwatchPicker`](https://react-spectrum.adobe.com/react-aria/ColorS
 | `allowEmptySelection` | `boolean` | `false` | Shows a leading "No color" control that clears the selection |
 | `showCustomPicker` | `boolean` | `false` | Shows a trailing custom color control: a popover with an HSB area, a hue slider, hex or RGB inputs (see `customPickerInputFormat`), and a copy button that writes the current color in the input format (`#RRGGBB` or `rgb(r, g, b)`). For 2 seconds after a copy, the button shows a check icon and screen readers announce the copied value |
 | `customPickerInputFormat` | `'hex' \| 'rgb'` | `'rgb'` | Input fields in the custom color popover: one hex field, or R, G, and B fields. The fields update live while the color area or hue slider is dragged, and a typed value commits on Enter or blur |
-| `isDisabled` | `boolean` | - | Disables the "No color" button, every swatch, the custom color trigger, and an open custom color popover's area, slider, and fields, blocking pointer and keyboard picks |
+| `isDisabled` | `boolean` | - | Disables the "No color" button, every swatch, the custom color trigger, and an open custom color popover's area, slider, and fields, blocking pointer and keyboard picks. The copy button stays enabled |
 | `classNames` | `object` | - | Custom classes (see below) |
 
 **classNames:**

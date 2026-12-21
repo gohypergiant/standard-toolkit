@@ -57,7 +57,7 @@ function blurOnEnter(event: KeyboardEvent<HTMLInputElement>): void {
  * @param props.colorValue - The current color value.
  * @param props.inputFormat - Input fields in the popover: `'hex'` or `'rgb'` (default).
  * @param props.isActive - Whether this picker is the active selection source.
- * @param props.isDisabled - Whether the trigger button and the popover's area, slider, and fields are disabled.
+ * @param props.isDisabled - Whether the trigger button and the popover's area, slider, and fields are disabled. The copy button stays enabled.
  * @param props.onChange - Change handler callback when color is updated.
  * @param props.onChangeEnd - Called once at the end of each interaction that changed the color.
  * @param props.className - Additional CSS class name for the trigger button.
@@ -95,7 +95,7 @@ export function CustomColorPicker({
   onChangeEnd,
 }: Readonly<CustomColorPickerProps>): ReactElement {
   const [isOpen, setIsOpen] = useState(false);
-  const { copiedKey, copy } = useCopyToClipboard<typeof inputFormat>();
+  const { copiedKey, copy } = useCopyToClipboard<string>();
   const isCopied = copiedKey !== null;
   // React Aria ends a press with onChangeEnd even when the color didn't move,
   // so only report the end of an interaction that changed the color.
@@ -189,9 +189,13 @@ export function CustomColorPicker({
               <Button
                 variant='icon'
                 aria-label={isCopied ? 'Copied' : 'Copy color'}
-                onPress={() =>
-                  copy(colorValue.toString(inputFormat), inputFormat)
-                }
+                onPress={() => {
+                  const colorText = colorValue.toString(inputFormat);
+
+                  // The copied text is the key, so the status announces what
+                  // was copied even if the color changes during the feedback.
+                  copy(colorText, colorText);
+                }}
               >
                 <Icon>{isCopied ? <Check /> : <CopyToClipboard />}</Icon>
               </Button>
@@ -200,7 +204,7 @@ export function CustomColorPicker({
             {/* Always rendered so screen readers pick up the text change; a
                 focused button's label change alone usually isn't announced. */}
             <VisuallyHidden role='status'>
-              {copiedKey && `Copied ${colorValue.toString(copiedKey)}`}
+              {copiedKey && `Copied ${copiedKey}`}
             </VisuallyHidden>
           </AriaColorPicker>
         </DialogContent>

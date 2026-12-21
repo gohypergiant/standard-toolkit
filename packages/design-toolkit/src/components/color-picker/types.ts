@@ -56,7 +56,7 @@ export type ColorPickerProps = Omit<
     showCustomPicker?: boolean;
     /** Input fields shown in the custom color popover: one hex field, or R, G, and B fields. Defaults to `'rgb'`. */
     customPickerInputFormat?: CustomColorPickerProps['inputFormat'];
-    /** Whether the picker is disabled. Blocks pointer and keyboard picks on the "no color" button, every swatch, the custom color trigger, and an open custom color popover's area, slider, and fields. */
+    /** Whether the picker is disabled. Blocks pointer and keyboard picks on the "no color" button, every swatch, the custom color trigger, and an open custom color popover's area, slider, and fields. The copy button stays enabled. */
     isDisabled?: boolean;
     /** Callback when color selection changes. Can be undefined when allowEmptySelection is true and no color is selected. */
     onChange?: (value: Color | undefined) => void;
@@ -76,7 +76,7 @@ export interface CustomColorPickerProps {
   inputFormat?: 'hex' | 'rgb';
   /** Whether this picker is the active selection source. */
   isActive?: boolean;
-  /** Whether the trigger button and the popover's area, slider, and fields are disabled. */
+  /** Whether the trigger button and the popover's area, slider, and fields are disabled. The copy button stays enabled. */
   isDisabled?: boolean;
   /** Change handler callback when color is updated. */
   onChange: (color: Color) => void;
