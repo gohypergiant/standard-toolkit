@@ -1,8 +1,8 @@
 # Epistemic Map
 
-_Last updated: 2026-12-15 · 145 facts · 51 open questions · 280 assumptions · 14 risks · 4 resolved since tracking began_
+_Last updated: 2026-12-20 · 146 facts · 51 open questions · 280 assumptions · 19 risks · 5 resolved since tracking began_
 
-This repository is currently **Assumption-Heavy**: 145 validated facts against 345 unresolved questions, assumptions, and risks. Most of what matters here is still unvalidated — treat this as the priority list before scaling.
+This repository is currently **Assumption-Heavy**: 146 validated facts against 350 unresolved questions, assumptions, and risks. Most of what matters here is still unvalidated — treat this as the priority list before scaling.
 
 ## Facts (Known Known)
 
@@ -2602,6 +2602,24 @@ How and where the three accelint.io sites (design-toolkit Storybook, map-toolkit
 - `documentation/DEPLOYMENT.md:Platform and trigger section` -- A push or merge to main triggers a Vercel production deployment through the Git integration, observed from deployment records
 - `ARCHITECTURE.md:sections 3.3 and 6` -- Placeholders replaced with Vercel hosting facts and a link to DEPLOYMENT.md
 - `documentation/DEPLOYMENT.md:Not readable from public data section` -- Vercel environment variables, team members and registrar auto-renew are still not verifiable from public data
+
+### EM-501 · The EM-423 claim of no cross-package verification is only partly...
+
+Confidence: CONFIRMED
+Category: architecture-technical
+Severity: medium
+First seen: 2026-12-20
+Evidence: `packages/map-toolkit/src/cursor-coordinates/format-coordinate.test.ts:lines 37-48`, `packages/map-toolkit/src/deckgl/measurement-layer/use-measurement.test.tsx:line 311`, `packages/design-toolkit/src/components/coordinate-field/coordinate-utils.test.ts:lines 35-40`, `documentation/adrs/002-em-423-coordinate-triage-evidence.md:section 4` (4 refs)
+
+The EM-423 claim of no cross-package verification is only partly true: map-toolkit tests run the real @accelint/geo with order-sensitive, absolute-value assertions, but no test connects CoordinateField's { lat, lon } output to map-toolkit's [lon, lat] input.
+
+**Why it matters:** The longitude-latitude order seam inside map-toolkit is pinned by tests, but the seam between design-toolkit and map-toolkit is not, so a swap there would pass every current test.
+
+**Evidence notes:**
+- `packages/map-toolkit/src/cursor-coordinates/format-coordinate.test.ts:lines 37-48` -- San Francisco as [lon, lat] gives exact strings such as 10S EG 51130 80998; geo is not mocked
+- `packages/map-toolkit/src/deckgl/measurement-layer/use-measurement.test.tsx:line 311` -- London to Paris distanceMeters toBeCloseTo(343556, -2) with [lon, lat] inputs through the real geo
+- `packages/design-toolkit/src/components/coordinate-field/coordinate-utils.test.ts:lines 35-40` -- tests { lat, lon } values against geo; does not reach map-toolkit
+- `documentation/adrs/002-em-423-coordinate-triage-evidence.md:section 4` -- scan of 336 test files found 0 that import two of geo, converters, formatters, math, constants, map-toolkit or design-toolkit
 
 ## Questions (Known Unknown)
 
@@ -8492,18 +8510,19 @@ The pre-commit hook was rewritten from pnpm run check plus format:deps to parall
 
 ### EM-423 · Coordinates in a tactical-map toolkit can be silently wrong because...
 
-Confidence: INFERRED
+Confidence: CONFIRMED
 Category: product-user
 Severity: high
 First seen: 2026-12-03
+Status: resolved
 Sources considered: packages/geo, packages/converters, packages/formatters, packages/design-toolkit/src/components/coordinate-field, packages/map-toolkit/src/deckgl/grid-layers, packages/map-toolkit/src/viewport, patches, openspec/specs/coordinate-formatting, openspec/specs/bearing-range-measurement, ARCHITECTURE.md
 
 Coordinates in a tactical-map toolkit can be silently wrong because datum, axis order, hemisphere parsing, longitude wrapping and tile argument order are handled inconsistently across packages, with no cross-package verification.
 
-**Why it matters:** A downstream tactical application can display or compute a wrong position or range with no error raised, and the discrepancy would not reproduce in this repo's own patched tests.
+**Why it matters:** Superseded on 2026-12-20: split into six sub-risks, EM-495 (parser defects), EM-496 (geodesy patch gap), EM-497 (axis-order typing), EM-498 (tile size), EM-499 (zxyToBbox argument-order docs) and EM-500 (datum and longitude policy). Decisions are in documentation/adrs/002-em-423-coordinate-triage-decisions.md. Original impact: A downstream tactical application can display or compute a wrong position or range with no error raised, and the discrepancy would not reproduce in this repo's own patched tests.
 
 **Reasoning:**
-In geo, a hemisphere letter on only one half of a coordinate string flips the sign silently, DDM degrees-only input returns NaN while reporting valid, and 90 degrees 30 minutes passes validation; bearing, distance and midpoint use a 6371 km sphere while UTM and MGRS use WGS84 and no API accepts a datum; out-of-range longitude is treated differently by validation, the UTM/MGRS parts and the geodesy functions. The geodesy patch that makes the 84N and 80S grid edges valid is workspace-only, so tests and Storybook (patched) behave differently from consumer installs (unpatched). CoordinateField in design-toolkit assumes latitude-first order and an implicit WGS84 datum with no setting; converters' zxyToBbox is documented as [z,x,y] but implemented as [x,y,z], so its README example returns a degenerate bbox; and one extractor inferred (not measured) that map-toolkit's viewport sizing and grid code use different tile-size constants (256 versus 512). The word bearing also means a hemisphere letter in geo and a compass direction elsewhere. Each choice is reasonable locally and each package's tests can pass; the exposure appears only when a coordinate crosses package boundaries, and the toolkit serves command and control users, where a plausible but wrong position is worse than an error.
+In geo, a hemisphere letter on only one half of a coordinate string flips the sign silently, DDM degrees-only input returns NaN while reporting valid, and 90 degrees 30 minutes passes validation; bearing, distance and midpoint use a 6371 km sphere while UTM and MGRS use WGS84 and no API accepts a datum; out-of-range longitude is treated differently by validation, the UTM/MGRS parts and the geodesy functions. The geodesy patch that makes the 84N and 80S grid edges valid is workspace-only, so tests and Storybook (patched) behave differently from consumer installs (unpatched). CoordinateField in design-toolkit assumes latitude-first order and an implicit WGS84 datum with no setting; converters' zxyToBbox is documented as [z,x,y] but implemented as [x,y,z], so its README example returns a degenerate bbox; and one extractor inferred (not measured) that map-toolkit's viewport sizing and grid code use different tile-size constants (256 versus 512). The word bearing also means a hemisphere letter in geo and a compass direction elsewhere. Each choice is reasonable locally and each package's tests can pass; the exposure appears only when a coordinate crosses package boundaries, and the toolkit serves command and control users, where a plausible but wrong position is worse than an error. Resolution note (2026-12-20, PROJECT-001): the umbrella claim was confirmed by running code for most sub-claims and is now tracked per mechanism in EM-495 to EM-500, each with its own closing evidence. The claim of no cross-package verification is partly refuted and is recorded as a Fact in EM-501: map-toolkit tests run the real geo with order-sensitive absolute assertions, but nothing connects CoordinateField output to map-toolkit input.
 
 ### EM-424 · The green signals a new team will rely on (build, CI, tests) can pass...
 
@@ -8700,10 +8719,100 @@ Documented quality gates are stricter than the enforced ones, so a new team will
 **Reasoning:**
 CONTRIBUTING.md requires visual and MemLab tests for every design-toolkit component, but only 13 of 61 components have a MemLab test and the new ProgressBar and SaveIndicator have no apps/next feature folder. The committed MemLab baseline records avatar as failed (326,280 retained bytes against a 196,000 threshold) and the repo carries on. The pre-push docblock audit ends in || true and cannot block. The pre-commit index job does not stage its fixes. Documentation freshness has no check. Read separately each gap is minor; together they show the written rules are aspirational, and a new team will calibrate its own discipline on the rules as written.
 
+### EM-495 · The geo string parsers can report valid: true for a wrong or...
+
+Confidence: CONFIRMED
+Category: product-user
+Severity: high
+First seen: 2026-12-20
+Sources considered: packages/geo/src/coordinates/latlon/internal/pipes/fix-bearings.ts, packages/geo/src/coordinates/latlon/degrees-decimal-minutes/parser.ts, packages/geo/src/coordinates/coordinate.ts, EM-130, EM-131
+
+The geo string parsers can report valid: true for a wrong or non-numeric position: a hemisphere letter on only one half of a typed coordinate flips the sign, degrees-decimal-minutes input with degrees only becomes NaN, and minutes beyond the degree limit (90 degrees 30 minutes) are accepted.
+
+**Why it matters:** A user-typed coordinate can show a plausible but wrong position, or NaN, with no error, and downstream map layers and formatters consume it as valid.
+
+**Reasoning:**
+Split from EM-423 on 2026-12-20 (sub-risk 1 of 6). Reproduced on 2026-12-20: dd '-45 / 122 W' gives valid true with LAT +45; ddm '45 N / 122 W' gives valid true and dd() 'NaN N / NaN E'; dms '90 30 0 N / 122 15 0 W' gives LAT 90.5 and ddm '90 59.999999999 N / 122 15 W' gives 91. Line-level evidence is in EM-130 (string path never re-validates) and EM-131 (one-sided hemisphere letter); this entry does not repeat it. Owner decisions in documentation/adrs/002-em-423-coordinate-triage-decisions.md: Q2 reject one-sided letters, Q4 ship as a patch release. Closes when: failing-first tests for the three inputs pass; valid true implies finite, in-range raw LAT and LON on string, tuple and object paths; and the parser benchmark is inside the agreed limit (PROJECT-002). Evidence: documentation/adrs/002-em-423-coordinate-triage-evidence.md section 4.
+
+### EM-496 · The geodesy patch that makes the 84N and 80S grid edges and the MGRS...
+
+Confidence: CONFIRMED
+Category: product-user
+Severity: high
+First seen: 2026-12-20
+Sources considered: patches/geodesy@2.4.0.patch, pnpm-workspace.yaml, packages/geo/src/index.test.ts, packages/geo/src/coordinates/mgrs/parts.ts, packages/map-toolkit/src/cursor-coordinates/format-coordinate.test.ts, EM-016, EM-128, EM-129, EM-134
+
+The geodesy patch that makes the 84N and 80S grid edges and the MGRS latitude band letter correct applies only inside this workspace, so consumers who install stock geodesy get ok:false at the edges and a wrong band letter at exact 8 degree boundaries while this repo's patched tests stay green.
+
+**Why it matters:** A command-and-control app can show a placeholder where a grid reference exists, or a grid zone designator one band off, and nothing in this repo's test run can reveal it.
+
+**Reasoning:**
+Split from EM-423 on 2026-12-20 (sub-risk 2 of 6). Measured on 2026-12-20 at commit 6e4d5dad with stock geodesy 2.4.0 in a throwaway worktree: geo suite 1201 passed and 7 failed of 1208 (patched: 1208 of 1208). All 7 are edge tests (geodesy re-checks UTM northing inside toMgrs). Stock fails up to about 3.6 km inside 84N and 1.5 km inside 80S. No test covers the band-letter hunk: stock gives 01C at (-72, -179) where the patch and @ngageoint/mgrs-js give D. 49 of 228 samples at exact multiples of 8 degrees differed from mgrs-js and none at 1e-6 degrees either side. The wrong strings resolve within 1 m, so it is a label error. Parsing six edge grid strings was valid in the patched run and invalid in the stock run. Patch, key and bounds detail is in EM-016, EM-128, EM-129 and EM-134. Owner decisions in documentation/adrs/002-em-423-coordinate-triage-decisions.md: Q5 geo owns the behavior and the workspace patch setting is removed after, Q6 no tarball smoke test. Closes when: geo's suite passes against stock geodesy with patchedDependencies removed from pnpm-workspace.yaml, toMgrsParts([-72, -179]) renders 01D, and 84N and 80S return ok true (PROJECT-003). A green workspace test run does not close this, because the workspace is patched and consumer installs are not. Evidence: documentation/adrs/002-em-423-coordinate-triage-evidence.md sections 1 and 3.
+
+### EM-497 · Geo mixes axis order (distance, bearing, midpoint and...
+
+Confidence: CONFIRMED
+Category: product-user
+Severity: medium
+First seen: 2026-12-20
+Sources considered: packages/geo/src/geodesy/distance.ts, packages/geo/src/coordinates/utm/parts.ts, packages/design-toolkit/src/hooks/coordinate-field/use-coordinate-field-state.ts, packages/map-toolkit/src/cursor-coordinates/format-coordinate.ts, EM-289
+
+Geo mixes axis order (distance, bearing, midpoint and greatCirclePoints take [lon, lat]; toUtmParts and toMgrsParts take [lat, lon]) behind identical unbranded tuple types, so a swapped call compiles and returns a plausible wrong answer.
+
+**Why it matters:** A caller that passes the wrong order gets a believable but wrong distance, bearing or grid reference with no error, and the compiler and the current tests cannot see it.
+
+**Reasoning:**
+Split from EM-423 on 2026-12-20 (sub-risk 3 of 6). Reproduced on 2026-12-20: London to Paris is 343,556 m (bearing 148.1) as [lon, lat] and 403,584 m (bearing 313.1) as [lat, lon]; New York passed as [lon, lat] to toUtmParts returns ok true in zone 37 S. CoordinateField emits an unambiguous {lat, lon} object (see EM-289 for its emit timing) and map-toolkit takes [lon, lat], and nothing tests that seam. In-repo callers pass the right order and are pinned by order-sensitive tests. Severity is medium because no swapped call is known. Owner decision in documentation/adrs/002-em-423-coordinate-triage-decisions.md: Q7 no known external consumer calls both families, so object overloads and branded tuples stay deferred; reopen if one does, or if a second in-repo package needs the same adapter. The cross-package verification claim is partly refuted; see EM-501. Closes when: seam tests with duplicated golden values pass in geo, map-toolkit and design-toolkit (PROJECT-006) and the deferral trigger is recorded (done in the decision record).
+
+### EM-498 · The map-toolkit viewport-size readout converts pixels to ground...
+
+Confidence: CONFIRMED
+Category: product-user
+Severity: high
+First seen: 2026-12-20
+Sources considered: packages/map-toolkit/src/viewport/utils.ts, packages/map-toolkit/src/deckgl/grid-layers/shared/viewport-utils.ts, packages/map-toolkit/src/deckgl/base-map/index.tsx, packages/map-toolkit/src/viewport/utils.test.ts, EM-263
+
+The map-toolkit viewport-size readout converts pixels to ground distance on a 256 pixel tile basis while deck.gl, MapLibre and math.gl use 512, so the displayed width and height are about twice the real ground size.
+
+**Why it matters:** An operator reading the scale or extent of the map gets a number about 2x too large, with no error, and every current test passes because they only match number formats.
+
+**Reasoning:**
+Split from EM-423 on 2026-12-20 (sub-risk 4 of 6). Measured on 2026-12-20 against a real deck.gl 9.2.11 WebMercatorViewport: 800x600 px at zoom 5 centered on latitude 37 (real latitudes 31.56 to 42.08) is 844 x 631 NM on the ground (Vincenty) and the readout shows 1,692 x 1,269 NM, a ratio of 2.006 x 2.013. Four other zoom and latitude combinations gave 1.99 to 2.13. A 512 basis matches within 0.6% at zoom 5 and above. The app feeds deck view-state zoom, which @deck.gl/mapbox copies from map.getZoom() with no offset, and MapLibre 5.24.1 uses a 512 tile. The documented 612 x 459 NM matches neither basis. The grid layers already use 512 (see EM-263 for the line evidence). Verdict: go for PROJECT-005 with the 512 basis. Closes when: the readout matches a real WebMercatorViewport within the tolerance in PROJECT-005, one tile-size constant serves viewport/utils.ts and grid-layers/shared/viewport-utils.ts, and an absolute-value test passes. Evidence: documentation/adrs/002-em-423-coordinate-triage-evidence.md section 2.
+
+### EM-499 · The converters zxyToBbox function reads its tile argument as [x, y,...
+
+Confidence: CONFIRMED
+Category: architecture-technical
+Severity: medium
+First seen: 2026-12-20
+Sources considered: packages/converters/src/zxy-to-bbox/index.ts, packages/converters/README.md, apps/docs/content/docs/packages/converters/zxy-to-bbox.mdx, EM-207
+
+The converters zxyToBbox function reads its tile argument as [x, y, z] but its type comment, README and docs-site page tell callers to pass [z, x, y], so following the documentation returns a degenerate bounding box.
+
+**Why it matters:** A future caller wired to the documented order gets a wrong box, and the existing tests stay green because they pass [x, y, z].
+
+**Reasoning:**
+Split from EM-423 on 2026-12-20 (sub-risk 5 of 6). Reproduced on 2026-12-20: zxyToBbox([8, 71, 96]), the README and docs-site example, returns [-180, 85.05, -180, 85.05], while zxyToBbox([71, 96, 8]) returns the real tile box. The JSDoc was already fixed on 2026-12-10 (commit 09a487ec); the ZxyTuple comment at index.ts:17, converters README lines 101 and 108 and the docs-site zxy-to-bbox page still say [z, x, y]. No in-repo caller exists. Do not reorder the tuple, because that would silently break existing callers. Line-level evidence is in EM-207. Closes when: README, docs page, type comment and JSDoc all say [x, y, z] and a test asserts a known tile bounding box (PROJECT-004).
+
+### EM-500 · Geo has no stated datum or longitude policy: distance, bearing and...
+
+Confidence: CONFIRMED
+Category: architecture-technical
+Severity: high
+First seen: 2026-12-20
+Sources considered: packages/geo/src/geodesy/distance.ts, packages/geo/README.md, packages/geo/ARCHITECTURE.md, packages/geo/src/coordinates/utm/parts.ts, EM-138, EM-149
+
+Geo has no stated datum or longitude policy: distance, bearing and midpoint use a 6371 km sphere while UTM and MGRS use WGS84, and out-of-range latitude and longitude are reflected, wrapped, rejected or passed through depending on the function.
+
+**Why it matters:** Range and bearing for tactical use can be off by up to about 0.56% with nothing in the docs saying so, and callers cannot tell which function wraps, reflects or rejects bad input.
+
+**Reasoning:**
+Split from EM-423 on 2026-12-20 (sub-risk 6 of 6). Measured on 2026-12-20 against geodesy Vincenty: New York to Tokyo is 23,991 m (0.221%) shorter on the sphere, London to Paris 367 m shorter, equator to pole 5,578 m longer, and the worst of a 239-leg sweep is 0.561% and 0.192 degrees. distance([0,91],[0,89]) is 0 because latitude 91 is reflected to 89; longitude 181 wraps to -179. Existing entries cover the detail: EM-138 (sphere versus WGS84, no datum) and EM-149 (longitude handling by layer). Owner decisions in documentation/adrs/002-em-423-coordinate-triage-decisions.md: Q1 the spherical error is not acceptable, so a new ticket is needed for an ellipsoidal option (not yet filed); Q3 leave latitude reflection and document it. Closes when: geo's README and ARCHITECTURE.md state the model, the measured error and a per-function table of axis order and longitude and latitude behavior (PROJECT-007), and the ellipsoidal-option ticket exists and is scheduled or the owner revises Q1. Evidence: documentation/adrs/002-em-423-coordinate-triage-evidence.md section 4.
+
 ## Epistemic Backlog
 
-- [ ] A downstream tactical application can display or compute a wrong position or range with no error raised, and the discrepancy would not reproduce in this repo's own patched tests. — resolves EM-423 (high)
 - [ ] A new team that treats a green CI run as proof of correctness can merge and publish type errors, stale generated assets and broken integration behavior without any automated warning. — resolves EM-424 (high)
 - [ ] Consumer applications inherit both the gaps and the documentation's accessibility claims, so an accessibility or compliance review of a downstream app could fail on components the docs describe as compliant. — resolves EM-425 (high)
 - [ ] New engineers and AI agents following the repo's documented guidance will act on wrong versions, wrong procedures and features that do not exist. — resolves EM-426 (high)
 - [ ] Consumers can be broken or locked into accidental APIs by a routine refactor or file rename, and the maintainers learn about it from bug reports. — resolves EM-427 (high)
+- [ ] Network, GPU or worker failures in a consumer app produce hangs or blank maps with no logged cause, which a new team will have to diagnose without instrumentation. — resolves EM-428 (high)

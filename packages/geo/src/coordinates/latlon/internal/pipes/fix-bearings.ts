@@ -31,13 +31,19 @@ const bearingConflictsWithNumber = (tokens: Tokens) =>
 
 const bePositive = (n: string) => n.replace(SYMBOL_PATTERNS.NEGATIVE_SIGN, '');
 
+const hasIncompleteBearing = (
+  format: Format | undefined,
+  leftHasBearing: boolean | undefined,
+  rightHasBearing: boolean | undefined,
+) => Boolean(format) && leftHasBearing !== rightHasBearing;
+
 const conflict = ([a, b]: Tokens) =>
   `Bearing (${a}) conflicts with negative number (${b}).`;
 
 /**
  * Normalize bearings - negative and positive numeric values to NSEW - and
- * positioning of bearings - after the numeric values - and fill in any missing
- * bearings if only one is provided.
+ * positioning of bearings - after the numeric values. Inputs with exactly one
+ * bearing are rejected because the unmarked coordinate half is ambiguous.
  *
  * @param tokens - Array of parsed coordinate tokens containing a divider.
  * @param format - Optional coordinate format (LATLON or LONLAT) to infer missing bearings.
@@ -72,6 +78,10 @@ export function fixBearings(tokens: Tokens, format?: Format): PipeResult {
   const [leftHasBearing, rightHasBearing] = [left, right].map(
     (list) => !!(list?.[0] && SYMBOL_PATTERNS.NSEW.test(list[0])),
   );
+
+  if (hasIncompleteBearing(format, leftHasBearing, rightHasBearing)) {
+    return [[], 'Incomplete hemisphere notation.'];
+  }
 
   let leftBearing = '';
   let rightBearing = '';

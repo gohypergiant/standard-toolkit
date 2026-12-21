@@ -252,6 +252,15 @@ describe('Coordinate Utils', () => {
       const result = convertDisplaySegmentsToDD(segments, 'dd');
       expect(result).toBeNull();
     });
+
+    it('returns null for DDM coordinates that exceed the latitude boundary after conversion', () => {
+      const segments = ['90', '30', 'N', '122', '15', 'W'];
+
+      expect(convertDisplaySegmentsToDD(segments, 'ddm')).toBeNull();
+      expect(validateCoordinateSegments(segments, 'ddm')).toEqual([
+        'Invalid coordinate value',
+      ]);
+    });
   });
 
   describe('validateCoordinateSegments', () => {
@@ -779,6 +788,10 @@ describe('Coordinate Utils - Paste Handling', () => {
     it('returns empty array for invalid coordinate text', () => {
       const matches = parseCoordinatePaste('this is not a coordinate');
       expect(matches).toEqual([]);
+    });
+
+    it('returns no match for a one-sided hemisphere coordinate', () => {
+      expect(parseCoordinatePaste('45 N / -122')).toEqual([]);
     });
 
     it('returns empty array for empty string', () => {

@@ -62,6 +62,19 @@ function flushValidation() {
   return act(() => vi.advanceTimersByTimeAsync(VALIDATION_DEBOUNCE_MS));
 }
 
+function InvalidPasteCoordinateField() {
+  const [errorMessage, setErrorMessage] = useState('');
+
+  return (
+    <CoordinateField
+      label='Location'
+      errorMessage={errorMessage}
+      isInvalid={errorMessage !== ''}
+      onError={setErrorMessage}
+    />
+  );
+}
+
 afterEach(() => {
   vi.useRealTimers();
 });
@@ -699,6 +712,29 @@ describe('CoordinateField', () => {
         });
       });
 
+      it('uses the generic validation error for segmented DDM overflow without producing a coordinate', async () => {
+        const user = setupUser();
+        const onChange = vi.fn();
+        render(
+          <CoordinateField label='Location' format='ddm' onChange={onChange} />,
+        );
+
+        await user.type(screen.getByLabelText('Latitude degrees'), '90');
+        await user.type(screen.getByLabelText('Latitude minutes'), '30');
+        await user.type(screen.getByLabelText('Latitude direction'), 'N');
+        await user.type(screen.getByLabelText('Longitude degrees'), '122');
+        await user.type(screen.getByLabelText('Longitude minutes'), '15');
+        await user.type(screen.getByLabelText('Longitude direction'), 'W');
+
+        await flushValidation();
+
+        const field = screen.getByRole('group', { name: /^Location/ });
+        const error = screen.getByText('Invalid coordinate value');
+        expect(onChange).toHaveBeenLastCalledWith(null);
+        expect(field).toHaveAttribute('aria-invalid', 'true');
+        expect(field).toHaveAttribute('aria-describedby', error.id);
+      });
+
       function ControlledCoordinateField() {
         const [value, setValue] = useState<CoordinateValue | null>(newYorkCity);
         return (
@@ -1246,6 +1282,19 @@ describe('CoordinateField', () => {
           }),
         );
       });
+    });
+
+    it('reports a newly invalid one-sided hemisphere paste through the existing error path', async () => {
+      const user = userEvent.setup();
+      render(<InvalidPasteCoordinateField />);
+
+      await user.click(screen.getByLabelText('Latitude'));
+      await user.paste('45 N / -122');
+
+      const field = screen.getByRole('group', { name: /^Location/ });
+      const error = await screen.findByText('Invalid coordinate format');
+      expect(field).toHaveAttribute('aria-invalid', 'true');
+      expect(field).toHaveAttribute('aria-describedby', error.id);
     });
 
     it('does not display automatic error message for invalid paste', async () => {
