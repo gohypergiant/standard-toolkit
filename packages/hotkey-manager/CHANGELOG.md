@@ -1,5 +1,12 @@
 # @accelint/hotkey-manager
 
+## 1.0.4
+
+### Patch Changes
+
+- 406e1c6: The published `@accelint/core` peer is now a caret range, so a core patch no longer causes an unmet-peer warning.
+- @accelint/core@0.6.1
+
 ## 1.0.3
 
 ### Patch Changes

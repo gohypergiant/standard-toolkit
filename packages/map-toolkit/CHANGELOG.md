@@ -1,5 +1,20 @@
 # @accelint/map-toolkit
 
+## 6.1.2
+
+### Patch Changes
+
+- 406e1c6: The published `@accelint/core` peer is now a caret range, so a core patch no longer causes an unmet-peer warning.
+- Updated dependencies [406e1c6]
+  - @accelint/bus@4.0.2
+  - @accelint/hotkey-manager@1.0.4
+  - @accelint/constants@0.4.1
+  - @accelint/core@0.6.1
+  - @accelint/formatters@0.2.1
+  - @accelint/geo@0.8.1
+  - @accelint/logger@1.1.1
+  - @accelint/math@0.2.1
+
 ## 6.1.1
 
 ### Patch Changes

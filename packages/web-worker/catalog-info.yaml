@@ -8,7 +8,7 @@ metadata:
     A lightweight JavaScript library that simplifies working with Web Workers.
 
     Dependencies:
-    accelint_typescript-config@0.2.0, accelint_vitest-config@0.1.6
+    accelint_typescript-config@0.2.0, accelint_vitest-config@0.2.0
   annotations:
     backstage.io/edit-url: https://github.com/gohypergiant/standard-toolkit/blob/main/packages/web-worker/catalog-info.yaml
     backstage.io/techdocs-ref: dir:.
