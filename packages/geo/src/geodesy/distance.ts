@@ -13,13 +13,13 @@
 import { toSphericalPoints } from './to-spherical-points';
 import type { LonLatTuple } from '../coordinates/latlon/internal/normalize';
 
-/** Mean Earth radius used by the geodesy library's spherical model. */
+/** Mean Earth radius used by the spherical Earth model. */
 const EARTH_RADIUS_METERS = 6371e3;
 
 /**
  * Computes the great-circle distance between two coordinates in meters.
  *
- * Uses the Haversine formula via the geodesy library. Handles antipodal points
+ * Uses the Haversine formula via the internal spherical implementation. Handles antipodal points
  * and antimeridian crossings correctly.
  *
  * @param origin - The starting coordinate as `[longitude, latitude]` in decimal degrees.

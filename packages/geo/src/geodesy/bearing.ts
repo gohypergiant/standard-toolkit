@@ -18,7 +18,7 @@ import type { LonLatTuple } from '../coordinates/latlon/internal/normalize';
  *
  * Bearing is expressed as degrees clockwise from true north (0–360).
  * Antipodal points and antimeridian crossings are handled correctly by
- * the underlying geodesy library.
+ * the spherical math implementation.
  *
  * @param origin - The starting coordinate as `[longitude, latitude]` in decimal degrees.
  * @param destination - The ending coordinate as `[longitude, latitude]` in decimal degrees.
