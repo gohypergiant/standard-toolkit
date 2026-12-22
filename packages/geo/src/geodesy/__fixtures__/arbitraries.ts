@@ -29,7 +29,7 @@ export const lonLatArbitrary: fc.Arbitrary<[number, number]> = fc.tuple(
 );
 
 /**
- * Half the circumference of the geodesy library's spherical Earth
+ * Half the circumference of the spherical Earth model
  * (mean radius 6371 km); the great-circle distance between antipodal points.
  */
 export const HALF_CIRCUMFERENCE_METERS = Math.PI * 6371e3;

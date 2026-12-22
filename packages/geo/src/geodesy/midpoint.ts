@@ -18,7 +18,7 @@ import type { LonLatTuple } from '../coordinates/latlon/internal/normalize';
  *
  * The midpoint lies on the shortest great-circle path, so a pair that
  * straddles the antimeridian yields a midpoint near ±180 rather than near 0.
- * Longitude is normalized to `[-180, 180]` by the underlying geodesy library.
+ * Longitude is normalized to `[-180, 180]` by the spherical math implementation.
  *
  * @param origin - The starting coordinate as `[longitude, latitude]` in decimal degrees.
  * @param destination - The ending coordinate as `[longitude, latitude]` in decimal degrees.

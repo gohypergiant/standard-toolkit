@@ -31,6 +31,8 @@ export default defineConfig({
   platform: 'neutral',
   minify: false,
   exports: true,
+  // Ships the MIT license for the code ported from Chris Veness's `geodesy` library.
+  copy: [{ from: 'licenses/geodesy.LICENSE', to: 'dist' }],
   // NOTE: our license header is currently not formatted correctly to support https://rolldown.rs/options/output#legalcomments
   outputOptions: {
     banner: getBanner(),
