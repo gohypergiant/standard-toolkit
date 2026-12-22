@@ -19,7 +19,7 @@ export default defineConfig({
   entry: [
     'src/**/*.{ts,tsx}',
     '!src/**/*.{d,stories,test,test-d,bench}.{ts,tsx}',
-    '!src/geodesy/{dms,latlon-ellipsoidal,latlon-ellipsoidal-datum,mgrs,types,utm,vector3d}.ts',
+    '!src/geodesy/{dms,latlon-ellipsoidal,latlon-ellipsoidal-datum,mgrs,types,utm,vector3d,coordinate-values,latlon-spherical}.ts',
     '!**/__fixtures__',
   ],
   clean: true,
