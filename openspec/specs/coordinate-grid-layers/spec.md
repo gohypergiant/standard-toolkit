@@ -1,3 +1,9 @@
+---
+related: [api-doc-generation, coordinate-formatting]
+last_touched_by: fix-coordinate-tile-docs
+last_touched_on: 2026-12-21
+---
+
 ## Purpose
 
 Defines requirements for the coordinate grid layer system in `@accelint/map-toolkit`. Provides `GARSLayer` and `MGRSLayer` as standalone deck.gl layers built on a shared `BaseGridLayer` abstraction. Covers rendering, zoom configuration, styling, and event bus integration.
@@ -191,3 +197,8 @@ The following SHALL be exported for consumer use: `GARSLayerProps`, `MGRSLayerPr
 #### Scenario: A consumer imports grid-layer public types and constants
 - **WHEN** a consumer imports a documented grid-layer public type or constant from the package entry point
 - **THEN** the import resolves to the corresponding exported symbol
+
+## Related Specs
+
+- [api-doc-generation](../api-doc-generation/spec.md) - Automated generation of TypeScript/React API reference documentation from source code, outputting to a centralized documentation site structure.
+- [coordinate-formatting](../coordinate-formatting/spec.md) - Structured, per-part coordinate formatting (DD/DDM/DMS/MGRS/UTM) in `@accelint/geo` — the parts data model, carry/precision rules, boundary handling, and out-of-range signaling that string formatters compose over.

@@ -329,6 +329,23 @@ describe('BaseGridLayer', () => {
       expect(renderedLayers).toHaveLength(0);
     });
 
+    it('should not invoke renderers when viewport bounds are unavailable', () => {
+      const layer = new BaseGridLayer({
+        id: 'test-layer',
+        definition: mockDefinition,
+      });
+      const unavailableViewport = {
+        ...mockViewport,
+        unproject: vi.fn().mockReturnValue(null),
+      };
+      vi.clearAllMocks();
+
+      setLayerContext(layer, unavailableViewport);
+
+      expect(layer.renderLayers()).toEqual([]);
+      expect(mockRenderer.render).not.toHaveBeenCalled();
+    });
+
     it('should use custom zoom ranges when provided', () => {
       const customZoomRanges = [
         {

@@ -10,10 +10,9 @@
  * governing permissions and limitations under the License.
  */
 
+import { GRID_LATITUDE_MAX, GRID_LATITUDE_MIN } from '@accelint/geo';
 import { Bounds, Unit } from '@ngageoint/grid-js';
 import type { Viewport } from '@deck.gl/core';
-
-const EMPTY_BOUNDS = Bounds.bounds(0, 0, 0, 0, Unit.DEGREE);
 
 /**
  * Calculates the geographic bounds visible in a deck.gl viewport, for sizing
@@ -21,11 +20,11 @@ const EMPTY_BOUNDS = Bounds.bounds(0, 0, 0, 0, Unit.DEGREE);
  *
  * Viewports wide enough to show the whole world, or that cross or extend past
  * the antimeridian, return the full `-180` to `180` longitude range so the grid
- * is not clipped. Latitude is clamped to the valid MGRS range (`-80` to `84`).
+ * is not clipped. Latitude is clamped to the valid MGRS range.
  *
  * @param viewport - The deck.gl viewport to compute bounds for.
- * @returns Geographic bounds in degrees. Returns an empty `0,0,0,0` bounds when
- *   the viewport corners cannot be unprojected or an exception is thrown.
+ * @returns Geographic bounds in degrees, or `undefined` when the viewport corners
+ *   cannot be unprojected or an exception is thrown.
  *
  * @example
  * ```typescript
@@ -33,7 +32,7 @@ const EMPTY_BOUNDS = Bounds.bounds(0, 0, 0, 0, Unit.DEGREE);
  * renderer.render({ bounds, zoom, gridType });
  * ```
  */
-export function getViewportBounds(viewport: Viewport): Bounds {
+export function getViewportBounds(viewport: Viewport): Bounds | undefined {
   try {
     // When the viewport is wide enough to show the entire globe,
     // unproject() only returns a partial longitude range. Detect this by
@@ -41,7 +40,13 @@ export function getViewportBounds(viewport: Viewport): Bounds {
     // (512 × 2^zoom). This works regardless of zoom level or window size.
     const worldPixelWidth = 512 * 2 ** viewport.zoom;
     if (viewport.width >= worldPixelWidth) {
-      return Bounds.bounds(-180, -80, 180, 84, Unit.DEGREE);
+      return Bounds.bounds(
+        -180,
+        GRID_LATITUDE_MIN,
+        180,
+        GRID_LATITUDE_MAX,
+        Unit.DEGREE,
+      );
     }
 
     // Get viewport corner coordinates
@@ -49,7 +54,7 @@ export function getViewportBounds(viewport: Viewport): Bounds {
     const se = viewport.unproject([viewport.width, viewport.height]);
 
     if (!(nw && se)) {
-      return EMPTY_BOUNDS;
+      return undefined;
     }
 
     const nwLon = nw[0] as number | undefined;
@@ -58,7 +63,7 @@ export function getViewportBounds(viewport: Viewport): Bounds {
     const seLat = se[1] as number | undefined;
 
     if (nwLon == null || nwLat == null || seLon == null || seLat == null) {
-      return EMPTY_BOUNDS;
+      return undefined;
     }
 
     let minLon: number;
@@ -85,12 +90,12 @@ export function getViewportBounds(viewport: Viewport): Bounds {
       maxLon = 180;
     }
 
-    // Clamp latitude to valid MGRS ranges
-    const minLat = Math.max(-80, Math.min(nwLat, seLat));
-    const maxLat = Math.min(84, Math.max(nwLat, seLat));
+    // Clamp latitude to the valid MGRS range.
+    const minLat = Math.max(GRID_LATITUDE_MIN, Math.min(nwLat, seLat));
+    const maxLat = Math.min(GRID_LATITUDE_MAX, Math.max(nwLat, seLat));
 
     return Bounds.bounds(minLon, minLat, maxLon, maxLat, Unit.DEGREE);
   } catch {
-    return EMPTY_BOUNDS;
+    return undefined;
   }
 }

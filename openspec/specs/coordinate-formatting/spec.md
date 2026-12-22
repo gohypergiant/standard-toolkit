@@ -1,6 +1,6 @@
 ---
-related: [coordinate-validity]
-last_touched_by: unpatched-geo-mgrs-utm-output
+related: [api-doc-generation, coordinate-grid-layers, coordinate-validity]
+last_touched_by: fix-coordinate-tile-docs
 last_touched_on: 2026-12-21
 ---
 
@@ -10,6 +10,8 @@ Structured, per-part coordinate formatting (DD/DDM/DMS/MGRS/UTM) in `@accelint/g
 
 ## Related Specs
 
+- [api-doc-generation](../api-doc-generation/spec.md) - Automated generation of TypeScript/React API reference documentation from source code, outputting to a centralized documentation site structure.
+- [coordinate-grid-layers](../coordinate-grid-layers/spec.md) - Defines requirements for the coordinate grid layer system in `@accelint/map-toolkit`.
 - [coordinate-validity](../coordinate-validity/spec.md) - Defines which coordinate strings produce a trustworthy normalized Coordinate and ensures a valid result always contains finite, in-range latitude and longitude.
 
 ## Requirements
