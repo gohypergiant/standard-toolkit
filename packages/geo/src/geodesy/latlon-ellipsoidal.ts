@@ -20,9 +20,25 @@
 /* www.movable-type.co.uk/scripts/geodesy-library.html#latlon-ellipsoidal                         */
 /* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  */
 
+import {
+  isCoordinateInput,
+  isGeoJsonPoint,
+  normalizeLatitudeValue,
+  normalizeLongitudeValue,
+  parseLatitudeValue,
+  parseLongitudeValue,
+} from './coordinate-values';
 import { parseDms, toLat, toLon, wrap90, wrap180 } from './dms';
 import Vector3d, { toDegrees, toRadians } from './vector3d';
-import type { Datum, Ellipsoid, GeoJsonPoint } from './types';
+import type {
+  LatLonObject as BaseLatLonObject,
+  CoordinateValue,
+  Datum,
+  Ellipsoid,
+  GeoJsonPoint,
+  HeightValue,
+  PointFormat,
+} from './types';
 
 /**
  * A latitude/longitude point defines a geographic location on or above/below the earth’s surface,
@@ -72,17 +88,7 @@ type ReferenceFrame = {
   ellipsoid: Ellipsoid;
 };
 
-type CoordinateInput = number | string;
-type CoordinateValue = CoordinateInput | null | undefined;
-type HeightValue = number | string | null | undefined;
-type PointFormat = 'd' | 'dm' | 'dms' | 'n';
-
-type LatLonObject = {
-  lat?: CoordinateInput;
-  latitude?: CoordinateInput;
-  lon?: CoordinateInput;
-  lng?: CoordinateInput;
-  longitude?: CoordinateInput;
+type LatLonObject = BaseLatLonObject & {
   height?: number | string;
 };
 
@@ -92,10 +98,6 @@ type ParsedPoint = {
   height: number;
 };
 
-function isCoordinateInput(value: unknown): value is CoordinateInput {
-  return typeof value === 'number' || typeof value === 'string';
-}
-
 function isNumericLike(value: unknown): value is number | string {
   return (
     isCoordinateInput(value) && !Number.isNaN(Number.parseFloat(String(value)))
@@ -104,48 +106,6 @@ function isNumericLike(value: unknown): value is number | string {
 
 function isLatLonObject(value: unknown): value is LatLonObject | GeoJsonPoint {
   return typeof value === 'object' && value !== null;
-}
-
-function isGeoJsonPoint(
-  value: LatLonObject | GeoJsonPoint,
-): value is GeoJsonPoint {
-  return (
-    'type' in value &&
-    value.type === 'Point' &&
-    Array.isArray(value.coordinates)
-  );
-}
-
-function normalizeAngleValue(
-  value: CoordinateValue,
-  label: string,
-  wrapCoordinate: (degrees: number) => number,
-): number {
-  if (value == null) {
-    throw new TypeError(`invalid ${label} ‘${value}’`);
-  }
-
-  const numericValue = typeof value === 'number' ? value : Number(value);
-  const normalized = Number.isFinite(numericValue)
-    ? wrapCoordinate(numericValue)
-    : wrapCoordinate(parseDms(value));
-
-  if (Number.isNaN(normalized)) {
-    throw new TypeError(`invalid ${label} ‘${value}’`);
-  }
-
-  return normalized;
-}
-
-function normalizeLatitudeValue(value: CoordinateValue, label: string): number {
-  return normalizeAngleValue(value, label, wrap90);
-}
-
-function normalizeLongitudeValue(
-  value: CoordinateValue,
-  label: string,
-): number {
-  return normalizeAngleValue(value, label, wrap180);
 }
 
 function normalizeHeightValue(value: HeightValue): number {
@@ -159,14 +119,6 @@ function normalizeHeightValue(value: HeightValue): number {
   }
 
   return normalized;
-}
-
-function parseLatitudeValue(value: unknown): number {
-  return isCoordinateInput(value) ? wrap90(parseDms(value)) : Number.NaN;
-}
-
-function parseLongitudeValue(value: unknown): number {
-  return isCoordinateInput(value) ? wrap180(parseDms(value)) : Number.NaN;
 }
 
 function parseHeightValue(value: HeightValue | undefined): number {
