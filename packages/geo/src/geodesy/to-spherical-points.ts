@@ -10,13 +10,13 @@
  * governing permissions and limitations under the License.
  */
 
-import LatLonSpherical from 'geodesy/latlon-spherical';
 import { isFiniteNumber } from '../coordinates/latlon/internal/validate';
+import LatLonSpherical from './latlon-spherical';
 import type { LonLatTuple } from '../coordinates/latlon/internal/normalize';
 
 /**
  * Validates a pair of `[longitude, latitude]` tuples and converts them to
- * `LatLonSpherical` points for the geodesy library.
+ * `LatLonSpherical` points for the spherical math routines.
  *
  * Shared preamble for `bearing`, `distance`, and `midpoint`. Longitude and
  * latitude are not range-checked: map libraries such as deck.gl hand these
