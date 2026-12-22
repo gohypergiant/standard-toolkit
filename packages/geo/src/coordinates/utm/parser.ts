@@ -90,7 +90,7 @@ function detailedErrors(input: string) {
  *
  * Accepts UTM coordinates in format "ZZ N|S EEEEE NNNNN" where ZZ is zone (1-60),
  * N|S is hemisphere, EEEEE is easting, and NNNNN is northing. Converts to
- * latitude/longitude using the geodesy library.
+ * latitude/longitude using the internal UTM implementation.
  *
  * @param _format - Unused format parameter (kept for interface compatibility).
  * @param input - UTM coordinate string to parse.
@@ -111,9 +111,9 @@ function detailedErrors(input: string) {
 // biome-ignore lint/suspicious/noExplicitAny: Format is unused
 export function parseUTM(_format: any, input: string): ParseResults {
   try {
-    // Preprocess: ensure space between zone and hemisphere for geodesy parser
+    // Preprocess: ensure space between zone and hemisphere for the UTM parser
     // Convert "18N 585628 4511644" to "18 N 585628 4511644"
-    // The geodesy library requires 4 space-separated elements
+    // The UTM parser requires 4 space-separated elements
     const normalized = input.trim().replace(/^(\d{1,2})([NS])\s+/i, '$1 $2 ');
 
     const utm = Utm.parse(normalized);

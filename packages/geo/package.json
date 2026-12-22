@@ -4,10 +4,6 @@
   "version": "0.8.1",
   "author": "https://hypergiant.com",
   "$schema": "https://json.schemastore.org/package",
-  "dependencies": {
-    "@types/geodesy": "^2.2.8",
-    "geodesy": "^2.4.0"
-  },
   "devDependencies": {
     "@accelint/typescript-config": "workspace:*",
     "@accelint/vitest-config": "workspace:*",

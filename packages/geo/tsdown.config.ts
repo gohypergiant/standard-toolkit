@@ -19,7 +19,7 @@ export default defineConfig({
   entry: [
     'src/**/*.{ts,tsx}',
     '!src/**/*.{d,stories,test,test-d,bench}.{ts,tsx}',
-    '!src/geodesy/{dms,latlon-ellipsoidal,latlon-ellipsoidal-datum,mgrs,types,utm,vector3d}.ts',
+    '!src/geodesy/{dms,latlon-ellipsoidal,latlon-ellipsoidal-datum,mgrs,types,utm,vector3d,coordinate-values,latlon-spherical}.ts',
     '!**/__fixtures__',
   ],
   clean: true,
@@ -31,6 +31,8 @@ export default defineConfig({
   platform: 'neutral',
   minify: false,
   exports: true,
+  // Ships the MIT license for the code ported from Chris Veness's `geodesy` library.
+  copy: [{ from: 'licenses/geodesy.LICENSE', to: 'dist' }],
   // NOTE: our license header is currently not formatted correctly to support https://rolldown.rs/options/output#legalcomments
   outputOptions: {
     banner: getBanner(),

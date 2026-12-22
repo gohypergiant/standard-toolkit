@@ -44,7 +44,7 @@ export type GridPartsResult<Value> =
 /**
  * Structured UTM grid parts for a signed `[lat, lon]` coordinate.
  *
- * `easting` and `northing` are the rounded integer metres geodesy yields.
+ * `easting` and `northing` are the rounded integer metres the conversion yields.
  */
 export type UtmParts = {
   zone: number;
@@ -77,10 +77,9 @@ export const isWithinGridBand = (lat: number): boolean =>
  * Reports whether a longitude sits on the eastern antimeridian singularity.
  *
  * At exactly `+180°` the UTM zone formula yields the nonexistent zone `61`,
- * for which geodesy throws. `-180°` remains projectable; values beyond the
- * inclusive `[-180°, 180°]` geographic range are rejected before this check.
- * The same point is reachable as `-180°`, or via a caller's own longitude
- * normalization.
+ * for which the conversion throws. `-180°` and values beyond `±180°` project
+ * normally, so only `+180°` is excluded here — the same point is reachable as
+ * `-180°`, or via a caller's own longitude normalization.
  *
  * @param lon - The longitude in degrees.
  * @returns `true` when `lon` is exactly `180`.
@@ -132,7 +131,7 @@ export const isGridProjectable = ([lat, lon]: [number, number]): boolean =>
 /**
  * Converts a signed `[lat, lon]` coordinate into UTM grid parts.
  *
- * Reads the geodesy `Utm` fields directly and rounds `easting`/`northing` to
+ * Reads the `Utm` fields directly and rounds `easting`/`northing` to
  * integer metres (matching the existing UTM string renderer). The UTM/MGRS
  * grid is defined for `-80 ≤ lat ≤ 84` inclusive; latitudes outside that band,
  * a longitude of exactly `+180°` (the antimeridian zone singularity), or
@@ -186,7 +185,7 @@ export const toUtmParts = ([lat, lon]: [
  * Renders UTM grid parts as their canonical coordinate string.
  *
  * Left-pads the zone to two digits and joins zone+hemisphere, easting, and
- * northing with single spaces, matching geodesy's `Utm.toString()` output.
+ * northing with single spaces, matching `Utm.toString()` output.
  * `easting`/`northing` are already the rounded integer metres `toUtmParts`
  * yields, so no further rounding is applied here.
  *

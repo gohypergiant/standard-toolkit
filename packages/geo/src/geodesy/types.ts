@@ -66,3 +66,17 @@ export interface GeoJsonPoint {
   type: 'Point';
   coordinates: [number, number] | [number, number, number];
 }
+
+export type CoordinateInput = number | string;
+export type CoordinateValue = CoordinateInput | null | undefined;
+
+/** Plain-object form of a point; each axis may be given under any of its aliases. */
+export type LatLonObject = {
+  lat?: CoordinateInput;
+  latitude?: CoordinateInput;
+  lon?: CoordinateInput;
+  lng?: CoordinateInput;
+  longitude?: CoordinateInput;
+};
+export type HeightValue = number | string | null | undefined;
+export type PointFormat = 'd' | 'dm' | 'dms' | 'n';
