@@ -130,7 +130,7 @@ function BoundsDisplay({ mapId }: { mapId: string }) {
 
 ## ViewportSize
 
-Component displaying the current viewport bounds in a specified unit.
+Component displaying the current viewport dimensions in a specified unit. The fixed 800 × 600 pixel, zoom 5 view centered at latitude 37° displays `844 x 633 NM`.
 
 ### Usage
 
@@ -173,7 +173,7 @@ Inherits all standard `<span>` HTML attributes.
 import { ViewportSize } from '@accelint/map-toolkit/viewport';
 
 <ViewportSize instanceId={mapId} />
-// Renders: "660 x 1,801 NM"
+// The fixed Storybook view (800 × 600 pixels, zoom 5, latitude 37°) renders: "844 x 633 NM"
 ```
 
 #### Example: Custom unit and styling
@@ -186,7 +186,7 @@ import { ViewportSize } from '@accelint/map-toolkit/viewport';
   unit="km"
   className="text-sm text-gray-600"
 />
-// Renders: "1,223 x 3,339 km"
+// The fixed Storybook view (800 × 600 pixels, zoom 5, latitude 37°) renders: "1,563 x 1,172 km"
 ```
 
 #### Example: Multiple units in a dashboard
@@ -223,7 +223,7 @@ const size = getViewportSize({
   height: 600,
   unit: 'NM'
 });
-// Returns "612 x 459 NM"
+// Returns "844 x 633 NM"
 ```
 
 ### Reference
@@ -254,7 +254,7 @@ interface GetViewportSizeArgs {
 
 #### Returns
 
-Returns formatted string like `"660 x 1,801 NM"` or `"-- x -- {unit}"` if inputs are invalid.
+Returns formatted string like `"844 x 633 NM"` or `"-- x -- {unit}"` if inputs are invalid.
 
 ### Examples
 
@@ -270,9 +270,9 @@ const args = {
   height: 600
 };
 
-getViewportSize({ ...args, unit: 'NM' }); // "612 x 459 NM"
-getViewportSize({ ...args, unit: 'km' }); // "1,134 x 851 km"
-getViewportSize({ ...args, unit: 'mi' }); // "705 x 529 mi"
+getViewportSize({ ...args, unit: 'NM' }); // "844 x 633 NM"
+getViewportSize({ ...args, unit: 'km' }); // "1,563 x 1,172 km"
+getViewportSize({ ...args, unit: 'mi' }); // "971 x 728 mi"
 ```
 
 #### Example: Custom number formatting
@@ -290,7 +290,7 @@ getViewportSize({
   unit: 'km',
   formatter
 });
-// Returns "1.134 x 851 km" (German formatting)
+// Returns "1.563 x 1.172 km" (German formatting)
 ```
 
 #### Example: Handling cross-antimeridian bounds
@@ -298,18 +298,18 @@ getViewportSize({
 ```typescript
 import { getViewportSize } from '@accelint/map-toolkit/viewport';
 
-// Pacific view crossing 180° meridian
+// Fixed 800 × 600 pixel view crossing the 180° meridian
 getViewportSize({
-  bounds: [170, 50, -170, 60],
-  zoom: 4,
-  width: 1024,
-  height: 768,
+  bounds: [170, 22, -170, 52],
+  zoom: 5,
+  width: 800,
+  height: 600,
   unit: 'NM'
 });
-// Returns accurate calculation despite longitude wrap
+// Returns "844 x 633 NM" despite longitude wrap
 ```
 
-> **Good to know:** The calculation uses the Web Mercator projection formula with zoom level and pixel dimensions, providing stable results without edge cases from bounds-based calculations.
+> **Good to know:** The calculation uses the 512-pixel Web Mercator formula `(40,075,016.686 / 512) × cos(centerLatitude × π/180) / 2^zoom` with zoom level and pixel dimensions, providing stable results without edge cases from bounds-based calculations.
 
 ## clearViewportState
 
