@@ -134,17 +134,78 @@ describe('creating a coordinate object', () => {
     });
 
     it('returns MGRS parts for an in-band coordinate', () => {
-      const result = toMgrsParts([38.8977, -77.0365]);
+      expect(toMgrsParts([38.8977, -77.0365])).toStrictEqual({
+        ok: true,
+        value: {
+          zone: 18,
+          band: 'S',
+          e100k: 'U',
+          n100k: 'J',
+          easting: 23394,
+          northing: 7395,
+        },
+      });
+    });
 
-      expect(result.ok).toBe(true);
+    it('retains latitude-first New York grid parts when swapped tuples are also projectable', () => {
+      const newYork: [number, number] = [40.7128, -74.006];
+      const swappedNewYork: [number, number] = [-74.006, 40.7128];
+      const newYorkUtm = toUtmParts(newYork);
+      const newYorkMgrs = toMgrsParts(newYork);
+      const swappedUtm = toUtmParts(swappedNewYork);
+      const swappedMgrs = toMgrsParts(swappedNewYork);
 
-      // biome-ignore lint/suspicious/noExplicitAny: narrowed by the assertion above
-      const { value } = result as any;
+      expect(newYorkUtm).toStrictEqual({
+        ok: true,
+        value: {
+          zone: 18,
+          hemisphere: 'N',
+          easting: 583959,
+          northing: 4507351,
+        },
+      });
+      expect(newYorkMgrs).toStrictEqual({
+        ok: true,
+        value: {
+          zone: 18,
+          band: 'T',
+          e100k: 'W',
+          n100k: 'L',
+          easting: 83959,
+          northing: 7350,
+        },
+      });
+      expect(swappedUtm).toStrictEqual({
+        ok: true,
+        value: {
+          zone: 37,
+          hemisphere: 'S',
+          easting: 552672,
+          northing: 1786536,
+        },
+      });
+      expect(swappedMgrs).toStrictEqual({
+        ok: true,
+        value: {
+          zone: 37,
+          band: 'C',
+          e100k: 'E',
+          n100k: 'T',
+          easting: 52671,
+          northing: 86535,
+        },
+      });
 
-      expect(value.zone).toBe(18);
-      expect(value.band).toBe('S');
-      expect(value.e100k).toBe('U');
-      expect(value.n100k).toBe('J');
+      if (
+        !(newYorkUtm.ok && newYorkMgrs.ok && swappedUtm.ok && swappedMgrs.ok)
+      ) {
+        throw new Error('expected New York and its swapped tuple to project');
+      }
+
+      expect(formatUtmParts(newYorkUtm.value)).toBe('18N 583959 4507351');
+      expect(formatMgrsParts(newYorkMgrs.value)).toBe('18T WL 83959 07350');
+      expect(formatUtmParts(swappedUtm.value)).toBe('37S 552672 1786536');
+      expect(formatMgrsParts(swappedMgrs.value)).toBe('37C ET 52671 86535');
     });
 
     it.each(GRID_REGRESSION_CASES)(

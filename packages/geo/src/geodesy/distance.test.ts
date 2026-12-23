@@ -43,11 +43,19 @@ describe('distance', () => {
       expect(result).toBeCloseTo(111195, -2);
     });
 
-    it('computes distance from London to Paris (~343556 m)', () => {
-      // London: [-0.1278, 51.5074], Paris: [2.3522, 48.8566]
-      const result = distance([-0.1278, 51.5074], [2.3522, 48.8566]);
+    it('retains longitude-first London-to-Paris distance when swapped tuples are also valid', () => {
+      const london: [number, number] = [-0.1278, 51.5074];
+      const paris: [number, number] = [2.3522, 48.8566];
+      const swappedLondon: [number, number] = [51.5074, -0.1278];
+      const swappedParis: [number, number] = [48.8566, 2.3522];
 
-      expect(result).toBeCloseTo(343556, -2);
+      const londonToParis = distance(london, paris);
+      const swappedDistance = distance(swappedLondon, swappedParis);
+
+      expect(londonToParis).toBeCloseTo(343556, -2);
+      expect(Number.isFinite(swappedDistance)).toBe(true);
+      expect(swappedDistance).toBeCloseTo(403584, -2);
+      expect(swappedDistance).not.toBeCloseTo(londonToParis, -2);
     });
 
     it('returns a positive distance for non-identical coordinates', () => {

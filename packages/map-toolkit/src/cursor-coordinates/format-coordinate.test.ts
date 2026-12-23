@@ -48,6 +48,13 @@ describe('formatCoordinate', () => {
     expect(formatCoordinate(sanFrancisco, format)).toBe(expected);
   });
 
+  it('formats longitude-first New York grid coordinates after converting to [lat, lon]', () => {
+    const newYork: [number, number] = [-74.006, 40.7128];
+
+    expect(formatCoordinate(newYork, 'mgrs')).toBe('18T WL 83959 07350');
+    expect(formatCoordinate(newYork, 'utm')).toBe('18N 583959 4507351');
+  });
+
   it('normalizes wrapped longitude before formatting', () => {
     // 237.5806°E wraps to -122.4194°E, so this should match San Francisco.
     const wrapped = formatCoordinate([237.5806, 37.7749], 'mgrs');
