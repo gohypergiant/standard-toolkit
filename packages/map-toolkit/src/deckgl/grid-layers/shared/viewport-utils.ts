@@ -29,7 +29,10 @@ import type { Viewport } from '@deck.gl/core';
  * @example
  * ```typescript
  * const bounds = getViewportBounds(deck.getViewports()[0]);
- * renderer.render({ bounds, zoom, gridType });
+ *
+ * if (bounds) {
+ *   renderer.render({ bounds, zoom, gridType });
+ * }
  * ```
  */
 export function getViewportBounds(viewport: Viewport): Bounds | undefined {

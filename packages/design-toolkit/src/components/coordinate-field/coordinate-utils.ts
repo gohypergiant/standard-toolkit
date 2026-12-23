@@ -49,9 +49,10 @@ const logger = createLoggerDomain('[CoordinateField]');
  * - DDM: ['40', '42.768', 'N', '74', '0.36', 'W']
  * - DMS: ['40', '42', '46.08', 'N', '74', '0', '21.6', 'W']
  *
- * Grid systems (MGRS/UTM) signal out-of-range latitudes through geo's
+ * Grid systems (MGRS/UTM) signal coordinates they cannot represent (latitudes
+ * outside 80°S–84°N, or a longitude of exactly +180°) through geo's
  * discriminated `{ ok }` result rather than by matching thrown error text; an
- * `ok: false` result maps to this module's poles sentinel.
+ * `ok: false` result maps to this module's unavailable-grid message.
  */
 
 import {
@@ -791,7 +792,7 @@ function convertToGridResult<Parts>(
  * DD renders the signed values with the shared decimal-degrees renderer;
  * DDM/DMS and MGRS/UTM compose the display string from @accelint/geo
  * structured parts. MGRS/UTM signal unavailable grid coordinates through the
- * discriminated result rather than by matching geodesy error text, mapping to
+ * discriminated result rather than by matching thrown error text, mapping to
  * the generic unavailable-grid message.
  *
  * @internal
@@ -859,7 +860,7 @@ function convertToFormat(
  * Converts a Decimal Degrees coordinate to all 5 supported coordinate systems
  * for display in the format conversion popover.
  *
- * Each format is tried independently - if one fails (e.g., UTM/MGRS at poles),
+ * Each format is tried independently - if one fails (e.g., UTM/MGRS outside the grid band),
  * the others can still succeed.
  *
  * @param value - Coordinate value in DD format `{ lat: number, lon: number }`
@@ -881,8 +882,8 @@ function convertToFormat(
  * //   dd: { value: "90 N / 0 E", isValid: true },
  * //   ddm: { value: "90 0 N / 0 0 E", isValid: true },
  * //   dms: { value: "90 0 0 N / 0 0 0 E", isValid: true },
- * //   mgrs: { value: "Not available at poles", isValid: false },
- * //   utm: { value: "Not available at poles", isValid: false }
+ * //   mgrs: { value: "MGRS and UTM unavailable for this coordinate", isValid: false },
+ * //   utm: { value: "MGRS and UTM unavailable for this coordinate", isValid: false }
  * // }
  */
 export function getAllCoordinateFormats(
