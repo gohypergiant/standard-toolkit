@@ -44,6 +44,7 @@ type Hemisphere = 'N' | 'S';
 const KRUGER_SERIES_ORDER = 6;
 const MAX_CONVERGENCE_ITERATIONS = 16;
 const CONVERGENCE_TOLERANCE = 1e-12;
+const UTM_ZONE_RE = /^\d{1,2}$/;
 
 type KrugerSeriesCoefficients = readonly [
   null,
@@ -498,6 +499,11 @@ class Utm {
     const utmCoordMatch = utmCoord.trim().match(/\S+/g);
 
     if (utmCoordMatch?.length !== 4) {
+      throw new Error(`invalid UTM coordinate ‘${utmCoord}’`);
+    }
+
+    // `Number()` alone would accept exponent, hex and decimal notation ('1e1', '0x12', '1.0')
+    if (!UTM_ZONE_RE.test(utmCoordMatch[0] ?? '')) {
       throw new Error(`invalid UTM coordinate ‘${utmCoord}’`);
     }
 

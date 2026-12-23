@@ -19,7 +19,9 @@ export default defineConfig({
   entry: [
     'src/**/*.{ts,tsx}',
     '!src/**/*.{d,stories,test,test-d,bench}.{ts,tsx}',
-    '!src/geodesy/{dms,latlon-ellipsoidal,latlon-ellipsoidal-datum,mgrs,types,utm,vector3d,coordinate-values,latlon-spherical}.ts',
+    // Only these geodesy modules are public entry points. Every other file in the folder is
+    // the private port of the `geodesy` library and must not become a package export.
+    '!src/geodesy/!(index|bearing|distance|great-circle-points|midpoint|to-spherical-points).ts',
     '!**/__fixtures__',
   ],
   clean: true,
