@@ -40,7 +40,7 @@ pnpm add @accelint/map-toolkit @accelint/bus @accelint/core react
 
 ### ViewportSize
 
-A React component that displays the current viewport dimensions in geographic units. Shows width and height as a formatted string (e.g., "660 x 1,801 NM").
+A React component that displays the current viewport dimensions in geographic units. For the fixed 800 × 600 pixel, zoom 5 view centered at latitude 37°, it shows "844 x 633 NM".
 
 #### Basic Usage
 
@@ -105,10 +105,10 @@ Accepts all standard HTML span attributes (`style`, `onClick`, `data-*`, etc.).
 
 The component displays: `{width} x {height} {UNIT}`
 
-**Examples:**
-- `"660 x 1,801 NM"` - US formatting, nautical miles
-- `"1,134 x 3,336 km"` - US formatting, kilometers
-- `"1.134 x 3.336 km"` - German formatting, kilometers
+**Examples for bounds `[-82, 22, -71, 52]`, zoom `5`, width `800`, and height `600`:**
+- `"844 x 633 NM"` - US formatting, nautical miles
+- `"1,563 x 1,172 km"` - US formatting, kilometers
+- `"1.563 x 1.172 km"` - German formatting, kilometers
 - `"-- x -- NM"` - Fallback when bounds unavailable
 
 ## Hooks
@@ -239,7 +239,7 @@ These events fire:
 
 The `getViewportSize` utility (used internally by `ViewportSize`) uses a **zoom-based Web Mercator calculation** for stable, predictable results:
 
-1. **Web Mercator Formula**: Calculates meters per pixel using `156543.03392 × cos(lat × π/180) / 2^zoom`
+1. **Web Mercator Formula**: Calculates meters per pixel using `(40,075,016.686 / 512) × cos(centerLatitude × π/180) / 2^zoom`; the 512-pixel basis matches the rendered map world.
 2. **Pixel-Based Dimensions**: Multiplies viewport pixel dimensions by meters-per-pixel
 3. **Latitude Adjustment**: Accounts for Mercator projection distortion at different latitudes
 4. **Unit Conversion**: Converts meters to requested unit (km, m, NM, mi, ft)
@@ -318,7 +318,7 @@ function MultiMapView() {
 
 ### getViewportSize
 
-Calculate and format viewport dimensions using zoom level and pixel dimensions. Uses the Web Mercator projection formula for stable, predictable results ideal for quick spatial orientation.
+Calculate and format viewport dimensions using zoom level and pixel dimensions. Uses the 512-pixel Web Mercator world basis for stable, predictable results ideal for quick spatial orientation.
 
 ```tsx
 import { getViewportSize } from '@accelint/map-toolkit/viewport';
@@ -331,17 +331,7 @@ getViewportSize({
   height: 600,
   unit: 'NM',
 });
-// Returns: "612 x 459 NM"
-
-// With different zoom level
-getViewportSize({
-  bounds: [-82, 22, -71, 52],
-  zoom: 8,
-  width: 800,
-  height: 600,
-  unit: 'km',
-});
-// Returns: "113 x 85 km"
+// Returns: "844 x 633 NM"
 
 // With useMapViewport for dynamic updates
 function CustomViewportDisplay({ mapId }: { mapId: UniqueId }) {
@@ -372,10 +362,10 @@ function CustomViewportDisplay({ mapId }: { mapId: UniqueId }) {
 
 #### Calculation Method
 
-Uses the Web Mercator projection formula:
+Uses the 512-pixel Web Mercator projection formula:
 
 ```
-metersPerPixel = 156543.03392 × cos(centerLatitude × π/180) / 2^zoom
+metersPerPixel = (40,075,016.686 / 512) × cos(centerLatitude × π/180) / 2^zoom
 width = pixelWidth × metersPerPixel
 height = pixelHeight × metersPerPixel
 ```

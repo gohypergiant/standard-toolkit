@@ -15,6 +15,7 @@ import {
   DISTANCE_UNIT_SYMBOLS,
   METERS_PER_UNIT,
 } from '@accelint/constants/units';
+import { WEB_MERCATOR_TILE_SIZE } from '../deckgl/shared/web-mercator';
 import { createLoggerDomain } from '../shared/logger';
 import type { GetViewportSizeArgs } from './types';
 
@@ -22,17 +23,19 @@ const logger = createLoggerDomain('[Viewport]');
 
 const numberFormatter = Intl.NumberFormat('en-US');
 
-/**
- * Web Mercator constant: meters per pixel at zoom 0, equator.
- * This is Earth's circumference (40075016.686m) divided by 256 (tile size).
- */
-const METERS_PER_PIXEL_AT_ZOOM_0 = 156543.03392;
+/** Earth's equatorial circumference in meters for Web Mercator projection. */
+const EARTH_CIRCUMFERENCE_METERS = 40_075_016.686;
+
+/** Web Mercator meters per pixel at zoom 0 on the equator. */
+const METERS_PER_PIXEL_AT_ZOOM_0 =
+  EARTH_CIRCUMFERENCE_METERS / WEB_MERCATOR_TILE_SIZE;
 
 /**
- * Returns a formatted viewport size string i.e. `660 x 1,801 NM`
+ * Returns a formatted viewport size string such as `844 x 633 NM`.
  *
- * Calculates the geographic distance of the viewport using zoom level and
- * pixel dimensions with the Web Mercator projection formula. This approach
+ * Calculates the geographic distance from the zoom level and pixel dimensions
+ * with the 512-pixel Web Mercator world basis. The meters-per-pixel formula is
+ * `(40_075_016.686 / 512) × cos(centerLatitude × π / 180) / 2^zoom`, which
  * provides stable results without the edge cases of bounds-based calculations.
  *
  * @param args - Viewport size calculation arguments
@@ -42,15 +45,18 @@ const METERS_PER_PIXEL_AT_ZOOM_0 = 156543.03392;
  * @param args.height - Viewport height in pixels
  * @param args.unit - Unit symbol: `km | m | NM | mi | ft`. Defaults to `NM`
  * @param args.formatter - Number formatter for localization (defaults to en-US)
- * @returns Formatted string like "660 x 1,801 NM" or "-- x -- NM" if invalid
+ * @returns Formatted string like "844 x 633 NM" or "-- x -- NM" if invalid
  *
  * @example
  * ```typescript
- * getViewportSize({ bounds: [-82, 22, -71, 52], zoom: 5, width: 800, height: 600, unit: 'NM' })
- * // returns "612 x 459 NM"
- *
- * getViewportSize({ bounds: [170, 50, -170, 60], zoom: 4, width: 1024, height: 768, unit: 'km' })
- * // returns "2,050 x 1,538 km"
+ * getViewportSize({
+ *   bounds: [-82, 22, -71, 52],
+ *   zoom: 5,
+ *   width: 800,
+ *   height: 600,
+ *   unit: 'NM',
+ * })
+ * // returns "844 x 633 NM"
  * ```
  */
 export function getViewportSize({
@@ -94,7 +100,7 @@ export function getViewportSize({
   const centerLat = (minLat + maxLat) / 2;
 
   // Web Mercator formula: meters per pixel at given zoom and latitude
-  // Resolution = 156543.03392 * cos(latitude * π/180) / 2^zoom
+  // Resolution = (Earth circumference / 512) * cos(latitude * π/180) / 2^zoom
   const metersPerPixel =
     (METERS_PER_PIXEL_AT_ZOOM_0 * Math.cos((centerLat * Math.PI) / 180)) /
     2 ** zoom;
