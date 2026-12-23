@@ -219,6 +219,32 @@ describe('utm/mgrs', () => {
       expect(parseUtm).toThrow(Error);
       expect(parseUtm).toThrow('invalid UTM coordinate ‘Cambridge’');
     });
+
+    test.each([
+      '1e1 N 500000 4000000',
+      '0x12 N 500000 4000000',
+      '1.0 N 500000 4000000',
+    ])('rejects a zone that is not one or two digits: %s', (utmCoord) => {
+      const parseUtm = () => Utm.parse(utmCoord);
+
+      expect(parseUtm).toThrow(`invalid UTM coordinate ‘${utmCoord}’`);
+    });
+  });
+
+  describe('MGRS fractional metres', () => {
+    test('constructor keeps fractional easting and northing below 100 km', () => {
+      const mgrs = new Mgrs(31, 'U', 'D', 'Q', 99999.5, 99999.5);
+
+      expect(mgrs.easting).toBe(99999.5);
+      expect(mgrs.northing).toBe(99999.5);
+      expect(mgrs.toString()).toBe('31U DQ 99999 99999');
+    });
+
+    test('constructor rejects easting or northing of 100 km or more', () => {
+      const createMgrs = () => new Mgrs(31, 'U', 'D', 'Q', 100000, 0);
+
+      expect(createMgrs).toThrow('invalid MGRS easting ‘100000’');
+    });
   });
 
   describe('toString', () => {
@@ -285,6 +311,22 @@ describe('utm/mgrs', () => {
       const parseMgrs = () => Mgrs.parse('New York');
       expect(parseMgrs).toThrow(Error);
       expect(parseMgrs).toThrow('invalid MGRS grid reference ‘New York’');
+    });
+
+    test.each([
+      ['trailing characters', '31UDQ4825111932ZZZ'],
+      ['leading characters', 'ZZZ31UDQ4825111932'],
+      ['more than 10 digits', '31UDQ482511193212345'],
+    ])('rejects a compact reference with %s', (_label, mgrsGridRef) => {
+      const parseMgrs = () => Mgrs.parse(mgrsGridRef);
+
+      expect(parseMgrs).toThrow(`invalid MGRS grid reference ‘${mgrsGridRef}’`);
+    });
+
+    test('accepts a compact reference with surrounding whitespace', () => {
+      expect(Mgrs.parse(' 31UDQ4825111932 ').toString()).toBe(
+        '31U DQ 48251 11932',
+      );
     });
   });
 
@@ -717,7 +759,7 @@ describe('utm/mgrs', () => {
 
     test('MGRS 10-digit+decimals', () => {
       expect(Mgrs.parse('12S TC 52000.123 86000.123').toUtm().toString(3)).toBe(
-        '12 N 252000.000 3786000.000',
+        '12 N 252000.123 3786000.123',
       );
     });
 
@@ -727,9 +769,9 @@ describe('utm/mgrs', () => {
       );
     });
 
-    test('MGRS-UTM truncate', () => {
+    test('MGRS-UTM keeps fractional metres, which UTM rounds', () => {
       expect(Mgrs.parse('12S TC 52999.999 86999.999').toUtm().toString()).toBe(
-        '12 N 252999 3786999',
+        '12 N 253000 3787000',
       );
     });
   });

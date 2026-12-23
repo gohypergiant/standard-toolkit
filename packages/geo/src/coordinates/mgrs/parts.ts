@@ -17,7 +17,8 @@ import { type GridPartsResult, isGridProjectable } from '../utm/parts';
  * Structured MGRS grid parts for a signed `[lat, lon]` coordinate.
  *
  * `zone`/`band`/`e100k`/`n100k` identify the grid square; `easting`/`northing`
- * are the within-square metre values (`0`–`99999`) prior to truncation.
+ * are the within-square metre values (`0` up to, but not including, `100000`)
+ * prior to truncation; `formatMgrsParts` truncates them to whole metres.
  */
 export type MgrsParts = {
   zone: number;
@@ -45,7 +46,7 @@ export type MgrsParts = {
  * @example
  * ```typescript
  * toMgrsParts([38.8977, -77.0365]);
- * // { ok: true, value: { zone: 18, band: 'S', e100k: 'U', n100k: 'J', easting: 23394.29…, northing: 7395.63… } }
+ * // { ok: true, value: { zone: 18, band: 'S', e100k: 'U', n100k: 'J', easting: 23394.296412, northing: 7395.63384 } }
  * ```
  *
  * @example

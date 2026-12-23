@@ -52,7 +52,7 @@ const E100K_LETTERS = ['ABCDEFGH', 'JKLMNPQR', 'STUVWXYZ'] as const;
 const N100K_LETTERS = ['ABCDEFGHJKLMNPQRSTUV', 'FGHJKLMNPQRSTUVABCDE'] as const;
 
 const BAND_NORTHING_CACHE = new Map<string, number>();
-const COMPACT_MGRS_RE = /(\d\d?[A-Z])([A-Z]{2})(\d{2,10})/i;
+const COMPACT_MGRS_RE = /^(\d\d?[A-Z])([A-Z]{2})(\d{2,10})$/i;
 const GZD_RE = /(\d\d?)([A-Z])/i;
 const VALID_PRECISIONS = new Set([2, 4, 6, 8, 10]);
 const WHITESPACE_RE = /\s/;
@@ -148,10 +148,10 @@ class Mgrs {
     if (Number.isNaN(northingNumber)) {
       errors.push(`invalid MGRS northing ‘${northing}’`);
     }
-    if (eastingNumber < 0 || eastingNumber > 99999) {
+    if (eastingNumber < 0 || eastingNumber >= 100e3) {
       errors.push(`invalid MGRS easting ‘${easting}’`);
     }
-    if (northingNumber < 0 || northingNumber > 99999) {
+    if (northingNumber < 0 || northingNumber >= 100e3) {
       errors.push(`invalid MGRS northing ‘${northing}’`);
     }
     if (!datum?.ellipsoid) {
@@ -165,8 +165,9 @@ class Mgrs {
     this.band = band;
     this.e100k = e100k;
     this.n100k = n100k;
-    this.easting = Math.floor(eastingNumber);
-    this.northing = Math.floor(northingNumber);
+    // fractional metres are kept; toString() truncates to the requested precision
+    this.easting = eastingNumber;
+    this.northing = northingNumber;
     this.datum = datum;
   }
 
@@ -237,12 +238,14 @@ class Mgrs {
       throw new Error(`invalid MGRS grid reference ‘${mgrsGridRef}’`);
     }
 
+    const trimmedMgrsGridRef = mgrsGridRef.trim();
     let newMgrsGridRef = mgrsGridRef;
 
     // check for military-style grid reference with no separators
-    if (!WHITESPACE_RE.exec(mgrsGridRef.trim())) {
-      // convert mgrsGridRef to standard space-separated format
-      const ref = COMPACT_MGRS_RE.exec(mgrsGridRef);
+    if (!WHITESPACE_RE.exec(trimmedMgrsGridRef)) {
+      // convert mgrsGridRef to standard space-separated format; the pattern is anchored so
+      // leading/trailing characters and more than 10 digits are rejected, not ignored
+      const ref = COMPACT_MGRS_RE.exec(trimmedMgrsGridRef);
       if (!ref) {
         throw new Error(`invalid MGRS grid reference ‘${mgrsGridRef}’`);
       }
@@ -380,9 +383,9 @@ class UtmMgrs extends Utm {
     // biome-ignore lint/style/noNonNullAssertion: N100K_LETTERS[(zone - 1) % 2] is guaranteed to be non-null for valid zone numbers
     const n100k = N100K_LETTERS[(zone - 1) % 2]!.charAt(row);
 
-    // truncate easting/northing to within 100km grid square & round to 1-metre precision
-    const easting = Math.floor(this.easting % 100e3);
-    const northing = Math.floor(this.northing % 100e3);
+    // truncate easting/northing to within 100km grid square & round to nm precision
+    const easting = Number((this.easting % 100e3).toFixed(6));
+    const northing = Number((this.northing % 100e3).toFixed(6));
 
     return new Mgrs(zone, band, e100k, n100k, easting, northing);
   }
