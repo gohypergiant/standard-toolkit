@@ -1,7 +1,7 @@
 ---
-related: []
-last_touched_by: bearing-range
-last_touched_on: 2026-09-16
+related: [coordinate-formatting]
+last_touched_by: add-axis-order-golden-value-tests
+last_touched_on: 2026-12-22
 ---
 
 # Bearing-Range Measurement
@@ -11,6 +11,8 @@ last_touched_on: 2026-09-16
 Interactive drag-to-measure tool providing great-circle distance (km + NM) and true bearing (0-360°) between two map points, rendered at the line's midpoint.
 
 ## Related Specs
+
+- [coordinate-formatting](../coordinate-formatting/spec.md) - Structured, per-part coordinate formatting (DD/DDM/DMS/MGRS/UTM) in `@accelint/geo` — the parts data model, carry/precision rules, boundary handling, and out-of-range signaling that string formatters compose over.
 
 ## Requirements
 
@@ -260,6 +262,15 @@ The system SHALL provide `bearing(pointA, pointB)` and `distance(pointA, pointB)
 #### Scenario: Geodesic midpoint
 - **WHEN** pointA is `[0.0, 0.0]` and pointB is `[10.0, 0.0]`
 - **THEN** `geo.midpoint(pointA, pointB)` returns the point halfway along the great-circle path (`[5.0, 0.0]`)
+
+#### Scenario: Known locations use longitude-first geodesy tuples
+- **GIVEN** London `[-0.1278, 51.5074]` and Paris `[2.3522, 48.8566]`, where each
+  tuple is `[longitude, latitude]`
+- **WHEN** `geo.distance` and `geo.bearing` calculate the trip from London to Paris
+- **THEN** the distance is approximately `343556` meters and the initial bearing is
+  approximately `148.1°`
+- **THEN** passing the same numeric values as `[latitude, longitude]` produces
+  different finite values rather than the London-to-Paris result
 
 ### Requirement: Formatters package SHALL export formatBearing function
 The system SHALL provide `formatBearing(degrees)` in `@accelint/formatters` that normalizes and formats bearing values with zero-padding and degree symbol.

@@ -173,20 +173,23 @@ describe('Coordinate Utils', () => {
       expect(result?.[7]).toBe('W'); // Lon direction
     });
 
-    it('converts DD value to MGRS segments', () => {
-      const result = convertDDToDisplaySegments(newYorkCity, 'mgrs');
-      expect(result).toBeTruthy();
-      expect(result?.length).toBe(5);
-      expect(result?.[0]).toBe('18'); // Zone
-      expect(result?.[1]).toBe('T'); // Band
+    it('converts New York DD value to exact MGRS segments', () => {
+      expect(convertDDToDisplaySegments(newYorkCity, 'mgrs')).toEqual([
+        '18',
+        'T',
+        'WL',
+        '83959',
+        '07350',
+      ]);
     });
 
-    it('converts DD value to UTM segments', () => {
-      const result = convertDDToDisplaySegments(newYorkCity, 'utm');
-      expect(result).toBeTruthy();
-      expect(result?.length).toBe(4);
-      expect(result?.[0]).toBe('18'); // Zone
-      expect(result?.[1]).toBe('N'); // Hemisphere
+    it('converts New York DD value to exact UTM segments', () => {
+      expect(convertDDToDisplaySegments(newYorkCity, 'utm')).toEqual([
+        '18',
+        'N',
+        '583959',
+        '4507351',
+      ]);
     });
 
     it('returns null for invalid coordinate value (lat > 90)', () => {
@@ -383,28 +386,24 @@ describe('Coordinate Utils', () => {
       expect(backToDD?.lon).toBeCloseTo(newYorkCity.lon, 2);
     });
 
-    it('successfully converts DD → MGRS → DD', () => {
-      const mgrsSegments = convertDDToDisplaySegments(newYorkCity, 'mgrs');
-      expect(mgrsSegments).toBeTruthy();
-      if (!mgrsSegments) {
-        throw new Error('MGRS segments conversion failed');
-      }
+    it('converts exact New York MGRS segments back to DD', () => {
+      const backToDD = convertDisplaySegmentsToDD(
+        ['18', 'T', 'WL', '83959', '07350'],
+        'mgrs',
+      );
 
-      const backToDD = convertDisplaySegmentsToDD(mgrsSegments, 'mgrs');
-      expect(backToDD).toBeTruthy();
-      // MGRS conversion has less precision
+      expect(backToDD).not.toBeNull();
       expect(backToDD?.lat).toBeCloseTo(newYorkCity.lat, 1);
       expect(backToDD?.lon).toBeCloseTo(newYorkCity.lon, 1);
     });
 
-    it('successfully converts DD → UTM → DD', () => {
-      const utmSegments = convertDDToDisplaySegments(newYorkCity, 'utm');
-      expect(utmSegments).toBeTruthy();
-      expect(utmSegments?.length).toBe(4); // UTM has 4 segments
+    it('converts exact New York UTM segments back to DD', () => {
+      const backToDD = convertDisplaySegmentsToDD(
+        ['18', 'N', '583959', '4507351'],
+        'utm',
+      );
 
-      const backToDD = convertDisplaySegmentsToDD(utmSegments!, 'utm');
-      expect(backToDD).toBeTruthy();
-      // UTM conversion has good precision
+      expect(backToDD).not.toBeNull();
       expect(backToDD?.lat).toBeCloseTo(newYorkCity.lat, 4);
       expect(backToDD?.lon).toBeCloseTo(newYorkCity.lon, 4);
     });
@@ -755,34 +754,28 @@ describe('Coordinate Utils - Paste Handling', () => {
       expect(dmsMatch?.value.lon).toBeCloseTo(-74.006, 2);
     });
 
-    it('parses valid MGRS coordinate', () => {
-      const matches = parseCoordinatePaste('18T WL 80654 06346');
+    it('parses the exact New York MGRS coordinate', () => {
+      const matches = parseCoordinatePaste('18T WL 83959 07350');
+      const mgrsMatch = matches.find((match) => match.format === 'mgrs');
 
-      expect(matches.length).toBeGreaterThan(0);
-      expect(matches.some((m) => m.format === 'mgrs')).toBe(true);
-
-      const mgrsMatch = matches.find((m) => m.format === 'mgrs');
-      expect(mgrsMatch?.value.lat).toBeTruthy();
-      expect(mgrsMatch?.value.lon).toBeTruthy();
-      expect(mgrsMatch?.displayString).toContain('18T');
+      expect(mgrsMatch).toMatchObject({
+        format: 'mgrs',
+        value: expect.any(Object),
+      });
+      expect(mgrsMatch?.value.lat).toBeCloseTo(testCoordinate.lat, 1);
+      expect(mgrsMatch?.value.lon).toBeCloseTo(testCoordinate.lon, 1);
     });
 
-    it('parses valid UTM coordinate', () => {
-      // NOTE: The geo package has issues with UTM parsing, so this may not work
-      // Try parsing a UTM coordinate
-      const matches = parseCoordinatePaste('18N 585628 4511644');
+    it('parses the exact New York UTM coordinate', () => {
+      const matches = parseCoordinatePaste('18N 583959 4507351');
+      const utmMatch = matches.find((match) => match.format === 'utm');
 
-      // UTM parsing may not work due to geo package limitations
-      // We just verify it doesn't crash and returns a reasonable result
-      if (matches.length > 0) {
-        expect(matches.some((m) => m.format === 'utm')).toBe(true);
-        const utmMatch = matches.find((m) => m.format === 'utm');
-        expect(utmMatch?.value.lat).toBeTruthy();
-        expect(utmMatch?.value.lon).toBeTruthy();
-      } else {
-        // If UTM parsing doesn't work, that's expected given the geo package issues
-        expect(true).toBe(true);
-      }
+      expect(utmMatch).toMatchObject({
+        format: 'utm',
+        value: expect.any(Object),
+      });
+      expect(utmMatch?.value.lat).toBeCloseTo(testCoordinate.lat, 4);
+      expect(utmMatch?.value.lon).toBeCloseTo(testCoordinate.lon, 4);
     });
 
     it('returns empty array for invalid coordinate text', () => {

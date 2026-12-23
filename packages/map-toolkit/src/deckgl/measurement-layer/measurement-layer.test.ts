@@ -101,6 +101,21 @@ describe('MeasurementLayer', () => {
       ]);
     });
 
+    it('should render the known longitude-first London-to-Paris label', () => {
+      const layer = makeLayer({
+        pointA: [-0.1278, 51.5074],
+        pointB: [2.3522, 48.8566],
+      });
+      const labelLayer = layer.renderLayers()[2] as TextLayer<{ text: string }>;
+
+      expect(labelLayer.props.data).toEqual([
+        {
+          position: expect.any(Array),
+          text: '343.6 km / 185.5 NM | BRG: 148°',
+        },
+      ]);
+    });
+
     it('should draw the path as 65 great-circle vertices with the endpoints on its first and last vertex', () => {
       const layer = makeLayer();
 

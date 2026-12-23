@@ -1,7 +1,7 @@
 ---
-related: [api-doc-generation, coordinate-grid-layers, coordinate-validity]
-last_touched_by: fix-coordinate-tile-docs
-last_touched_on: 2026-12-21
+related: [api-doc-generation, bearing-range-measurement, coordinate-grid-layers, coordinate-validity]
+last_touched_by: add-axis-order-golden-value-tests
+last_touched_on: 2026-12-22
 ---
 
 ## Purpose
@@ -11,6 +11,7 @@ Structured, per-part coordinate formatting (DD/DDM/DMS/MGRS/UTM) in `@accelint/g
 ## Related Specs
 
 - [api-doc-generation](../api-doc-generation/spec.md) - Automated generation of TypeScript/React API reference documentation from source code, outputting to a centralized documentation site structure.
+- [bearing-range-measurement](../bearing-range-measurement/spec.md) - Interactive drag-to-measure tool providing great-circle distance (km + NM) and true bearing (0-360°) between two map points, rendered at the line's midpoint.
 - [coordinate-grid-layers](../coordinate-grid-layers/spec.md) - Defines requirements for the coordinate grid layer system in `@accelint/map-toolkit`.
 - [coordinate-validity](../coordinate-validity/spec.md) - Defines which coordinate strings produce a trustworthy normalized Coordinate and ensures a valid result always contains finite, in-range latitude and longitude.
 
@@ -285,6 +286,17 @@ scope.
 - **WHEN** a parts function is called
 - **THEN** geo does not wrap or normalize the value; normalization remains
   the caller's responsibility via map-toolkit's `normalizeLongitude`
+
+#### Scenario: Grid parts preserve latitude-first tuple meaning
+
+- **GIVEN** New York as `[40.7128, -74.006]` and the position-swapped tuple
+  `[-74.006, 40.7128]`, with both tuples numerically valid and in the grid band
+- **WHEN** each tuple is converted to UTM and MGRS parts
+- **THEN** the New York tuple returns UTM `18N 583959 4507351` and MGRS
+  `18T WL 83959 07350`
+- **THEN** the position-swapped tuple returns distinct, successful grid parts
+  in UTM zone `37S` and MGRS zone `37`, band `C`, proving the first grid tuple
+  element is latitude and the second is longitude
 
 ### Requirement: Magnitudes render and parse in plain decimal notation
 
