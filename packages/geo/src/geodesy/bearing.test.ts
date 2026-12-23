@@ -49,11 +49,19 @@ describe('bearing', () => {
       expect(result).toBeLessThan(270);
     });
 
-    it('computes correct bearing from London to Paris (~148°)', () => {
-      // London: [-0.1278, 51.5074], Paris: [2.3522, 48.8566]
-      const result = bearing([-0.1278, 51.5074], [2.3522, 48.8566]);
+    it('retains longitude-first London-to-Paris bearing when swapped tuples are also valid', () => {
+      const london: [number, number] = [-0.1278, 51.5074];
+      const paris: [number, number] = [2.3522, 48.8566];
+      const swappedLondon: [number, number] = [51.5074, -0.1278];
+      const swappedParis: [number, number] = [48.8566, 2.3522];
 
-      expect(result).toBeCloseTo(148.1, 0);
+      const londonToParis = bearing(london, paris);
+      const swappedBearing = bearing(swappedLondon, swappedParis);
+
+      expect(londonToParis).toBeCloseTo(148.1, 0);
+      expect(Number.isFinite(swappedBearing)).toBe(true);
+      expect(swappedBearing).toBeCloseTo(313.1, 0);
+      expect(swappedBearing).not.toBeCloseTo(londonToParis, 0);
     });
   });
 

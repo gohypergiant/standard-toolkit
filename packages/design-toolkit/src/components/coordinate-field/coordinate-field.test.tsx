@@ -1251,53 +1251,61 @@ describe('CoordinateField', () => {
       );
     });
 
-    it('detects and applies complete MGRS coordinate paste', async () => {
+    it('detects and applies complete New York MGRS coordinate paste', async () => {
       const user = userEvent.setup();
       const onChange = vi.fn();
       render(
         <CoordinateField label='Location' format='mgrs' onChange={onChange} />,
       );
 
-      const zoneInput = screen.getByLabelText('MGRS zone');
-      await user.click(zoneInput);
+      await user.click(screen.getByLabelText('MGRS zone'));
+      await user.paste('18T WL 83959 07350');
 
-      await user.paste('18T WL 80654 06346');
-
-      // Wait for paste to be processed and coordinate to be applied
       await waitFor(
         () => {
-          expect(onChange).toHaveBeenCalled();
+          expect(onChange).toHaveBeenCalledTimes(1);
         },
         { timeout: 200 },
       );
-      const value = onChange.mock.lastCall?.[0];
-      expect(value.lat).toBeTruthy();
-      expect(value.lon).toBeTruthy();
+
+      expect(screen.getByLabelText('MGRS zone')).toHaveValue('18');
+      expect(screen.getByLabelText('MGRS band')).toHaveValue('T');
+      expect(screen.getByLabelText('MGRS grid square')).toHaveValue('WL');
+      expect(screen.getByLabelText('MGRS easting')).toHaveValue('83959');
+      expect(screen.getByLabelText('MGRS northing')).toHaveValue('07350');
+
+      const [value] = onChange.mock.lastCall ?? [];
+      expect(value).not.toBeNull();
+      expect(value?.lat).toBeCloseTo(40.7128, 1);
+      expect(value?.lon).toBeCloseTo(-74.006, 1);
     });
 
-    it('detects and applies complete UTM coordinate paste', async () => {
+    it('detects and applies complete New York UTM coordinate paste', async () => {
       const user = userEvent.setup();
       const onChange = vi.fn();
       render(
         <CoordinateField label='Location' format='utm' onChange={onChange} />,
       );
 
-      const zoneInput = screen.getByLabelText('UTM zone');
-      await user.click(zoneInput);
+      await user.click(screen.getByLabelText('UTM zone'));
+      await user.paste('18N 583959 4507351');
 
-      await user.paste('18N 585628 4511644');
+      await waitFor(
+        () => {
+          expect(onChange).toHaveBeenCalledTimes(1);
+        },
+        { timeout: 200 },
+      );
 
-      // If paste succeeded, verify the coordinate was parsed correctly
-      // Note: UTM paste may not be fully supported in JSDOM, so we check if it was called
-      if (onChange.mock.lastCall) {
-        const value = onChange.mock.lastCall[0];
-        expect(value).toBeTruthy();
-        expect(value.lat).toBeTruthy();
-        expect(value.lon).toBeTruthy();
-      } else {
-        // Explicitly document that paste may not work in JSDOM for UTM format
-        expect(onChange).not.toHaveBeenCalled();
-      }
+      expect(screen.getByLabelText('UTM zone')).toHaveValue('18');
+      expect(screen.getByLabelText('UTM hemisphere')).toHaveValue('N');
+      expect(screen.getByLabelText('UTM easting')).toHaveValue('583959');
+      expect(screen.getByLabelText('UTM northing')).toHaveValue('4507351');
+
+      const [value] = onChange.mock.lastCall ?? [];
+      expect(value).not.toBeNull();
+      expect(value?.lat).toBeCloseTo(40.7128, 4);
+      expect(value?.lon).toBeCloseTo(-74.006, 4);
     });
 
     it('calls onError callback when invalid coordinate is pasted', async () => {
