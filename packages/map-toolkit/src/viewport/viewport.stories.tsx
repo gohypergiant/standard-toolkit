@@ -18,6 +18,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const BASE_MAP_STORY_ID = uuid();
 
+const FIXED_VIEW_STATE = {
+  latitude: 37,
+  longitude: -76.5,
+  zoom: 5,
+} as const;
+
 const meta: Meta = {
   title: 'Viewport',
   args: {
@@ -36,11 +42,15 @@ type Story = StoryObj<typeof meta>;
 
 export const BasicUsage: Story = {
   render: ({ unit }) => (
-    <>
-      <BaseMap id={BASE_MAP_STORY_ID} className='h-screen w-screen' />
+    <div className='relative h-[600px] w-[800px]'>
+      <BaseMap
+        id={BASE_MAP_STORY_ID}
+        className='absolute inset-0'
+        initialViewState={FIXED_VIEW_STATE}
+      />
       <ActionBar className='absolute right-l bottom-xxl'>
         <ViewportSizeComponent instanceId={BASE_MAP_STORY_ID} unit={unit} />
       </ActionBar>
-    </>
+    </div>
   ),
 };

@@ -38,16 +38,14 @@ describe('ViewportSize', () => {
     expect(screen.getByText('-- x -- NM')).toBeInTheDocument();
   });
 
-  it('renders viewport size when bounds are available', async () => {
-    render(
-      <ViewportSize instanceId={instanceId} data-testid='viewport-size' />,
-    );
+  it('renders the corrected standard viewport size after its event', async () => {
+    render(<ViewportSize instanceId={instanceId} />);
 
     const payload: MapViewportPayload = {
       id: instanceId,
-      latitude: 37.7749,
-      longitude: -122.4194,
-      zoom: 10,
+      latitude: 37,
+      longitude: -76.5,
+      zoom: 5,
       bounds: [-82, 22, -71, 52],
       width: 800,
       height: 600,
@@ -58,9 +56,7 @@ describe('ViewportSize', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByTestId('viewport-size').textContent).toMatch(
-        /^\d{1,3}(,\d{3})* x \d{1,3}(,\d{3})* NM$/,
-      );
+      expect(screen.getByText('844 x 633 NM')).toBeInTheDocument();
     });
   });
 

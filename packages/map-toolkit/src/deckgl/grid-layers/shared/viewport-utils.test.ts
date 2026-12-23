@@ -13,6 +13,7 @@
 import { GRID_LATITUDE_MAX, GRID_LATITUDE_MIN } from '@accelint/geo';
 import { Bounds, Unit } from '@ngageoint/grid-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { WEB_MERCATOR_TILE_SIZE } from '../../shared/web-mercator';
 import { getViewportBounds } from './viewport-utils';
 import type { Viewport } from '@deck.gl/core';
 
@@ -47,19 +48,67 @@ describe('getViewportBounds', () => {
     vi.mocked(Bounds.bounds).mockClear();
   });
 
-  it('should return full bounds when viewport is wider than the world', () => {
-    // worldPixelWidth = 512 * 2^0 = 512; viewport.width (512) >= worldPixelWidth
-    const viewport = makeViewport(0, 512, 400, vi.fn());
-    const result = getViewportBounds(viewport);
-    expect(result).toBeDefined();
-    expect(vi.mocked(Bounds.bounds)).toHaveBeenCalledWith(
-      -180,
-      GRID_LATITUDE_MIN,
-      180,
-      GRID_LATITUDE_MAX,
-      Unit.DEGREE,
-    );
-  });
+  it.each([0, 5])(
+    'should unproject just below the world width at zoom %i',
+    (zoom) => {
+      const worldPixelWidth = WEB_MERCATOR_TILE_SIZE * 2 ** zoom;
+      const unproject = vi
+        .fn()
+        .mockReturnValueOnce([-10, 50])
+        .mockReturnValueOnce([20, 30]);
+      const viewport = makeViewport(zoom, worldPixelWidth - 1, 400, unproject);
+
+      getViewportBounds(viewport);
+
+      expect(unproject).toHaveBeenCalledTimes(2);
+      expect(unproject).toHaveBeenNthCalledWith(1, [0, 0]);
+      expect(unproject).toHaveBeenNthCalledWith(2, [worldPixelWidth - 1, 400]);
+      expect(vi.mocked(Bounds.bounds)).toHaveBeenCalledWith(
+        -10,
+        30,
+        20,
+        50,
+        Unit.DEGREE,
+      );
+    },
+  );
+
+  it.each([
+    [0, 0],
+    [0, 1],
+    [5, 0],
+    [5, 1],
+  ])(
+    'should return global bounds without unprojecting at zoom %i when viewport width is world width plus %i',
+    (zoom, additionalWidth) => {
+      const worldPixelWidth = WEB_MERCATOR_TILE_SIZE * 2 ** zoom;
+      const unproject = vi.fn();
+      const viewport = makeViewport(
+        zoom,
+        worldPixelWidth + additionalWidth,
+        400,
+        unproject,
+      );
+
+      const result = getViewportBounds(viewport);
+
+      expect(result).toEqual({
+        minLon: -180,
+        minLat: GRID_LATITUDE_MIN,
+        maxLon: 180,
+        maxLat: GRID_LATITUDE_MAX,
+        unit: Unit.DEGREE,
+      });
+      expect(unproject).not.toHaveBeenCalled();
+      expect(vi.mocked(Bounds.bounds)).toHaveBeenCalledWith(
+        -180,
+        GRID_LATITUDE_MIN,
+        180,
+        GRID_LATITUDE_MAX,
+        Unit.DEGREE,
+      );
+    },
+  );
 
   it('should return computed bounds for a normal viewport', () => {
     const unproject = vi

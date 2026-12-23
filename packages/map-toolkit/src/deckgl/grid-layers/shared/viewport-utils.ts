@@ -12,6 +12,7 @@
 
 import { GRID_LATITUDE_MAX, GRID_LATITUDE_MIN } from '@accelint/geo';
 import { Bounds, Unit } from '@ngageoint/grid-js';
+import { WEB_MERCATOR_TILE_SIZE } from '../../shared/web-mercator';
 import type { Viewport } from '@deck.gl/core';
 
 /**
@@ -37,8 +38,9 @@ export function getViewportBounds(viewport: Viewport): Bounds | undefined {
     // When the viewport is wide enough to show the entire globe,
     // unproject() only returns a partial longitude range. Detect this by
     // comparing the viewport pixel width to the Web Mercator world width
-    // (512 × 2^zoom). This works regardless of zoom level or window size.
-    const worldPixelWidth = 512 * 2 ** viewport.zoom;
+    // (`WEB_MERCATOR_TILE_SIZE` × 2^zoom). This works regardless of zoom level
+    // or window size.
+    const worldPixelWidth = WEB_MERCATOR_TILE_SIZE * 2 ** viewport.zoom;
     if (viewport.width >= worldPixelWidth) {
       return Bounds.bounds(
         -180,
