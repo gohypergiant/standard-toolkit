@@ -1226,20 +1226,18 @@ describe('Coordinate Utils - Paste Handling', () => {
       });
     });
 
-    it('handles longitude boundary -180 (normalizes to 180)', () => {
+    it('handles longitude boundary -180 (all formats available)', () => {
       const formats = getAllCoordinateFormats({ lat: 0, lon: -180 });
-      // -180° and 180° are the same meridian, so the system normalizes to 180
       expect(formats.dd.value).not.toBe('Invalid coordinate');
       expect(formats.dd.isValid).toBe(true);
-      // The coordinate system may normalize -180 to 180
       expect(formats.dd.value).toMatch(/180/);
       expect(formats.ddm.value).not.toBe('Invalid coordinate');
       expect(formats.ddm.isValid).toBe(true);
       expect(formats.dms.value).not.toBe('Invalid coordinate');
       expect(formats.dms.isValid).toBe(true);
-      // UTM/MGRS may or may not be available at ±180° depending on normalization
-      expect(formats.utm.value).not.toBe('Conversion failed');
-      expect(formats.mgrs.value).not.toBe('Conversion failed');
+      // Only +180° is excluded from the grid; -180° falls in UTM zone 1.
+      expect(formats.utm.isValid).toBe(true);
+      expect(formats.mgrs.isValid).toBe(true);
     });
 
     it('rejects latitude exceeding +90', () => {

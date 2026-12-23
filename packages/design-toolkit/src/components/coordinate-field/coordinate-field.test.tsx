@@ -1037,7 +1037,7 @@ describe('CoordinateField', () => {
       });
     });
 
-    it('keeps angular coordinate rows actionable and disables unavailable grid rows', async () => {
+    it('keeps the DD row copyable and disables unavailable grid rows', async () => {
       const user = userEvent.setup();
       const writeTextSpy = vi.spyOn(navigator.clipboard, 'writeText');
 
@@ -1069,8 +1069,9 @@ describe('CoordinateField', () => {
       expect(utmCopyButton).toBeDisabled();
 
       await user.click(ddCopyButton);
+
       await waitFor(() => {
-        expect(writeTextSpy).toHaveBeenCalledTimes(1);
+        expect(writeTextSpy).toHaveBeenCalledWith('0 N / 180 E');
       });
     });
 
