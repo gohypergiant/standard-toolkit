@@ -650,7 +650,7 @@ class LatLonSpherical {
     // vector to midpoint is sum of vectors to two points (no need to normalise)
     const C = { x: A.x + B.x, y: A.y + B.y, z: A.z + B.z };
 
-    const midPhi = Math.atan2(C.z, Math.hypot(C.x, C.y));
+    const midPhi = Math.atan2(C.z, Math.sqrt(C.x * C.x + C.y * C.y));
     const midLambda = lambda1 + Math.atan2(C.y, C.x);
 
     const lat = toDegrees(midPhi);
@@ -701,7 +701,7 @@ class LatLonSpherical {
       B * Math.cos(phi2) * Math.sin(lambda2);
     const z = A * Math.sin(phi1) + B * Math.sin(phi2);
 
-    const phi3 = Math.atan2(z, Math.hypot(x, y));
+    const phi3 = Math.atan2(z, Math.sqrt(x * x + y * y));
     const lambda3 = Math.atan2(y, x);
 
     const lat = toDegrees(phi3);
@@ -1030,7 +1030,7 @@ class LatLonSpherical {
     // longitude at max latitude
     const midLambda = Math.atan2(-y, x);
     // deltaLambda from midLambda to intersection points
-    const deltaLambdaIntersect = Math.acos(z / Math.hypot(x, y));
+    const deltaLambdaIntersect = Math.acos(z / Math.sqrt(x * x + y * y));
 
     const lambdaIntersect1 = lambda1 + midLambda - deltaLambdaIntersect;
     const lambdaIntersect2 = lambda1 + midLambda + deltaLambdaIntersect;

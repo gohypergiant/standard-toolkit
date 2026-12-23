@@ -145,6 +145,9 @@ describe('creating a coordinate object', () => {
       expect(value.band).toBe('S');
       expect(value.e100k).toBe('U');
       expect(value.n100k).toBe('J');
+      // Within-square metres keep their fraction; truncation happens when formatting.
+      expect(value.easting).toBeCloseTo(23394.296412, 6);
+      expect(value.northing).toBeCloseTo(7395.63384, 6);
     });
 
     it.each(GRID_REGRESSION_CASES)(
