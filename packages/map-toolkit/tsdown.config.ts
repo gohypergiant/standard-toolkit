@@ -34,6 +34,7 @@ export default defineConfig({
     // Additional internal files
     '!src/deckgl/shapes/display-shape-layer/shape-label-layer.ts',
     '!src/shared/logger.ts',
+    '!src/deckgl/shared/web-mercator.ts',
     '!src/maplibre/active-map-store.ts',
     '!src/deckgl/base-map/tilt-gesture.ts',
   ],

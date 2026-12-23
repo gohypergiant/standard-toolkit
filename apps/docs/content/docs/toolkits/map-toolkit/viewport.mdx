@@ -130,7 +130,7 @@ function BoundsDisplay({ mapId }: { mapId: string }) {
 
 ## ViewportSize
 
-Component displaying the current viewport dimensions in a specified unit. The fixed 800 × 600 pixel, zoom 5 view centered at latitude 37° displays `844 x 633 NM`.
+Component displaying the current viewport dimensions in a specified unit, for example `844 x 633 NM`.
 
 ### Usage
 
@@ -173,7 +173,7 @@ Inherits all standard `<span>` HTML attributes.
 import { ViewportSize } from '@accelint/map-toolkit/viewport';
 
 <ViewportSize instanceId={mapId} />
-// The fixed Storybook view (800 × 600 pixels, zoom 5, latitude 37°) renders: "844 x 633 NM"
+// Renders the current viewport size, for example "844 x 633 NM"
 ```
 
 #### Example: Custom unit and styling
@@ -186,7 +186,7 @@ import { ViewportSize } from '@accelint/map-toolkit/viewport';
   unit="km"
   className="text-sm text-gray-600"
 />
-// The fixed Storybook view (800 × 600 pixels, zoom 5, latitude 37°) renders: "1,563 x 1,172 km"
+// Renders the current viewport size, for example "1,563 x 1,172 km"
 ```
 
 #### Example: Multiple units in a dashboard
