@@ -255,6 +255,7 @@
     "./stadium": "./dist/stadium.js",
     "./star": "./dist/star.js",
     "./stop": "./dist/stop.js",
+    "./submarine": "./dist/submarine.js",
     "./success": "./dist/success.js",
     "./target": "./dist/target.js",
     "./tbm-launcher": "./dist/tbm-launcher.js",

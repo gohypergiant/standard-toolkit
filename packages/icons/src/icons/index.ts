@@ -243,6 +243,7 @@ export { default as StackCards } from './stack-cards';
 export { default as Stadium } from './stadium';
 export { default as Star } from './star';
 export { default as Stop } from './stop';
+export { default as Submarine } from './submarine';
 export { default as Success } from './success';
 export { default as Target } from './target';
 export { default as TbmLauncher } from './tbm-launcher';

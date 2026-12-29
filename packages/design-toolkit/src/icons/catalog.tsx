@@ -258,6 +258,7 @@ const icons: {
       { name: 'sm2', icon: <Icon.Sm2 /> },
       { name: 'sm3', icon: <Icon.Sm3 /> },
       { name: 'sm6', icon: <Icon.Sm6 /> },
+      { name: 'submarine', icon: <Icon.Submarine /> },
       { name: 'tbm-launcher', icon: <Icon.TbmLauncher /> },
       { name: 'thaad', icon: <Icon.Thaad /> },
       { name: 'troops', icon: <Icon.Troops /> },
