@@ -87,9 +87,15 @@ export function NoticeList({
         maxVisibleToasts: limit,
         wrapUpdate(fn) {
           if ('startViewTransition' in document) {
-            document.startViewTransition(() => {
+            const transition = document.startViewTransition(() => {
               flushSync(fn);
             });
+
+            // `ready` rejects when the browser skips the animation (document hidden,
+            // or superseded by a newer transition). The update still applies, so
+            // that is expected. Errors thrown by the update itself still surface
+            // through the transition's other promises.
+            transition.ready.catch(() => undefined);
           } else {
             fn();
           }
