@@ -18,7 +18,7 @@ import type { ErrorInfo, PropsWithChildren } from 'react';
 
 const mapLogger = createLoggerDomain('[Map]');
 
-function onError(err: Error, info: ErrorInfo) {
+function onError(err: unknown, info: ErrorInfo) {
   mapLogger
     .withMetadata({ componentStack: info.componentStack })
     .withError(err)
