@@ -18,7 +18,7 @@ import type { ErrorInfo, PropsWithChildren } from 'react';
 
 const logger = createLoggerDomain('[Divider]', 'error');
 
-function onError(err: Error, info: ErrorInfo) {
+function onError(err: unknown, info: ErrorInfo) {
   logger
     .withMetadata({ componentStack: info.componentStack })
     .withError(err)

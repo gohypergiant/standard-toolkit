@@ -23,7 +23,7 @@ const logger = getLogger({
   pretty: true,
 });
 
-function onError(err: Error, info: ErrorInfo) {
+function onError(err: unknown, info: ErrorInfo) {
   logger
     .withContext({ componentStack: info.componentStack })
     .withError(err)
