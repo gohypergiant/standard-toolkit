@@ -524,16 +524,14 @@ describe('CoordinateField', () => {
 
       it('converts DD value to MGRS segments', () => {
         const result = convertDDToDisplaySegments(newYorkCity, 'mgrs');
-        expect(result?.length).toBe(5);
-        expect(result?.[0]).toBe('18');
-        expect(result?.[1]).toBe('T');
+
+        expect(result).toEqual(['18', 'T', 'WL', '83959', '07350']);
       });
 
       it('converts DD value to UTM segments', () => {
         const result = convertDDToDisplaySegments(newYorkCity, 'utm');
-        expect(result?.length).toBe(4);
-        expect(result?.[0]).toBe('18');
-        expect(result?.[1]).toBe('N');
+
+        expect(result).toEqual(['18', 'N', '583959', '4507351']);
       });
 
       it('returns null for invalid coordinate value', () => {
