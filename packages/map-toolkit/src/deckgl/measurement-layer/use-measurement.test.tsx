@@ -311,6 +311,18 @@ describe('useMeasurement', () => {
       expect(result.current.distanceMeters).toBeCloseTo(343556, -2);
     });
 
+    it('calculates the known longitude-first London-to-Paris distance and bearing through drag events', () => {
+      const { result } = renderHook(() => useMeasurement(mapId));
+
+      emitDrag(MapEvents.dragStart, [-0.1278, 51.5074]);
+      emitDrag(MapEvents.drag, [2.3522, 48.8566]);
+
+      expect(result.current.pointA).toEqual([-0.1278, 51.5074]);
+      expect(result.current.pointB).toEqual([2.3522, 48.8566]);
+      expect(result.current.distanceMeters).toBeCloseTo(343556, -2);
+      expect(result.current.bearingDeg).toBeCloseTo(148.1, 0);
+    });
+
     it('calculates bearingDeg when both points are set', () => {
       const { result } = renderHook(() => useMeasurement(mapId));
 
