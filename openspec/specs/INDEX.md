@@ -2,11 +2,11 @@
 
 | Capability | Purpose | Related | Last touched by |
 | --- | --- | --- | --- |
-| api-doc-generation | Automated generation of TypeScript/React API reference documentation from source code, outputting to a centralized documentation site structure. | | |
+| api-doc-generation | Automated generation of TypeScript/React API reference documentation from source code into a centralized documentation site structure. | coordinate-formatting, coordinate-grid-layers | fix-coordinate-tile-docs |
 | barrel-generation | Defines how a package's root barrel file (by default `src/index.ts`) is derived from its source files: which files are indexed, which exports are re-exported, how names are ordered, bannered and formatted, and when nothing is written. Published packages expose these barrels as entry points, so every rule here is a public-API contract. | indexer-cli | configurable-indexer-cli  |
 | bearing-range-measurement | Interactive drag-to-measure tool providing great-circle distance (km + NM) and true bearing (0-360°) between two map points, rendered at the line's midpoint. |  | bearing-range |
-| coordinate-formatting | Structured per-part coordinate formatting for DD, DDM, DMS, MGRS, and UTM in `@accelint/geo`. | coordinate-validity | unpatched-geo-mgrs-utm-output |
-| coordinate-grid-layers | Defines requirements for the coordinate grid layer system in `@accelint/map-toolkit`. Provides `GARSLayer` and `MGRSLayer` as standalone deck.gl layers built on a shared `BaseGridLayer` abstraction. Covers rendering, zoom configuration, styling, and event bus integration. | | |
+| coordinate-formatting | Defines structured coordinate-formatting parts, precision/carry behavior, grid boundaries, and out-of-range signaling for `@accelint/geo`. | api-doc-generation, coordinate-grid-layers, coordinate-validity | fix-coordinate-tile-docs |
+| coordinate-grid-layers | Defines `@accelint/map-toolkit` GARS and MGRS deck.gl grid layers, including rendering, zoom, styling, and event-bus integration. | api-doc-generation, coordinate-formatting | fix-coordinate-tile-docs |
 | coordinate-validity | Defines valid, finite, in-range normalized coordinates. | coordinate-formatting | unpatched-geo-mgrs-utm-output |
 | core-peer-range | Defines which versions of `@accelint/core` the published `@accelint/dataset`, `bus`, `hotkey-manager`, `predicates`, `design-toolkit`, and `map-toolkit` accept as a peer, how that range behaves across releases, and how the repository's dependency check treats it. | dataset-field-schema, dataset-lens-accessors | fix-dataset-type-schema-gaps  |
 | css-light-dark-tokens | Generates CSS design tokens using the light-dark() function so each theme-aware value is defined once in a single declaration. |  | refactor-light-dark-css |

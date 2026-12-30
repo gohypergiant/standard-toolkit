@@ -49,9 +49,10 @@ const logger = createLoggerDomain('[CoordinateField]');
  * - DDM: ['40', '42.768', 'N', '74', '0.36', 'W']
  * - DMS: ['40', '42', '46.08', 'N', '74', '0', '21.6', 'W']
  *
- * Grid systems (MGRS/UTM) signal out-of-range latitudes through geo's
+ * Grid systems (MGRS/UTM) signal coordinates they cannot represent (latitudes
+ * outside 80°S–84°N, or a longitude of exactly +180°) through geo's
  * discriminated `{ ok }` result rather than by matching thrown error text; an
- * `ok: false` result maps to this module's poles sentinel.
+ * `ok: false` result maps to this module's unavailable-grid message.
  */
 
 import {
@@ -89,7 +90,7 @@ export const COORDINATE_EPSILON = 0.000001;
 export const COORDINATE_ERROR_MESSAGES = {
   INVALID: 'Invalid coordinate',
   CONVERSION_FAILED: 'Conversion failed',
-  NOT_AVAILABLE_AT_POLES: 'Not available at poles',
+  NOT_AVAILABLE_AT_POLES: 'MGRS and UTM unavailable for this coordinate',
 } as const;
 
 /**
@@ -454,8 +455,7 @@ export function parseCoordinateStringToSegments(
  * `toDdmParts`/`toDmsParts` per axis supply the numeric `degrees`/`minutes`/
  * `seconds` and `hemisphere` for the angular systems, and
  * `toMgrsParts`/`toUtmParts` supply the grid components. No coordinate string
- * is formatted and re-parsed. A grid `{ ok: false }` result (out-of-range
- * latitude) yields `null`.
+ * is formatted and re-parsed. A grid `{ ok: false }` result yields `null`.
  *
  * @param value - Coordinate value in DD format `{ lat: number, lon: number }`
  * @param format - Target display format
@@ -487,7 +487,7 @@ export function convertDDToDisplaySegments(
     // DD renders the signed values at 10 decimal places in fixed notation;
     // DDM/DMS use the parts functions' default display precision (minutes 4,
     // seconds 2); MGRS/UTM read the grid parts and branch on the discriminated
-    // out-of-range result.
+    // unavailable result.
     switch (format) {
       case 'dd':
         return [formatDecimalDegreesValue(lat), formatDecimalDegreesValue(lon)];
@@ -752,8 +752,8 @@ function isValidCoordinateValue(value: CoordinateValue | null): boolean {
  *
  * Composes the string from the given geo parts converter and renderer. Both
  * `toMgrsParts` and `toUtmParts` return a total `GridPartsResult` that never
- * throws, so an out-of-range latitude or the `+180°` antimeridian arrives as
- * `{ ok: false }` and maps to the poles sentinel — no thrown error, no matched
+ * throws, so an unavailable grid coordinate arrives as `{ ok: false }` and
+ * maps to the generic unavailable-grid message — no thrown error, no matched
  * error text.
  *
  * @template Parts - The grid parts shape the converter yields.
@@ -761,7 +761,7 @@ function isValidCoordinateValue(value: CoordinateValue | null): boolean {
  * @param lon - Signed longitude in decimal degrees.
  * @param toParts - Geo grid-parts converter (`toMgrsParts` or `toUtmParts`).
  * @param formatParts - Matching geo renderer (`formatMgrsParts` or `formatUtmParts`).
- * @returns The rendered grid string, or the poles sentinel marked invalid.
+ * @returns The rendered grid string, or the unavailable-grid message marked invalid.
  *
  * @internal
  */
@@ -791,9 +791,9 @@ function convertToGridResult<Parts>(
  *
  * DD renders the signed values with the shared decimal-degrees renderer;
  * DDM/DMS and MGRS/UTM compose the display string from @accelint/geo
- * structured parts. MGRS/UTM signal out-of-range latitudes through the
- * discriminated result rather than by matching geodesy error text, mapping to
- * the poles sentinel.
+ * structured parts. MGRS/UTM signal unavailable grid coordinates through the
+ * discriminated result rather than by matching thrown error text, mapping to
+ * the generic unavailable-grid message.
  *
  * @internal
  */
@@ -860,7 +860,7 @@ function convertToFormat(
  * Converts a Decimal Degrees coordinate to all 5 supported coordinate systems
  * for display in the format conversion popover.
  *
- * Each format is tried independently - if one fails (e.g., UTM/MGRS at poles),
+ * Each format is tried independently - if one fails (e.g., UTM/MGRS outside the grid band),
  * the others can still succeed.
  *
  * @param value - Coordinate value in DD format `{ lat: number, lon: number }`
@@ -882,8 +882,8 @@ function convertToFormat(
  * //   dd: { value: "90 N / 0 E", isValid: true },
  * //   ddm: { value: "90 0 N / 0 0 E", isValid: true },
  * //   dms: { value: "90 0 0 N / 0 0 0 E", isValid: true },
- * //   mgrs: { value: "Not available at poles", isValid: false },
- * //   utm: { value: "Not available at poles", isValid: false }
+ * //   mgrs: { value: "MGRS and UTM unavailable for this coordinate", isValid: false },
+ * //   utm: { value: "MGRS and UTM unavailable for this coordinate", isValid: false }
  * // }
  */
 export function getAllCoordinateFormats(

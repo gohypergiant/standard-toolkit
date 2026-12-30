@@ -652,24 +652,34 @@ export const FormatConversionDemo: Story = {
 };
 
 /**
+ * Grid-unavailable format conversion
+ *
+ * Demonstrates that a geographically valid coordinate at the eastern
+ * antimeridian retains DD, DDM, and DMS copy actions while MGRS and UTM show
+ * an unavailable-grid message with disabled copy actions.
+ */
+export const GridUnavailable: Story = {
+  args: {
+    label: 'Eastern antimeridian',
+    description: 'MGRS and UTM are unavailable at +180° longitude',
+    format: 'dd',
+    value: { lat: 0, lon: 180 },
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Open the format popover to see the generic unavailable-grid message and disabled MGRS and UTM copy actions.',
+      },
+    },
+  },
+};
+
+/**
  * Format Popover Demo
  *
  * Demonstrates the format conversion popover that shows all coordinate formats.
- * Click the globe icon button to see the coordinate in all 5 formats.
- * Each format has a copy button to copy the value to the clipboard.
- *
- * Features:
- * - Shows current coordinate in DD, DDM, DMS, MGRS, and UTM formats
- * - Copy to clipboard functionality for each format
- * - Visual feedback when a format is copied (checkmark icon)
- * - Only available for medium size (small size doesn't show the button)
- * - Button disabled when no valid coordinate is entered
- *
- * Try it:
- * 1. Enter a valid coordinate (e.g., 40.7128, -74.006)
- * 2. Click the globe icon button to open the popover
- * 3. Click any copy button to copy that format to clipboard
- * 4. See the checkmark appear for 2 seconds as confirmation
+ * Click the globe icon button to see the coordinate in all five formats.
  */
 export const FormatPopoverDemo: Story = {
   render: () => {

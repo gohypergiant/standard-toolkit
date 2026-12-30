@@ -1,3 +1,9 @@
+---
+related: [coordinate-formatting, coordinate-grid-layers]
+last_touched_by: fix-coordinate-tile-docs
+last_touched_on: 2026-12-21
+---
+
 # API Doc Generation
 
 ## Purpose
@@ -161,3 +167,8 @@ The skill MUST generate internal documentation links that work correctly within 
 #### Scenario: Links work in development and production
 - **WHEN** fumadocs builds the documentation site
 - **THEN** all generated internal links MUST resolve correctly without 404 errors
+
+## Related Specs
+
+- [coordinate-formatting](../coordinate-formatting/spec.md) - Structured, per-part coordinate formatting (DD/DDM/DMS/MGRS/UTM) in `@accelint/geo` — the parts data model, carry/precision rules, boundary handling, and out-of-range signaling that string formatters compose over.
+- [coordinate-grid-layers](../coordinate-grid-layers/spec.md) - Defines requirements for the coordinate grid layer system in `@accelint/map-toolkit`. Provides `GARSLayer` and `MGRSLayer` as standalone deck.gl layers built on a shared `BaseGridLayer` abstraction. Covers rendering, zoom configuration, styling, and event bus integration.

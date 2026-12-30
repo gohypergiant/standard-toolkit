@@ -1037,6 +1037,44 @@ describe('CoordinateField', () => {
       });
     });
 
+    it('keeps the DD row copyable and disables unavailable grid rows', async () => {
+      const user = userEvent.setup();
+      const writeTextSpy = vi.spyOn(navigator.clipboard, 'writeText');
+
+      render(<CoordinateField label='Location' value={{ lat: 0, lon: 180 }} />);
+      await user.click(
+        screen.getByRole('button', {
+          name: /view coordinate in all formats/i,
+        }),
+      );
+
+      await waitFor(() => {
+        expect(
+          screen.getAllByText('MGRS and UTM unavailable for this coordinate'),
+        ).toHaveLength(2);
+      });
+
+      const ddCopyButton = screen.getByRole('button', {
+        name: 'Copy DD format',
+      });
+      const mgrsCopyButton = screen.getByRole('button', {
+        name: 'Copy MGRS format',
+      });
+      const utmCopyButton = screen.getByRole('button', {
+        name: 'Copy UTM format',
+      });
+
+      expect(ddCopyButton).toBeEnabled();
+      expect(mgrsCopyButton).toBeDisabled();
+      expect(utmCopyButton).toBeDisabled();
+
+      await user.click(ddCopyButton);
+
+      await waitFor(() => {
+        expect(writeTextSpy).toHaveBeenCalledWith('0 N / 180 E');
+      });
+    });
+
     it('handles copy to clipboard', async () => {
       const user = userEvent.setup();
       const writeTextSpy = vi.spyOn(navigator.clipboard, 'writeText');

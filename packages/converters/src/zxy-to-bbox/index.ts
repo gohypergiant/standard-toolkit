@@ -14,10 +14,10 @@
  * @see: https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames
  */
 
-/** [z, x, y] */
+/** A top-origin Web Mercator XYZ tile tuple: [x, y, z] (column, row, zoom). */
 export type ZxyTuple = [number, number, number];
 
-/** [left, bottom, right, top] */
+/** A geographic bounding box tuple: [west, south, east, north]. */
 export type BoundingBoxTuple = [number, number, number, number];
 
 const r2d = 180 / Math.PI;
@@ -34,10 +34,9 @@ function tileToLat(y: number, z: number) {
 }
 
 /**
- * Converts a Slippy Map (Web Mercator) tile to its Bounding Box (west, south, east, north).
+ * Converts a top-origin Slippy Map (Web Mercator XYZ) tile to a bounding box.
  *
- * @param tile - A tile tuple; elements are read in [x, y, z] order (column, row, zoom),
- *   matching the example below.
+ * @param tile - A tile tuple in [x, y, z] order (column, row, zoom).
  * @returns A bounding box tuple [west, south, east, north] in decimal degrees.
  *
  * @remarks
