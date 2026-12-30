@@ -19,6 +19,9 @@ export default defineConfig({
   entry: [
     'src/**/*.{ts,tsx}',
     '!src/**/*.{d,stories,test,test-d,bench}.{ts,tsx}',
+    // Only these geodesy modules are public entry points. Every other file in the folder is
+    // the private port of the `geodesy` library and must not become a package export.
+    '!src/geodesy/!(index|bearing|distance|great-circle-points|midpoint|to-spherical-points).ts',
     '!**/__fixtures__',
   ],
   clean: true,
@@ -30,6 +33,8 @@ export default defineConfig({
   platform: 'neutral',
   minify: false,
   exports: true,
+  // Ships the MIT license for the code ported from Chris Veness's `geodesy` library.
+  copy: [{ from: 'licenses/geodesy.LICENSE', to: 'dist' }],
   // NOTE: our license header is currently not formatted correctly to support https://rolldown.rs/options/output#legalcomments
   outputOptions: {
     banner: getBanner(),

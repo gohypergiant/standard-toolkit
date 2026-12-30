@@ -10,14 +10,15 @@
  * governing permissions and limitations under the License.
  */
 
-import { LatLon } from 'geodesy/mgrs';
+import { LatLon } from '@/geodesy/mgrs';
 import { type GridPartsResult, isGridProjectable } from '../utm/parts';
 
 /**
  * Structured MGRS grid parts for a signed `[lat, lon]` coordinate.
  *
  * `zone`/`band`/`e100k`/`n100k` identify the grid square; `easting`/`northing`
- * are the geodesy within-square metre values (`0`–`99999`) prior to truncation.
+ * are the within-square metre values (`0` up to, but not including, `100000`)
+ * prior to truncation; `formatMgrsParts` truncates them to whole metres.
  */
 export type MgrsParts = {
   zone: number;
@@ -31,7 +32,7 @@ export type MgrsParts = {
 /**
  * Converts a signed `[lat, lon]` coordinate into MGRS grid parts.
  *
- * Reads the geodesy `Mgrs` object fields directly instead of parsing a
+ * Reads the `Mgrs` object fields directly instead of parsing a
  * formatted string. The UTM/MGRS grid is defined for `-80 ≤ lat ≤ 84`
  * inclusive; latitudes outside that band, a longitude of exactly `+180°` (the
  * antimeridian zone singularity), or non-finite input, produce
@@ -45,7 +46,7 @@ export type MgrsParts = {
  * @example
  * ```typescript
  * toMgrsParts([38.8977, -77.0365]);
- * // { ok: true, value: { zone: 18, band: 'S', e100k: 'U', n100k: 'J', easting: 23394.29…, northing: 7395.63… } }
+ * // { ok: true, value: { zone: 18, band: 'S', e100k: 'U', n100k: 'J', easting: 23394.296412, northing: 7395.63384 } }
  * ```
  *
  * @example
@@ -77,7 +78,7 @@ export const toMgrsParts = ([lat, lon]: [
       },
     };
   } catch {
-    // geodesy re-verifies UTM bounds when building the MGRS reference; keep
+    // The MGRS conversion re-verifies UTM bounds when building the MGRS reference; keep
     // the result total rather than leaking a RangeError.
     return { ok: false, reason: 'out-of-range' };
   }
@@ -86,7 +87,7 @@ export const toMgrsParts = ([lat, lon]: [
 /**
  * Renders MGRS grid parts as their canonical coordinate string.
  *
- * Mirrors geodesy's `Mgrs.toString(10)`: floors the within-square metres,
+ * Mirrors `Mgrs.toString(10)`: floors the within-square metres,
  * left-pads the zone to two digits and easting/northing to five, and joins the
  * zone+band, the `e100k`/`n100k` grid-square pair, and the padded metres with
  * single spaces.

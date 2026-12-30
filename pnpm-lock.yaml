@@ -222,9 +222,6 @@ overrides:
   '@deck.gl-community/layers': ~9.2.8
   '@internationalized/date': ~3.12.1
 
-patchedDependencies:
-  geodesy@2.4.0: ac775cf42f387c5fca70215e6977370ea5e317592b85ca7a5b6e49d2d7075080
-
 importers:
 
   .:
@@ -1049,13 +1046,6 @@ importers:
         version: 5.1.2(@types/node@24.19.5)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-istanbul@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jsdom@25.0.1(supports-color@8.1.1))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))
 
   packages/geo:
-    dependencies:
-      '@types/geodesy':
-        specifier: ^2.2.8
-        version: 2.2.8
-      geodesy:
-        specifier: ^2.4.0
-        version: 2.4.0(patch_hash=ac775cf42f387c5fca70215e6977370ea5e317592b85ca7a5b6e49d2d7075080)
     devDependencies:
       '@accelint/typescript-config':
         specifier: workspace:*
@@ -5339,9 +5329,6 @@ packages:
   '@types/fs-extra@8.1.5':
     resolution: {integrity: sha512-0dzKcwO+S8s2kuF5Z9oUWatQJj5Uq/iqphEtE3GQJVRRYm/tD1LglU2UnXi2A8jLq5umkGouOXOR9y0n613ZwQ==}
 
-  '@types/geodesy@2.2.8':
-    resolution: {integrity: sha512-nGnmuwiLr7gou7SnjMK803yVrVUV47aguHsPQ0IdLL8W3IkP8jQs+vrV43HZ7pW3sdwKJzuPszfHY9xCu04K2w==}
-
   '@types/geojson@7946.0.16':
     resolution: {integrity: sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==}
 
@@ -6651,10 +6638,6 @@ packages:
   gensync@1.0.0-beta.2:
     resolution: {integrity: sha512-3hN7NaskYvMDLQY55gnW3NQ+mesEAepTqlg+VEbj7zzqEMBVNhzcGYYeqFo/TlYz6eQiFcp1HcsCZO+nGgS8zg==}
     engines: {node: '>=6.9.0'}
-
-  geodesy@2.4.0:
-    resolution: {integrity: sha512-tHjQ1sXq8UAIEg1V0Pa6mznUxGU0R+3H5PIF6NULr0yPCAVLKqJro93Bbr19jSE18BMfyjN4osWDI4sm92m0kw==}
-    engines: {node: '>=8.0.0'}
 
   geojson-equality-ts@1.0.2:
     resolution: {integrity: sha512-h3Ryq+0mCSN/7yLs0eDgrZhvc9af23o/QuC4aTiuuzP/MRCtd6mf5rLsLRY44jX0RPUfM8c4GqERQmlUxPGPoQ==}
@@ -13711,8 +13694,6 @@ snapshots:
     dependencies:
       '@types/node': 24.19.5
 
-  '@types/geodesy@2.2.8': {}
-
   '@types/geojson@7946.0.16': {}
 
   '@types/glob@7.2.0':
@@ -15058,8 +15039,6 @@ snapshots:
   generator-function@2.0.1: {}
 
   gensync@1.0.0-beta.2: {}
-
-  geodesy@2.4.0(patch_hash=ac775cf42f387c5fca70215e6977370ea5e317592b85ca7a5b6e49d2d7075080): {}
 
   geojson-equality-ts@1.0.2:
     dependencies:

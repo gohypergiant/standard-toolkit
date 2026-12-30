@@ -61,7 +61,7 @@ This package has no server, database, or hosted runtime. It is a published geosp
 
 **Description:** Consumer applications and libraries import `@accelint/geo` to normalize coordinate inputs, format outputs for tactical or geospatial displays, and convert among supported coordinate systems.
 
-**Technologies:** TypeScript, ESM, geodesy-backed coordinate support
+**Technologies:** TypeScript, ESM, internal spherical and UTM/MGRS math
 
 **Deployment:** Bundled into consumer applications or libraries; published to npm as a library
 
@@ -73,7 +73,7 @@ This package has no server, database, or hosted runtime. It is a published geosp
 
 **Description:** Owns the package’s coordinate factories and parsing/formatting behavior for latitude/longitude, MGRS, and UTM coordinate systems.
 
-**Technologies:** TypeScript, ESM utility modules, `geodesy`
+**Technologies:** TypeScript, ESM utility modules
 
 **Deployment:** Runs inline in the importing JavaScript runtime
 
@@ -111,9 +111,7 @@ This package has no server, database, or hosted runtime. It is a published geosp
 
 ## 5. External Integrations / APIs
 
-| Service   | Purpose                                         | Integration Method |
-| --------- | ----------------------------------------------- | ------------------ |
-| `geodesy` | Coordinate math and geodesic conversion support | Runtime dependency |
+None. Spherical, UTM, and MGRS math is implemented in `src/geodesy/` (ported from Chris Veness's `geodesy` library), so the package has no runtime third-party dependency for coordinate conversion.
 
 ## 6. Deployment & Infrastructure
 

@@ -1,6 +1,6 @@
 ---
-related: []
-last_touched_by: fix-geo-coordinate-validity
+related: [coordinate-formatting]
+last_touched_by: unpatched-geo-mgrs-utm-output
 last_touched_on: 2026-12-21
 ---
 
@@ -63,6 +63,15 @@ check SHALL return `valid: false`, a non-empty `errors` list, and empty `raw`.
 - **WHEN** it is converted to a Coordinate
 - **THEN** `valid` is `true` and `raw` contains the converted latitude and longitude
 
+#### Scenario: Packed consumers parse grid-boundary strings
+
+- **GIVEN** a clean consumer installation of packed `@accelint/geo`, MGRS
+  input `31X DP 65005 29005`, and UTM input `31 S 441868 1116915`
+- **WHEN** each input is converted to a Coordinate with its corresponding
+  coordinate system
+- **THEN** each result has `valid: true`, finite `raw` latitude and longitude
+  values, and no dependency-conversion error
+
 ### Requirement: Degrees-only DDM uses zero minutes
 
 DDM input with a degree and optional hemisphere but no minute token SHALL treat
@@ -102,4 +111,4 @@ valid Coordinates and existing formatter output.
 
 ## Related Specs
 
-_none yet_
+- [coordinate-formatting](../coordinate-formatting/spec.md) - Structured, per-part coordinate formatting (DD/DDM/DMS/MGRS/UTM) in `@accelint/geo` — the parts data model, carry/precision rules, boundary handling, and out-of-range signaling that string formatters compose over.

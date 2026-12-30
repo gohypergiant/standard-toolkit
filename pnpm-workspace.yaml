@@ -25,8 +25,6 @@ overrides:
   wgsl_reflect: ~1.2.3
   '@deck.gl-community/layers': ~9.2.8
   '@internationalized/date': ~3.12.1
-patchedDependencies:
-  geodesy@2.4.0: patches/geodesy@2.4.0.patch
 linkWorkspacePackages: false
 nodeOptions: --max-old-space-size=16384
 allowBuilds:

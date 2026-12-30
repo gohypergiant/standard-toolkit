@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Published geo grid conversion boundary</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; background: #10151c; color: #edf3f8; }
+    body { margin: 0; padding: 2rem; }
+    main { max-width: 64rem; margin: auto; }
+    h1 { margin: 0 0 .5rem; font-size: 1.6rem; }
+    p { color: #b9c7d5; }
+    .flows { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 1.5rem; }
+    .flow { border: 1px solid #344454; border-radius: .75rem; padding: 1rem; background: #18212b; }
+    .flow h2 { margin-top: 0; font-size: 1.05rem; }
+    .node { border-radius: .5rem; padding: .75rem; margin: .6rem 0; background: #243242; border: 1px solid #466077; }
+    .arrow { color: #79c5ff; text-align: center; font-size: 1.3rem; }
+    .warning { border-color: #bd7c39; background: #3b2b1b; }
+    .goal { border-color: #3d9a70; background: #17382d; }
+    footer { margin-top: 1.5rem; padding: .8rem 1rem; border-left: 4px solid #79c5ff; background: #17232e; }
+    code { color: #a7dcff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Published MGRS/UTM behavior must match tested behavior</h1>
+    <p>The compatibility boundary belongs inside <code>@accelint/geo</code>, not in a workspace-only dependency patch.</p>
+    <section class="flows" aria-label="Current and proposed runtime flows">
+      <article class="flow">
+        <h2>Today</h2>
+        <div class="node">Grid input or grid string</div>
+        <div class="arrow">↓</div>
+        <div class="node"><code>@accelint/geo</code> parts / parser</div>
+        <div class="arrow">↓</div>
+        <div class="node">Workspace: patched <code>geodesy</code></div>
+        <div class="arrow">↓</div>
+        <div class="node warning">Packed consumer: stock <code>geodesy</code><br />Boundary conversion can diverge or fail</div>
+      </article>
+      <article class="flow">
+        <h2>Desired</h2>
+        <div class="node">Grid input or grid string</div>
+        <div class="arrow">↓</div>
+        <div class="node goal"><code>@accelint/geo</code> compatibility boundary<br />Owns documented edge and band behavior</div>
+        <div class="arrow">↓</div>
+        <div class="node">Declared stock <code>geodesy</code> runtime</div>
+        <div class="arrow">↓</div>
+        <div class="node goal">Same documented parts, rendering, parsing, and errors in workspace and consumer</div>
+      </article>
+    </section>
+    <footer>Verify first with failing stock-runtime tests, then with package tests and a clean packed-consumer smoke test before removing the workspace patch.</footer>
+  </main>
+</body>
+</html>
