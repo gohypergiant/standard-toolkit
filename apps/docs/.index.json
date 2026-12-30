@@ -772,7 +772,7 @@
     },
     {
       "source": "packages/icons/src/icons/index.ts",
-      "doc": "apps/docs/content/docs/packages/icons.mdx",
+      "doc": "apps/docs/content/docs/packages/icons/index.mdx",
       "entities": [
         "AddFill",
         "AddToList",
@@ -986,6 +986,7 @@
         "Stadium",
         "Star",
         "Stop",
+        "Submarine",
         "Success",
         "Target",
         "Terrain",
@@ -1016,9 +1017,9 @@
         "ZoomOut",
         "ZoomTo"
       ],
-      "source_sha": "0a221be83da6dbee5658d8ab9d2b0c39848ac749",
-      "doc_sha": "7a2054dbc908823f6d705c75e3e74fee170b426d",
-      "updated": "2026-07-14T20:18:47.3NZ"
+      "source_sha": "5dea868b2d39676cda5d8b500e80d91155c6c5e5",
+      "doc_sha": "fbd4e5cf89799bfcb3e26c2c0ee9f6ddb02d72af",
+      "updated": "2026-12-29T20:01:19Z"
     },
     {
       "source": "packages/logger/src/default/bootstrap.ts",
