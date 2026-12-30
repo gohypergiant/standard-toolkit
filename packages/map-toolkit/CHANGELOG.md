@@ -1,5 +1,17 @@
 # @accelint/map-toolkit
 
+## 6.1.3
+
+### Patch Changes
+
+- 61993b5: Prevent grid renderers from running when viewport bounds cannot be determined. `getViewportBounds` (from `@accelint/map-toolkit/deckgl/grid-layers/shared/viewport-utils`) now returns `Bounds | undefined` instead of always returning `Bounds`, so direct callers need to handle `undefined`.
+- adf7f3e: Correct viewport-size dimensions to use the map's 512-pixel Web Mercator tile basis. `ViewportSize` and `getViewportSize` previously assumed 256-pixel tiles, so every reported width and height was double the real value; reported dimensions are now half what they were.
+- Updated dependencies [ab15b36]
+- Updated dependencies [d46b109]
+- Updated dependencies [0039deb]
+- Updated dependencies [90b6b1f]
+  - @accelint/geo@0.8.2
+
 ## 6.1.2
 
 ### Patch Changes
