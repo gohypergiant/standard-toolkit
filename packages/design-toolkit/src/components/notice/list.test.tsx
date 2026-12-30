@@ -17,14 +17,47 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NoticeEventTypes } from './events';
 import { NoticeList } from './list';
-import type { NoticeListProps, NoticeQueueEvent } from './types';
+import type {
+  NoticeDequeueEvent,
+  NoticeListProps,
+  NoticeQueueEvent,
+} from './types';
 
-const bus = Broadcast.getInstance<NoticeQueueEvent>();
+const bus = Broadcast.getInstance<NoticeQueueEvent | NoticeDequeueEvent>();
 
 function setup(props: NoticeListProps) {
   render(<NoticeList {...props} />);
 
   return props;
+}
+
+/**
+ * jsdom has no View Transitions API. This stands in for the browser: the update
+ * callback always runs asynchronously, and `ready` rejects when the transition
+ * is skipped, even though the update itself succeeds.
+ */
+function stubViewTransitions(skipReason?: DOMException) {
+  const startViewTransition = vi.fn((update: () => void) => {
+    const updateCallbackDone = Promise.resolve().then(update);
+
+    return {
+      updateCallbackDone,
+      finished: updateCallbackDone,
+      ready: updateCallbackDone.then(() => {
+        if (skipReason) {
+          throw skipReason;
+        }
+      }),
+      skipTransition: vi.fn(),
+    };
+  });
+
+  Object.defineProperty(document, 'startViewTransition', {
+    configurable: true,
+    value: startViewTransition,
+  });
+
+  return startViewTransition;
 }
 
 describe('NoticeList', () => {
@@ -147,6 +180,7 @@ describe('NoticeList', () => {
     });
 
     afterEach(() => {
+      vi.useRealTimers();
       vi.restoreAllMocks();
     });
 
@@ -254,6 +288,109 @@ describe('NoticeList', () => {
 
       // Verify notice still exists (not auto-dismissed)
       expect(screen.getByText('Persistent message')).toBeInTheDocument();
+    });
+  });
+
+  describe('view transitions', () => {
+    const onUnhandledRejection = vi.fn();
+
+    beforeEach(() => {
+      onUnhandledRejection.mockClear();
+      process.on('unhandledRejection', onUnhandledRejection);
+    });
+
+    afterEach(() => {
+      process.off('unhandledRejection', onUnhandledRejection);
+      Reflect.deleteProperty(document, 'startViewTransition');
+      vi.restoreAllMocks();
+    });
+
+    // Node reports unhandled rejections after microtasks drain, so wait a macrotask
+    const settle = () =>
+      act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+
+    it.each([
+      {
+        scenario: 'the document is hidden',
+        visibility: 'hidden' as const,
+        reason: new DOMException(
+          'Transition was aborted because of invalid state. Document hidden',
+          'InvalidStateError',
+        ),
+      },
+      {
+        scenario: 'a newer transition supersedes it',
+        visibility: 'visible' as const,
+        reason: new DOMException('Transition was skipped', 'AbortError'),
+      },
+    ])(
+      'should apply every queue update without unhandled rejections when $scenario',
+      async ({ visibility, reason }) => {
+        vi.spyOn(document, 'visibilityState', 'get').mockReturnValue(
+          visibility,
+        );
+        stubViewTransitions(reason);
+        const user = userEvent.setup();
+        const dequeuedId = uuid();
+        setup({ limit: 4 });
+
+        bus.emit(NoticeEventTypes.queue, {
+          id: dequeuedId,
+          message: 'Dequeued',
+        });
+        bus.emit(NoticeEventTypes.queue, { message: 'Closed' });
+        bus.emit(NoticeEventTypes.queue, { message: 'Cleared 1' });
+        bus.emit(NoticeEventTypes.queue, { message: 'Cleared 2' });
+        await settle();
+
+        expect(
+          screen.getAllByText(/^(Dequeued|Closed|Cleared \d)$/),
+        ).toHaveLength(4);
+
+        bus.emit(NoticeEventTypes.dequeue, { id: dequeuedId });
+        await settle();
+
+        expect(screen.queryByText('Dequeued')).not.toBeInTheDocument();
+
+        // Newest first: Cleared 2, Cleared 1, Closed
+        const closeButtons = screen
+          .getAllByRole('button')
+          .filter((button) => button.textContent !== 'Clear All');
+        await user.click(closeButtons.at(-1) as HTMLElement);
+        await settle();
+
+        expect(screen.queryByText('Closed')).not.toBeInTheDocument();
+        expect(screen.getAllByText(/^Cleared \d$/)).toHaveLength(2);
+
+        await user.click(screen.getByRole('button', { name: 'Clear All' }));
+        await settle();
+
+        expect(screen.queryByText(/^Cleared \d$/)).not.toBeInTheDocument();
+        expect(onUnhandledRejection).not.toHaveBeenCalled();
+      },
+    );
+
+    it('should animate updates when the document is visible', async () => {
+      const startViewTransition = stubViewTransitions();
+      setup({});
+
+      bus.emit(NoticeEventTypes.queue, { message: 'Animated' });
+      await settle();
+
+      expect(screen.getByText('Animated')).toBeInTheDocument();
+      expect(startViewTransition).toHaveBeenCalledOnce();
+    });
+
+    it('should apply updates when view transitions are unsupported', async () => {
+      expect('startViewTransition' in document).toBe(false);
+      setup({});
+
+      bus.emit(NoticeEventTypes.queue, { message: 'Not animated' });
+      await settle();
+
+      expect(screen.getByText('Not animated')).toBeInTheDocument();
     });
   });
 
