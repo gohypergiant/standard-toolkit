@@ -1,5 +1,11 @@
 # @accelint/converters
 
+## 1.0.6
+
+### Patch Changes
+
+- 61993b5: Correct the documented Web Mercator XYZ tile tuple order and bounding-box examples for `zxyToBbox`.
+
 ## 1.0.5
 
 ### Patch Changes

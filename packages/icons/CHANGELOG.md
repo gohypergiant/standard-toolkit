@@ -1,5 +1,11 @@
 # @accelint/icons
 
+## 3.3.0
+
+### Minor Changes
+
+- 98e0015: Add the Submarine icon for subsurface tracks.
+
 ## 3.2.1
 
 ### Patch Changes

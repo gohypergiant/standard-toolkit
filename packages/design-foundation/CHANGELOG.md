@@ -1,5 +1,12 @@
 # @accelint/design-toolkit
 
+## 3.3.1
+
+### Patch Changes
+
+- Updated dependencies [61993b5]
+  - @accelint/converters@1.0.6
+
 ## 3.3.0
 
 ### Minor Changes

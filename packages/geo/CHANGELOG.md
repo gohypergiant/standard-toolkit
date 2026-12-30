@@ -1,5 +1,16 @@
 # @accelint/geo
 
+## 0.8.2
+
+### Patch Changes
+
+- ab15b36: Fix latitude and longitude normalization so blank or whitespace-only strings throw a `TypeError` instead of silently becoming coordinate `0`, matching the non-throwing parsers, which return `NaN` for them.
+- d46b109: Fix coordinate validity so strings with a hemisphere letter on only one coordinate, DDM/DMS values that exceed an axis range after conversion, and degrees-only DDM values that would yield `NaN` return invalid results.
+- 0039deb: Fix published-runtime MGRS and UTM conversion and parsing so packed consumers preserve the documented inclusive 80°S–84°N grid-band behavior, including supported boundary and Svalbard coordinates.
+- 90b6b1f: Remove the `geodesy` runtime dependency. Spherical math and UTM/MGRS conversion now use an internal implementation ported from it, so consumers no longer install `geodesy`.
+  
+  `toSphericalPoints` now returns this package's own `LatLonSpherical` class. It has the same methods, but it is not an instance of the `geodesy` class, and its `lat`/`lon` setters throw a `TypeError` for blank, non-numeric, or non-finite values.
+
 ## 0.8.1
 
 ### Patch Changes
