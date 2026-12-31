@@ -206,12 +206,12 @@ createVisualTestScenarios(
 );
 
 type ColorItemProps = {
-  color: 'info' | 'serious' | 'critical';
+  color: 'info' | 'normal' | 'advisory' | 'serious' | 'critical';
 };
 
 const colorVariants = generateVariantMatrix<ColorItemProps>({
   dimensions: {
-    color: ['info', 'serious', 'critical'],
+    color: ['info', 'normal', 'advisory', 'serious', 'critical'],
   },
 });
 

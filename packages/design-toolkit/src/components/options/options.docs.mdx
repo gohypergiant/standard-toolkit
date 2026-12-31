@@ -95,12 +95,20 @@ For large datasets, use React Aria's Virtualizer for performance.
 // Info (default) - neutral or positive actions
 <OptionsItem color="info">...</OptionsItem>
 
+// Normal - healthy or expected states
+<OptionsItem color="normal">...</OptionsItem>
+
+// Advisory - information worth noting, no action needed
+<OptionsItem color="advisory">...</OptionsItem>
+
 // Serious - warnings or caution actions
 <OptionsItem color="serious">...</OptionsItem>
 
 // Critical - urgent or dangerous actions
 <OptionsItem color="critical">...</OptionsItem>
 ```
+
+<Canvas of={OptionsStories.Colors} />
 
 ## Props
 
@@ -120,7 +128,7 @@ For large datasets, use React Aria's Virtualizer for performance.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `color` | `'info' \| 'serious' \| 'critical'` | `'info'` | Color variant |
+| `color` | `'info' \| 'normal' \| 'advisory' \| 'serious' \| 'critical'` | `'info'` | Color variant |
 | `textValue` | `string` | - | Text for accessibility and search |
 | `isDisabled` | `boolean` | `false` | Whether the option is disabled |
 | `classNames` | `{ item?: string; icon?: string }` | - | Custom class names |
