@@ -81,6 +81,90 @@
       }
     }
 
+    @variant color-normal {
+      @variant hover {
+        @apply bg-normal-muted;
+      }
+
+      @variant focus-visible {
+        @apply bg-normal-muted;
+      }
+
+      @variant pressed {
+        @apply bg-normal-pressed;
+      }
+
+      @variant selected {
+        @apply bg-normal-muted;
+
+        &:before {
+          @apply bg-(--outline-normal-bold);
+        }
+
+        @variant hover {
+          @apply bg-normal-bold fg-a11y-on-utility;
+
+          &:before {
+            @apply bg-(--outline-normal-hover);
+          }
+        }
+
+        @variant focus-visible {
+          @apply bg-normal-bold fg-a11y-on-utility;
+        }
+
+        @variant pressed {
+          @apply bg-normal-pressed fg-normal-bold;
+
+          &:before {
+            @apply bg-(--outline-normal-pressed);
+          }
+        }
+      }
+    }
+
+    @variant color-advisory {
+      @variant hover {
+        @apply bg-advisory-muted;
+      }
+
+      @variant focus-visible {
+        @apply bg-advisory-muted;
+      }
+
+      @variant pressed {
+        @apply bg-advisory-pressed;
+      }
+
+      @variant selected {
+        @apply bg-advisory-muted;
+
+        &:before {
+          @apply bg-(--outline-advisory-bold);
+        }
+
+        @variant hover {
+          @apply bg-advisory-bold fg-a11y-on-utility;
+
+          &:before {
+            @apply bg-(--outline-advisory-hover);
+          }
+        }
+
+        @variant focus-visible {
+          @apply bg-advisory-bold fg-a11y-on-utility;
+        }
+
+        @variant pressed {
+          @apply bg-advisory-pressed fg-advisory-bold;
+
+          &:before {
+            @apply bg-(--outline-advisory-pressed);
+          }
+        }
+      }
+    }
+
     @variant color-serious {
       @variant hover {
         @apply bg-serious-muted;
@@ -234,6 +318,50 @@
       }
     }
 
+    @variant group-color-normal/options-item {
+      @apply fg-normal-bold;
+
+      @variant group-pressed/options-item {
+        @apply fg-normal-bold;
+      }
+
+      @variant group-selected/options-item {
+        @variant group-hover/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-focus-visible/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-pressed/options-item {
+          @apply fg-normal-bold;
+        }
+      }
+    }
+
+    @variant group-color-advisory/options-item {
+      @apply fg-advisory-bold;
+
+      @variant group-pressed/options-item {
+        @apply fg-advisory-bold;
+      }
+
+      @variant group-selected/options-item {
+        @variant group-hover/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-focus-visible/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-pressed/options-item {
+          @apply fg-advisory-bold;
+        }
+      }
+    }
+
     @variant group-color-serious/options-item {
       @apply fg-serious-bold;
 
@@ -324,6 +452,50 @@
 
         @variant group-pressed/options-item {
           @apply fg-accent-primary-bold;
+        }
+      }
+    }
+
+    @variant group-color-normal/options-item {
+      @apply fg-normal-bold;
+
+      @variant group-pressed/options-item {
+        @apply fg-normal-bold;
+      }
+
+      @variant group-selected/options-item {
+        @variant group-hover/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-focus-visible/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-pressed/options-item {
+          @apply fg-normal-bold;
+        }
+      }
+    }
+
+    @variant group-color-advisory/options-item {
+      @apply fg-advisory-bold;
+
+      @variant group-pressed/options-item {
+        @apply fg-advisory-bold;
+      }
+
+      @variant group-selected/options-item {
+        @variant group-hover/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-focus-visible/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-pressed/options-item {
+          @apply fg-advisory-bold;
         }
       }
     }
@@ -434,6 +606,50 @@
 
         @variant group-pressed/options-item {
           @apply fg-accent-primary-bold;
+        }
+      }
+    }
+
+    @variant group-color-normal/options-item {
+      @variant group-pressed/options-item {
+        @apply fg-normal-bold;
+      }
+
+      @variant group-selected/options-item {
+        @apply fg-primary-bold;
+
+        @variant group-hover/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-focus-visible/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-pressed/options-item {
+          @apply fg-normal-bold;
+        }
+      }
+    }
+
+    @variant group-color-advisory/options-item {
+      @variant group-pressed/options-item {
+        @apply fg-advisory-bold;
+      }
+
+      @variant group-selected/options-item {
+        @apply fg-primary-bold;
+
+        @variant group-hover/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-focus-visible/options-item {
+          @apply fg-a11y-on-utility;
+        }
+
+        @variant group-pressed/options-item {
+          @apply fg-advisory-bold;
         }
       }
     }

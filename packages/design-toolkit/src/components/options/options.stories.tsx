@@ -179,6 +179,35 @@ export const Default: Story = {
   ),
 };
 
+const colors = [
+  { color: 'info', name: 'Info' },
+  { color: 'normal', name: 'Normal' },
+  { color: 'advisory', name: 'Advisory' },
+  { color: 'serious', name: 'Serious' },
+  { color: 'critical', name: 'Critical' },
+] as const;
+
+export const Colors: Story = {
+  args: {
+    selectionMode: 'single',
+  },
+  render: ({ children, ...args }) => (
+    <Options {...args} className='max-h-none'>
+      {colors.map(({ color, name }) => (
+        <OptionsItem key={color} id={color} textValue={name} color={color}>
+          <Icon>
+            <Placeholder />
+          </Icon>
+          <OptionsItemContent>
+            <OptionsItemLabel>{name}</OptionsItemLabel>
+            <OptionsItemDescription>{`The ${color} color`}</OptionsItemDescription>
+          </OptionsItemContent>
+        </OptionsItem>
+      ))}
+    </Options>
+  ),
+};
+
 export const WithDynamicSections: Story = {
   render: ({ children, ...args }) => (
     <Options {...args} items={itemsWithSections}>
@@ -336,6 +365,8 @@ export const WithSelectionState: Story = {
     const [selectedKeys, setSelectedKeys] = useState<Selection>(
       new Set([
         'selected-info',
+        'selected-normal',
+        'selected-advisory',
         'selected-serious',
         'selected-critical',
         'disabled-selected',
@@ -369,6 +400,40 @@ export const WithSelectionState: Story = {
             <OptionsItemLabel>Selected Info</OptionsItemLabel>
             <OptionsItemDescription>
               Selected with info color (default)
+            </OptionsItemDescription>
+          </OptionsItemContent>
+        </OptionsItem>
+
+        {/* Selected - normal color */}
+        <OptionsItem
+          id='selected-normal'
+          textValue='Selected Normal'
+          color='normal'
+        >
+          <Icon>
+            <Placeholder />
+          </Icon>
+          <OptionsItemContent>
+            <OptionsItemLabel>Selected Normal</OptionsItemLabel>
+            <OptionsItemDescription>
+              Selected with normal color
+            </OptionsItemDescription>
+          </OptionsItemContent>
+        </OptionsItem>
+
+        {/* Selected - advisory color */}
+        <OptionsItem
+          id='selected-advisory'
+          textValue='Selected Advisory'
+          color='advisory'
+        >
+          <Icon>
+            <Placeholder />
+          </Icon>
+          <OptionsItemContent>
+            <OptionsItemLabel>Selected Advisory</OptionsItemLabel>
+            <OptionsItemDescription>
+              Selected with advisory color
             </OptionsItemDescription>
           </OptionsItemContent>
         </OptionsItem>

@@ -47,7 +47,7 @@ export type OptionsItemProps<T extends OptionsDataItem> = Omit<
       icon?: IconProps['className'];
     };
     /** Color variant for the item. */
-    color?: 'info' | 'serious' | 'critical';
+    color?: 'info' | 'normal' | 'advisory' | 'serious' | 'critical';
   };
 
 /**
